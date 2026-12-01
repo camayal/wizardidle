@@ -139,11 +139,6 @@ options can be simple lines of text, bold when the stat is shown
 ```
 
 ```
-Date: 2026-11-27 10:09
-Author's note: we need to implement in the secondary scrol the explaination of each iten in the inventory, asl be sure to add proofs for rare hunts
-```
-
-```
 Date: 2026-11-27 10:20
 Author's note: [[wa improve past wizard gost, the lower part is weird, a little longer can be good
 ```
@@ -198,19 +193,6 @@ Say [[wa that get inspiration from these to see what we can have, from version d
 ```
 
 ```
-Date: 2026-11-28 20:12
-Author's note: Trophies and proofs are not implemented well
-
-The intended sequence is:
-1. Before hunting: No trophy or proof in inventory.
-2. Enemy defeated: The trophy/proof is added to the character's inventory. In one of the grid but with a different background color to identify they are temporary items
-3. Returning to the Hunter's Guild: The character turns in the item.
-4. After reporting: The item disappears from inventory, and the quest is completed.
-
-take advantage of this to make secondary scrolls to explain details about the objets in the inventory.
-```
-
-```
 Date: 2026-11-29 09:09
 Author's note: along the lines with tarot, i would like to implement the following
 
@@ -245,11 +227,6 @@ Author's note: we need ai battle for sure
 ```
 Date: 2026-11-29 09:47
 Author's note: i loved my approach of putthing wizards name all the time in the console, but i am seeing this as tired repetition. send to Thinker for new ideas and check the console narrative style.
-```
-
-```
-Date: 2026-11-29 10:11
-Author's note: chest that appears randomly not only contain gold, also contain secrets
 ```
 
 ```

@@ -147,6 +147,7 @@ function travelsSection() {
     return section('Travels') +
         line('Zones visited', `${count('explore.zone.')} of ${Object.keys(zones).length}`) +
         line('Treasures opened', n(stats.get('loot.containers'))) +
+        line('Chests that held a secret', n(stats.get('loot.chestSecrets'))) +
         line('Books and runes understood', `${n(stats.get('study.success'))} of ${n(studies)}`) +
         line('Statues studied', n(stats.get('explore.statues'))) +
         line('Secrets found', `${SECRETS.filter((s) => s.found()).length} of ${SECRETS.length}`) +
@@ -262,22 +263,40 @@ function staffIcon() {
 
 // Each item sits in its own square slot (the staff icons are square 32x32 for this); gold shows
 // its amount as a small count in the corner.
-function slotHtml(name, sprite, count, temporary) {
+function slotHtml(name, sprite, count, temporary, key) {
     const em = ui.em || 16;
     const box = Math.round(em * 3.5);
-    return `<span title='${name}' style='display:inline-block;position:relative;width:${box}px;height:${box}px;` +
+    return `<span title='${name}' data-item='${key}' style='cursor:pointer;display:inline-block;position:relative;width:${box}px;height:${box}px;` +
         `margin:2px;border:2px ${temporary ? 'dashed' : 'solid'} #6b4a1e;background:${temporary ? 'rgba(60,110,160,0.28)' : 'rgba(80,50,20,0.18)'};vertical-align:top;text-align:center'>` +
         `<img class='imgInConsole' height='${em * 2}' src='${art(sprite)}' style='margin-top:${Math.round((box - em * 2) / 2 - 2)}px'/>` +
         (count ? `<span style='position:absolute;right:2px;bottom:0;font-size:${Math.round(em * 0.7)}px'>${count}</span>` : '') +
         '</span>';
 }
 
+// What each item is, for the little scroll a tap opens (ui.itemInfo is the slot's key).
+const ARTEFACT_TEXT = { prism: 'The prism that gathers the lost colours. He found it for the Tundra\'s secret.' };
+function itemCard(key) {
+    let name, sprite, text;
+    if (key === 'staff') [name, sprite, text] = ['Staff', staffIcon(), 'His staff. It changes its look as he grows in levels.'];
+    else if (key === 'gold') [name, sprite, text] = ['Gold', 'gold', `${n(state.player.gold)} coins, earned in fights and found in chests, pots and bags. He spends them at inns and shops.`];
+    else {
+        const [kind, i] = key.split(':'), a = (kind === 'art' ? state.artefacts || [] : carried())[+i];
+        if (!a) return '';
+        [name, sprite] = [a.name, a.sprite];
+        text = kind === 'art' ? ARTEFACT_TEXT[a.name] || 'Something he found on his travels.'
+            : a.name.includes(': trophy') ? 'The trophy of a boss he hunted. He carries it only until he reports at the hunters\' guild, where it is hung on the trophy wall.'
+            : 'The proof of a rare he hunted, kept in a small container. He carries it only until he reports at the hunters\' guild, which pays him for it.';
+    }
+    return `<div class='questCard' data-card='close'><div class='questFrame' style="background-image:url(${art('quest_scroll_frame')})">` +
+        `<img src='${art(sprite)}'/><b>${name}</b><span>${text}</span></div></div>`;
+}
+
 export function inventoryPageHtml() {
-    const slots = [slotHtml('Staff', staffIcon()), slotHtml('Gold', 'gold', n(state.player.gold))]
-        .concat((state.artefacts || []).map((a) => slotHtml(a.name, a.sprite)))
-        .concat(carried().map((a) => slotHtml(a.name, a.sprite, 0, true)));      // temporary: handed in at the guild
+    const slots = [slotHtml('Staff', staffIcon(), 0, false, 'staff'), slotHtml('Gold', 'gold', n(state.player.gold), false, 'gold')]
+        .concat((state.artefacts || []).map((a, i) => slotHtml(a.name, a.sprite, 0, false, `art:${i}`)))
+        .concat(carried().map((a, i) => slotHtml(a.name, a.sprite, 0, true, `carried:${i}`)));      // temporary: handed in at the guild
     return "<div id='inventory'><span class='titles' id='titleInventory'>Inventory</span><br>" +
-        section('Carried') + slots.join('') + '</div>';
+        section('Carried') + slots.join('') + (ui.itemInfo ? itemCard(ui.itemInfo) : '') + '</div>';
 }
 
 // ------------------------------------------------------------------ Faith

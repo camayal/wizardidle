@@ -2993,3 +2993,29 @@ belief, max time in a giving belif,
 
 
 - Trophy room (author, 2026-11-24): plaques at 75% (PLAQUE 24, SLOTS 15 in trophyWall.js: 20 would run past the 256 px wall), leaves by the hut's door (SAME_DOOR in render.js). The author could not see the room in his last test: if it still does not show, check the browser console for an unknown image name (el_poblado_cazadores_trofeos).
+
+```
+Date: 2026-11-27 10:09
+Author's note: we need to implement in the secondary scrol the explaination of each iten in the inventory, asl be sure to add proofs for rare hunts
+```
+
+
+```
+Date: 2026-11-28 20:12
+Author's note: Trophies and proofs are not implemented well
+
+The intended sequence is:
+1. Before hunting: No trophy or proof in inventory.
+2. Enemy defeated: The trophy/proof is added to the character's inventory. In one of the grid but with a different background color to identify they are temporary items
+3. Returning to the Hunter's Guild: The character turns in the item.
+4. After reporting: The item disappears from inventory, and the quest is completed.
+
+take advantage of this to make secondary scrolls to explain details about the objets in the inventory.
+```
+
+
+```
+Date: 2026-11-29 10:11
+Author's note: chest that appears randomly not only contain gold, also contain secrets
+```
+

@@ -443,3 +443,4 @@ Newest first; keep the last three, cut older ones to the archive.
 
 - 2026-12-01 dev: five small notes done (trophy room order, miracle rules, ghost float+heal, read-time setting, Midas escape); all untested in a browser (no node). Ideas: read-time could scale with text size; Midas escape could get a teleport animation.
 2026-12-01 | dev | level smaller by the name; tent keeper nudged 8px left; Belief section on Faith stats page (belief.* stats already existed); trophy wall SLOTS is 15 (20 overflows 256 px), image name checked ok
+2026-12-01 | dev | inventory item cards (tap a slot); chests may hold a rune-trail secret (config.quests.pChestSecret 0.03 placeholder); trophy/proof sequence audited in code: added at the kill, shown dashed, gone at guildPay, matches the note; idea: card text for new artefacts goes in ARTEFACT_TEXT (statsPages.js)

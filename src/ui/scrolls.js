@@ -331,6 +331,7 @@ document.addEventListener("wizardidle:layout", () => {
 function updateStats(){
     const secondsInGame = ((state.meta.playTimeMs + (loop.now() - run.timeStart)) / 1000).toFixed(0);
     const inventory = ui.scrollViews.stats == "inventory";
+    if (!inventory) ui.itemInfo = null;
     ui.statsPage = inventory ? inventoryPageHtml() : statsPageHtml(secondsInGame);
     const keep = el("scrollText").scrollTop;       // redrawn every tick: stay on the line he is reading
     el('innerTextScroll').innerHTML = ui.statsPage;
@@ -366,6 +367,9 @@ function updateFaith(){
 el('innerTextScroll').addEventListener('click', (e) => {
     if (e.target.closest('.devToggle')) document.dispatchEvent(new Event('wizardidle:toggleDevBar'));
     if (e.target.closest('.questLogToggle')) { ui.questLogOpen = !ui.questLogOpen; ui.faithHtml = ''; updateFaith(); }
+    if (e.target.closest('[data-card]') && ui.itemInfo) { ui.itemInfo = null; updateStats(); return; }       // an inventory item's little scroll closes
+    const item = e.target.closest('[data-item]');       // an inventory slot opens its little scroll
+    if (item) { ui.itemInfo = item.dataset.item; updateStats(); return; }
     if (e.target.closest('[data-card]')) { ui.questInfo = null; ui.faithHtml = ''; updateFaith(); return; }
     const info = e.target.closest('[data-info]');       // a quest's name opens its little scroll
     if (info) { ui.questInfo = info.dataset.info; ui.faithHtml = ''; updateFaith(); return; }

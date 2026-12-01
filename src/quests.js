@@ -153,12 +153,18 @@ function noteSubject(q) {
 }
 
 // A secret starts a quest and jumps the queue like the prism did.
-export function secret(kind, zone) {
+export function secret(kind, zone, intro) {
     const q = makeQuest(kind, 'whisper', zone);
     if (!q || !offer(q, { secret: true })) return false;
     stats.count(`quest.secret.${kind}`);
-    print(`<i>A whisper that is not his own urges him to ${lc(q.text)}.</i>`);
+    print(intro ? `<i>${intro} He resolves to ${lc(q.text)}.</i>` : `<i>A whisper that is not his own urges him to ${lc(q.text)}.</i>`);
     return true;
+}
+// A chest may hold more than gold: a scrap with a rune's trail to another zone (the same secret a rune gives).
+export function onChest() {
+    if (!YesOrNot(config.quests.pChestSecret, 0)) return;
+    const list = ZONES().filter((z) => z !== state.zone.current);
+    if (list.length && secret('rune', pickRandomItem(list.join(',')), 'Under the coins lies a scrap marked with a rune trail.')) stats.count('loot.chestSecrets');
 }
 export function onRune() {
     if (!YesOrNot(config.quests.pRune, 0)) return;

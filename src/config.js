@@ -170,7 +170,8 @@ export const config = {
         obey: { devout: 0.95, believer: 0.8, doubter: 0.4, atheist: 0.1 },   // chance he does what the god suggests or orders, by belief
         pInnOffer: 0.3,            // chance the host of an inn he enters has a job
         pBoard: 0.08,              // chance an explore event in the City reads the board
-        pRune: 0.01,               // chance a rune he finds starts a secret quest (the rune's trail to another zone)
+        pChestSecret: 0.03,        // placeholder (not playtested): chance an opened chest also holds a secret, a rune trail
+        pRune: 0.01,              // chance a rune he finds starts a secret quest (the rune's trail to another zone)
         pDeliverStranger: 0.5,      // a delivery goes to a stranger waiting on the road instead of an inn host (placeholder)
         pHuman: 0.03,              // chance an explore event in a safe area meets a stranger with a job (was 0.004, very rare; raised 2026-11-25: strangers are the main way to get quests)
         pPost: 0.06,               // chance an explore event in a region with a post reads it

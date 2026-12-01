@@ -937,6 +937,7 @@ function openLoot() {
     stats.add(`gold.loot.${run.objectToBreak}`, goldBotin);
     stats.count(`loot.container.${run.objectToBreak}`);
     state.player.gold = state.player.gold + goldBotin;
+    if (run.objectToBreak == "chest") quests.onChest();
     if (Number(counterText("loot.container.chest")) > 100) logro.set(logro.logro_botines);
     if (Number(counterText("loot.container.pot")) > 100) logro.set(logro.logro_pots);
     run.previousEvent = "getBotin";
