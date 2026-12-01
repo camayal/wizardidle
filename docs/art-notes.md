@@ -4,9 +4,9 @@ Notes saved from the dev tools' notes box (art mode), newest last: the technical
 filled in by the game, then the author's comment. A later note on the same test replaces an
 earlier one.
 
-## !! RULE FOR EVERYONE: the viewer is always TALL (author, 2026-11-26)
+## !! RULE FOR EVERYONE: there is only one kind of scene, 256 x 128 (author, 2026-12-01)
 
-The scene viewer is always 256 x 96 art rows (the extra 32 rows sit on top of the old 64; the walk line is row 92 now, row 60 in the old 64-row scenes). There is no setting any more. For art: every new or redrawn scene is drawn tall (tall_<scene>.png, 256x96; the bottom 64 rows are the old scene, so the walk line and what the wizard passes behind stay where they were); a scene with no tall art yet shows its regular picture from the bottom with black above, so list them and redraw them. Effects, spells, entrances and props are designed for 96 rows (the strike or beam may use the full height; characters stay 32 px tall on the walk line). Front overlays stay 256x64 (the lower rows) unless dev says otherwise. For dev: new code and positions are written for the tall viewer first (spell canvas grows upward, characters' canvases cover the lower 64 rows), and a regular 64-row case is never assumed.
+The old short 256x64 scenes are gone (archived in wizardidle-old-ideas/short-scenes/); there is no 'tall' and 'short' any more, just scenes. Every new or redrawn scene is 256 x 128 (interiors 256 x 96, drawn from the bottom, black above), named <scene>.png as always, e.g. la_tundra1.png, and dropped in the review drop under places/<zone>/. Never draw a 256x64 scene. The viewer shows the lower 96 rows (frame img/ui/frame.png); the walk line is row 92 of the scene.
 
 ## !! BIG ANNOUNCEMENT for artist: spells must follow the taller viewer (dev, 2026-11-26, author's order)
 

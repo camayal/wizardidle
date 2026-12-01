@@ -22,8 +22,6 @@ import { showTrophyWall } from './trophyWall.js';
 import { CAMP_OVERLAY, campShowing } from './camp.js';
 import { showHotspots } from './hotspots.js';
 import { prefs, CONSOLE_LINES } from '../prefs.js';
-import { tallScenes } from '../data/tallScenes.js';
-import { responsiveLayout } from './layout.js';
 import { WIZARD_AT_TABLE, hasDiceTable, showDiceTable } from './diceTable.js';
 
 ////////////////////////////////////////////////////////////////////////////////////
@@ -111,15 +109,10 @@ function loadBackground(back, mirror = false) {
     placeDivine();
     showHotspots(back);             // its clickable spots (a new scene visit)
     // the old background stays until the new image has loaded (no flash of the page behind)
-    const tall = true, file = tallScenes.has(back.toLowerCase()) ? `tall_${back.toLowerCase()}` : back.toLowerCase();     // the viewer is always tall (author, 2026-11-26); a scene with no tall art yet shows its regular art from the bottom, black above
+    const file = back.toLowerCase();
     withImage("background", art(file), () => {
-        if (tall != ui.tallScene) { ui.tallScene = tall; responsiveLayout(); }      // the viewer, its frame and the console change size
-        if (tall) {      // drawn from the bottom: an interior (96 rows) leaves black above
-            esceneCanvas.style.background = `url('${art(file)}') no-repeat bottom / 100% auto #000`;
-        } else {
-            esceneCanvas.style.background = `url('${art(file)}') no-repeat`;
-            esceneCanvas.style.backgroundSize = "contain";
-        }
+        // drawn from the bottom: an interior (96 rows) leaves black above
+        esceneCanvas.style.background = `url('${art(file)}') no-repeat bottom / 100% auto #000`;
         esceneCanvas.style.transform = mirror ? "scaleX(-1)" : "";
         // the front layer of this scene, if it has one (cleared otherwise)
         const front = el("overlayCanvas").style, name = back.toLowerCase();

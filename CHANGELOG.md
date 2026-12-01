@@ -7,6 +7,7 @@
 - Faith playtests (tools/faith_sim.py, sim `set=faith.reviveFe:5` style dotted keys, history line has `pray`): see docs/playtests/2026-11-26-faith-*.
 
 ## Unreleased
+- Only one kind of scene now: every scene is the tall 256x128 art, named plainly (img/places/<zone>/<scene>.png). The 186 old short scenes and the short frame are archived outside the project (wizardidle-old-ideas/short-scenes) and the tall/short switch is gone from the code.
 - New way between the volcano and the mine: a door from the lava chamber (El Volcan) into the Mine, walked like the cave and mine mouths, linked el_Volcan4 and la_Mina2 (mouth_volcan_mina, tall art; the mine side is a copy of la_mina2). The author moves its two map points in Modes > Travel.
 - Road strangers now walk onto the scene from the right edge before they speak, and walk off to the right when the talk is over (also when he ignores them: the stranger leaves, then he walks on). Nobody appears or vanishes.
 - One arrival rule for every walk across a connector, border, stairs, mouth or ladder: after the last scene he always walks in to his place from the edge he was heading to (no more appearing in place after a bridge going east or stairs up). A pier reached through the south bridge now walks the bridge scenes out and back instead of jumping from the town to the pier.

@@ -80,7 +80,7 @@ Read this before opening any code. Plain JavaScript modules, no build step; the 
 
 ## Vocabulary of places
 
-- **Scene:** a static scene where things happen (a stage's background).
+- **Scene:** a static scene where things happen (a stage's background). All scenes are 256 x 128 art px (interiors 256 x 96, drawn from the bottom, black above); there is no short version (data/sceneRows.js: `SCENE_ROWS`, the rows the viewer shows). Art in img/places/<zone>/<scene>.png (healer's cabins in places/curandero/).
 - **Connector:** a special scene made of two or more scenes that the wizard can walk in reverse (bridges, stairs, mouths, ladder, pier). data/connectors.js: `connectorScenes`, `stairScenes`, `mouthDoors`.
 - **Border:** a static scene that joins two regions, no special rules other than the wizard can walk it in reverse (no battles or events inside, maybe in the future). Art in img/places/borders/border_<from>_<to>.png, drawn with the zone `left` on its left; data/connectors.js: `borderScenes`.
 

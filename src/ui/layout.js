@@ -7,7 +7,7 @@ import { fight, ui } from '../runtime.js';
 import { drawWizard, drawWizardPose, loadNPC, placeDivine } from './render.js';
 import { el } from './dom.js';
 import { art } from '../media.js';
-import { TALL_ROWS } from '../data/tallScenes.js';
+import { SCENE_ROWS } from '../data/sceneRows.js';
 import { chosenTextScale, browserTextScale, heightScale } from '../prefs.js';
 
 //seg
@@ -136,7 +136,7 @@ function isLandscapeMobile() {
 // Use spare landscape height for the console first; switch to the full toolbar when it can show ten lines.
 function landscapeSpec() {
     const W = window.innerWidth, H = window.innerHeight;
-    const rows = ui.tallScene ? TALL_ROWS : 64;
+    const rows = SCENE_ROWS;
     const marcoFactor = (rows + 16) / 256;
     const scale = browserTextScale() * chosenTextScale();
     const sFit = Math.min(W / 1.0625, H / marcoFactor);
@@ -147,7 +147,7 @@ function landscapeSpec() {
     const consoleTextHeight = Math.max(0, H - s1 * marcoFactor - consoleGap) * 0.94 - consoleInset;
     const consoleLines = Math.max(0, consoleTextHeight) / lineHeight;
     if (consoleLines >= 10) {
-        const tallExtra = ui.tallScene ? (TALL_ROWS - 64) / 256 : 0;
+        const tallExtra = (SCENE_ROWS - 64) / 256;
         const toolbarButton = 0.09375;
         const headingFactor = 0.02 + toolbarButton * 1.04 + toolbarButton;
         const consoleTextFactor = (10 * lineHeight + consoleInset) / s1 / 0.94;
@@ -301,7 +301,7 @@ function layoutPortrait(){
     const plateTop = tall ? tbTop + step + (tb - 28 * plateU) / 2 : s * 0.092;
     const headingH = Math.max(tall ? 0 : s * 0.21, tbTop * 2 + step + tb);
     const marcoBase = s * 0.3125;                    // the frame of a regular scene; offsets inside it stay proportional to this
-    const extra = ui.tallScene ? s * (TALL_ROWS - 64) / 256 : 0;       // a double-height scene: 64 more art rows on top
+    const extra = s * (SCENE_ROWS - 64) / 256;       // a double-height scene: 64 more art rows on top
     const marcoH = marcoBase + extra;
     const sceneH = s * 0.25;                         // the characters' canvases always cover the lower 64 rows
     const backConsoleH = H - parseInt(sceneH + extra) * 1.2 - parseInt(headingH) * 1.2;
@@ -326,7 +326,7 @@ function layoutPortrait(){
 
     // game area, scene and console
     setStyles("main", { width: s, height: H, left: (W / 2) - (s * 1.0625 / 2), top: H * 0.005 });
-    setStyles("marco", { left: 0, width: s * 1.0625, height: marcoH, backgroundImage: `url('${art(ui.tallScene ? `frame_tall_${TALL_ROWS}` : 'frame')}')` });
+    setStyles("marco", { left: 0, width: s * 1.0625, height: marcoH, backgroundImage: `url('${art("frame")}')` });
     setEach(CANVASES, { width: s, height: sceneH, left: sceneLeft });
     setStyles("esceneCanvas", { height: sceneH + extra });
     setStyles("spellCanvas", { height: sceneH + extra, marginTop: -extra });       // the spells may reach the top of a tall scene (the Wrath strike)
@@ -403,12 +403,12 @@ function layoutLandscapeMobile(showConsole = false){
     setStyles("nubes", { display: "none" });
     setStyles("main", { display: "block" });
 
-    const rows = ui.tallScene ? TALL_ROWS : 64;
+    const rows = SCENE_ROWS;
     const u = s / 256, border = 8 * u;
     const marcoW = s * 1.0625, marcoH = (rows + 16) * u;
     const marcoTop = 0;
     const sceneLeft = border, esceneTop = marcoTop + border;
-    const extra = ui.tallScene ? (TALL_ROWS - 64) * u : 0;
+    const extra = (SCENE_ROWS - 64) * u;
     const sceneH = s * 0.25;
     const consoleGap = Math.round(4 * u);
     const consoleTop = marcoH + consoleGap;
@@ -423,7 +423,7 @@ function layoutLandscapeMobile(showConsole = false){
 
     // scene framed and centred
     setStyles("main", { width: marcoW, height: H, left: (W - marcoW) / 2, top: 0 });
-    setStyles("marco", { left: 0, top: marcoTop, width: marcoW, height: marcoH, backgroundImage: `url('${art(ui.tallScene ? `frame_tall_${TALL_ROWS}` : 'frame')}')` });
+    setStyles("marco", { left: 0, top: marcoTop, width: marcoW, height: marcoH, backgroundImage: `url('${art("frame")}')` });
     setEach(CANVASES, { width: s, height: sceneH, left: sceneLeft, top: esceneTop + extra });
     setStyles("esceneCanvas", { height: sceneH + extra, top: esceneTop });
     setStyles("spellCanvas", { height: sceneH + extra, marginTop: -extra });
