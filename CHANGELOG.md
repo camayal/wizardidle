@@ -7,6 +7,7 @@
 - Faith playtests (tools/faith_sim.py, sim `set=faith.reviveFe:5` style dotted keys, history line has `pray`): see docs/playtests/2026-11-26-faith-*.
 
 ## Unreleased
+- One secondary scroll for every main scroll: the quest card now also explains inventory items and shows a tomb in the cemetery (replacing its little parchment). The small parchment note is now the alert scroll, used for the Kill and forget-quest confirmations (src/ui/scrollCards.js).
 - Inventory: tap any slot (staff, gold, artefacts, a hunt's trophy or proof) to open a little scroll that explains it. Opened chests now sometimes hold a secret too: a scrap with a rune trail to another zone (placeholder 3%, shown in Stats as Chests that held a secret).
 - Heading: the level is a little smaller next to the name. Desert tent keeper stands a little left, clear of the counter. Faith page: new Belief section (highest, lowest, time at each belief level).
 - Midas now leaves in a golden aura and back through his portal (img/bosses/midas/anim_midas_aura_a); reading time raised to about 55 ms a character (up to 12 s a line) so long lines are read whole.

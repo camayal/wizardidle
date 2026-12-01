@@ -16,6 +16,7 @@ import { beliefLevel } from '../belief.js';
 import { config } from '../config.js';
 import { art } from '../media.js';
 import { carried, questsPageHtml } from '../quests.js';
+import { secondaryScrollHtml } from './scrollCards.js';
 
 const n = roundNumbertoLetter;
 
@@ -287,8 +288,7 @@ function itemCard(key) {
             : a.name.includes(': trophy') ? 'The trophy of a boss he hunted. He carries it only until he reports at the hunters\' guild, where it is hung on the trophy wall.'
             : 'The proof of a rare he hunted, kept in a small container. He carries it only until he reports at the hunters\' guild, which pays him for it.';
     }
-    return `<div class='questCard' data-card='close'><div class='questFrame' style="background-image:url(${art('quest_scroll_frame')})">` +
-        `<img src='${art(sprite)}'/><b>${name}</b><span>${text}</span></div></div>`;
+    return secondaryScrollHtml({ sprite, title: name, text });
 }
 
 export function inventoryPageHtml() {

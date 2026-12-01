@@ -23,6 +23,7 @@ import { printIn, updateHeading, wizardName } from './ui/render.js';
 const print = printIn('quests');      // the console category (Settings: Text in the console)
 import { beliefLevel } from './belief.js';
 import { faithChange } from './faith.js';
+import { secondaryScrollHtml } from './ui/scrollCards.js';
 
 const here = () => state.zone.current + state.zone.stage;
 const zoneName = (z) => zones[z].name;
@@ -820,8 +821,7 @@ const cardKey = (q) => (q.kind === 'wanted' ? (q.target.boss ? 'boss' : 'rare') 
 const PIC = { rare: 'rare', boss: 'boss', delivery: 'parcel', explore: 'visit', study: 'study', shrine: 'shrine', pilgrimage: 'pilgrimage', hidden: 'hidden', seek: 'work', prism: 'prism', medusa: 'medusa', rune: 'rune' };
 function infoCard(q) {
     const k = cardKey(q), [title, line] = CARD[k] || ['A quest', q.text];
-    return `<div class='questCard' data-card='close'><div class='questFrame' style="background-image:url(${art('quest_scroll_frame')})">` +
-        `<img src='${art('quest_scroll_' + PIC[k])}'/><b>${title}</b><span>${q.text}.<br>${line}</span></div></div>`;
+    return secondaryScrollHtml({ sprite: 'quest_scroll_' + PIC[k], title, text: `${q.text}.<br>${line}` });
 }
 export function scrollHtml() {
     const Q = qs(), q = state.quest;

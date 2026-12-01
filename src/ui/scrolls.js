@@ -20,7 +20,8 @@ import { faithPageHtml, inventoryPageHtml, questsPageHtml, statsPageHtml } from 
 import { questNamesPlace, questPath, godDrop, godMove, godOrder, isSecretAt } from '../quests.js';
 import { DEV } from '../config.js';
 import { bestiaryPageHtml, paintInkStains } from './bestiary.js';
-import { cemeteryPageHtml, paintCemetery, parchmentNote } from './cemetery.js';
+import { cemeteryPageHtml, paintCemetery } from './cemetery.js';
+import { alertScroll } from './scrollCards.js';
 import { art } from '../media.js';
 import { connectorSceneInfo } from '../data/connectors.js';
 import { pointSpot } from '../travelGraph.js';
@@ -367,10 +368,10 @@ function updateFaith(){
 el('innerTextScroll').addEventListener('click', (e) => {
     if (e.target.closest('.devToggle')) document.dispatchEvent(new Event('wizardidle:toggleDevBar'));
     if (e.target.closest('.questLogToggle')) { ui.questLogOpen = !ui.questLogOpen; ui.faithHtml = ''; updateFaith(); }
-    if (e.target.closest('[data-card]') && ui.itemInfo) { ui.itemInfo = null; updateStats(); return; }       // an inventory item's little scroll closes
+    if (e.target.closest('[data-card="close"]') && ui.itemInfo) { ui.itemInfo = null; updateStats(); return; }       // an inventory item's little scroll closes
     const item = e.target.closest('[data-item]');       // an inventory slot opens its little scroll
     if (item) { ui.itemInfo = item.dataset.item; updateStats(); return; }
-    if (e.target.closest('[data-card]')) { ui.questInfo = null; ui.faithHtml = ''; updateFaith(); return; }
+    if (e.target.closest('[data-card="close"]')) { ui.questInfo = null; ui.faithHtml = ''; updateFaith(); return; }
     const info = e.target.closest('[data-info]');       // a quest's name opens its little scroll
     if (info) { ui.questInfo = info.dataset.info; ui.faithHtml = ''; updateFaith(); return; }
     const questBtn = e.target.closest('[data-quest]');       // the Faith scroll's quest buttons: the god's orders and "forget it" (src/quests.js)
@@ -605,17 +606,17 @@ function updateHelp(){
         let asked = null;
         const note = (btn, lines, ms) => {
             const row = btn.parentElement;
-            row.querySelectorAll(".killNote").forEach((n) => n.remove());
+            row.querySelectorAll(".alertNote").forEach((n) => n.remove());
             row.style.position = "relative";
             const width = Math.min(row.clientWidth * 0.9, ui.em * 18);
-            const n = parchmentNote(lines, width, `left:${(row.clientWidth - width) / 2}px; bottom:100%`);
-            n.className = "killNote";
+            const n = alertScroll(lines, width, `left:${(row.clientWidth - width) / 2}px; bottom:100%`);
+            n.className = "alertNote";
             n.onclick = () => { n.remove(); asked = null; };
             row.appendChild(n);
             if (ms) setTimeout(() => n.remove(), ms);
         };
         const again = (btn, key, lines, go) => {
-            if (asked == key) { asked = null; btn.parentElement.querySelectorAll(".killNote").forEach((n) => n.remove()); return go(); }
+            if (asked == key) { asked = null; btn.parentElement.querySelectorAll(".alertNote").forEach((n) => n.remove()); return go(); }
             asked = key;
             note(btn, lines);
         };
@@ -700,14 +701,14 @@ function updateKill(){
 function killClick() {
     const wrap = el("killBtnWrap"), btn = el("realKillBtn");
     if (!wrap || !btn) return;
-    if (wrap.querySelector('.killNote')) { stats.count("world.wizardsKilledByGod"); return realKill(); }
+    if (wrap.querySelector('.alertNote')) { stats.count("world.wizardsKilledByGod"); return realKill(); }
     stats.count("god.killAsked");
     const width = Math.min(wrap.clientWidth * 0.92, btn.offsetWidth * 2.4);
-    const note = parchmentNote([
+    const note = alertScroll([
         `Click <b>Kill</b> again to kill <b>${state.player.name}</b>.`,
         'It is permanent.',
     ], width, `left:${(wrap.clientWidth - width) / 2}px; bottom:${btn.offsetHeight * 1.15}px`);
-    note.className = 'killNote';
+    note.className = 'alertNote';
     note.onclick = () => { note.remove(); stats.count("god.killTakenBack"); };
     wrap.appendChild(note);
 }
@@ -717,15 +718,15 @@ function killClick() {
 function askForgetSecret(btn, what) {
     const row = btn.closest('.questRow');
     if (!row) return;
-    row.parentElement.querySelectorAll('.killNote').forEach((n) => n.remove());
+    row.parentElement.querySelectorAll('.alertNote').forEach((n) => n.remove());
     ui.questConfirm = what;
     row.style.position = 'relative';
     const width = Math.min(row.clientWidth * 0.8, ui.em * 16);
-    const note = parchmentNote([
+    const note = alertScroll([
         'Press <b>X</b> again to forget this quest.',
         'It comes only once.',
     ], width, `right:${btn.offsetWidth}px; top:100%`);
-    note.className = 'killNote';
+    note.className = 'alertNote';
     note.onclick = (e) => { e.stopPropagation(); note.remove(); ui.questConfirm = null; };
     row.appendChild(note);
 }

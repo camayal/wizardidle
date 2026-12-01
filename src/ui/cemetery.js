@@ -6,14 +6,14 @@
 // in the artist's 3 x 5 pixel font (img/ui/cemetery/tomb_font.png), so one font fits every
 // tomb. A wizard who suffered the ERASURE (lost the final battle, docs/plans/ERASURE.md; his record
 // says erased) lies under the cracked version, his name upside down and crossed out. Tapping a
-// tomb opens a small parchment note beside it with the rest of his story; tapping it, or
-// another tomb, closes it.
+// tomb opens the secondary scroll (ui/scrollCards.js) with the rest of his story; tapping it closes it.
 
 import { world } from '../state.js';
 import { ui } from '../runtime.js';
 import { stats } from '../stats.js';
 import { art } from '../media.js';
 import { roundNumbertoLetter } from '../utils.js';
+import { secondaryScrollHtml } from './scrollCards.js';
 
 const TOMBS = ['a', 'b', 'c', 'd', 'e'];
 const TILE_W = 52, TILE_H = 56;                         // one tomb, in art pixels
@@ -132,11 +132,10 @@ export function paintCemetery(container) {
         if (w) paintTomb(canvas, w);
     }
     grid.onclick = (ev) => {
-        const open = grid.querySelector('.tombNote');
+        const open = grid.querySelector('.questCard');
+        if (open) { open.remove(); return; }       // a tap anywhere closes the scroll
         const tomb = ev.target.closest && ev.target.closest('canvas.tomb');
-        const same = open && tomb && open.dataset.grave == tomb.dataset.grave;
-        if (open) open.remove();
-        if (tomb && !same) {
+        if (tomb) {
             openNote(grid, tomb);
             stats.count(`world.cemetery.read.${tomb.dataset.grave}`);     // "read every note": one key per tomb
         }
@@ -150,37 +149,13 @@ function day(iso) {
     return isNaN(d) ? '?' : d.toLocaleDateString('en', { year: 'numeric', month: 'short', day: 'numeric' });
 }
 
-// The small parchment beside a tomb with the rest of his story.
+// The secondary scroll for a tomb: the stone, his name and the rest of his story (closed by a tap, see paintCemetery).
 function openNote(grid, tomb) {
     const w = world.cemetery[Number(tomb.dataset.grave)];
     if (!w) return;
-    const width = Math.min(grid.clientWidth * 0.92, tomb.offsetWidth * 2.9);
-    const left = Math.max(0, Math.min(grid.clientWidth - width, tomb.offsetLeft + tomb.offsetWidth / 2 - width / 2));
-    const top = tomb.offsetTop + tomb.offsetHeight * 0.55;
-    const lines = [
-        `<b>${esc(w.name)}</b>`,
-        `Level ${roundNumbertoLetter(w.lvl)}, died at ${roundNumbertoLetter(w.age)}`,
-    ];
+    const lines = [`Level ${roundNumbertoLetter(w.lvl)}, died at ${roundNumbertoLetter(w.age)}`];
     if (w.kills !== undefined) lines.push(`${roundNumbertoLetter(w.kills)} victories, ${roundNumbertoLetter(w.falls)} falls`);
     lines.push(`${day(w.born)} - ${day(w.died)}`);
     if (w.erased) lines.push('<i>Erased in the final battle</i>');
-    const note = parchmentNote(lines, width, `left:${left}px; top:${top}px`);
-    note.className = 'tombNote';
-    note.dataset.grave = tomb.dataset.grave;
-    grid.appendChild(note);
-}
-
-// A small parchment note (the tomb note art), width px wide, absolutely placed by place (css),
-// one line per entry of lines. Also the kill confirmation on the Kill page.
-export function parchmentNote(lines, width, place) {
-    const note = document.createElement('div');
-    const height = width * 72 / 112;
-    note.style.cssText = `position:absolute; ${place}; width:${width}px; height:${height}px; ` +
-        `box-sizing:border-box; padding:${height * 13 / 72}px ${width * 10 / 112}px; z-index:2; cursor:pointer; overflow:hidden; ` +
-        `display:flex; flex-direction:column; justify-content:center; text-align:center; ` +
-        `font-size:${ui.em * 0.8}px; line-height:${ui.em * 0.95}px; color:#462808; ` +
-        `background:url('${art('tomb_note')}') center / 100% 100% no-repeat; image-rendering:pixelated`;
-    note.innerHTML = lines.map((l) => `<div>${l}</div>`).join('');
-    loadImage(art('tomb_note')).then((img) => { if (!img) note.style.backgroundColor = '#e9d3a1'; });   // plain parchment until it's drawn
-    return note;
+    grid.insertAdjacentHTML('beforeend', secondaryScrollHtml({ sprite: `tomb_${tombOf(w)}${w.erased ? '_cracked' : ''}`, title: esc(w.name), text: lines.join('<br>') }, 'local'));
 }
