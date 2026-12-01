@@ -162,7 +162,7 @@ function restSection() {
         line('Nights at an inn', n(stats.get('inn.rests'))) +
         zonesRested.map(([key, value]) => line(`&nbsp;&nbsp;${(zones[key.slice(9)] || {}).name || key.slice(9)}`, n(value))).join('') +
         line('Nights camped', n(stats.get('inn.campings'))) +
-        (stats.get('revive.cabin') ? line('Woke in the healer's cabin', n(stats.get('revive.cabin'))) : '');
+        (stats.get('revive.cabin') ? line("Woke in the healer's cabin", n(stats.get('revive.cabin'))) : '');
 }
 
 function goldSection() {
