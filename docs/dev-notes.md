@@ -301,10 +301,6 @@ Date: 2026-11-29 11:07
 Author's note: we need to indicate clearly what is the dice houses in the scene art with a poster or similar.
 ```
 
-```
-Date: 2026-11-29 10:55
-Author's note: strangers need to walk into the scene, and walk out the scene. i dont want characters appearing without enterinng or leaving animations.
-```
 
 ```
 Date: 2026-11-29 11:10

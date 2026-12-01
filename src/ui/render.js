@@ -929,6 +929,31 @@ function npcVisit(npc, healed, done) {
     });
 }
 
+// A still character walks onto the scene ("in": from the right edge to his usual NPC spot) or off it ("out": from the spot to the
+// right edge, then he is cleared), a little bob for the steps; `done` when he has arrived or gone. Used by the road strangers so
+// nobody appears or vanishes. Not drawn (simulation, page in the background): he is simply there or gone.
+function npcWalk(npc, way, done) {
+    const inward = way == "in";
+    if (inward) state.npc = npc;
+    if (run.simulation || !document.hasFocus()) { if (!inward) clearNPC(); else loadNPC(npc); return done && done(); }
+    loop.freezeGame();
+    withImage("npc", art(npc), (img) => {
+        const unit = ui.charWidth / 32, [spot, y, w, h] = npcBox(npc), W = npcCanvas.width = npcCanvas.offsetWidth;
+        npcCanvas.height = npcCanvas.offsetHeight;
+        const ctx = pixelContext(npcCanvas);
+        let x = inward ? W : spot, tick = 0;
+        const draw = (bob) => { ctx.clearRect(0, 0, npcCanvas.width, npcCanvas.height); ctx.drawImage(img, x, y - bob, w, h); };
+        const end = () => { loop.stop("npcWalk"); loop.thawGame(); if (!inward) clearNPC(); if (done) done(); };
+        loop.every("npcWalk", () => {
+            if (state.npc != npc) return end();
+            tick++;
+            x += (inward ? -1 : 1) * WALK_STEP * unit;
+            if (inward ? x <= spot : x >= W) { x = inward ? spot : W; draw(0); return end(); }
+            draw((tick % 2) * unit);
+        }, 100);
+    });
+}
+
 // Drop loadNPC's draw that is still waiting for its image (an arrival draws the enemy itself;
 // otherwise the image could land mid-arrival and show the enemy in its place for a moment).
 function cancelNPCDraw() {
@@ -1099,6 +1124,7 @@ export {
     leavePlace,
     walkThroughScene,
     npcBox,
+    npcWalk,
     cancelNPCDraw,
     looksRandom,
     showBlink,

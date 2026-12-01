@@ -7,6 +7,7 @@
 - Faith playtests (tools/faith_sim.py, sim `set=faith.reviveFe:5` style dotted keys, history line has `pray`): see docs/playtests/2026-11-26-faith-*.
 
 ## Unreleased
+- Road strangers now walk onto the scene from the right edge before they speak, and walk off to the right when the talk is over (also when he ignores them: the stranger leaves, then he walks on). Nobody appears or vanishes.
 - One arrival rule for every walk across a connector, border, stairs, mouth or ladder: after the last scene he always walks in to his place from the edge he was heading to (no more appearing in place after a bridge going east or stairs up). A pier reached through the south bridge now walks the bridge scenes out and back instead of jumping from the town to the pier.
 - One secondary scroll for every main scroll: the quest card now also explains inventory items and shows a tomb in the cemetery (replacing its little parchment). The small parchment note is now the alert scroll, used for the Kill and forget-quest confirmations (src/ui/scrollCards.js).
 - Inventory: tap any slot (staff, gold, artefacts, a hunt's trophy or proof) to open a little scroll that explains it. Opened chests now sometimes hold a secret too: a scrap with a rune trail to another zone (placeholder 3%, shown in Stats as Chests that held a secret).

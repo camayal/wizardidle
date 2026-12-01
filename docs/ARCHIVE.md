@@ -3028,3 +3028,8 @@ Date: 2026-11-26 01:25
 Author's note: the wizar is teleporting from the pier to the actuall town. no passing by the wooden bridge, so connection to connection is no working well
 ```
 
+
+```
+Date: 2026-11-29 10:55
+Author's note: strangers need to walk into the scene, and walk out the scene. i dont want characters appearing without enterinng or leaving animations.
+```
