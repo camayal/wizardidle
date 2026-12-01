@@ -2982,3 +2982,12 @@ Date: 2026-11-29 11:06
 Author's note: we need to introduce time regulation depending of the text we produce in a event, so people can read that properly (we can add setting to on or off this feature)
 ```
 
+
+```
+Date: 2026-11-27 09:45
+Author's note: we need alot of stats, i am planning to create a agent monitor to keep this, indicate me whto to do.
+
+stats for now:
+belief, max time in a giving belif, 
+```
+

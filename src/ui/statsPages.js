@@ -221,6 +221,13 @@ function faithSection() {
     const level = beliefLevel();
     return beliefMeter() +
         `<div class='faithLevel ${state.player.beliefLost ? 'lost' : level}'>✦ ${state.player.beliefLost ? 'Lost' : level} ✦</div>` +
+        section('Belief') +
+        line('Highest belief', n(stats.get('belief.highest'))) +
+        line('Lowest belief', n(stats.get('belief.lowest'))) +
+        line('Time as a devout', hoursText(stats.get('belief.time.devout') || 0)) +
+        line('Time as a believer', hoursText(stats.get('belief.time.believer') || 0)) +
+        line('Time as a doubter', hoursText(stats.get('belief.time.doubter') || 0)) +
+        line('Time as an atheist', hoursText(stats.get('belief.time.atheist') || 0)) +
         section('Where faith came from') +
         line('From prayers', n(stats.get('faith.gain.prayer'))) +
         line('From offerings', n(stats.get('faith.gain.offering'))) +
