@@ -425,16 +425,6 @@ Author's note: trapdoor in healers cabin is very drawer-looking now. can we impr
 ```
 
 ```
-Date: 2026-11-29 10:55
-Author's note: in stats we need a secrets counter, so players can know how many do we have in game and home many have they discover
-```
-
-```
-Date: 2026-11-29 10:55
-Author's note: strangers need to walk into the scene, and walk out the scene. i dont want characters appearing without enterinng or leaving animations.
-```
-
-```
 Date: 2026-11-29 10:56
 Author's note: we need to get rid of inflation or making it a little less intense by level, 10 coins for a bed becaime 756 in lvl 55, make no sense
 ```
@@ -470,6 +460,11 @@ Author's note: we need to introduce time regulation depending of the text we pro
 ```
 Date: 2026-11-29 11:07
 Author's note: we need to indicate clearly what is the dice houses in the scene art with a poster or similar.
+```
+
+```
+Date: 2026-11-29 10:55
+Author's note: strangers need to walk into the scene, and walk out the scene. i dont want characters appearing without enterinng or leaving animations.
 ```
 
 ```
@@ -523,11 +518,6 @@ Author's note: faith floating indicator is not something i liked a lot. I was pl
 ```
 
 ```
-Date: 2026-11-29 20:59
-Author's note: the wanted posts should be z-index behind wizard, some of them are already moved, the boards still no.
-```
-
-```
 Date: 2026-11-29 21:04
 Author's note: For thinker to consult artist. some of the old scenes have obstacles in the middle of the walkline. better approach to fix that:
 
@@ -555,10 +545,3 @@ Date: 2026-11-29 21:49
 Author's note: when Midas is defeated we need to add the event when enters in the towers room where the midas picture is that the wizard cast a fire spell the picture is in flmames and them burned. from that point that scene will only show the burned picture. (marked as secret)
 ```
 
-```
-Date: 2026-11-29 21:58
-Author's note: add to the faqs the question about the ank. anks are the official and only allowed site to worship deities. something like:
-
-Why anks as shrines? or Why if this god is only worshiped by one has so many shrines?
-Authority of Numinous Knowledge (ANK) is the officially sanctioned and only recognized institution where deities may be worshipped. They oversee religious ceremonies, maintain sacred traditions, and regulate access to divine worship. Worship outside an authorized ANK is forbidden.
-```

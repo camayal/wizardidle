@@ -430,3 +430,4 @@ Newest first; keep the last three, cut older ones to the archive.
 - 2026-11-26 dev: removed leftover img/places/casadados.png and its media.js rule; nothing loaded the bare name (precache list is generated at deploy).
 - 2026-11-26 dev: removed tower door exit hotspots (la_torre1/2/3) per author; nothing else referenced them.
 - 2026-12-01 dev: tabs remembered (removed 3 resets in menu.js; map still opens on his own layer), age line off the Stats page, level moved into #pjName as small '(lv. N)'; no new stats (UI only). Untested in a browser.
+- 2026-12-01 dev: ANK FAQ entry; props (board, wanted posts) moved to a new backPropCanvas layer behind the wizard; Secrets found line in Travels stats from src/data/secrets.js (add new secrets there; chests with secrets still open). Untested in a browser.

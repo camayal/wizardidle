@@ -781,14 +781,14 @@ function leavePlace(changeScene, done) {
     }));
 }
 
-// Props that stand in the scene (the notice board, the wanted posts) are drawn on the front layer
-// (overlayCanvas, over the wizard), so he walks behind them instead of over them.
+// Props that stand in the scene (the notice board, the wanted posts) are drawn on their own layer
+// (backPropCanvas, behind the wizard), so he walks in front of them.
 function clearFrontProp() {
-    const c = el("overlayCanvas");
+    const c = el("backPropCanvas");
     c.getContext("2d").clearRect(0, 0, c.width, c.height);
 }
 function drawFrontProp(npc, squareSideIn, headLevelIn, charWidthIn, charHeightIn) {
-    const c = el("overlayCanvas");
+    const c = el("backPropCanvas");
     withImage("front", art(`${npc}`), (img) => {
         if (state.npc != npc) return;
         c.width = c.offsetWidth;

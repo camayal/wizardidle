@@ -7,6 +7,9 @@
 - Faith playtests (tools/faith_sim.py, sim `set=faith.reviveFe:5` style dotted keys, history line has `pray`): see docs/playtests/2026-11-26-faith-*.
 
 ## Unreleased
+- New Information entry: why ANKs are the only shrines.
+- The notice board and wanted posts now stand behind the wizard instead of in front of him.
+- Stats page: "Secrets found: x of y" (seven spectra, the hydras, the prism, Medusa's shield, a rune's trail, a hidden shrine; list in src/data/secrets.js).
 - The scroll buttons now remember the last tab you had open (Kill, Stats and Achievements no longer jump back to their first page).
 - The wizard's age is gone from the Stats page (the system stays in the code); his level now sits small next to his name at the top, as "(lv. 65)".
 - Tower: removed the three door exit hotspots (la_torre1 and 2 wooden doors, la_torre3 dark archway); the bookshelves and palantir spots stay.

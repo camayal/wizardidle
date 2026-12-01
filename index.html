@@ -196,10 +196,7 @@
                 font-family: munroregular;
                 z-index: 99999;
             }
-
-            
-
-            #main, #propsCanvas, #spellCanvas, #overlayCanvas, #console, #backConsole, #marco, #esceneCanvas, #pjCanvas, #npcCanvas, #heading, #xpbar, #btn1, #btn2, #btn3, #btn4, #btn5, #btn6, #pjName, #xpPlate, #XPprogressBar, #indicadores, #statusText, #launcher, #fondoLauncher, #inputName, #labelInputName, #nubes,  #startBtn, #textStartBtn, #title1, #title2, #footer, #scroll, #scrollBackCenter, #scrollBackUp, #scrollBackDown, #btnClose, #scrollText, #hotspotLayer, #pjDivineBtn, #npcDivineBtn, #centerDivineBtn, #backMapa, #bocadilloMapa, #pjMapa {
+            #main, #propsCanvas, #backPropCanvas, #spellCanvas, #overlayCanvas, #console, #backConsole, #marco, #esceneCanvas, #pjCanvas, #npcCanvas, #heading, #xpbar, #btn1, #btn2, #btn3, #btn4, #btn5, #btn6, #toolbarToggle, #pjName, #xpPlate, #XPprogressBar, #indicadores, #statusText, #launcher, #fondoLauncher, #inputName, #labelInputName, #nubes,  #startBtn, #textStartBtn, #title1, #title2, #footer, #scroll, #scrollBackCenter, #scrollBackUp, #scrollBackDown, #btnClose, #scrollText, #hotspotLayer, #pjDivineBtn, #npcDivineBtn, #centerDivineBtn, #backMapa, #bocadilloMapa, #pjMapa {
                 position: absolute;
             }
 
@@ -405,7 +402,7 @@
 
             /* crisp pixels: images are enlarged as sharp squares instead of blurred (the
                canvases do the same in src/ui/render.js); remove the class on <html> to compare */
-            html.crisp img, html.crisp #esceneCanvas, html.crisp #overlayCanvas {
+            html.crisp img, html.crisp #esceneCanvas, html.crisp #backPropCanvas, html.crisp #overlayCanvas {
                 image-rendering: pixelated;
             }
 
@@ -594,6 +591,7 @@
         <!-- </audio> -->
         <!-- <audio id="sound1"/>
         <audio id="sound2"/>
+        <canvas id="backPropCanvas"></canvas>
         <audio id="sound3"/>
         <audio id="sound4"/>
         <audio id="sound5"/>

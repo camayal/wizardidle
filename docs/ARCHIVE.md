@@ -2819,3 +2819,22 @@ Author's note: perhaps to freee some space in the actual stats bar we could move
 WizardName (lv. 65)
 ```
 
+
+```
+Date: 2026-11-29 10:55
+Author's note: in stats we need a secrets counter, so players can know how many do we have in game and home many have they discover
+```
+
+
+```
+Date: 2026-11-29 20:59
+Author's note: the wanted posts should be z-index behind wizard, some of them are already moved, the boards still no.
+```
+
+```
+Date: 2026-11-29 21:58
+Author's note: add to the faqs the question about the ank. anks are the official and only allowed site to worship deities. something like:
+
+Why anks as shrines? or Why if this god is only worshiped by one has so many shrines?
+Authority of Numinous Knowledge (ANK) is the officially sanctioned and only recognized institution where deities may be worshipped. They oversee religious ceremonies, maintain sacred traditions, and regulate access to divine worship. Worship outside an authorized ANK is forbidden.
+```

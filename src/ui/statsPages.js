@@ -10,6 +10,7 @@ import { roundNumbertoLetter } from '../utils.js';
 import { state } from '../state.js';
 import { ui } from '../runtime.js';
 import { stats } from '../stats.js';
+import { SECRETS } from '../data/secrets.js';
 import { countLogros, logro } from '../achievements.js';
 import { beliefLevel } from '../belief.js';
 import { config } from '../config.js';
@@ -84,7 +85,8 @@ function travelsSection() {
         (zone ? line('Favourite zone', `${zones[zone[0]].name} (${n(zone[1])} times)`) : '') +
         line('Treasures opened', n(stats.get('loot.containers'))) +
         line('Books and runes understood', `${n(stats.get('study.success'))} of ${n(studies)}`) +
-        line('Statues studied', n(stats.get('explore.statues')));
+        line('Statues studied', n(stats.get('explore.statues'))) +
+        line('Secrets found', `${SECRETS.filter((s) => s.found()).length} of ${SECRETS.length}`);
 }
 
 function goldSection() {
