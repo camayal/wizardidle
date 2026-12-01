@@ -51,8 +51,8 @@ function updateHeading() {
 
 // The heading on screen (skipped in a simulation, where nobody looks).
 function showHeading() {
-    el('pjName').innerText = state.player.name;
-    el('lvl').innerText = `Lv. ${state.player.lvl}`;
+    el('pjNameText').innerText = state.player.name;
+    el('lvl').innerText = `(lv. ${state.player.lvl})`;
     const belief = state.player.beliefLost ? 'atheist' : (state.player.beliefLevel || 'believer'), candle = el('faithCandle');       // the faith candle of his belief level
     if (candle.dataset.level !== belief) { candle.dataset.level = belief; candle.src = art(`icon_candle_${belief}`); }
     const span = state.player.xpNext - state.player.xpPast;

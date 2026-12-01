@@ -2801,3 +2801,21 @@ Handled by the artist: options la_ciudad1_a/b/c in the review drop (places/tall/
 - Faith step 3 (2026-11-25): invisible hand and the Atheist free revive (double belief and faith) are built, untested in a browser. Left of the winning-back list: (a) the sign is BACK with a new meaning (author, 2026-11-25): a sign is a subtle aid, not an order: weaken the enemy, make a herb appear, improve a loot (loot upgrades are not implemented), help him understand a rune or book (done: a followed find nudge makes the study work, now with lines of inspiration). Wording rule: light and inspiration ("was guided to understand it", "saw it from another perspective"), never obedience. To build: the touches that are not on a spot pick the sign by context (see the invisible hand, src/hand.js, which already does enemy, herb, graze for an Atheist), shown to a Believer/Devout as guidance; loot upgrade waits for loot; (b) dream of a shrine: hotspot kind dream with to shrine, dream.js handles only nightmare; (c) hidden blessings counter, (d) pilgrim NPC, (e) relics. Artist asked for the faith art (door glow, herb, enemy weakening, graze).
 
 - Faith art, invisible hand (author via coordinator, 2026-11-25): see docs/plans/for_implementation_faith.md section 11. Order: (1) door glow for nudges, (2) healing herb, (3) enemy weakening effect, (4) 1 HP graze effect. Options on one sprite first, then the set once he picks; review drop only, dev wires. Next artist session (not started yet).
+
+```
+Date: 2026-11-27 09:41
+Author's note: regarding the age of the wizard, i think this is something is not good fit specilly with day-night idea i have for the future, remove taht age from the actual stats but leave all the system in the code
+```
+
+```
+Date: 2026-11-27 09:54
+Author's note: the scroll system needs to remember the last tab (bookmarker) was selected.
+```
+
+```
+Date: 2026-11-29 21:23
+Author's note: perhaps to freee some space in the actual stats bar we could move next to the name, something in smaller text like:
+
+WizardName (lv. 65)
+```
+

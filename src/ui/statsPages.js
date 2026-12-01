@@ -50,7 +50,6 @@ function wizardSection(secondsInGame) {
     return "<br><span class='subtitles'>Wizard</span><br>" +
         line('Name', state.player.name) +
         line('Level', n(state.player.lvl)) +
-        `Age: ${n(state.player.age)} yrs<br>` +
         line('Time of existence', hoursText(secondsInGame * 1000)) +
         line('Health points', n(state.player.hpBase)) +
         line('Attack points', n(state.player.attack));

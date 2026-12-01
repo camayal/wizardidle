@@ -22,7 +22,7 @@ import { settleAway, watchHidden } from './away.js';
 import { faithChange } from './faith.js';
 import { silenceTick } from './milestones.js';
 
-const version = "2.19.951"; // 2.<big changes>.<commits>, kept by tools/version.py (docs/VERSIONS.md); v1: "02nov2020_10pm"
+const version = "2.19.952"; // 2.<big changes>.<commits>, kept by tools/version.py (docs/VERSIONS.md); v1: "02nov2020_10pm"
 let uniqueID;
 ui.objectSize = defineObjectSize();
 ui.headLevel = ui.objectSize * headLevelShare(ui.currentBackGround);      // row 28 of 256; row 24 in the connector scenes
@@ -86,7 +86,7 @@ function start() {
         state.player.hp = state.player.hpBase * 0.1;
             const feperdida = state.player.hpBase * 0.25;
             faithChange(-feperdida, "lostHope");
-        print(fx('Bad', `${wizardName()} loses hope in you and tries to get up on his own (${ui.spiritIcon}-${roundNumbertoLetter(feperdida)})`));
+        print(fx('Bad', `${wizardName()} loses hope and revives himself (${ui.spiritIcon}-${roundNumbertoLetter(feperdida)})`));
     }
     updateHeading();
     drawWizard();

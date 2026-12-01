@@ -28,7 +28,6 @@ import { art } from '../media.js';
 
 // Toolbar: open the kill scroll.
 function killBtn(){
-    ui.scrollViews.kill = "kill";
     updateKill();
     el("innerTextScroll").style.display = "block";
     scrollOpen("kill");    
@@ -92,7 +91,6 @@ function helpBtn(){
 
 // Toolbar: open the stats scroll (refreshed while open).
 function statsBtn(){
-    ui.scrollViews.stats = "stats";
     loop.every("stats", updateStats,masterTime);
     updateStats();
     el("innerTextScroll").style.display = "block";
@@ -111,7 +109,6 @@ function faithBtn(){
 
 // Toolbar: open the achievements scroll.
 function archBtn(){
-    ui.scrollViews.achievements = "run";
     updateAchievements();
     el("innerTextScroll").style.display = "block";
     scrollOpen("achievements");

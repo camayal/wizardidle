@@ -429,3 +429,4 @@ Newest first; keep the last three, cut older ones to the archive.
 - 2026-11-26 dev: wired the 7 castle tall scenes (el_castillo1-5, altar, estatua); tallScenes now 184 entries, all files verified.
 - 2026-11-26 dev: removed leftover img/places/casadados.png and its media.js rule; nothing loaded the bare name (precache list is generated at deploy).
 - 2026-11-26 dev: removed tower door exit hotspots (la_torre1/2/3) per author; nothing else referenced them.
+- 2026-12-01 dev: tabs remembered (removed 3 resets in menu.js; map still opens on his own layer), age line off the Stats page, level moved into #pjName as small '(lv. N)'; no new stats (UI only). Untested in a browser.
