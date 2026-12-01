@@ -92,15 +92,6 @@ end of the cojverstion
 ```
 
 ```
-Date: 2026-11-26 06:56
-Author's note: investigate, after reload some buttons do not react, faith and achievments, the other 4 work perfect, after i clic one of the working ones the faith and arhciment work again.
-
-it is happening after all game reload
-
-Dev study (2026-12-01, code only, nothing run): handlers in main.js and the disable/enable swap in scrolls.js look fine, so the likely cause is something covering btn1/btn2 until the next layout (a click on another button runs responsiveLayout). Check after a reload, in the console: `const r=btn1.getBoundingClientRect(); document.elementsFromPoint(r.x+r.width/2,r.y+r.height/2).map(e=>e.id||e.className)` and `btn1.onclick`. A covering element means a layout/overlay bug (suspects: hotspotLayer spots sized before the first layout, the dev bar); a null onclick means the enable/disable swap.
-```
-
-```
 Date: 2026-11-26 09:48
 Author's note: lamina7 y lamina6 need rework on the tall scene the junktion is not nice, perhaps the overlay need to be considered in the artistic desing
 ```

@@ -7,6 +7,7 @@
 - Faith playtests (tools/faith_sim.py, sim `set=faith.reviveFe:5` style dotted keys, history line has `pray`): see docs/playtests/2026-11-26-faith-*.
 
 ## Unreleased
+- Fixed: after a reload the Faith and Achievements buttons did nothing until another scroll had been opened and closed (an invisible scroll piece was lying over them).
 - Stats page: "Favourite zone" is gone (it was always the Prairie). Gold and Faith are now two sections, and the animals line shows how many enemies became sheep and how many chickens (any new animal appears by itself).
 - Quests: a subject asked about lately (same kind and same target) is not offered again for a while (the last 4; placeholder).
 - A finished hunt now prints one short line, "Hunt done: report to the guild", instead of the long one.

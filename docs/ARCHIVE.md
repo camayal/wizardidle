@@ -2874,3 +2874,14 @@ in enemies turned into animals split that
 Enemies polimorphed in chicken and sheep if we add another one keep that in track
 split faith stats from gold stats
 favorite zone will be alwas prairie it is the largest region, so we can remove it from the stats scroll
+
+## Archived by dev 2026-12-01 (reload bug)
+```
+Date: 2026-11-26 06:56
+Author's note: investigate, after reload some buttons do not react, faith and achievments, the other 4 work perfect, after i clic one of the working ones the faith and arhciment work again.
+
+it is happening after all game reload
+
+Dev study (2026-12-01, code only, nothing run): handlers in main.js and the disable/enable swap in scrolls.js look fine, so the likely cause is something covering btn1/btn2 until the next layout (a click on another button runs responsiveLayout). Check after a reload, in the console: `const r=btn1.getBoundingClientRect(); document.elementsFromPoint(r.x+r.width/2,r.y+r.height/2).map(e=>e.id||e.className)` and `btn1.onclick`. A covering element means a layout/overlay bug (suspects: hotspotLayer spots sized before the first layout, the dev bar); a null onclick means the enable/disable swap.
+```
+Cause: #scroll had no z-index until the first scroll was closed, so its invisible roll (#scrollBackUp, z-index 2) sat over btn1/btn2 above #main (z-index 1). Fixed with #scroll { z-index: 0 } in index.html.

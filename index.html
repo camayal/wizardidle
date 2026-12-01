@@ -458,6 +458,8 @@
                 text-decoration: none;
                 font-size: 4vh;
                 background-color: rgba(255, 255, 255, 0.75);
+            /* z-index 0 from the start: it makes the scroll its own stacking layer, so its invisible roll (z-index 2 below) cannot sit over the toolbar before the first scroll was opened and closed (scrolls.js sets 0 on close, 150 on open) */
+            #scroll { z-index: 0; }
                 border: 0.1vh solid rgba(1,1,1,0.5);
                 color: rgb(0, 0, 0);
                 float: left;
