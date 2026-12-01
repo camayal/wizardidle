@@ -25,7 +25,7 @@ const CONSOLE_LINES = [
     { id: 'achievements', label: 'Achievements and level ups' },
     { id: 'quests', label: 'Quests' },
     { id: 'dice', label: 'Dice games' },
-    { id: 'journey', label: 'The journey (travel, finds, inns...)' },
+    { id: 'journey', label: 'The journey' },
 ];
 
 const DEFAULTS = { textSize: 'normal', sound: true, volume: 3, wake: false, shake: true, vibrate: true, fightLines: true, textFx: true, tallViewer: false, ...Object.fromEntries(CONSOLE_LINES.map(l => ['line_' + l.id, true])) };

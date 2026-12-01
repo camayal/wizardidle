@@ -3,7 +3,7 @@
 // which can't see functions that live inside ES modules.
 
 import { initialName, setName } from './game.js';
-import { responsiveLayout } from './ui/layout.js';
+import { closeToolbarDrawer, responsiveLayout, toggleToolbarDrawer } from './ui/layout.js';
 import { repaintDiceTable } from './ui/diceTable.js';
 import { repaintTrophyWall } from './ui/trophyWall.js';
 import { archBtn, faithBtn, statsBtn, killBtn, mapBtn, helpBtn, btnCloseEvent } from './ui/menu.js';
@@ -24,13 +24,17 @@ const clickHandlers = {
     btn4: mapBtn,
     btn5: killBtn,
     btn6: helpBtn,
+    toolbarToggle: toggleToolbarDrawer,
     pjDivineBtn: pjBtn,
     centerDivineBtn: centerBtn,
     npcDivineBtn: npcBtn,
     btnClose: btnCloseEvent,
 };
 for (const [id, handler] of Object.entries(clickHandlers)) {
-    el(id).onclick = () => handler();
+    el(id).onclick = () => {
+        if (id.startsWith('btn')) closeToolbarDrawer();
+        handler();
+    };
 }
 
 window.addEventListener('resize', () => { responsiveLayout(); repaintDiceTable(); repaintTrophyWall(); });

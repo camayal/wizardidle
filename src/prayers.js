@@ -16,9 +16,9 @@ import { printIn, wizardName } from './ui/render.js';
 const print = printIn('divine');
 
 const PRAY = {
-    mercy: "prays to a god he knows is kind,whispers a prayer, sure that someone listens,asks for the mercy he has felt before",
-    wrath: "prays, afraid of the god's anger,begs the stern god for a little help,bows his head and prays",
-    distant: "prays into the silence,whispers a prayer he is not sure anyone hears,asks the empty sky for help",
+    mercy: "prays to the merciful god,whispers a prayer,asks for mercy",
+    wrath: "prays to the stern god,begs for help,bows his head and prays",
+    distant: "prays into the silence,whispers a prayer,asks the empty sky for help",
 };
 let helps = 0;      // touches of the god since a prayer last went unanswered (expected help)
 export function noteHelp() { helps++; }
@@ -39,7 +39,7 @@ export function despairCheck() {
         helps = 0;
         stats.count("prayer.ignored");
         logro.set(logro.logro_hardened);
-        print(`<i>No answer comes. ${wizardName()}'s heart hardens.</i>`);
+        print(`<i>No answer. ${wizardName()}'s heart hardens.</i>`);
     }, config.prayer.windowMs);
 }
 

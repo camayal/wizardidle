@@ -1,5 +1,5 @@
 {
- "saved": "2026-11-25 12:55:07.023066",
+ "saved": "2026-11-26 09:47:00.564124",
  "verdicts": {
   "border_gruta_duenon|el_Duenon1": "move",
   "border_gruta_duenon|el_Duenon2": "move",
@@ -385,6 +385,9 @@
   }
  },
  "kinds": {
+  "la_Mina6": "border",
+  "la_Mina7": "border",
+  "la_Pradera1": "border",
   "la_Pradera11": "border",
   "la_Pradera12": "border",
   "la_Pradera14": "border"

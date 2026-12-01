@@ -28,7 +28,7 @@ const logro = {
         playSound("achivement");
         state.achievements[nameLogro.name] = Date.now();
         stats.first(`first.achievement.${nameLogro.name}`);   // when (play time, level): the odds model reads it
-        print(fx('Ach', `<img class='imgInConsoleSpecial' height='${ui.em}' src='${art(`achivement`)}'> <b>${nameLogro.title}</b> - ${nameLogro.description}`));
+        print(fx('Ach', `<img class='imgInConsoleSpecial' height='${ui.em}' src='${art(`achivement`)}'> <b>${nameLogro.title}</b>`));
         
         if (ui.scrollCurrentContent == "achievements"){
         updateAchievements();

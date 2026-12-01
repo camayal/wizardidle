@@ -7,10 +7,11 @@
 // scene, above everyone, from the frame the data says. The game's own spell effect lands on
 // the wizard when the blow does. Hydras weave their heads and strike or cast (end of file).
 
+
 import { ui, run, fight } from '../runtime.js';
 import { state } from '../state.js';
 import * as loop from '../loop.js';
-import { attackSounds, bossAttacks, sceneSpells } from '../data/bossAttacks.js';
+import { attackSounds, bossAttacks, sceneSpells } from '../data/bossAttacks.js';  /// despite being in other module, this name is confusing, that bossAttacks.js is not the same as this file. if you think it is not confusing stay in this way and remove my comment.
 import { playSoundAt } from '../audio.js';
 import { drawFrame, imageNow, loadNPC, looksRandom, npcBox, npcCanvas, pixelContext, playWizardAnim } from './render.js';
 import { el } from './dom.js';

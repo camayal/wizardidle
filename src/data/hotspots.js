@@ -14,6 +14,52 @@ export const hotspots = {
             "label": "the town"
         }
     ],
+    "el_bosque4": [
+        {
+            "x": 76,
+            "y": 22,
+            "w": 30,
+            "h": 18,
+            "kind": "idea",
+            "to": "",
+            "label": "the spiderweb",
+            "note": "we need one of the spiders in the sprites collection to add as enemy this is special, the spider decends from the top of the tree and its position is on the spiter web"
+        },
+        {
+            "x": 157,
+            "y": 29,
+            "w": 28,
+            "h": 16,
+            "kind": "idea",
+            "to": "",
+            "label": "the spiderweb",
+            "note": "we need one of the spiders in the sprites collection to add as enemy this is special, the spider decends from the top of the tree and its position is on the spiter web"
+        }
+    ],
+    "el_bosque5": [
+        {
+            "x": 1,
+            "y": 1,
+            "w": 255,
+            "h": 25,
+            "kind": "idea",
+            "to": "",
+            "label": "",
+            "note": "get some fruits"
+        }
+    ],
+    "el_castillo2": [
+        {
+            "x": 131,
+            "y": 35,
+            "w": 33,
+            "h": 16,
+            "kind": "idea",
+            "to": "",
+            "label": "",
+            "note": "get some goods or transform this into a mimic"
+        }
+    ],
     "el_desierto1": [
         {
             "x": 155,
@@ -25,6 +71,18 @@ export const hotspots = {
             "label": "the tent"
         }
     ],
+    "el_duenon2": [
+        {
+            "x": 109,
+            "y": 39,
+            "w": 32,
+            "h": 21,
+            "kind": "idea",
+            "to": "",
+            "label": "",
+            "note": "hurt wizard a little bit, if killed we need ach"
+        }
+    ],
     "el_heidan3": [
         {
             "x": 216,
@@ -34,6 +92,16 @@ export const hotspots = {
             "kind": "exit",
             "to": "el_Heidan5",
             "label": "the portal"
+        },
+        {
+            "x": 149,
+            "y": 32,
+            "w": 25,
+            "h": 17,
+            "kind": "idea",
+            "to": "",
+            "label": "the chest",
+            "note": "open the chest and get some gold"
         }
     ],
     "el_heidan5": [
@@ -55,6 +123,17 @@ export const hotspots = {
             "to": "",
             "label": "gold",
             "note": "get some gold"
+        }
+    ],
+    "el_pantano6": [
+        {
+            "x": 218,
+            "y": 25,
+            "w": 22,
+            "h": 16,
+            "kind": "exit",
+            "to": "leadstocastle",
+            "label": "the gate"
         }
     ],
     "la_ciudad4": [
@@ -90,6 +169,17 @@ export const hotspots = {
             "kind": "exit",
             "to": "el_Castillo",
             "label": "the castle"
+        }
+    ],
+    "la_pradera2": [
+        {
+            "x": 33,
+            "y": 27,
+            "w": 72,
+            "h": 10,
+            "kind": "exit",
+            "to": "el_Poblado",
+            "label": ""
         }
     ],
     "la_pradera3": [
@@ -160,7 +250,7 @@ export const hotspots = {
             "x": 14,
             "y": 3,
             "w": 76,
-            "h": 30,
+            "h": 36,
             "kind": "place",
             "to": "book",
             "label": "the bookshelves"
@@ -169,16 +259,16 @@ export const hotspots = {
             "x": 162,
             "y": 3,
             "w": 38,
-            "h": 30,
+            "h": 45,
             "kind": "place",
             "to": "book",
             "label": "the bookshelves"
         },
         {
-            "x": 118,
-            "y": 22,
-            "w": 28,
-            "h": 30,
+            "x": 116,
+            "y": 30,
+            "w": 30,
+            "h": 25,
             "kind": "dream",
             "to": "nightmare",
             "label": "the palantir"
@@ -187,9 +277,9 @@ export const hotspots = {
     "ladder_cueva4_mina2_cave": [
         {
             "x": 141,
-            "y": 0,
+            "y": 3,
             "w": 19,
-            "h": 35,
+            "h": 43,
             "kind": "exit",
             "to": "ladder_cueva4_mina2_mine",
             "label": "the ladder down"

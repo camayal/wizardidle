@@ -19,3 +19,6 @@ export const travelKinds = data.kinds || {};
 for (const [name, xy] of Object.entries(travelPositions)) {
     if (places[name]) { places[name].x = xy[0] / 250; places[name].y = xy[1] / 250; }
 }
+
+
+/// Is this still useful?

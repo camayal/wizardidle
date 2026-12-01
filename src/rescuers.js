@@ -30,9 +30,9 @@ const BY_ZONE = {
 };
 
 const RESCUERS = {
-    pagan: { share: 1, hp: 0.7, carry: true, text: "A pagan caravan finds him, heals him with their rites and sets him on his feet" },
-    shaman: { share: 0.6, hp: 0.5, text: "A shaman heals him with herbs and a murmured song, and asks nothing" },
-    digger: { share: 1.5, hp: 0.5, text: "A gravedigger raises him, not quite alive, and whispers that there are quicker ways to power" },
+    pagan: { share: 1, hp: 0.7, carry: true, text: "A pagan caravan revives him" },
+    shaman: { share: 0.6, hp: 0.5, text: "A shaman revives him with herbs" },
+    digger: { share: 1.5, hp: 0.5, text: "A gravedigger raises him with a warning" },
 };
 
 // Where the story takes the god's click away, the story itself protects him (the plan, section 9: true death rule). Chapters VI and VII:
@@ -40,9 +40,9 @@ const RESCUERS = {
 // scene (not built), so it is left to the usual rescuers. No faith cost: faith is locked there.
 function storyRescuer() {
     const lvl = state.player.lvl;
-    if (lvl >= 130 && lvl < 149) return { who: "staff", share: 0, hp: 0.5, text: `The corrupt staff drags ${state.player.name} up by itself, and he does not thank it` };
-    if (lvl >= 190 && lvl < 200) return { who: "escape", share: 0, hp: 1, text: `The Last Escape tears ${state.player.name} away and heals him; the scroll burns a little` };
-    if (lvl >= 200) return { who: "reforged", share: 0, hp: 0.5, text: `${world.staffName || 'Orrovan'} drags ${state.player.name} up, burning. He does not thank it` };
+    if (lvl >= 130 && lvl < 149) return { who: "staff", share: 0, hp: 0.5, text: "The corrupt staff drags him up" };
+    if (lvl >= 190 && lvl < 200) return { who: "escape", share: 0, hp: 1, text: "The Last Escape heals him" };
+    if (lvl >= 200) return { who: "reforged", share: 0, hp: 0.5, text: `${world.staffName || 'Orrovan'} drags him up, burning` };
     return null;
 }
 
@@ -69,7 +69,7 @@ export function carryAway() {
     state.zone.stay = 0;
     stats.count("death.carried");
     showStage();
-    print(`${wizardName()} wakes up in the ${zones[state.zone.current].name}, far from where he fell`);
+    print(`Carried to the ${zones[state.zone.current].name}.`);
 }
 
 // The rescue as a scene (the author, 2026-11-26): no lifting animation. He fades out, the dream of the fall plays, and in the dark
@@ -90,7 +90,7 @@ export function rescueScene(rescuer, rise, done) {
         if (art) loadBackground(ui.currentBackGround, ui.mirrored);
         if (art && (kind == "shaman" || kind == "digger")) loadNPC(`rescuer_${kind}`);       // a still at the enemy's place
     });
-    if (dream) print(fx('Dream', `${wizardName()} dreams: ${markup(dream.lines.join(" "), { name: wizardName() })}`), false, false, 'dreams');
+    if (dream) print(fx('Dream', `${wizardName()} dreams: ${markup(dream.lines[0].replace(/[,.]$/, ''), { name: wizardName() })}`), false, false, 'dreams');
 }
 
 // For the dev tests: the rescuer of a kind ("pagan", "shaman", "digger") or the ghost.

@@ -79,7 +79,11 @@ function levelUP() {
             break;
             default:
             playSound("lvlup");
-            print(fx('Level', `<b>${state.player.name} level up</b>`));
+            print(fx('Level',
+                    `<img class='imgInConsoleSpecial' height='${ui.em}' src='${art('xp')}'> 
+                    <b>${state.player.name} levels up</b>
+                    <img class='imgInConsoleSpecial' height='${ui.em}' src='${art('xp')}'>`
+                ));
         }
     //calculate age
         state.player.age = state.player.age + (state.player.xpNext * 0.0005)

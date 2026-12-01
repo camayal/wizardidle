@@ -267,7 +267,12 @@ const actions = [
     ...['pagan', 'shaman', 'digger', 'ghost'].map((k) => ({ group: 'Faith', name: `Rescue scene: ${k} (fade, dream, wake beside the rescuer)`, run() { const r = rescuerOf(k); rescueScene(r, () => { if (r.carry) carryAway(); drawWizard(); }, () => { devPrint(`${k} rescue done`); nextEvent(); }); } })),
     { group: 'Quests', name: 'Cancel the quest (the god)', run() { devPrint(quests.cancel() ? 'cancelled' : 'no quest'); } },
     { group: 'Game', name: 'Cabin: where would it stand now?', run() { const c = cabinSpot(); devPrint(`cabin: ${c.zone}${c.stage}, background ${c.bg}`); } },
-    { group: 'Game', name: 'Speed x1 / x10', run() { setSpeed(loop.getSpeed() == 1 ? 10 : 1); } },
+    { group: 'Game', name: 'Speed x1', run() { setSpeed(1); } },
+    { group: 'Game', name: 'Speed x10', run() { setSpeed(10); } },
+    { group: 'Game', name: 'Speed x100', run() { setSpeed(100); } },
+    { group: 'Game', name: 'Speed x1000', run() { setSpeed(1000); } },
+    { group: 'Game', name: 'Speed x10000', run() { setSpeed(10000); } },
+   
     { group: 'Game', name: 'Pause / resume', run() { pauseToggle(); devPrint(run.pause ? 'paused after this event' : 'resumed'); } },
     { group: 'Game', name: 'Crisp pixels on / off', run() {
         ui.crisp = !ui.crisp;

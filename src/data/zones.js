@@ -3,6 +3,9 @@
 // Zones (localities). `enemies`, `bossSpell`, `destinations`... are comma-separated lists, as in v1.
 // The forest lists the Capricor; once its last one is killed the game removes it at load
 // (see initialName in game.js). In v1 this check lived right here, inside the data.
+
+/// Is boss spell still used from here? or it is getting info from bossAttacks.js?
+
 export const zones = {
     el_Castillo: {legend:" ,cries can be heard in the distance",name:"Castle",enemies:"el_Espectro,el_Esqueleto,el_Guerrero,el_Vampiro",bossSpell:"spellMaldicion_8,spellWhiteMaldicion_8,spellChispasWhite_8,spellPinBlue_16,spellPush1",boss:"infraespectro",drop:"ectoplasma",maxdestination:3,destinations:"el_Pantano,la_Pradera,el_Bosque"},
     la_Ciudad: {legend:"",name:"City",enemies:"el_Guerrero,el_Hechicero,el_Pillo,la_Hechicera",bossSpell:"spellPush2,spellRainPurple_24,spellRingRose_8,spellSparkRose_8,spellSpiralRose_15",boss:"doria",drop:"NA",maxdestination:2,destinations:"el_Bosque,la_Pradera"},
@@ -26,6 +29,8 @@ export const zones = {
 // The bosses of a zone (a zone may have a couple: `bosses`, a comma list; otherwise just `boss`).
 export const bossesOf = (zone) => (zone.bosses ? zone.bosses.split(",") : [zone.boss]).filter(Boolean);
 
+
+/// Not sure if this is still used. We use graph now.
 // Every place the wizard can stand: map coordinates for special backgrounds (altars, inns, dice houses)
 // and the five stages of each zone with their internal moves and inter-zone destinations.
 export const places = {

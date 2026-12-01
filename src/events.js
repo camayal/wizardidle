@@ -279,7 +279,7 @@ function readBoard() {
     switch (run.multipleEventsCounter) {
     case 1:         // the first beat: the stranger calls out (he may be ignored), or he reads what is pinned
         if (recipient) print(`<i>The stranger looks up: he has been waiting for ${name}'s parcel</i>`);
-        else if (human) { print(`<i>The stranger waves and calls out, trying to get ${name}'s attention</i>`); quests.attentionBegin(); }
+        else if (human) { print(`<i>The stranger waves and calls out, trying to get ${name}'s attention</i>`); quests.attentionBegin(); showBubble('quest'); }
         else print(`${name} looks over ${g === 'board' ? 'the notices pinned on the board' : 'the wanted poster'}`);
         break;
     case 2:         // he stops to help or walks on to the left
@@ -292,16 +292,15 @@ function readBoard() {
                 break;
             }
             print(`${name} stops and asks the stranger what is happening`);
-            showBubble('quest');
         }
         break;
     case 3:         // the job is told in full (the god may suggest an answer while it waits)
         if (recipient) { quests.handOver(); showBubble('yes'); run.multipleEventsCounter = 4; break; }
         if (!quests.beginOffer(g)) { print(`${name} finds nothing for him there`); endEvent(); clearNPC(); nextEvent(); break; }
-        showBubble('quest');
+        if (g !== 'human' && g !== 'post') showBubble('quest');
         break;
     case 4:
-        showBubble(quests.decideOffer() ? 'yes' : 'no');       // the answer stays one beat over the giver
+        showBubble(quests.decideOffer() ? 'yes' : 'no', human ? 'wizard' : 'npc');
         break;
     case 5:
         finish();
@@ -329,7 +328,7 @@ function reviveEV(){
     run.multipleEventsCounter += 1;
     switch(run.multipleEventsCounter){
         case 1:
-        print(`${wizardName()} wakes up ${pickRandomItem("confused,perplexed,perturbed")}`);
+        print(`${wizardName()} awakens ${pickRandomItem("confused,perplexed,perturbed")}`);
         run.previousEvent = "reviveInCabin"
             break;
         case 2:
@@ -340,7 +339,7 @@ function reviveEV(){
         case 3:
             spell("spellPinRed_16",false);  // the old red pin plays over him (the author: keep it on top of the fade)
             playExit();                     // the healer fades away like a mage arrives, backwards
-            print(`${wizardName()} is totally recovered (${ui.healIcon}${roundNumbertoLetter(state.player.hpBase)}) and the mysterious guy is gone`)
+            print(`${wizardName()} is fully recovered (${ui.healIcon}${roundNumbertoLetter(state.player.hpBase)}) and the mysterious guy vanishes`);
             updateHeading();
             break;
         case 4:
@@ -352,7 +351,7 @@ function reviveEV(){
         state.zone.stay = 0;
         stats.count("explore.zoneChanges");
         stats.count(`explore.zone.${randomLocality}`);
-        print(`${wizardName()} leaves the healer's cabin`)
+        print(`${wizardName()} leaves the healer's hideaway`)
         stats.count("death.healer");
         run.fallBy = "healer";
         endEvent();

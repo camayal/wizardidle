@@ -1,5 +1,7 @@
 // Wizard Idle - the scenes that have a double-height version: img/places/tall/tall_<scene>.png, 256x128 (interiors 256x96,
 // drawn from the bottom, black above). Written by tools/wire_tall.py; any other scene keeps its regular art.
+
+/// NOTE FOR DEV: This is temporal, when all scenes are tall, legacy scenes will be removed.
 export const TALL_ROWS = 96;       // height of the viewer in art rows (96 = interior size, 128 = whole tall scene); needs img/ui/frame_tall_<rows>.png
 export const tallScenes = new Set([
     'border_gruta_duenon',

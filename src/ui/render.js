@@ -798,24 +798,27 @@ function drawFrontProp(npc, squareSideIn, headLevelIn, charWidthIn, charHeightIn
     });
 }
 
-// The speech bubble of a stranger who gives a quest (img/story/bubble_quest, _yes, _no: 26x20, tail at the
-// bottom-left), above-left of his head, on the front layer; clearNPC takes it away with him.
+// Quest bubbles point to the giver, or to the wizard for his answer (img/story/bubble_quest, _yes, _no: 26x20).
 // With no one standing there (an innkeeper the scene does not draw) the bubble floats where an NPC would stand.
-function showBubble(kind) {
+function showBubble(kind, target = "npc") {
     if (run.simulation) return;
-    const c = state.npc.startsWith("prop_") ? npcCanvas : el("overlayCanvas"), unit = ui.charWidth / 32;     // a prop stands on the front layer already
+    const c = target === "wizard" ? el("overlayCanvas") : state.npc.startsWith("prop_") ? npcCanvas : el("overlayCanvas");
+    const unit = ui.charWidth / 32;
     withImage("bubble", art(`bubble_${kind}`), (img) => {
         c.width = c.offsetWidth;
         c.height = c.offsetHeight;
-        const [x, y] = state.npc ? npcBox(state.npc) : [ui.squareSide * 6, ui.headLevel];
+        let [x, y] = target === "wizard" ? [wizardX(), ui.headLevel]
+            : state.npc ? npcBox(state.npc) : [ui.squareSide * 6, ui.headLevel];
+        if (target === "wizard" && ui.facing < 0) x = c.width - x - ui.charWidth;
         const ctx = pixelContext(c), bw = 26 * unit;
-        let bx = x - 14 * unit;
-        if (ui.facing < 0 && c !== npcCanvas) bx = c.width - bx - bw;     // the enemy stands on the left now: the bubble follows him, its text unflipped
-        if (!(ui.facing < 0 && c !== npcCanvas)) { ctx.save(); ctx.translate(bx + bw / 2, 0); ctx.scale(-1, 1); ctx.translate(-(bx + bw / 2), 0); }     // the picture is drawn mirrored so its tail points at the head (in the mirrored canvas that is the flip back, so the text reads right)
-        const by = Math.max(0, y - 14 * unit), mirroredDraw = !(ui.facing < 0 && c !== npcCanvas);
+        let bx = target === "wizard" ? x + 14 * unit : x - 14 * unit;
+        if (target !== "wizard" && ui.facing < 0 && c !== npcCanvas) bx = c.width - bx - bw;
+        const mirroredDraw = target !== "wizard" && !(ui.facing < 0 && c !== npcCanvas);
+        if (mirroredDraw) { ctx.save(); ctx.translate(bx + bw / 2, 0); ctx.scale(-1, 1); ctx.translate(-(bx + bw / 2), 0); }
+        const by = Math.max(0, y - 14 * unit);
         ctx.drawImage(img, bx, by, bw, 20 * unit);
         if (mirroredDraw) ctx.restore();
-        if (mirroredDraw && ui.facing >= 0) ctx.drawImage(img, 5, 2, 16, 9, bx + 5 * unit, by + 2 * unit, 16 * unit, 9 * unit);     // the body is mirrored for the tail, but the mark inside (check, cross, ...) is drawn back the right way round: its box is the same mirrored or not
+        if (mirroredDraw && ui.facing >= 0) ctx.drawImage(img, 5, 2, 16, 9, bx + 5 * unit, by + 2 * unit, 16 * unit, 9 * unit);
     });
 }
 
@@ -960,28 +963,51 @@ function animateNPC() {
 
 
 // Add a line at the top of the console, keeping at most MAXLINESINCONSOLE lines.
+// Add a line at the top of the console, keeping at most MAXLINESINCONSOLE lines.
 const DIVINE_HOLD_MS = 2600;
-let holdUntil = 0, held = [], holdTimer = 0;      // a divine line holds the console a few seconds so its effect is seen
+let holdUntil = 0, held = [], holdTimer = 0;
+
 function print(data, minor = false, release = false, cat = 'journey') {
-    setLiveTime(); //set seconds of game and add to total time
-    if (run.simulation) return;     // nobody reads the console in a simulation
-    if (prefs['line_' + cat] === false) return;     // Settings: Text in the console, a category switched off
-    if (minor && !prefs.fightLines) return;     // Settings: fight details off hides each round of a fight
-    if (!release && performance.now() < holdUntil) { held.push([data, minor, cat]); return; }
-    // the new line is inserted in front; the lines already there are not rebuilt, so the sparkles of a divine line
-    // keep playing while ordinary lines come after it (printDivine takes its sparkle class off after a while)
-    const con = el("console");
+    setLiveTime();
+    if (run.simulation) return;
+    if (prefs['line_' + cat] === false) return;
+    if (minor && !prefs.fightLines) return;
+    if (!release && performance.now() < holdUntil) {
+        held.push([data, minor, cat]);
+        return;
+    }
+
+    const con = el("consoleContent");
+
     con.insertAdjacentHTML("afterbegin", `<div class="cl">${data}</div>`);
+
+
     const lines = con.querySelectorAll(".cl");
-    if (lines.length > MAXLINESINCONSOLE) lines[lines.length - 1].remove();         // drop the oldest line
+    if (lines.length > MAXLINESINCONSOLE) lines[lines.length - 1].remove();
+
+    const newLine = lines[0];
+    // const h = newLine.offsetHeight;
+    const style = getComputedStyle(newLine);
+    const h = parseFloat(style.lineHeight) || newLine.offsetHeight;
+
+    // Animate the entire console contents downward.
+    con.animate([
+        { transform: `translateY(-${h}px)` },
+        { transform: "translateY(0)" }
+    ], {
+        duration: 450,
+        easing: "ease-out"
+    });
+
     fitConsole();
-};
+}
 
 // The console shows whole lines only: a line that does not fit in the height of the console (it depends on the
 // screen and the text size, and a level-up line is taller than a plain one) is hidden instead of cut in half.
 function fitConsole() {
-    const con = el("console"), h = con.clientHeight;
-    for (const l of con.querySelectorAll(".cl")) l.style.visibility = l.offsetTop + l.offsetHeight <= h + 0.5 ? "" : "hidden";
+    const con = el("console"), content = el("consoleContent"), h = con.clientHeight;
+    for (const l of content.querySelectorAll(".cl"))
+        l.style.visibility = l.offsetTop + l.offsetHeight <= h + 0.5 ? "" : "hidden";
 }
 try { new ResizeObserver(fitConsole).observe(el("console")); } catch (e) { /* no observer: fitted at each new line */ }
 

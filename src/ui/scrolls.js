@@ -9,7 +9,7 @@ import * as loop from '../loop.js';
 import { version } from '../game.js';
 import { achievementList, countLogros, hasOthers, othersList } from '../achievements.js';
 import { playSound } from '../audio.js';
-import { detectmob, layoutPortrait, responsiveLayout } from './layout.js';
+import { isLandscapeMobile, responsiveLayout } from './layout.js';
 import { prefs, CONSOLE_LINES, DEFAULTS, TEXT_SIZES, VOLUMES, setTextSize, setSound, setVolume, setWake, setFlag, buzz, resetPrefs, canVibrate, canWake, volumeScale } from '../prefs.js';
 import { realKill } from './menu.js';
 import { el } from './dom.js';
@@ -57,7 +57,7 @@ function hideScrollContent(){
 	
 	//switch positions scene and console
 	ui.sceneOnTop = true;
-	layoutPortrait()
+	responsiveLayout()
 }
   
 // Close the scroll with its animation.
@@ -94,9 +94,8 @@ function scrollOpen(currentContent,height = (window.innerHeight - (ui.objectSize
     content.dataset.page = currentContent;   // lets the CSS style one page (the faith border)
     const scrollBack = el("scrollBackCenter");
 
-    const orientation = screen.msOrientation || (screen.orientation || screen.mozOrientation || {}).type;
-    if (!!orientation.match("landscape") && detectmob()){
-        height = window.innerHeight * 0.92;
+    if (isLandscapeMobile()){
+        height = window.innerHeight * 0.9;
     }
 
     disableMainButtons()
@@ -116,7 +115,7 @@ function scrollOpen(currentContent,height = (window.innerHeight - (ui.objectSize
 	
 		//switch positions scene and console
 	ui.sceneOnTop = false;
-	layoutPortrait()
+	responsiveLayout()
   }
 
 
@@ -523,8 +522,8 @@ function updateHelp(){
         '<div class="divTableRow"><div class="divTableCell"><span style="font-size:' + ui.em * 1.5 + 'px">.</span></div><div class="divTableCell">Shown near the bottom-right corner, the game runs, but offline play has a problem: not enough space, the browser does not allow caching, or the cache conflicts with an older one.</div></div>' +
    '</div>' +
    '<div class="faq">The wizard</div><div class="a">The center of this game, ' + (state.player.name) + ' is growing in power and ambitions. The fate is just one.</div>' +
-   '<div class="faq">Why anks as shrines?</div><div class="a">The Authority of Numinous Knowledge (ANK) is the officially sanctioned and only recognized institution where deities may be worshipped. They oversee religious ceremonies, maintain sacred traditions, and regulate access to divine worship. Worship outside an authorized ANK is forbidden.</div>' +
    '<div class="faq">The player</div><div class="a"><b>You</b>. To respect the free will of the wizard, you can only watch and help in a limited way, and every help costs your faith. When your faith runs out you cannot heal or strike for him, and an atheist wizard refuses your help (a revive he always accepts).</div>' +
+   '<div class="faq">Why anks as shrines?</div><div class="a">The Authority of Numinous Knowledge (ANK) is the officially sanctioned and only recognized institution where deities may be worshipped. They oversee religious ceremonies, maintain sacred traditions, and regulate access to divine worship. Worship outside an authorized ANK is forbidden.</div>' +
    '<div class="faq">Divine touches</div><div class="a">This is the main player interaction with the wizard and happens when you click or touch the Scene panel. Some basic interactions are: <ol><li>Touch the wizard to heal him (costs faith).</li><li>Touch the wizard when he has fallen to revive him (free, and it strengthens his belief).</li><li>Touch the enemy to hurt it (costs faith; it can be the killing blow).</li><li>Touch a shrine to make the wizard give a tribute in gold (gains faith).</li><li>While someone offers him a job, touch the giver to suggest he takes it, or the door to suggest he leaves it.</li>'+(state.travelFavor ? "<li>Touch the map to teleport the wizard to the selected area.</li>" : "")+'</ol></div>' +
    '<div class="faq">Kill the wizard</div><div class="a">' +
    '<div class="divTableRow"><div class="divTableCell"><img src="' + art('diebtn') + '" height="' + ui.objectSize * 0.09375 + 'px" /></div><div class="divTableCell">This is final: it destroys the current wizard to make way for a new one, <b>this action cannot be undone.</b> The scroll also keeps the bestiary of the enemies he has met and the cemetery of the wizards who came before, each with a tomb.</div></div>' +

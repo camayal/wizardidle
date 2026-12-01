@@ -22,10 +22,9 @@
     <meta http-equiv="Cache-Control" content="public">
     <meta http-equiv="Cache-Control" content="max-age=86000">
     <meta http-equiv="Cache-Control" content="must-revalidate">
-    
+
         <script type="module" src="src/main.js"></script>
 
-         
          
       
         <style>
@@ -153,6 +152,18 @@
             }
             #xpPlate { border-image: url(img/ui/xpbar_plate.png) 4 8 2 8 fill round; }
             #XPprogressBar { border-image: url(img/ui/xpbar_frame.png) 0 8 fill round; }
+            #backConsole {
+                box-sizing: border-box;
+                border-style: solid;
+                border-width: 0;
+                image-rendering: pixelated;
+                border-image: url(img/ui/console_border.png) 16 16 16 16 fill repeat;
+            }
+
+
+            
+
+
             #faithCandle { position: absolute; image-rendering: pixelated; pointer-events: none; display: none; }
             #pjName { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }      /* a long name is clipped before it runs under the candle */
             #indicadores { color: #1e140a; }
@@ -167,7 +178,25 @@
 
             /* settings page: the text size slider (art in img/ui/slider_*.png, drawn by scrolls.js; --su = one art pixel) */
             .setSliderRow{ display:flex; justify-content:flex-end; align-items:center; gap:calc(2 * var(--su)); margin:calc(2 * var(--su)) 0; flex:none; }
-            #settings .setRow{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1em; margin-bottom:2.4em; min-height:2.5em; }
+            /* #settings .setRow{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1em; margin-bottom:2.4em; min-height:2.5em; } */
+            #settings .setRow {
+                                display: flex;
+                                flex-wrap: nowrap;
+                                justify-content: space-between;
+                                align-items: center;
+                                gap: 1em;
+                                margin-bottom: 2.4em;
+                                min-height: 2.5em;
+                                min-width: 0;
+                            }
+
+                            #settings .setRow > :first-child {
+                                min-width: 0;
+                                overflow: hidden;
+                                white-space: nowrap;
+                                text-overflow: ellipsis;
+                            }
+
             /* the red seal button (img/ui/settings_btn_rest/down.png, 24 x 14: caps 8, the middle repeats); --bu = one art pixel, set by scrolls.js */
             .setBtn{ font-family:inherit; color:#fff0aa; text-shadow:0 calc(var(--bu) * 0.5) 0 #3c0000; box-sizing:border-box; height:calc(14 * var(--bu)); min-width:calc(24 * var(--bu)); margin:0; cursor:pointer; touch-action:manipulation;
                 border:0 solid transparent; border-left-width:calc(8 * var(--bu)); border-right-width:calc(8 * var(--bu)); padding:calc(2 * var(--bu)) 0 0; line-height:calc(8 * var(--bu)); font-size:calc(8 * var(--bu)); background:none;
@@ -191,6 +220,18 @@
             .btn:active {
                 transform: translateY(0.2em);
             }
+
+            #toolbarToggle {
+                display: none;
+                box-sizing: border-box;
+                padding: 0;
+                color: #f5ebd6;
+                font-family: munroregular, sans-serif;
+                text-shadow: 1px 1px 0 #000;
+                cursor: pointer;
+                touch-action: manipulation;
+            }
+            #toolbarToggle:focus-visible { outline: 1px solid #fff0aa; }
 
             #statusText{
                 font-family: munroregular;
@@ -282,7 +323,7 @@
             .fxDivA { animation: fxDivA 2.2s ease-out 1; }
             @keyframes fxDivA { 0% { opacity: 0; text-shadow: 0 0 10px #ffe9a0; } 55% { opacity: 1; text-shadow: 0 0 8px #ffd45a, 0 0 2px #fff6c4; } 100% { opacity: 1; text-shadow: none; } }
             .fxLevel { animation: fxPop 0.5s ease-out 1, fxSweep 1.4s ease-in-out 0.3s 1 both; background: linear-gradient(100deg, currentColor 35%, #7dff6a 48%, #ffe36a 52%, currentColor 65%) 120% 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-            .fxLevel::before { content: ""; display: inline-block; margin-right: .45em; border: .32em solid transparent; border-bottom: .55em solid #7dff6a; border-top: 0; vertical-align: .05em; -webkit-text-fill-color: initial; }
+            /* .fxLevel::before { content: ""; display: inline-block; margin-right: .45em; border: .32em solid transparent; border-bottom: .55em solid #7dff6a; border-top: 0; vertical-align: .05em; -webkit-text-fill-color: initial; } */
             @keyframes fxPop { 0% { opacity: 0; transform: translateY(6px); } 100% { opacity: 1; transform: none; } }
             @keyframes fxSweep { from { background-position: 120% 0; } to { background-position: -20% 0; } }
             .fxAch { animation: fxSweep 1.4s ease-in-out 1 both; background: linear-gradient(100deg, currentColor 35%, #ffd23a 50%, currentColor 65%) 120% 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
@@ -332,7 +373,7 @@
             .questFrame span{ position:absolute; left:32.5%; top:27%; width:60.6%; height:62%; overflow:hidden; font-size:5.6cqw; line-height:1.25; }
             .questRow{ display:flex; align-items:center; gap:0.4em; margin:0.9em 0; } .questText{ flex:1; }
             .questLogToggle{ cursor:pointer; display:block; text-align:center; }
-            .faithLevel{ font-family: munroregular; font-size:1.25em; font-weight:bold; text-align:center; margin:0.4em 0 2.6em !important; }
+            .faithLevel {font-family: munroregular; font-size: 1.25em; font-weight: bold; text-align: center; text-transform: capitalize; margin: 0.4em 0 0.8em !important;}
             .faithLevel.devout{ color:#8a5a00; } .faithLevel.believer{ color:#5a3d12; } .faithLevel.doubter{ color:#5b5b66; } .faithLevel.atheist{ color:#3a3a3a; } .faithLevel.lost{ color:#7F0000; }
             #titleKill, #titleStats, #titleInventory{ margin-bottom: var(--ribbonGap, 0px) !important; }
             .faithCandle{ animation: faithFlicker 0.6s steps(4) infinite; }
@@ -417,8 +458,10 @@
                 transition: top 0.5s ease;
             }
             
+            /* z-index 0 from the start: it makes the scroll its own stacking layer, so its invisible roll (z-index 2 below) cannot sit over the toolbar before the first scroll was opened and closed (scrolls.js sets 0 on close, 150 on open) */
+            #scroll { z-index: 0; }
             #scrollBackUp {
-                z-index: 2;   /* ribbons (z-index 3, src/ui/scrolls.js) hang over the roll; set them to 1 to tuck them under it */
+                z-index: 2;  /* ribbons (z-index 3, src/ui/scrolls.js) hang over the roll; set them to 1 to tuck them under it */
                 transition: opacity 0.2s ease;
             }
 
@@ -458,8 +501,6 @@
                 text-decoration: none;
                 font-size: 4vh;
                 background-color: rgba(255, 255, 255, 0.75);
-            /* z-index 0 from the start: it makes the scroll its own stacking layer, so its invisible roll (z-index 2 below) cannot sit over the toolbar before the first scroll was opened and closed (scrolls.js sets 0 on close, 150 on open) */
-            #scroll { z-index: 0; }
                 border: 0.1vh solid rgba(1,1,1,0.5);
                 color: rgb(0, 0, 0);
                 float: left;
@@ -540,15 +581,19 @@
                  <img id="btn5" class="btn dis" src="img/ui/diebtn.png"/>
                  <img id="btn6" class="btn dis" src="img/ui/settingsbtn.png"/>
             </div>
+            <button type="button" id="toolbarToggle" class="transparentBtn" aria-label="Toggle scroll menu" aria-controls="mainButtons" aria-expanded="false">Menu</button>
         
         </div>
 
         
-        <img id="backConsole" src="img/ui/console.png"/>
-        <div id="console"></div>
+        <div id="backConsole"></div>
+        <div id="console">
+            <div id="consoleContent"></div>
+        </div>
         <div id="marco"></div>
         <canvas id="esceneCanvas"></canvas> 
         <canvas id="propsCanvas"></canvas>
+        <canvas id="backPropCanvas"></canvas>
         <canvas id="pjCanvas"></canvas>
         <canvas id="npcCanvas"></canvas>
         <canvas id="spellCanvas"></canvas>
@@ -593,7 +638,6 @@
         <!-- </audio> -->
         <!-- <audio id="sound1"/>
         <audio id="sound2"/>
-        <canvas id="backPropCanvas"></canvas>
         <audio id="sound3"/>
         <audio id="sound4"/>
         <audio id="sound5"/>
@@ -617,5 +661,5 @@
 
 
     </body>
-<!--//This app is made by Carlos Alonso Maya Lastra by fun//-->
+<!--//This app is made by Carlos Alonso Maya Lastra for fun//-->
 </html>

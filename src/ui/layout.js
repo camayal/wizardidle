@@ -5,7 +5,6 @@ import { headLevelShare } from '../data/connectors.js';
 import { state } from '../state.js';
 import { fight, ui } from '../runtime.js';
 import { drawWizard, drawWizardPose, loadNPC, placeDivine } from './render.js';
-import { scrollClose } from './scrolls.js';
 import { el } from './dom.js';
 import { art } from '../media.js';
 import { TALL_ROWS } from '../data/tallScenes.js';
@@ -54,11 +53,14 @@ import { chosenTextScale, browserTextScale, heightScale } from '../prefs.js';
 ///////////////////////////////////////////////////////// 
 //Layout
 
-// Size and place everything for the current window (portrait, or landscape on phones).
+// Size and place everything for the current window (portrait, or landscape on phones/tablets).
 function responsiveLayout() {
-    
-    ui.objectSize = defineObjectSize();
+    const land = isLandscapeMobile();
+    const spec = land ? landscapeSpec() : null;
+    ui.objectSize = spec ? spec.s : defineObjectSize();
     ui.em = getEM();
+    ui.headLevel = ui.objectSize * headLevelShare(ui.currentBackGround);      // row 28 of 256; row 24 in the connector scenes
+    ui.charWidth = ui.charHeight = ui.squareSide = ui.objectSize * 0.125;//64;
     
     //update the icons to avoid bug big icons when start the game in landscape
     ui.goldIcon = `<img class='imgInConsole' height='${ui.em}' src='${art(`gold`)}'/> `;
@@ -94,27 +96,16 @@ function responsiveLayout() {
     }
     }
         
-    
-    
-    const orientation = screen.msOrientation || (screen.orientation || screen.mozOrientation || {}).type;
-    //block for detect landscape in mobile and change the elements
-
-    
-    if (!!orientation.match("landscape") && detectmob()){//solved the problem that landscape-secondary does not trigger the landscape mode
-        layoutLandscapeMobile();
-        if (parseInt(el("scrollBackCenter").style.minHeight) > 0) {
-            if (ui.scrollCurrentContent != "history"){//avoid close scroll in a history
-                scrollClose()
-            }
+    if (land) {
+        if (spec.mode === 'portrait') {
+            layoutPortrait();
+        } else {
+            layoutLandscapeMobile(spec.mode === 'hud-console');
         }
-    }else{
+    } else {
         layoutPortrait();
     }
 
-    
-     
-     ui.headLevel = ui.objectSize * headLevelShare(ui.currentBackGround);      // row 28 of 256; row 24 in the connector scenes
-     ui.charWidth = ui.charHeight = ui.squareSide = ui.objectSize * 0.125;//64;
      //load chars if was ok to redraw
     if (state.npc) {
         loadNPC(state.npc);
@@ -129,9 +120,49 @@ function responsiveLayout() {
 
 let centerMain;
 let centerLauncher;
-// Base size of the game square: half the window height on desktop, 90% of the width on phones.
+// Snap a scene width (256 art pixels) down to a whole multiple of physical screen pixels so sprites stay sharp.
+function snapScene(raw) {
+    const dpr = window.devicePixelRatio || 1;
+    const step = 256 / dpr;
+    return raw >= step ? Math.floor(raw / step) * step : raw;
+}
+
+function isLandscapeMobile() {
+    const orientation = screen.msOrientation || (screen.orientation || screen.mozOrientation || {}).type || "";
+    const landscape = orientation ? orientation.includes("landscape") : window.innerWidth > window.innerHeight;
+    return landscape && detectmob();
+}
+
+// Use spare landscape height for the console first; switch to the full toolbar when it can show ten lines.
+function landscapeSpec() {
+    const W = window.innerWidth, H = window.innerHeight;
+    const rows = ui.tallScene ? TALL_ROWS : 64;
+    const marcoFactor = (rows + 16) / 256;
+    const scale = browserTextScale() * chosenTextScale();
+    const sFit = Math.min(W / 1.0625, H / marcoFactor);
+    const s1 = snapScene(sFit);
+    const lineHeight = 1.2 * 0.04 * s1 * scale;
+    const consoleInset = 0.8 * 0.04 * s1 * scale;
+    const consoleGap = 4 * s1 / 256;
+    const consoleTextHeight = Math.max(0, H - s1 * marcoFactor - consoleGap) * 0.94 - consoleInset;
+    const consoleLines = Math.max(0, consoleTextHeight) / lineHeight;
+    if (consoleLines >= 10) {
+        const tallExtra = ui.tallScene ? (TALL_ROWS - 64) / 256 : 0;
+        const toolbarButton = 0.09375;
+        const headingFactor = 0.02 + toolbarButton * 1.04 + toolbarButton;
+        const consoleTextFactor = (10 * lineHeight + consoleInset) / s1 / 0.94;
+        const denom = 1.2 * (0.25 + tallExtra + headingFactor) + consoleTextFactor;
+        const s3 = snapScene(Math.min(W * 0.9, H / denom));
+        if (s3 >= s1 * 0.6) return { mode: 'portrait', s: s3 };
+    }
+    return { mode: consoleLines >= 1 ? 'hud-console' : 'hud', s: s1 };
+}
+
+// Base size of the game square: half the window height on desktop, 90% of the width on portrait phones,
+// or fitted to the window in mobile/tablet landscape.
 function defineObjectSize() {
-     if (!detectmob()) {
+    if (isLandscapeMobile()) return landscapeSpec().s;
+    if (!detectmob()) {
         ui.objectSize = window.innerHeight / 2;//better adaptation 
     } else {
         ui.objectSize = window.innerWidth * 0.9;
@@ -176,17 +207,19 @@ function getEM(){
 // The touch spots of the god: the wizard's and the enemy's usual 32 x 32 sprite squares (x 32 and 192 of the 256 wide scene),
 // and the middle between them. Their height follows the walk line (render.placeDivine).
 function divineSpots(s, sceneLeft) {
-    const u = s * 0.125, left = parseInt(sceneLeft);
+    const u = s * 0.125, left = Number(sceneLeft);
     setStyles("pjDivineBtn", { width: u, height: u, left: left + u });
     setStyles("centerDivineBtn", { width: u * 4, height: s * 0.25, left: left + u * 2 });
     setStyles("npcDivineBtn", { width: u, height: u, left: left + u * 6 });
     placeDivine();
 }
 
+const UNITLESS_CSS = new Set(["zIndex", "opacity", "fontWeight", "flex", "zoom"]);
+
 function setStyles(id, styles) {
     const style = el(id).style;
     for (const [property, value] of Object.entries(styles)) {
-        style[property] = typeof value === "number" ? `${value}px` : value;
+        style[property] = typeof value === "number" && !UNITLESS_CSS.has(property) ? `${value}px` : value;
     }
 }
 
@@ -198,6 +231,26 @@ function setEach(ids, styles) {
 const CANVASES = ["esceneCanvas", "propsCanvas", "backPropCanvas", "pjCanvas", "npcCanvas", "spellCanvas", "overlayCanvas", "hotspotLayer"];
 const TOOLBAR = ["btn1", "btn2", "btn3", "btn4", "btn5", "btn6"];
 const HEADING_ICONS = ["hpIcon", "goldIcon", "spiritIcon"];
+let toolbarDrawerOpen = false;
+
+function setToolbarDrawerOpen(open) {
+    toolbarDrawerOpen = Boolean(open && isLandscapeMobile() && !ui.scrollCurrentContent);
+    const toggle = el("toolbarToggle");
+    toggle.setAttribute("aria-expanded", String(toolbarDrawerOpen));
+    toggle.textContent = "...";
+    if (isLandscapeMobile()) {
+        setStyles("mainButtons", { display: toolbarDrawerOpen ? "block" : "none" });
+        setEach(TOOLBAR, { display: toolbarDrawerOpen ? "block" : "none" });
+    }
+}
+
+function toggleToolbarDrawer() {
+    setToolbarDrawerOpen(!toolbarDrawerOpen);
+}
+
+function closeToolbarDrawer() {
+    setToolbarDrawerOpen(false);
+}
 
 // The XP bar on its dark plate with gilt rules, the indicators below it (the artist's option D).
 // u is one art pixel on screen. The plate's gold rules (4 rows on top, 2 below, caps 8 wide)
@@ -222,6 +275,9 @@ function layoutXPPlate(top, width, u) {
 // Everything is proportional to ui.objectSize (s); the console fills the remaining height.
 function layoutPortrait(){
     const s = ui.objectSize, em = ui.em, W = window.innerWidth, H = window.innerHeight;
+    setToolbarDrawerOpen(false);
+    setStyles("toolbarToggle", { display: "none", left: "", top: "", width: "", height: "", fontSize: "", lineHeight: "", padding: "", alignItems: "", justifyContent: "", background: "", border: "", color: "", textShadow: "", cursor: "", touchAction: "" });
+    setStyles("mainButtons", { display: "block", position: "", right: "", top: "", width: "", height: "", boxSizing: "", padding: "", background: "", border: "", zIndex: "", pointerEvents: "" });
     const button = s * 0.09375;                      // the launcher's font unit
     // toolbar: on tall phones the buttons grow and sit closer, the name plate gives up the width
     const kb = heightScale(W, H, detectmob());
@@ -249,14 +305,17 @@ function layoutPortrait(){
     const marcoH = marcoBase + extra;
     const sceneH = s * 0.25;                         // the characters' canvases always cover the lower 64 rows
     const backConsoleH = H - parseInt(sceneH + extra) * 1.2 - parseInt(headingH) * 1.2;
-    const scrollH = H - (s * 0.25 + extra) * 1.5;       // the scene (taller in a double-height scene) sits under the scroll
+    const fullScroll = isLandscapeMobile();
+    const scrollH = fullScroll ? H * 0.9 : H - (s * 0.25 + extra) * 1.5;       // in landscape, scrolls use the full screen height instead of shrinking above the scene
     const sceneLeft = parseInt(marcoBase) * 0.1;
     const pjBtnW = s * 0.325, centerBtnW = s * 0.35;
     const startBtnW = (button * 1.90625) * 1.5;
 
-    // heading
-    setStyles("heading", { height: headingH });
-    setStyles("pjName", { fontSize: button * (tall ? kb : 1), width: Math.min(s * 0.7, tbLeft - s * 0.04) });
+    // heading (restore any HUD overlay styles from phone landscape)
+    setStyles("heading", { height: headingH, left: "", top: "", width: "", background: "", zIndex: "", pointerEvents: "" });
+    setStyles("pjName", { fontSize: button * (tall ? kb : 1), width: Math.min(s * 0.7, tbLeft - s * 0.04), left: "", top: "", height: "", lineHeight: "", color: "", textShadow: "" });
+    setStyles("xpPlate", { display: "block" });
+    setStyles("indicadores", { color: "", textShadow: "" });
     layoutXPPlate(plateTop, plateW, plateU);
     setEach(TOOLBAR, { display: "block", width: tb });
     setEach(["btn1", "btn4"], { left: tbLeft });
@@ -267,14 +326,15 @@ function layoutPortrait(){
 
     // game area, scene and console
     setStyles("main", { width: s, height: H, left: (W / 2) - (s * 1.0625 / 2), top: H * 0.005 });
-    setStyles("marco", { width: s * 1.0625, height: marcoH, backgroundImage: `url('${art(ui.tallScene ? `frame_tall_${TALL_ROWS}` : 'frame')}')` });
+    setStyles("marco", { left: 0, width: s * 1.0625, height: marcoH, backgroundImage: `url('${art(ui.tallScene ? `frame_tall_${TALL_ROWS}` : 'frame')}')` });
     setEach(CANVASES, { width: s, height: sceneH, left: sceneLeft });
     setStyles("esceneCanvas", { height: sceneH + extra });
     setStyles("spellCanvas", { height: sceneH + extra, marginTop: -extra });       // the spells may reach the top of a tall scene (the Wrath strike)
     divineSpots(s, sceneLeft);
+    const backW = s + (s * 0.075), borderPx = 16 * backW / 320;
     setStyles("console", { display: "block", fontSize: em, width: s, height: parseInt(backConsoleH) * 0.94, left: s * 0.03 });
-    setStyles("backConsole", { display: "block", width: s + (s * 0.075), height: backConsoleH, left: (s * -0.01) });
-    setStyles("statusText", { fontSize: em * 2, left: s });
+    setStyles("backConsole", { display: "block", width: backW, height: backConsoleH, left: (s * -0.01), borderImageWidth: `${borderPx}px` });
+    setStyles("statusText", { display: "block", fontSize: em * 2, left: s });
 
     // vertical order: scene above the console, or below it while a scroll is open
     if (ui.sceneOnTop) {
@@ -307,11 +367,13 @@ function layoutPortrait(){
     setStyles("footer", { fontSize: button * 0.6, left: s * 0.1, top: H * 0.9 });
 
     // scroll and map
-    setStyles("scroll", { width: s, left: (W / 2) - (s * 1.0625 / 2), top: s * 0.02 });
+    const scrollTop = fullScroll ? H * 0.02 : s * 0.02;
+    const scrollTextTop = fullScroll ? H * 0.06 : s * 0.065;
+    setStyles("scroll", { width: s, left: (W / 2) - (s * 1.0625 / 2), top: scrollTop });
     setEach(["scrollBackCenter", "scrollBackUp", "scrollBackDown"], { width: s + (s * 0.075), left: (s * -0.01) });
-    setEach(["scrollBackCenter", "scrollBackUp"], { top: s * 0.02 });
-    setStyles("scrollText", { fontSize: em, margin: em / 2, width: s, height: scrollH, left: s * 0.03, top: s * 0.065 });
-    setStyles("btnClose", { width: tb, left: tbLeft + step * 2, top: s * 0.065 });
+    setEach(["scrollBackCenter", "scrollBackUp"], { top: scrollTop });
+    setStyles("scrollText", { fontSize: em, margin: em / 2, width: s, height: scrollH, left: s * 0.03, top: scrollTextTop });
+    setStyles("btnClose", { width: tb, left: tbLeft + step * 2, top: scrollTextTop });
     if (parseInt(el("scrollBackCenter").style.minHeight) > 0) {     // the scroll is open: resize it too
         setStyles("scrollBackCenter", { minHeight: scrollH * 0.97 });
         setStyles("scrollText", { minHeight: scrollH * 0.92 });
@@ -326,65 +388,108 @@ function layoutPortrait(){
 }
 
 
-// Layout for phones held sideways: only the heading and the scene (no console, no toolbar).
-function layoutLandscapeMobile(){
+// Layout for phones held sideways: the scene fills the height, with a compact HUD overlay along its top edge
+// (no console, no toolbar, no XP bar). Any scroll that opens (a story chapter) covers the screen.
+function layoutLandscapeMobile(showConsole = false){
     const s = ui.objectSize, em = ui.em, W = window.innerWidth, H = window.innerHeight;
 
     if (state.firstUse) {
         setStyles("launcher", { display: "none" });
-        setStyles("nubes", { display: "block" });
-    } else {
-        setStyles("launcher", { display: "none" });
-        setStyles("main", { display: "block" });
+        setStyles("main", { display: "none" });
+        setStyles("nubes", { display: "block", width: W, height: H, left: 0, top: 0 });
+        return;
     }
+    setStyles("launcher", { display: "none" });
+    setStyles("nubes", { display: "none" });
+    setStyles("main", { display: "block" });
 
-    const headingH = s * 0.24;
-    const extra = ui.tallScene ? s * (TALL_ROWS - 64) / 256 : 0;       // a double-height scene (see layoutPortrait)
-    const marcoH = s * 0.3125 + extra;
-    const sceneTop = parseInt(headingH) + (parseInt(s * 0.3125) * 0.1);
-    const sceneLeft = parseInt(marcoBase) * 0.1;
-    const pjBtnW = s * 0.325, centerBtnW = s * 0.35;
+    const rows = ui.tallScene ? TALL_ROWS : 64;
+    const u = s / 256, border = 8 * u;
+    const marcoW = s * 1.0625, marcoH = (rows + 16) * u;
+    const marcoTop = 0;
+    const sceneLeft = border, esceneTop = marcoTop + border;
+    const extra = ui.tallScene ? (TALL_ROWS - 64) * u : 0;
+    const sceneH = s * 0.25;
+    const consoleGap = Math.round(4 * u);
+    const consoleTop = marcoH + consoleGap;
+    const consoleH = Math.max(0, H - consoleTop);
+    const consoleInset = em * 0.8;
+    const backW = s + s * 0.075, borderPx = 16 * backW / 320;
+    const consoleVisible = showConsole && !ui.scrollCurrentContent;
 
-    // hidden in landscape
-    setEach(["console", "backConsole", ...TOOLBAR], { display: "none" });
+    // The full-size toolbar and XP plate stay hidden in HUD mode; the console uses spare height below the scene.
+    setEach(["console", "backConsole"], { display: consoleVisible ? "block" : "none" });
+    setEach(["xpPlate", "XPprogressBar", "statusText", ...TOOLBAR], { display: "none" });
 
-    // heading
-    setStyles("heading", { height: headingH });
-    setStyles("pjName", { fontSize: s * 0.11, width: W * 0.90 });
-    layoutXPPlate(s * 0.117, W * 0.95, s * 0.0042);
-    setStyles("statusText", { fontSize: em * 2, left: W * 0.925, top: s * 0.01 });
-
-    // scene
-    setStyles("main", { width: s, left: (W - s) / 2 - (W * 0.025) });
-    setStyles("marco", { width: s * 1.0625, height: marcoH, top: parseInt(headingH), backgroundImage: `url('${art(ui.tallScene ? `frame_tall_${TALL_ROWS}` : 'frame')}')` });
-    setEach(CANVASES, { width: s, height: s * 0.25, left: sceneLeft, top: sceneTop + extra });
-    setStyles("esceneCanvas", { height: s * 0.25 + extra, top: sceneTop });
-    setStyles("spellCanvas", { height: s * 0.25 + extra, marginTop: -extra });
+    // scene framed and centred
+    setStyles("main", { width: marcoW, height: H, left: (W - marcoW) / 2, top: 0 });
+    setStyles("marco", { left: 0, top: marcoTop, width: marcoW, height: marcoH, backgroundImage: `url('${art(ui.tallScene ? `frame_tall_${TALL_ROWS}` : 'frame')}')` });
+    setEach(CANVASES, { width: s, height: sceneH, left: sceneLeft, top: esceneTop + extra });
+    setStyles("esceneCanvas", { height: sceneH + extra, top: esceneTop });
+    setStyles("spellCanvas", { height: sceneH + extra, marginTop: -extra });
+    if (consoleVisible) {
+        setStyles("console", { fontSize: em, width: s, height: Math.max(0, consoleH * 0.94 - consoleInset), left: s * 0.03, top: consoleTop + consoleInset });
+        setStyles("backConsole", { width: backW, height: consoleH, left: s * -0.01, top: consoleTop, borderImageWidth: `${borderPx}px` });
+    }
     divineSpots(s, sceneLeft);
-    setStyles("centerDivineBtn", { top: sceneTop + extra });
+    setStyles("centerDivineBtn", { top: esceneTop + extra });
     placeDivine();
 
-    // clouds behind the name screen
-    setStyles("nubes", { width: W, height: H, left: 0, top: 0 });
+    // compact semi-transparent HUD strip along the top edge of the scene: candle, small name, level, HP, gold, faith
+    const hudH = Math.max(20, Math.round(15 * u));
+    const pad = Math.round(4 * u);
+    const fontPx = Math.max(9, Math.round(9.375 * u * ui.em / (s * 0.04)));
+    const candleH = Math.max(12, Math.round(hudH * 0.85)), candleW = candleH * 14 / 20;
+    setStyles("heading", { left: sceneLeft, top: esceneTop, width: s, height: hudH, background: "rgba(12, 8, 6, 0.55)", zIndex: 40, pointerEvents: "none" });
+    setStyles("faithCandle", { display: "block", left: pad, top: (hudH - candleH) / 2, width: candleW, height: candleH });
+    setStyles("pjName", { left: pad + candleW + pad, top: 0, width: s * 0.28, height: hudH, fontSize: fontPx, lineHeight: hudH, color: "#f5ebd6", textShadow: "1px 1px 0 #000" });
+    const toggleW = Math.max(42, Math.round(hudH * 1.35));
+    setStyles("indicadores", { left: s * 0.34, top: 0, width: s * 0.66 - pad - toggleW, height: hudH, fontSize: fontPx, lineHeight: hudH,
+        display: "flex", alignItems: "center", justifyContent: "space-between", color: "#f5ebd6", textShadow: "1px 1px 0 #000" });
+    setEach(HEADING_ICONS, { height: fontPx, width: fontPx });
 
-    // scroll
-    setStyles("scroll", { width: W * 0.98, left: s * 0.01, top: s * 0.02 });
-    setEach(["scrollBackCenter", "scrollBackUp", "scrollBackDown"], { width: W * 0.98 });
-    setEach(["scrollBackCenter", "scrollBackUp"], { top: s * 0.02 });
-    setStyles("scrollText", { fontSize: s * 0.05, width: W * 0.92, left: s * 0.03, top: s * 0.06 });
-    setStyles("btnClose", { width: s * 0.09375, left: s * 0.75 + (s * 0.1) * 2, top: s * 0.065 });
+    const drawerButton = s * 0.09375 * heightScale(W, H, detectmob());
+    const drawerGap = Math.max(2, Math.round(drawerButton * 0.14));
+    const drawerPad = Math.max(4, Math.round(drawerButton * 0.18));
+    const drawerW = drawerButton * 3 + drawerGap * 2 + drawerPad * 2;
+    const drawerH = drawerButton * 2 + drawerGap + drawerPad * 2;
+    setStyles("toolbarToggle", { display: ui.scrollCurrentContent ? "none" : "flex", left: s - toggleW, top: 0, width: toggleW, height: hudH, fontSize: fontPx, lineHeight: hudH,
+        padding: 0, alignItems: "center", justifyContent: "center", background: "transparent", border: 0, color: "#f5ebd6", textShadow: "1px 1px 0 #000", cursor: "pointer", touchAction: "manipulation", pointerEvents: "auto", zIndex: 42 });
+    setStyles("mainButtons", { position: "absolute", right: 0, top: hudH + 2, width: drawerW, height: drawerH, boxSizing: "border-box", padding: drawerPad,
+        background: "rgba(12, 8, 6, 0.78)", border: "1px solid rgba(255, 240, 170, 0.5)", zIndex: 42, pointerEvents: "auto" });
+    setEach(TOOLBAR, { width: drawerButton });
+    setEach(["btn1", "btn4"], { left: drawerPad });
+    setEach(["btn2", "btn5"], { left: drawerPad + drawerButton + drawerGap });
+    setEach(["btn3", "btn6"], { left: drawerPad + (drawerButton + drawerGap) * 2 });
+    setEach(["btn1", "btn2", "btn3"], { top: drawerPad });
+    setEach(["btn4", "btn5", "btn6"], { top: drawerPad + drawerButton + drawerGap });
+    setToolbarDrawerOpen(toolbarDrawerOpen);
+
+    // scroll (e.g. a story chapter): covers the screen
+    const scrollS = Math.min(W * 0.9, H * 1.35);
+    const scrollH = H * 0.9;
+    const scrollEm = Math.max(12, Math.min(em, H * 0.048));
+    setStyles("scroll", { width: scrollS, left: (W - scrollS * 1.0625) / 2, top: H * 0.02 });
+    setEach(["scrollBackCenter", "scrollBackUp", "scrollBackDown"], { width: scrollS * 1.075, left: scrollS * -0.01 });
+    setEach(["scrollBackCenter", "scrollBackUp"], { top: H * 0.02 });
+    setStyles("scrollText", { fontSize: scrollEm, margin: scrollEm / 2, width: scrollS, height: scrollH, left: scrollS * 0.03, top: H * 0.05 });
+    setStyles("btnClose", { width: Math.min(s * 0.08, H * 0.12), left: scrollS * 0.92, top: H * 0.05 });
     if (parseInt(el("scrollBackCenter").style.minHeight) > 0) {     // the scroll is open: resize it too
-        setStyles("scrollBackCenter", { minHeight: H * 0.8 });
-        setStyles("scrollText", { minHeight: H * 0.7 });
-        setStyles("scrollBackDown", { top: H * 0.8 });
+        setStyles("scrollBackCenter", { minHeight: scrollH * 0.97 });
+        setStyles("scrollText", { minHeight: scrollH * 0.92 });
+        setStyles("scrollBackDown", { top: scrollH * 0.97 });
     }
     document.dispatchEvent(new Event("wizardidle:layout"));    // e.g. the stats scroll tab fits itself again
 }
 
 export {
+    closeToolbarDrawer,
     defineObjectSize,
     detectmob,
     getEM,
+    isLandscapeMobile,
+    landscapeSpec,
     layoutPortrait,
     responsiveLayout,
+    toggleToolbarDrawer,
 };
