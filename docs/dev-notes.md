@@ -82,10 +82,6 @@ Date: 2026-11-26 09:48
 Author's note: cueva6 needs that the little water has a small wall opening and look like a little cave with the pond inside
 ```
 
-```
-Date: 2026-11-26 09:50
-Author's note: we need to rutn lamina2 into a conector with a new volcan scene that shows the entrance, very similar to the mine (it is the same entrnce)
-```
 
 ```
 Date: 2026-11-27 08:05

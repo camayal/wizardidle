@@ -51,6 +51,7 @@ export const mouthDoors = {
     "mouth_dunas-pradera_gruta": 170, "mouth_dunas-pradera_gruta_under": 170,      // the big canyon entrance into the Grotto (a front overlay each: he steps in behind the boulders)
     mouth_duenon_cueva: 140, mouth_duenon_cueva_under: 171,
     mouth_gruta_cueva: 160, mouth_gruta_cueva_under: 160,      // Grotto side (ground map, la_Gruta3) and Cave side (underground map, la_Cueva2): the crack
+    mouth_volcan_mina: 112, mouth_volcan_mina_under: 181,      // the lava chamber (el_Volcan4 art) and the mine side (la_Mina2's doorway, a copy of its art): both underground
     ladder_cueva4_mina2_cave: 150, ladder_cueva4_mina2_mine: 122,      // the ladder and the floor shaft
 };
 // The castle gate: a connector pair, outside (road, moat and drawbridge) and inside (steps and braziers); the gate arch is centred in both (256 x 64).

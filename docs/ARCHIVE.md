@@ -3042,3 +3042,8 @@ Speed x10000
 Date: 2026-11-27 09:58
 Author's note: some times the stats in the xp box do not fix well, we need to design a way to improve it [[wt
 ```
+
+```
+Date: 2026-11-26 09:50
+Author's note: we need to rutn lamina2 into a conector with a new volcan scene that shows the entrance, very similar to the mine (it is the same entrnce)
+```

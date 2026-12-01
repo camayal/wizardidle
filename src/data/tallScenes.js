@@ -196,6 +196,8 @@ export const tallScenes = new Set([
     'mouth_pradera_cueva_under',
     'mouth_tundra_volcan',
     'mouth_tundra_volcan_under',
+    'mouth_volcan_mina',
+    'mouth_volcan_mina_under',
     'pier_end',
     'pier_land',
     'stairs_n_base',

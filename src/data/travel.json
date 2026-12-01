@@ -178,6 +178,7 @@
   "el_Volcan4|el_Volcan5": "move",
   "el_Volcan4|la_Cueva5": "far",
   "el_Volcan4|mouth_tundra_volcan_under": "move",
+  "el_Volcan4|mouth_volcan_mina": "move",
   "el_Volcan5|mouth_tundra_volcan_under": "move",
   "la_Ciudad1|la_Pradera1": "move",
   "la_Ciudad1|la_Pradera10": "move",
@@ -262,6 +263,7 @@
   "la_Mina1|mouth_playa-pradera_mina_under": "move",
   "la_Mina2|la_Mina4": "move",
   "la_Mina2|ladder_cueva4_mina2": "move",
+  "la_Mina2|mouth_volcan_mina_under": "move",
   "la_Mina3|la_Mina4": "move",
   "la_Mina3|mouth_desierto_mina_under": "move",
   "la_Mina5|la_Mina6": "move",
@@ -345,6 +347,7 @@
   "mouth_playa-pradera_mina|mouth_playa-pradera_mina_under": "move",
   "mouth_pradera_cueva|mouth_pradera_cueva_under": "move",
   "mouth_tundra_volcan|mouth_tundra_volcan_under": "move",
+  "mouth_volcan_mina|mouth_volcan_mina_under": "move",
   "stairs_N|stairs_n_ground": "move",
   "stairs|stairs_above": "move"
  },
@@ -382,6 +385,20 @@
    "x": 79,
    "y": 43,
    "note": ""
+  },
+  "mouth_volcan_mina": {
+   "kind": "connector",
+   "layer": "under",
+   "x": 138,
+   "y": 133,
+   "note": "lava chamber side (el_Volcan4) of the volcano to mine door"
+  },
+  "mouth_volcan_mina_under": {
+   "kind": "connector",
+   "layer": "under",
+   "x": 114,
+   "y": 150,
+   "note": "mine side (la_Mina2) of the volcano to mine door"
   }
  },
  "kinds": {
