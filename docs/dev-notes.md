@@ -325,6 +325,7 @@ Author's note: In order to fit better with some modifications we have in the gam
 ```
 Date: 2026-11-29 20:57
 Author's note: faith floating indicator is not something i liked a lot. I was planning that maybe try to make the window a little narrower, perhaps 50% that empty space can be filled by a larger candel. in this way more than a window, it will be a semicircular "bar"
+(dev, 2026-12-01: the "floating indicator" is the animated tick on the meter ring, faith_meter_marker; it stays as it is. The narrower window with a larger candle needs new art (window, lit glass and candle strips are all drawn at 96x64 / 40x40, scaled in whole steps in src/ui/statsPages.js beliefMeter), so it waits for the artist; no code change now.)
 ```
 
 ```
