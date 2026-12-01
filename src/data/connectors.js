@@ -21,6 +21,11 @@ export const bridgeLeftZone = { bridge_swamp: "la_Pradera" };
 // point -> { left: zone on the left, scene }.
 export const borderScenes = {
     border_gruta_duenon: { left: "la_Gruta", scene: "border_gruta_duenon" },
+    border_pradera_pantano: { left: "la_Pradera", scene: "border_pradera_pantano" },      // the Prairie's west edge
+    border_pantano_pradera: { left: "el_Pantano", scene: "border_pantano_pradera" },      // the Prairie's east edge
+    border_pradera_dunas: { left: "la_Pradera", scene: "border_pradera_dunas" },          // north and south on the map
+    border_cueva_mina_w: { left: "la_Cueva", scene: "border_cueva_mina_w" },
+    border_cueva_mina_e: { left: "la_Cueva", scene: "border_cueva_mina_e" },
 };
 
 // The ground end of each stairs (the point on the Heidan cloud, the other end, only passes the trip on):
@@ -67,13 +72,17 @@ const addScenes = (point, label, scenes) => scenes.forEach((s, i) =>
     { SCENE_INFO[s.toLowerCase()] = { point, label, n: i + 1, of: scenes.length }; });
 for (const [c, scenes] of Object.entries(connectorScenes)) addScenes(c, `the ${c.replace("bridge_", "")} bridge`, scenes);
 for (const [c, s] of Object.entries(stairScenes)) addScenes(c, "the Heidan stairs", s.scenes);
-for (const [b, d] of Object.entries(borderScenes)) addScenes(b, "the border between the Grotto and Dueñon", [d.scene]);
 addScenes("gate_castillo", "the castle gate, outside", ["gate_castillo"]);
 addScenes("gate_castillo_in", "the castle gate, inside", ["gate_castillo_in"]);
 addScenes("pier", "the pier", ["pier_land", "pier_end"]);
 addScenes("ladder_cueva4_mina2", "the ladder between the cave and the mine", ["ladder_cueva4_mina2_cave", "ladder_cueva4_mina2_mine"]);
 // A mouth's name is mouth_<outside zone(s)>_<inside zone> in the Spanish short names (pantano, cueva...): the label says them in English.
 const zoneEnglish = (short) => { const k = Object.keys(zones).find((z) => z.toLowerCase().replace(/^(el|la|las)_/, "") === short); return k ? zones[k].name : short; };
+// A border's name is border_<left zone>_<right zone>[_w|_e] (Spanish short names, art with the left zone on its left).
+for (const [b, d] of Object.entries(borderScenes)) {
+    const [l, r] = b.replace("border_", "").split("_");
+    addScenes(b, `the border between ${zoneEnglish(l)} and ${zoneEnglish(r)}`, [d.scene]);
+}
 const mouthLabel = (m) => { const [out, inside] = m.replace("mouth_", "").split("_"); return `the mouth from ${out.split("-").map(zoneEnglish).join(" / ")} to ${zoneEnglish(inside)}`; };
 for (const m of Object.keys(mouthDoors).filter((k) => k.startsWith("mouth_") && !k.endsWith("_under"))) {
     addScenes(m, mouthLabel(m), [m]);

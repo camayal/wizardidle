@@ -9,6 +9,7 @@ Everything dev built without a browser (no node on the dev machine) and has not 
 - [ ] The 5 healer cabin backgrounds and the volcano-to-mine door (mouth_volcan_mina) show their new art.
 
 ## Travel, connectors and walking
+- [ ] The five new borders both ways (border_pradera_pantano, border_pantano_pradera with its flipped art, border_pradera_dunas, border_cueva_mina_w and _e with their front overlays); the old stages la_Pradera11/12/14 and la_Mina6/7 are gone, so check no map spot or link points to them.
 - [ ] Bridges, stairs, cave and mine mouths, the ladder, the pier (dead end, 3 s stop): every walk both ways, openings (mouthDoors), mirrored strip east to west.
 - [ ] One arrival rule after every connector walk; the pier visit crosses its bridge; road strangers walk in and out.
 - [ ] Gruta mouths (mouth_gruta_cueva, the big canyon entrance mouth_dunas-pradera_gruta with front overlays); Dunas2 underground inn.
