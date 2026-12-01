@@ -263,7 +263,7 @@ export function inventoryPageHtml() {
 export { questsPageHtml };
 export function faithPageHtml() {
     return "<div id='faith'><span class='titles' id='titleFaith'>Faith</span>" + faithSection() +
-        `<img src='${art('faith_header_a')}' width='256' style='display:block;margin:1em auto 0;image-rendering:pixelated'/></div>`;
+        `<img src='${art('faith_header_a')}' width='256' height='80' style='display:block;margin:1em auto 0;image-rendering:pixelated'/></div>`;
 }
 
 // ------------------------------------------------------------------ the page

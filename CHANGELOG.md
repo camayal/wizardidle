@@ -7,6 +7,7 @@
 - Faith playtests (tools/faith_sim.py, sim `set=faith.reviveFe:5` style dotted keys, history line has `pray`): see docs/playtests/2026-11-26-faith-*.
 
 ## Unreleased
+- Fixed: the scrolls (Stats, Faith) no longer jump to another line while you read; they keep your place when the page refreshes.
 - Stats page: new Quests section (done/failed/cancelled as (1/3/0), in total and by kind), Getting back up (by your touch, alone, or by a caravan, shaman, gravedigger, ghost) and Dice houses (games won, lost and tied, per region).
 - Fixed: the Rainbow boss could show up in the Tundra before all seven spectra had fallen; it now waits for the last one (also for wanted quests).
 - Fixed: after a reload the Faith and Achievements buttons did nothing until another scroll had been opened and closed (an invisible scroll piece was lying over them).

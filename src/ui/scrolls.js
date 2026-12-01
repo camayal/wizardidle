@@ -284,6 +284,7 @@ function placeScrollTabs(set) {
     ribbons.forEach((ribbon, i) => { if (i >= pages.length) ribbon.style.display = "none"; });
     const text = el("innerTextScroll");
     if (!pages.length) { text.style.removeProperty("--ribbonGap"); return; }
+    const box = el("scrollText"), keep = box.scrollTop;      // the gap is reset to 0 to measure, which shortens the page for a moment: do not let that clamp where he is reading
     const up = el("scrollBackUp");
     const width = parseFloat(up.style.width);
     // One ribbon pixel is a whole number of device pixels, and every position is snapped to one:
@@ -318,6 +319,7 @@ function placeScrollTabs(set) {
         const titleBottom = title.getBoundingClientRect().bottom;
         text.style.setProperty("--ribbonGap", `${Math.max(5 * u, ribbonBottom - titleBottom + 2 * u)}px`);
     }
+    box.scrollTop = keep;
 }
 
 // The layout was redone (window resized or rotated): fit the ribbons again.
@@ -330,6 +332,7 @@ function updateStats(){
     const secondsInGame = ((state.meta.playTimeMs + (loop.now() - run.timeStart)) / 1000).toFixed(0);
     const inventory = ui.scrollViews.stats == "inventory";
     ui.statsPage = inventory ? inventoryPageHtml() : statsPageHtml(secondsInGame);
+    const keep = el("scrollText").scrollTop;       // redrawn every tick: stay on the line he is reading
     el('innerTextScroll').innerHTML = ui.statsPage;
     const id = inventory ? "inventory" : "stats", title = inventory ? "titleInventory" : "titleStats";
     el(id).style.fontSize = `${ui.em}px`;
@@ -337,6 +340,7 @@ function updateStats(){
     el(title).style.fontSize = `${ui.em * 2.5}px`;
     el(title).style.lineHeight = `${ui.em * 2.5}px`;
     if (ui.scrollCurrentContent == "stats") placeScrollTabs("stats");  // the Stats and Inventory pages
+    el("scrollText").scrollTop = keep;
 }
 
 // Fill the faith scroll (ui/statsPages.js).
@@ -346,6 +350,7 @@ function updateFaith(){
     if (html === ui.faithHtml) return;   // unchanged: keep the candle's animation running
     ui.faithHtml = html;
     ui.questConfirm = null;      // the page is redrawn: a pending forget-note is gone
+    const keep = el("scrollText").scrollTop;       // redrawn often: stay on the line he is reading
     el('innerTextScroll').innerHTML = html;
     const id = quests ? "quests" : "faith", title = quests ? "titleQuests" : "titleFaith";
     el(id).style.fontSize = `${ui.em}px`;
@@ -353,6 +358,7 @@ function updateFaith(){
     el(title).style.fontSize = `${ui.em * 2.5}px`;
     el(title).style.lineHeight = `${ui.em * 2.5}px`;
     if (ui.scrollCurrentContent == "faith") placeScrollTabs("faith");
+    el("scrollText").scrollTop = keep;
 }
 
 // The dev bar switch in Help (src/dev/tests.js listens for the event; the game never
