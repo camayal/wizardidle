@@ -19,7 +19,7 @@ const TOMBS = ['a', 'b', 'c', 'd', 'e'];
 const TILE_W = 52, TILE_H = 56;                         // one tomb, in art pixels
 const PANEL = { x: 11, w: 33, nameY: 31, ageY: 40, dotY: 38 };  // the carved panel (same on every tomb), centred as the artist did
 const FONT = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.-' ";
-const CELL_W = 4, CELL_H = 6, ROW_CHARS = 8;            // a glyph is 3 x 5 plus a gap and its light line
+const CELL_W = 4, CELL_H = 6, NAME_CHARS = 7, ROW_CHARS = 8;            // a glyph is 3 x 5 plus a gap and its light line
 const STROKE = 'rgb(43, 41, 50)';                       // the carved strokes: the strike and the dots are drawn in it
 const LIP = { whole: [176, 176, 168], cracked: [132, 132, 134] };   // the light line under a stroke, per stone
 
@@ -38,10 +38,10 @@ function tombOf(w) {
 }
 
 // Text the font can carve: capitals, no accents, unknown signs dropped, at most one row.
-function carvable(text) {
+function carvable(text, max = ROW_CHARS) {
     const clean = String(text).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase()
         .split('').filter((c) => FONT.includes(c)).join('').replace(/\s+/g, ' ').trim();
-    return clean.length > ROW_CHARS ? clean.slice(0, ROW_CHARS - 1) + '.' : clean;
+    return clean.length > max ? clean.slice(0, max - 1) + '.' : clean;
 }
 
 // A short age for the tomb: 37, 1.2K, 3.4M.
@@ -104,7 +104,7 @@ async function paintTomb(canvas, w) {
     if (stone) ctx.drawImage(stone, 0, 0);
     if (!font) return;
     const glyphs = tintFont(font, w.erased ? 'cracked' : 'whole');
-    const name = carve(ctx, glyphs, carvable(w.name), PANEL.nameY, w.erased);
+    const name = carve(ctx, glyphs, carvable(w.name, NAME_CHARS), PANEL.nameY, w.erased);
     carve(ctx, glyphs, carvable(`AGE ${shortAge(w.age)}`), PANEL.ageY, false);
     ctx.fillStyle = STROKE;
     for (let x = 20; x <= 30; x += 2) ctx.fillRect(x, PANEL.dotY, 1, 1);     // the dotted line between them

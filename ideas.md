@@ -445,3 +445,4 @@ Newest first; keep the last three, cut older ones to the archive.
 2026-12-01 | dev | level smaller by the name; tent keeper nudged 8px left; Belief section on Faith stats page (belief.* stats already existed); trophy wall SLOTS is 15 (20 overflows 256 px), image name checked ok
 2026-12-01 | dev | inventory item cards (tap a slot); chests may hold a rune-trail secret (config.quests.pChestSecret 0.03 placeholder); trophy/proof sequence audited in code: added at the kill, shown dashed, gone at guildPay, matches the note; idea: card text for new artefacts goes in ARTEFACT_TEXT (statsPages.js)
 2026-12-01 | dev | secondary scroll (card) and alert scroll (parchment) unified in src/ui/scrollCards.js; cemetery tombs use the card (local close); class killNote/tombNote now alertNote; untested in a browser, check the tomb card text fits (4 lines) and a tap closes it
+2026-12-01 | dev | tomb names carved at 7 letters max (6 + dot), age line stays 8; full name is on the card
