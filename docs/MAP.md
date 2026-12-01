@@ -80,7 +80,7 @@ Read this before opening any code. Plain JavaScript modules, no build step; the 
 
 ## Vocabulary of places
 
-- **Scene:** a static scene where things happen (a stage's background). All scenes are 256 x 128 art px (interiors 256 x 96, drawn from the bottom, black above); there is no short version (data/sceneRows.js: `SCENE_ROWS`, the rows the viewer shows). Art in img/places/<zone>/<scene>.png (healer's cabins in places/curandero/).
+- **Scene:** a static scene where things happen (a stage's background). All scenes are 256 x 96 art px (the viewer shows 96 rows); there is no short version (data/sceneRows.js: `SCENE_ROWS`, the rows the viewer shows). Art in img/places/<zone>/<scene>.png (healer's cabins in places/curandero/).
 - **Connector:** a special scene made of two or more scenes that the wizard can walk in reverse (bridges, stairs, mouths, ladder, pier). data/connectors.js: `connectorScenes`, `stairScenes`, `mouthDoors`.
 - **Border:** a static scene that joins two regions, no special rules other than the wizard can walk it in reverse (no battles or events inside, maybe in the future). Art in img/places/borders/border_<from>_<to>.png, drawn with the zone `left` on its left; data/connectors.js: `borderScenes`.
 
@@ -99,7 +99,7 @@ Code asks by plain name; only src/media.js knows folders. A name that fits no ru
 
 - Images: img/wizard/<cast|walk|pray|fall|petrify|unpetrify>/ (anim_<name><tier>), img/wizard/poses/, img/enemies/<family>/ (el_golem1..., run_<sprite>, ram_<sprite>, polymorph/), img/bosses/<boss>/ (boss and anim_<boss>_<attack>), img/bosses/hydras/<hydra>/, img/effects/<spells|scene|fx>/ (spell*, scene_*, fx_*), img/places/<zone>/, img/story, objects, ui, ui/achievements, app.
 - Sounds: snd/<schools|wizard|creatures|places|ui>/<name>.ogg. A new sound name needs a rule in media.js first.
-- Sprite strips are one row of frames side by side; frame height is the image height. Usual frame width: equal to the height when the width divides evenly; spells 30x30 (1px gap); fx_* each their own size; scene_* 256x128; boss attacks 104x80 (boss 64x64 at 36,12); hydra strike/cast/idle 84 wide, grow 64 wide.
+- Sprite strips are one row of frames side by side; frame height is the image height. Usual frame width: equal to the height when the width divides evenly; spells 30x30 (1px gap); fx_* each their own size; scene_* 256x64 (to be redone at 256x96); boss attacks 104x80 (boss 64x64 at 36,12); hydra strike/cast/idle 84 wide, grow 64 wide.
 - Enemy variants are numbered (el_golem1, el_golem2...); `max` in data/enemies.js says how many.
 - Sound volume: the game plays everything at 0.3; the sounds mode can try other volumes and notes them.
 - Files from outside are renamed first (short, lowercase, `_`, the kind's prefix; source goes in docs, never the file name).

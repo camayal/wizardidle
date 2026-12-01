@@ -362,3 +362,4 @@ Date: 2026-11-29 21:49
 Author's note: when Midas is defeated we need to add the event when enters in the towers room where the midas picture is that the wizard cast a fire spell the picture is in flmames and them burned. from that point that scene will only show the burned picture. (marked as secret)
 ```
 
+- Scene spells and overlays at 96 rows (author, 2026-12-01): the artist will redo the 39 scene_* strips (256 x 64 -> 256 x 96 per frame) and the 15 overlays (256x64 -> 256x96). When they arrive, adapt the code that keeps their 64-row shape in the lower rows (ui/bossAttacks.js line 35 `pjCanvas` comment, ui/entrances.js 24-frame boss entrance, overlayCanvas sizing in layout.js) and the 256 x 64 comments in data/bossAttacks.js and data/overlays.js.

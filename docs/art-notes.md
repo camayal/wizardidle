@@ -4,9 +4,10 @@ Notes saved from the dev tools' notes box (art mode), newest last: the technical
 filled in by the game, then the author's comment. A later note on the same test replaces an
 earlier one.
 
-## !! RULE FOR EVERYONE: there is only one kind of scene, 256 x 128 (author, 2026-12-01)
+## !! RULE FOR EVERYONE: there is only one kind of scene, 256 x 96 (author, 2026-12-01)
 
-The old short 256x64 scenes are gone (archived in wizardidle-old-ideas/short-scenes/); there is no 'tall' and 'short' any more, just scenes. Every new or redrawn scene is 256 x 128 (interiors 256 x 96, drawn from the bottom, black above), named <scene>.png as always, e.g. la_tundra1.png, and dropped in the review drop under places/<zone>/. Never draw a 256x64 scene; the same goes for scene spells (scene_* sheets): 256 x 128 only (author: some still need redoing, not urgent). The viewer shows the lower 96 rows (frame img/ui/frame.png); the walk line is row 92 of the scene.
+The old short 256x64 scenes are gone (archived in wizardidle-old-ideas/short-scenes/); there is no 'tall' and 'short' any more, just scenes. Every new or redrawn scene is 256 x 96 (the size of every file in img/places/ today; the viewer shows 96 rows), named <scene>.png as always, e.g. la_tundra1.png, and dropped in the review drop under places/<zone>/. Never draw 256x64 or 256x128. The walk line is row 92 of the scene.
+**To redo at 96 rows (not urgent):** the 39 scene spells (img/effects/scene/scene_*.png: today 256 x 64 per frame, redo as 256 x 96 per frame, same frame counts, keep the effect lined up with the old lower 64 rows and extend it upward) and the 15 overlays (img/places/overlays/overlay_*.png, 256 x 64 -> 256 x 96, front layer over the scene). Drop them in the review drop; dev adapts the code when they arrive.
 
 ## !! BIG ANNOUNCEMENT for artist: spells must follow the taller viewer (dev, 2026-11-26, author's order)
 
