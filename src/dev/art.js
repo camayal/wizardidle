@@ -63,7 +63,7 @@ function loadImage(src) {
 // The frame size the game's code uses for an image, from its name; null when no rule knows it.
 function ruleFrame(file, img) {
     const b = base(file), h = img.naturalHeight;
-    if (/^scene_/.test(b)) return [256, 64];
+    if (/^scene_/.test(b)) return [256, h];     // 64 rows (old) or 96 rows (redone): the frame height is the image height
     if (/^anim_(mother|icedra|hydskon)_(strike|cast|idle)/.test(b)) return [84, h];
     if (/^anim_(mother|icedra|hydskon)_grow/.test(b)) return [64, h];
     if (Object.keys(bossAttacks).some((x) => b.startsWith(`anim_${x}_`))) return [104, 80];

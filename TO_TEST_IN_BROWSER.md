@@ -30,3 +30,4 @@ Everything dev built without a browser (no node on the dev machine) and has not 
 - [ ] Second tab dimension (read-only second tab, claim) and the 29 wired creature sounds.
 - [ ] Scroll tabs and the scroll jumping fixes, tabs remembered, stats pages (quest.*, revive.*, explore.pier, travel.crossing*).
 - [ ] The five small notes of 2026-12-01 (trophy room order, miracle rules, ghost float and heal, read-time setting, Midas escape).
+- [ ] Art mode: a scene_* strip of 96 rows shows with its 256 x 96 frame (frame height now read from the file).
