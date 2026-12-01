@@ -316,7 +316,7 @@ function placeScrollTabs(set) {
     const title = text.querySelector(".titles");
     if (title) {
         const ribbonBottom = parseFloat(up.style.top) + (RIBBON_TOP + RIBBON_H_OPEN) * u + up.parentElement.getBoundingClientRect().top;
-        const titleBottom = title.getBoundingClientRect().bottom;
+        const titleBottom = title.getBoundingClientRect().bottom + box.scrollTop;       // where it sits with the page at the top: scrolled down it is higher on screen, which would grow the gap at every refresh and push the text down
         text.style.setProperty("--ribbonGap", `${Math.max(5 * u, ribbonBottom - titleBottom + 2 * u)}px`);
     }
     box.scrollTop = keep;
