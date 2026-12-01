@@ -96,6 +96,8 @@ Date: 2026-11-26 06:56
 Author's note: investigate, after reload some buttons do not react, faith and achievments, the other 4 work perfect, after i clic one of the working ones the faith and arhciment work again.
 
 it is happening after all game reload
+
+Dev study (2026-12-01, code only, nothing run): handlers in main.js and the disable/enable swap in scrolls.js look fine, so the likely cause is something covering btn1/btn2 until the next layout (a click on another button runs responsiveLayout). Check after a reload, in the console: `const r=btn1.getBoundingClientRect(); document.elementsFromPoint(r.x+r.width/2,r.y+r.height/2).map(e=>e.id||e.className)` and `btn1.onclick`. A covering element means a layout/overlay bug (suspects: hotspotLayer spots sized before the first layout, the dev bar); a null onclick means the enable/disable swap.
 ```
 
 ```
@@ -134,11 +136,6 @@ Author's note: same shamman, while the wizard is down, the shammen enters walkin
 ```
 
 ```
-Date: 2026-11-27 08:10
-Author's note: i need a 100 and 1000 speed buttons, so in total at least 4 1, 10, 100, 1000
-```
-
-```
 Date: 2026-11-27 09:33
 Author's note: i need a play test dev console, i already create x1000, but i would like to see plots of every important parameter to follow in the right
 ```
@@ -151,21 +148,12 @@ stats for now:
 related with quest, by kind and failed, canceled, and sucessed
 revive stats, by good by  carabans, etc
 belief, max time in a giving belif, 
-
-in faith scroll remove the space betwen belif and the next subtitle it is to large
 ```
 
 ```
 Date: 2026-11-27 09:49
 Author's note: more stats, 
 casa dados per regions, how many games won, lose, tie
-
-in enemies turned into animals split that
-
-Enemies polimorphed in chicken and sheep if we add another one keep that in track
-split faith stats from gold stats
-
-favorite zone will be alwas prairie it is the largest region, so we can remove it from the stats scroll
 ```
 
 ```
@@ -450,11 +438,6 @@ Author's note: we need to indicate clearly what is the dice houses in the scene 
 ```
 Date: 2026-11-29 10:55
 Author's note: strangers need to walk into the scene, and walk out the scene. i dont want characters appearing without enterinng or leaving animations.
-```
-
-```
-Date: 2026-11-29 11:09
-Author's note: wanted post need to be located some pixels above current location to give the ilusion they are away from the wizard not in his way. we can use the road to have a better idea, top part of the road should be good.
 ```
 
 ```

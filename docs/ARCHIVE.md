@@ -2854,3 +2854,23 @@ Date: 2026-11-29 09:16
 Author's note: we need to put a cooldown for quest over the same subjects
 ```
 
+
+## Archived by dev 2026-12-01 (speed buttons, wanted post, faith spacing, stats cleanup)
+```
+Date: 2026-11-27 08:10
+Author's note: i need a 100 and 1000 speed buttons, so in total at least 4 1, 10, 100, 1000
+```
+
+```
+Date: 2026-11-29 11:09
+Author's note: wanted post need to be located some pixels above current location to give the ilusion they are away from the wizard not in his way. we can use the road to have a better idea, top part of the road should be good.
+```
+
+(from the note 2026-11-27 09:45)
+in faith scroll remove the space betwen belif and the next subtitle it is to large
+
+(from the note 2026-11-27 09:49)
+in enemies turned into animals split that
+Enemies polimorphed in chicken and sheep if we add another one keep that in track
+split faith stats from gold stats
+favorite zone will be alwas prairie it is the largest region, so we can remove it from the stats scroll

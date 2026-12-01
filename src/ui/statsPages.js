@@ -74,15 +74,28 @@ function magicSection() {
         line('Spells cast', n(stats.get('combat.attacks'))) +
         (school ? line('Favourite school', `${school[0]} (${n(school[1])})`) : '') +
         line('Healing spells', n(stats.get('spell.heals'))) +
-        line('Enemies turned into animals', n(stats.get('spell.polymorph.oveja') + stats.get('spell.polymorph.gallina')));
+        polymorphLines();
+}
+
+// Enemies turned into animals: the total, then one line per animal seen so far (a new animal
+// shows up by itself once its spell.polymorph.<animal> stat exists).
+const ANIMAL_NAMES = { oveja: 'Sheep', gallina: 'Chickens' };
+function polymorphLines() {
+    const prefix = 'spell.polymorph.';
+    const animals = Object.keys(state.stats).filter((key) => key.startsWith(prefix) && typeof state.stats[key] == 'number');
+    let total = 0, rows = '';
+    for (const key of animals) {
+        const animal = key.slice(prefix.length);
+        total += state.stats[key];
+        rows += line(`&nbsp;&nbsp;${ANIMAL_NAMES[animal] || animal}`, n(state.stats[key]));
+    }
+    return line('Enemies turned into animals', n(total)) + rows;
 }
 
 function travelsSection() {
-    const zone = favourite('explore.zone.');
     const studies = stats.get('study.success') + stats.get('study.fail');
     return section('Travels') +
         line('Zones visited', `${count('explore.zone.')} of ${Object.keys(zones).length}`) +
-        (zone ? line('Favourite zone', `${zones[zone[0]].name} (${n(zone[1])} times)`) : '') +
         line('Treasures opened', n(stats.get('loot.containers'))) +
         line('Books and runes understood', `${n(stats.get('study.success'))} of ${n(studies)}`) +
         line('Statues studied', n(stats.get('explore.statues'))) +
@@ -90,12 +103,16 @@ function travelsSection() {
 }
 
 function goldSection() {
-    return section('Gold and faith') +
-        line('Faith now', n(state.player.faith)) +
+    return section('Gold') +
         line('Earned', n(stats.get('gold.fromEnemies') + stats.get('gold.fromBosses') + stats.get('gold.fromLoot'))) +
-        line('Given to you', n(stats.get('gold.offered'))) +
         line('Spent at inns', n(stats.get('gold.spentAtInns'))) +
         line('Lost in battle', n(stats.get('gold.lostInBattle')));
+}
+
+function faithTotalsSection() {
+    return section('Faith') +
+        line('Faith now', n(state.player.faith)) +
+        line('Given to you', n(stats.get('gold.offered')));
 }
 
 // The belief meter: a bar from the lowest to the highest belief, filled up to his value, with a
@@ -205,6 +222,6 @@ export function faithPageHtml() {
 export function statsPageHtml(secondsInGame) {
     return "<div id='stats'><span class='titles' id='titleStats'>Stats</span>" +
         wizardSection(secondsInGame) + battlesSection() + magicSection() + travelsSection() +
-        goldSection() + achievementsSection() +
+        goldSection() + faithTotalsSection() + achievementsSection() +
         '</div>';
 }
