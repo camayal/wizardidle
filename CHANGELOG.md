@@ -9,7 +9,7 @@
 ## Unreleased
 - The Mercy shield now rises (animation played backwards), stays around the wizard and fades a little with every hit it takes until it is gone.
 - Inventory: the trophy or proof of a finished hunt shows in a slot with a blue dashed background until he reports at the guild.
-- Stats page: new Rest section (nights at inns, by region, nights camped, waking in the healer's cabin); Travels now also shows pier walks, fights on the road (won/lost), spectra fallen and the prism.
+- Stats page: new Rest section (nights at inns, by region, nights camped, waking in the healer's hideout); Travels now also shows pier walks, fights on the road (won/lost), spectra fallen and the prism.
 - A boss is offered as a hunt only once per wizard: no more collecting the same trophy again and again.
 - Fixed: the yes / no bubble of quest givers, strangers and the wanted posts no longer shows a flipped mark; the bubble is drawn empty and the mark goes on top the right way round.
 - The shaman who revives a fallen wizard now walks in from the right, stops at the usual spot, casts a green healing spell and walks out (no dream); four looks, taken from the druid art.
