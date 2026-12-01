@@ -8,7 +8,7 @@ import { state } from './state.js';
 import { stats } from './stats.js';
 import { fight } from './runtime.js';
 import { beliefLevel } from './belief.js';
-import { spell } from './spells.js';
+import { spell, raiseShield, fadeShield, dropShield } from './spells.js';
 import { logro } from './achievements.js';
 import { printIn, wizardName } from './ui/render.js';
 const print = printIn('divine');
@@ -36,9 +36,9 @@ export function sanctuaryOnHeal() {
     if (!fight.enemy || godFace() != "mercy" || beliefLevel() == "atheist") return;
     if ((fight.sanctUses || 0) >= byLevel(config.face.sanctuaryPerFight)) return;
     fight.sanctUses = (fight.sanctUses || 0) + 1;
-    fight.sanctHits = byLevel(config.face.sanctuaryHits);
+    fight.sanctHits = fight.sanctTotal = byLevel(config.face.sanctuaryHits);
     stats.count("god.sanctuary");
-    spell("spellMercyShield", true, 0, 0, null, true);
+    raiseShield();
     print(`<i>A Mercy shield rises around ${wizardName()}</i>`);
 }
 
@@ -47,7 +47,7 @@ export function sanctuaryAbsorb(enemyHit) {
     if (!(fight.sanctHits > 0)) return enemyHit;
     fight.sanctHits--;
     stats.count("god.sanctuaryHits");
-    spell("spellMercyShield", true, 0, 0, null, true);
+    fadeShield(fight.sanctHits, fight.sanctTotal);
     return 0;
 }
 
@@ -75,4 +75,5 @@ export function clearMiracles() {
     fight.providenceUsed = false;
     fight.sanctHits = 0;
     fight.sanctUses = 0;
+    dropShield();
 }

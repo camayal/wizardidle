@@ -2933,3 +2933,23 @@ Date: 2026-11-29 09:20
 Author's note: i think we should only offer one quest ever per boss, collecting trophies again and again is weird. thoughts?
 ```
 
+
+- 2026-11-24 | camping: wizard wakes where he slept and walks back | nights camped | -
+2026-11-24 | desert inn: the wizard walks to the tent door in the first desert scene and goes in to rest | rests at the desert tent | -
+2026-11-24 | healer cabin: revived in a cabin near where he fell (four looks: wild, Town, City, cave) | times revived by the cabin | -
+2026-11-24 | fight on a crossing (about 1 in 10, wakes in the zone he was heading to) | crossing fights won, crossing fights lost | ACH? "Ambushed on the road" (Common)
+2026-11-24 | spectra: seven secret spectra roam the Tundra, each appears once | spectra fallen | -
+2026-11-24 | prism: a whispered quest, then a prism can turn up in a find | prisms found | ACH? "Light through a prism" (Rare)
+2026-11-24 | underground inn in the Dunes: the wizard rests in the cave inn | nights rested at the Dunes inn | -
+2026-11-24 | pier visit: the wizard walks to the pier end, stays a few seconds, walks back | pier visits | -
+
+```
+Date: 2026-11-29 10:01
+Author's note: review how mercy shield is working on.
+
+main idea:
+1. raise shield,  (animation in revers, from no shield to full shield)
+2. shield stays there, 
+3. each attack will fade (probably css) the shield a litle bit until it disapears.  animation in normal sequence.
+```
+

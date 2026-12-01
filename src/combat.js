@@ -151,6 +151,7 @@ function defeatEnemy() {
     clearFight();
     if (run.crossFightDone) {                  // a fight on a crossing (travel.js): the walk goes on
         const resume = run.crossFightDone;
+        stats.count("travel.crossingWon");
         run.crossFightDone = null;
         resume();
     } else nextEvent();
@@ -215,7 +216,7 @@ function victoryRewards(faithText) {
 // divine touch or the self-revive.
 function wizardFalls() {
     endEvent();
-    if (run.crossFightDone) { run.crossFightDone = null; if (run.crossFightAbort) run.crossFightAbort(); }     // the crossing is given up where he fell
+    if (run.crossFightDone) { stats.count("travel.crossingLost"); run.crossFightDone = null; if (run.crossFightAbort) run.crossFightAbort(); }     // the crossing is given up where he fell
     // If the enemy fell in this same round, its death above already restarted the
     // event picker: stop it until the wizard is revived.
     loop.stop("master");

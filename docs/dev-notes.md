@@ -279,16 +279,6 @@ Author's note: For history purposes, if there is the case that Midas will die be
 ```
 
 ```
-Date: 2026-11-29 10:01
-Author's note: review how mercy shield is working on.
-
-main idea:
-1. raise shield,  (animation in revers, from no shield to full shield)
-2. shield stays there, 
-3. each attack will fade (probably css) the shield a litle bit until it disapears.  animation in normal sequence.
-```
-
-```
 Date: 2026-11-29 10:11
 Author's note: chest that appears randomly not only contain gold, also contain secrets
 ```

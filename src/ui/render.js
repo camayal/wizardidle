@@ -449,7 +449,7 @@ function wizardX() {
 function setFacing(facing) {
     ui.facing = facing;
     if (run.simulation) return;
-    for (const id of ["pjCanvas", "npcCanvas", "spellCanvas"]) el(id).style.transform = facing < 0 ? "scaleX(-1)" : "";
+    for (const id of ["pjCanvas", "npcCanvas", "spellCanvas", "shieldCanvas"]) if (el(id)) el(id).style.transform = facing < 0 ? "scaleX(-1)" : "";
     const pj = el("pjDivineBtn"), npc = el("npcDivineBtn"), d = npc.offsetLeft - pj.offsetLeft;
     pj.style.transform = facing < 0 ? `translateX(${d}px)` : "";
     npc.style.transform = facing < 0 ? `translateX(${-d}px)` : "";

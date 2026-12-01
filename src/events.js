@@ -258,6 +258,7 @@ function exploreEV() {
     }else if (canVisitPier() && YesOrNot(config.balance.pPier, 0)) {
         print(`${wizardName()} ${pickRandomItem("walks out on the pier,goes to the end of the pier,wants to see the water from the pier")}`);
         visitPier(() => {
+            stats.count("explore.pier");
             print(`${wizardName()} comes back from the pier`);
             addXP(0.5);
             nextEvent();
@@ -345,6 +346,7 @@ function reviveEV(){
         case 4:
         const cabin = run.cabin || cabinSpot();       // chosen when he was taken in; near his path on a quest (src/cabin.js)
         run.cabin = null;
+        stats.count("revive.cabin");
         const randomLocality = cabin.zone;
         state.zone.current = randomLocality;
         state.zone.stage = cabin.stage;

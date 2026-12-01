@@ -15,7 +15,7 @@ import { countLogros, logro } from '../achievements.js';
 import { beliefLevel } from '../belief.js';
 import { config } from '../config.js';
 import { art } from '../media.js';
-import { questsPageHtml } from '../quests.js';
+import { carried, questsPageHtml } from '../quests.js';
 
 const n = roundNumbertoLetter;
 
@@ -148,7 +148,21 @@ function travelsSection() {
         line('Treasures opened', n(stats.get('loot.containers'))) +
         line('Books and runes understood', `${n(stats.get('study.success'))} of ${n(studies)}`) +
         line('Statues studied', n(stats.get('explore.statues'))) +
-        line('Secrets found', `${SECRETS.filter((s) => s.found()).length} of ${SECRETS.length}`);
+        line('Secrets found', `${SECRETS.filter((s) => s.found()).length} of ${SECRETS.length}`) +
+        (stats.get('explore.pier') ? line('Walks out on the pier', n(stats.get('explore.pier'))) : '') +
+        (stats.get('travel.crossingFights') ? line('Stopped on the road (won/lost)', `(${n(stats.get('travel.crossingWon'))}/${n(stats.get('travel.crossingLost'))})`) : '') +
+        (stats.get('spectra.killed') ? line('Spectra fallen', `${n(stats.get('spectra.killed'))} of 7`) : '') +
+        (stats.get('spectra.prism') ? line('Prism found', 'yes') : '');
+}
+
+function restSection() {
+    const zonesRested = Object.entries(state.stats).filter(([key, value]) => key.startsWith('inn.zone.') && typeof value == 'number');
+    if (!stats.get('inn.rests') && !stats.get('inn.campings')) return '';
+    return section('Rest') +
+        line('Nights at an inn', n(stats.get('inn.rests'))) +
+        zonesRested.map(([key, value]) => line(`&nbsp;&nbsp;${(zones[key.slice(9)] || {}).name || key.slice(9)}`, n(value))).join('') +
+        line('Nights camped', n(stats.get('inn.campings'))) +
+        (stats.get('revive.cabin') ? line('Woke in the healer's cabin', n(stats.get('revive.cabin'))) : '');
 }
 
 function goldSection() {
@@ -240,11 +254,11 @@ function staffIcon() {
 
 // Each item sits in its own square slot (the staff icons are square 32x32 for this); gold shows
 // its amount as a small count in the corner.
-function slotHtml(name, sprite, count) {
+function slotHtml(name, sprite, count, temporary) {
     const em = ui.em || 16;
     const box = Math.round(em * 3.5);
     return `<span title='${name}' style='display:inline-block;position:relative;width:${box}px;height:${box}px;` +
-        `margin:2px;border:2px solid #6b4a1e;background:rgba(80,50,20,0.18);vertical-align:top;text-align:center'>` +
+        `margin:2px;border:2px ${temporary ? 'dashed' : 'solid'} #6b4a1e;background:${temporary ? 'rgba(60,110,160,0.28)' : 'rgba(80,50,20,0.18)'};vertical-align:top;text-align:center'>` +
         `<img class='imgInConsole' height='${em * 2}' src='${art(sprite)}' style='margin-top:${Math.round((box - em * 2) / 2 - 2)}px'/>` +
         (count ? `<span style='position:absolute;right:2px;bottom:0;font-size:${Math.round(em * 0.7)}px'>${count}</span>` : '') +
         '</span>';
@@ -252,7 +266,8 @@ function slotHtml(name, sprite, count) {
 
 export function inventoryPageHtml() {
     const slots = [slotHtml('Staff', staffIcon()), slotHtml('Gold', 'gold', n(state.player.gold))]
-        .concat((state.artefacts || []).map((a) => slotHtml(a.name, a.sprite)));
+        .concat((state.artefacts || []).map((a) => slotHtml(a.name, a.sprite)))
+        .concat(carried().map((a) => slotHtml(a.name, a.sprite, 0, true)));      // temporary: handed in at the guild
     return "<div id='inventory'><span class='titles' id='titleInventory'>Inventory</span><br>" +
         section('Carried') + slots.join('') + '</div>';
 }
@@ -270,7 +285,7 @@ export function faithPageHtml() {
 
 export function statsPageHtml(secondsInGame) {
     return "<div id='stats'><span class='titles' id='titleStats'>Stats</span>" +
-        wizardSection(secondsInGame) + battlesSection() + revivalsSection() + magicSection() + questsSection() + travelsSection() +
+        wizardSection(secondsInGame) + battlesSection() + revivalsSection() + magicSection() + questsSection() + travelsSection() + restSection() +
         diceSection() + goldSection() + faithTotalsSection() + achievementsSection() +
         '</div>';
 }

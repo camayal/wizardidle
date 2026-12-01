@@ -137,7 +137,53 @@ function countSpellKnown(){
     return numberSpells
 }
 
+// The Mercy shield stays up around the wizard (the author, 2026-11-29): it rises (the sheet played backwards, from nothing to the full shield),
+// stays, and every hit it takes fades it a little (CSS opacity) until it is gone. Drawn on its own canvas over the spell canvas.
+let shieldCanvas, shieldToken = 0;
+function raiseShield() {
+    if (run.simulation) return;
+    const token = ++shieldToken, S = spells.spellMercyShield, size = S.size;
+    if (!shieldCanvas) {
+        shieldCanvas = document.createElement("canvas");
+        shieldCanvas.id = "shieldCanvas";
+        document.querySelector("#spellCanvas").after(shieldCanvas);
+    }
+    const sc = document.querySelector("#spellCanvas"), c = shieldCanvas;
+    Object.assign(c.style, { position: "absolute", pointerEvents: "none", left: sc.offsetLeft + "px", top: sc.offsetTop + "px", width: sc.offsetWidth + "px", height: sc.offsetHeight + "px",
+        zIndex: getComputedStyle(sc).zIndex, transition: "none", opacity: 1, transform: ui.facing < 0 ? "scaleX(-1)" : "" });
+    c.width = sc.offsetWidth; c.height = sc.offsetHeight;
+    withImage("shield", art("spellMercyShield"), (image) => {
+        const ctx = c.getContext("2d"), unit = ui.charWidth / 32, lift = ui.tallScene ? (TALL_ROWS - 64) * unit : 0;
+        const side = ui.squareSide * size / 30, pad = (ui.squareSide - side) / 2;
+        const draw = (frame) => {
+            if (token != shieldToken) return;
+            ctx.clearRect(0, 0, c.width, c.height);
+            ctx.imageSmoothingEnabled = !ui.crisp;
+            ctx.drawImage(image, frame * (size + (S.gap ?? 1)), 0, size, size, ui.squareSide + (ui.wizardOffset || 0) * unit + pad, ui.headLevel + lift + pad, side, side);
+        };
+        let frame = S.frames - 1;
+        const step = () => { draw(frame); if (frame-- > 0 && token == shieldToken) setTimeout(step, S.ms || 140); };
+        step();
+    });
+}
+
+// left of total hits remain: the shield thins out; at 0 it is gone.
+function fadeShield(left, total) {
+    if (!shieldCanvas || run.simulation) return;
+    shieldCanvas.style.transition = "opacity 0.5s";
+    shieldCanvas.style.opacity = total > 0 ? Math.max(0, left / total) * 0.85 : 0;
+    if (!(left > 0)) { const token = ++shieldToken; setTimeout(() => { if (token == shieldToken) dropShield(); }, 600); }
+}
+
+function dropShield() {
+    shieldToken++;
+    if (shieldCanvas) shieldCanvas.getContext("2d").clearRect(0, 0, shieldCanvas.width, shieldCanvas.height);
+}
+
 export {
+    raiseShield,
+    fadeShield,
+    dropShield,
     countSpellKnown,
     getSpell,
     spell,

@@ -788,6 +788,8 @@ const trophyOf = (q) => {
     const fam = (q.target.enemy || '').replace(/\d+$/, '');
     return fam === 'el_capricor' ? 'item_trophy_capricor' : PROOFS[fam] ? `proof_${PROOFS[fam]}` : '';
 };
+// What he carries only for a while: the trophy or proof of a finished hunt, until he reports at the guild (the inventory shows it on a different background).
+export const carried = () => [state.quest, ...qs().queue].filter((q) => q && trophyOf(q)).map((q) => ({ name: `${q.target.boss ? enemyTypes[q.target.boss].name : enemySprites[q.target.enemy].altName}: ${q.target.boss && TROPHIES.includes(q.target.boss) ? 'trophy' : 'proof'} for the guild`, sprite: trophyOf(q) }));
 const PHASE = { travel: 'on the road', search: 'searching' };
 const ORDER_ICONS = { shrine: 'icon_order_shrine_mid', pilgrimage: 'icon_order_pilgrim_mid', hidden: 'icon_order_hidden_mid' };   // drawn in the socket of order_plate_*
 const STATES = (stem) => `style="--n:url(${art(stem + '_normal')});--p:url(${art(stem + '_pressed')});--d:url(${art(stem + '_disabled')})"`;
