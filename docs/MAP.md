@@ -99,7 +99,7 @@ Code asks by plain name; only src/media.js knows folders. A name that fits no ru
 
 - Images: img/wizard/<cast|walk|pray|fall|petrify|unpetrify>/ (anim_<name><tier>), img/wizard/poses/, img/enemies/<family>/ (el_golem1..., run_<sprite>, ram_<sprite>, polymorph/), img/bosses/<boss>/ (boss and anim_<boss>_<attack>), img/bosses/hydras/<hydra>/, img/effects/<spells|scene|fx>/ (spell*, scene_*, fx_*), img/places/<zone>/, img/story, objects, ui, ui/achievements, app.
 - Sounds: snd/<schools|wizard|creatures|places|ui>/<name>.ogg. A new sound name needs a rule in media.js first.
-- Sprite strips are one row of frames side by side; frame height is the image height. Usual frame width: equal to the height when the width divides evenly; spells 30x30 (1px gap); fx_* each their own size; scene_* 256x64; boss attacks 104x80 (boss 64x64 at 36,12); hydra strike/cast/idle 84 wide, grow 64 wide.
+- Sprite strips are one row of frames side by side; frame height is the image height. Usual frame width: equal to the height when the width divides evenly; spells 30x30 (1px gap); fx_* each their own size; scene_* 256x128; boss attacks 104x80 (boss 64x64 at 36,12); hydra strike/cast/idle 84 wide, grow 64 wide.
 - Enemy variants are numbered (el_golem1, el_golem2...); `max` in data/enemies.js says how many.
 - Sound volume: the game plays everything at 0.3; the sounds mode can try other volumes and notes them.
 - Files from outside are renamed first (short, lowercase, `_`, the kind's prefix; source goes in docs, never the file name).
