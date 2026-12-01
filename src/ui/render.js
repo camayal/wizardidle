@@ -403,7 +403,8 @@ function walkBackThroughScene(changeScene, onArrive) {
 // `start` to `end` (offsets; by default from just outside one edge to just outside the other). With
 // fade he stops at `end` (a door) and the scene fades into the next one, where he appears at that
 // step's `start` (its opening). With pause (ms) he stands still at `end` that long first. The first step is reached by walking out of the scene he is in; at the
-// end changeScene shows the real destination and he stands in his place (no walking in).
+// end changeScene shows the real destination and he ALWAYS walks in to his place from the edge he was heading to
+// (left edge after a left-to-right step, right edge after right-to-left): the one arrival rule, so any new scene list gets it.
 function walkAcross(steps, changeScene, onArrive) {
     const side = (d) => d > 0 ? OFF_RIGHT : OFF_LEFT, entry = (d) => d > 0 ? OFF_LEFT : OFF_RIGHT;
     const startOf = (s) => s.start != null ? s.start : entry(s.dir);
@@ -420,10 +421,10 @@ function walkAcross(steps, changeScene, onArrive) {
                 if (more) loadBackground(steps[i + 1].scene, steps[i + 1].mirror); else changeScene();
                 // after the last scene he comes into the real one from the edge he was heading to; out of a border he is
                 // already in the region, so he enters from the left as usual
-                ui.wizardOffset = more ? startOf(steps[i + 1]) : s.border ? OFF_LEFT : s.fade ? entry(s.dir) : s.walkIn ? OFF_RIGHT : 0;      // the last scene of a plain walk (a bridge) is already the area he is in: he just stands in his place
+                ui.wizardOffset = more ? startOf(steps[i + 1]) : entry(s.dir);      // the one arrival rule: into the real scene from the edge he was heading to
                 if (!run.simulation) drawWizard();
             };
-            const next = () => more ? play(i + 1) : (!s.fade && !s.border && !s.walkIn ? (loop.stop('walkPJ'), onArrive && onArrive()) : walkWizardTo(0, onArrive));      // and walks in to his place (unless he already stands there)
+            const next = () => more ? play(i + 1) : walkWizardTo(0, onArrive);      // and always walks in to his place
             const go = () => { if (s.fade) fadeScene(show, next); else { show(); next(); } };
             if (s.pause && !run.simulation && document.hasFocus()) {     // a stop at `end` (the pier's end), then on
                 loop.freezeGame();

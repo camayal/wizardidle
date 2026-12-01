@@ -3019,3 +3019,12 @@ Date: 2026-11-29 10:11
 Author's note: chest that appears randomly not only contain gold, also contain secrets
 ```
 
+```
+Date: 2026-11-26 00:59
+Author's note: still is the bug that when the wizard finished the walk in a connection the following scene he just appears in the next one rather than walk into that one
+```
+```
+Date: 2026-11-26 01:25
+Author's note: the wizar is teleporting from the pier to the actuall town. no passing by the wooden bridge, so connection to connection is no working well
+```
+

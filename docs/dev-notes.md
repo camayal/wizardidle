@@ -68,16 +68,7 @@ Date: 2026-11-26 00:56
 Author's note: we need to convert the intersection into a conection. he appears in the middle when is comming from tundra vulcan or tower, and walk left to the city or right to the town
 ```
 
-```
-Date: 2026-11-26 00:59
-Author's note: still is the bug that when the wizard finished the walk in a connection the following scene he just appears in the next one rather than walk into that one
-```
 - Handoff 2026-11-26 (dev, faith plan): steps 1-5 and 7 built, step 4 too, all untested in a browser (no node on the dev machine). Rescuers are text only (src/rescuers.js, called from scheduleSelfRevive in src/combat.js): zone picks pagan/shaman/gravedigger, 5% ghost; each heals him (hp share) and scales the faith cost. To do for rescuers (caravan relocation, fade-dream-wake staging and the story locks done 2026-11-26, untested): wire the art (RESCUER_ART, CAMP_SCENE in src/rescuers.js), gravedigger sin push (needs thinker: duration and exit of inSin), the skull above the fallen wizard, own potion (needs an item). Then step 8 (story locks). Miracle spells are in src/miracles_spells.js (Mercy shield, Wrath strike, Last luck); prayers in src/prayers.js; milestones/silence drift in src/milestones.js.
-
-```
-Date: 2026-11-26 01:25
-Author's note: the wizar is teleporting from the pier to the actuall town. no passing by the wooden bridge, so connection to connection is no working well
-```
 
 - Handoff 2026-11-26 (dev, end of session): rescuers are DONE except the gravedigger's sin push (thinker: what it is, how long, how he leaves sin, reward, who it affects) and the own potion (needs a potion item and loot hooks). Built this session, all UNTESTED in a browser: rescue as a scene (src/rescuers.js rescueScene: fade, dream, wake at x=32; camp overlay and folk in src/ui/camp.js; dev tests Faith > Rescue scene), caravan relocation to open zones, story rescuers (staff VI-VII, Last Escape X, reforged staff XI) and the chapter X belief lock, the tall Wrath (sword a, pillar b; spell canvas grows upward), the viewer ALWAYS tall (no setting; scenes without tall art show black above; 67 zone scenes, 28 connector scenes and casadados need tall art, list in the review drop tall_todo.txt, waiting for the author's order), the quest bubble mark unmirrored, the faith line after a fall. Next: the author's three connector notes (intersection as a connection, walk into the next scene after a connection, pier teleporting to town skipping the bridge), a browser test pass, chapter VIII death scene, Last Escape burn counter.
 

@@ -21,7 +21,7 @@ const print = printIn('journey');      // the console category (Settings: Text i
 const OFF_SCENE_RIGHT = 240, OFF_SCENE_LEFT = -72;     // just past the scene's edges (ui/render.js)
 
 // The walking steps (render.walkAcross) of each kind of connector.
-const bridgeSteps = (c, dir) => (dir > 0 ? connectorScenes[c] : connectorScenes[c].slice().reverse()).map(scene => ({ scene, dir, walkIn: dir < 0 }));      // going west he keeps walking left into the new area, from its right edge
+const bridgeSteps = (c, dir) => (dir > 0 ? connectorScenes[c] : connectorScenes[c].slice().reverse()).map(scene => ({ scene, dir }));      // after the last step render.walkAcross always walks him in from the edge he was heading to
 const stairSteps = (ground, up) => (up ? stairScenes[ground].scenes : stairScenes[ground].scenes.slice().reverse()).map(scene => ({ scene, dir: up ? 1 : -1 }));
 // A cave or mine mouth, or the ladder: he walks to the opening of the first scene (left to right), the scene fades
 // into the second, and he walks on from the opening there.
@@ -40,20 +40,25 @@ function crossing(origin, target) {
     return walk;
 }
 
+// Which way a bridge is walked from a stage: 1 left to right (the stage is west of it), -1 right to left.
+function bridgeDir(c, origin) {
+    const x = spotX(origin), bx = spotX(c);
+    const east = bridgeLeftZone[c] ? places[origin].zone === bridgeLeftZone[c]      // art with a known zone on its left
+        : !(x !== undefined && bx !== undefined && x > bx);
+    return east ? 1 : -1;
+}
+
 function crossingSteps(origin, target) {
     // within one zone a connector only passes the trip on (all the Town's stages link to the same bridge): no crossing
     if (places[origin].zone === places[target].zone) return null;
-    const chain = connectorsBetween(origin, target), steps = [], x = spotX(origin);
+    const chain = connectorsBetween(origin, target), steps = [];
     for (let i = 0; i < chain.length; i++) {
         const c = chain[i];
         if (borderScenes[c]) {
             const b = borderScenes[c];
             steps.push({ scene: b.scene, dir: 1, mirror: places[origin].zone !== b.left, border: true });
         } else if (connectorScenes[c]) {
-            const bx = spotX(c);
-            const east = bridgeLeftZone[c] ? places[origin].zone === bridgeLeftZone[c]      // art with a known zone on its left
-                : !(x !== undefined && bx !== undefined && x > bx);
-            steps.push(...bridgeSteps(c, east ? 1 : -1));
+            steps.push(...bridgeSteps(c, bridgeDir(c, origin)));
         } else if (stairScenes[c] || Object.values(stairScenes).some(s => s.top === c)) {
             const ground = stairScenes[c] ? c : Object.keys(stairScenes).find(k => stairScenes[k].top === c);
             if (c !== ground || !chain.includes(stairScenes[c].top)) continue;   // the top point is handled with its ground point
@@ -164,6 +169,8 @@ function connectorTests() {
         list.push({ label: `${m}: in`, steps: doorSteps(m, `${m}_under`) }, { label: `${m}: out`, steps: doorSteps(`${m}_under`, m) });
     }
     list.push({ label: "pier: out and back", steps: pierSteps });
+    const pierFrom = Object.keys(places).find(n => connectorsBetween(n, "pier").some(c => connectorScenes[c]));
+    if (pierFrom) list.push({ label: `pier from ${pierFrom}, over its bridge`, steps: pierWalk(pierFrom) });
     return list;
 }
 
@@ -213,8 +220,14 @@ function regionTrip(from, to, onArrive) {
 
 // The pier (a dead end): can he walk out on it from this stage, and the walk out and back to the same stage.
 const canVisitPier = () => reachesPoint(state.zone.current + state.zone.stage, "pier");
+// A pier linked through a bridge (the south bridge) is reached over its scenes, and he comes back over them.
+function pierWalk(origin) {
+    const bridges = connectorsBetween(origin, "pier").filter(c => connectorScenes[c]);
+    return [...bridges.flatMap(c => bridgeSteps(c, bridgeDir(c, origin))), ...pierSteps,
+        ...bridges.slice().reverse().flatMap(c => bridgeSteps(c, -bridgeDir(c, origin)))];
+}
 function visitPier(onArrive) {
-    walkAcross(pierSteps, showStage, onArrive);
+    walkAcross(pierWalk(state.zone.current + state.zone.stage), showStage, onArrive);
 }
 
 // Steps of travelling: leave the zone, enter a new one and show its legend.
