@@ -2991,3 +2991,5 @@ stats for now:
 belief, max time in a giving belif, 
 ```
 
+
+- Trophy room (author, 2026-11-24): plaques at 75% (PLAQUE 24, SLOTS 15 in trophyWall.js: 20 would run past the 256 px wall), leaves by the hut's door (SAME_DOOR in render.js). The author could not see the room in his last test: if it still does not show, check the browser console for an unknown image name (el_poblado_cazadores_trofeos).
