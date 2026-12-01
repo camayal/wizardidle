@@ -7,6 +7,7 @@
 - Faith playtests (tools/faith_sim.py, sim `set=faith.reviveFe:5` style dotted keys, history line has `pray`): see docs/playtests/2026-11-26-faith-*.
 
 ## Unreleased
+- The stats and faith pages hide every line whose stat is still none (zero, 0%, 0h 0m) and any section left empty, so nothing is spoiled before he meets it.
 - The faith stats page shows how many boss hits raised his belief.
 - Five scenes the author had marked as borders are now real borders: the Prairie west edge (border_pradera_pantano), the Prairie east edge (border_pantano_pradera, art flipped so the swamp is on the left), Prairie to Dunes (border_pradera_dunas) and two cave to mine borders (border_cueva_mina_w, _e). They moved out of the Prairie and Mine stage lists into img/places/borders and walk like the Grotto border.
 - The 39 scene spells and the 15 front overlays are redrawn at 256x96 (lightning now bolts out of a storm cloud; rains, columns and rays reach the top of the viewer): the scene spell layer and the overlay canvas cover the whole scene, quest bubbles keep their place. Art mode reads the strip's frame height from the file.

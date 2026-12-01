@@ -20,8 +20,20 @@ import { secondaryScrollHtml } from './scrollCards.js';
 
 const n = roundNumbertoLetter;
 
+// A line shows only once its stat is not None: a value with no digit but zeros (0, 0%, 0h 0m, "0 (0 rare)") or no value at all hides
+// it, so the page does not spoil what the wizard has not met yet. Text values (a name, a school) show.
+const SECTION_HEAD = "<br><span class='subtitles'>[^<]*</span><br>";
 function line(label, value) {
-    return `${label}: ${value}<br>`;
+    const text = String(value ?? '');
+    if (text === '' || /^(none|nan|undefined|null|-)$/i.test(text) || (/\d/.test(text) && !/[1-9]/.test(text))) return '';
+    return `${label}: ${text}<br>`;
+}
+
+// A section whose lines are all hidden drops its title too.
+function tidy(html) {
+    const empty = new RegExp(`(${SECTION_HEAD})(?=${SECTION_HEAD}|</div>|<img|$)`, 'g');
+    for (let before = ''; before !== html;) { before = html; html = html.replace(empty, ''); }
+    return html;
 }
 
 function section(title) {
@@ -247,7 +259,7 @@ function faithSection() {
 function achievementsSection() {
     const won = countLogros();
     const total = Object.keys(logro).filter((key) => logro[key].name && !logro[key].planned).length;
-    return section('Achievements') + line('Currently won', won) + `Completion: ${Math.round((won / total) * 100)}%<br>`;
+    return section('Achievements') + line('Currently won', won) + line('Completion', `${Math.round((won / total) * 100)}%`);
 }
 
 // ------------------------------------------------------------------ Inventory
@@ -305,15 +317,15 @@ export function inventoryPageHtml() {
 // The Faith scroll (the prayer button): faith, the belief meter and where faith came from.
 export { questsPageHtml };
 export function faithPageHtml() {
-    return "<div id='faith'><span class='titles' id='titleFaith'>Faith</span>" + faithSection() +
+    return "<div id='faith'><span class='titles' id='titleFaith'>Faith</span>" + tidy(faithSection()) +
         `<img src='${art('faith_header_a')}' width='256' height='80' style='display:block;margin:1em auto 0;image-rendering:pixelated'/></div>`;
 }
 
 // ------------------------------------------------------------------ the page
 
 export function statsPageHtml(secondsInGame) {
-    return "<div id='stats'><span class='titles' id='titleStats'>Stats</span>" +
+    return "<div id='stats'><span class='titles' id='titleStats'>Stats</span>" + tidy(
         wizardSection(secondsInGame) + battlesSection() + revivalsSection() + magicSection() + questsSection() + travelsSection() + restSection() +
-        diceSection() + goldSection() + faithTotalsSection() + achievementsSection() +
+        diceSection() + goldSection() + faithTotalsSection() + achievementsSection()) +
         '</div>';
 }
