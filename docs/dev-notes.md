@@ -112,15 +112,6 @@ Date: 2026-11-27 09:57
 Author's note: we can create a main quest line, that is for thinker, it can be related with the main story never cancellable it can be in another part below Divine orders, can be something called Fate path or something similar. [[wt need to be involved
 ```
 
-```
-Game test
-Wizard: level 137, HP 1608 / 2954, gold 104747, faith 293693
-Zone: Prairie, stage 2
-On the scene: nothing
-Speed x10000
-Date: 2026-11-27 09:58
-Author's note: some times the stats in the xp box do not fix well, we need to design a way to improve it [[wt
-```
 
 ```
 Date: 2026-11-27 10:01

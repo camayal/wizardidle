@@ -3033,3 +3033,12 @@ Author's note: the wizar is teleporting from the pier to the actuall town. no pa
 Date: 2026-11-29 10:55
 Author's note: strangers need to walk into the scene, and walk out the scene. i dont want characters appearing without enterinng or leaving animations.
 ```
+```
+Game test
+Wizard: level 137, HP 1608 / 2954, gold 104747, faith 293693
+Zone: Prairie, stage 2
+On the scene: nothing
+Speed x10000
+Date: 2026-11-27 09:58
+Author's note: some times the stats in the xp box do not fix well, we need to design a way to improve it [[wt
+```
