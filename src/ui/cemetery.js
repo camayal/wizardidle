@@ -158,4 +158,8 @@ function openNote(grid, tomb) {
     lines.push(`${day(w.born)} - ${day(w.died)}`);
     if (w.erased) lines.push('<i>Erased in the final battle</i>');
     grid.insertAdjacentHTML('beforeend', secondaryScrollHtml({ sprite: `tomb_${tombOf(w)}${w.erased ? '_cracked' : ''}`, title: esc(w.name), text: lines.join('<br>') }, 'local'));
+    // the picture is the tomb as it stands in the grid, with his name and age carved (not the bare stone)
+    const picture = grid.querySelector('.questCard img'), canvas = document.createElement('canvas');
+    canvas.width = TILE_W; canvas.height = TILE_H;
+    paintTomb(canvas, w).then(() => { if (picture.isConnected) picture.src = canvas.toDataURL(); });
 }
