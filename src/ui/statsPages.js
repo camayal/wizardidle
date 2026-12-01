@@ -100,9 +100,9 @@ function questsSection() {
     let rows = '';
     for (const kind of Object.keys(kinds).sort()) {
         const k = kinds[kind], f = (k.failed || 0) + (k.lost || 0) + (k.abandoned || 0);
-        rows += line(`&nbsp;&nbsp;${cap(kind)}`, `${n(k.done || 0)} done, ${n(f)} failed, ${n(k.cancelled || 0)} cancelled`);
+        rows += line(`&nbsp;&nbsp;${cap(kind)}`, `(${n(k.done || 0)}/${n(f)}/${n(k.cancelled || 0)})`);
     }
-    return section('Quests') + line('Succeeded', n(done)) + line('Failed', n(failed)) + line('Cancelled', n(cancelled)) + rows;
+    return section('Quests (done/failed/cancelled)') + line('All', `(${n(done)}/${n(failed)}/${n(cancelled)})`) + rows;
 }
 
 function diceSection() {
