@@ -3062,3 +3062,16 @@ Author's idea behind it: double the height of the scene viewer in the game (an e
 - Travel graph (corrected 2026-11-24): the game DOES use it. travel.js picks moves()/destinations() from travelGraph.js, which reads the author's manual links (data/travelOverrides.js, set in Modes > Travel) and falls back to the typed strings of zones.js for a stage with no link; connector walks use connectorsBetween/reachesPoint. The generated graph (manualLinksOnly = 1: blank) only serves travelCost/route in the dev tools. Checked 2026-11-24: ladder_cueva4_mina2 is linked (la_Cueva2 and la_Mina2 move, la_Cueva4 far); the future_* points are no longer separate points, they are the stages el_Volcan6 (80,132) and la_Cueva6 (60,44), linked like any stage. The (130,120) volcano mouth must not link to the lava chamber (only through la_Mina2).
 - Rainbow and the seven spectra (2026-11-24): all wired; only a browser test is left (author).
 2026-11-24 | a direct hit of the god on a boss raises the wizard's belief | boss hits that raised belief | done 2026-12-01: belief.moment.bossHit shown on the faith stats page
+
+## Faith meter: narrower window, bigger candle (author, 2026-12-01, for artist)
+- Today the belief meter on the Faith scroll is a stone semicircle window, drawn on a 96 x 64 canvas: img/ui/faith/faith_meter_window.png (and _lost), faith_meter_glass_lit.png (the lit part that sweeps with belief) and the candle strips anim_faith_candle_<atheist|believer|devout|doubter|lost>.png (40 x 40 frames, 4 frames side by side). The little animated needle (faith_meter_marker.png) slides along the ring: the author likes it and it stays.
+- Author's idea: make the window about 50% narrower and fill the freed space with a larger candle, so it reads more as a semicircular bar than a window with a candle in it.
+- Please redraw window, window_lost, glass_lit and the five candle strips for that new proportion (tell dev the new canvas size and candle frame size, and where the ring centre and radius are, since the needle and the sweep mask use them). Keep the five candle looks and the 4-frame flicker. Drop everything in the review drop; the author checks it in the art console before dev wires it.
+
+Done 2026-12-01 (dev): wired, lost window option A.
+
+```
+Date: 2026-11-29 20:57
+Author's note: faith floating indicator is not something i liked a lot. I was planning that maybe try to make the window a little narrower, perhaps 50% that empty space can be filled by a larger candel. in this way more than a window, it will be a semicircular "bar"
+(dev, 2026-12-01: the "floating indicator" is the animated tick on the meter ring, faith_meter_marker; it stays as it is. The narrower window with a larger candle needs new art (window, lit glass and candle strips are all drawn at 96x64 / 40x40, scaled in whole steps in src/ui/statsPages.js beliefMeter), so it waits for the artist; no code change now.)
+```

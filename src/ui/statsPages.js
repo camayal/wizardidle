@@ -223,7 +223,7 @@ function beliefMeter() {
         inner += layer(`left:${(mx - 2.5).toFixed(1)}px;top:${(my - 5.5).toFixed(1)}px;width:5px;height:11px;transform:rotate(${(-turn).toFixed(1)}deg)`)
             .replace("></div>", `><div class='faithStick' style='background-image:${f('faith_meter_marker')}'></div></div>`);
     }
-    inner += `<div class='${lost ? '' : 'faithCandle'}' style='position:absolute;left:28px;top:20px;width:40px;height:40px;background:${f(lost ? 'anim_faith_candle_lost' : 'anim_faith_candle_' + beliefLevel())}'></div>`;
+    inner += `<div class='${lost ? '' : 'faithCandle'}' style='position:absolute;left:16px;top:10px;width:64px;height:48px;background:${f(lost ? 'anim_faith_candle_lost' : 'anim_faith_candle_' + beliefLevel())}'></div>`;
     // big: about 75% of the page width, in whole pixel steps so the art stays crisp (at least 2x)
     const pageWidth = document.getElementById('innerTextScroll')?.clientWidth || window.innerWidth * 0.8;
     const scale = Math.max(2, Math.floor(pageWidth * 0.75 / 96));
