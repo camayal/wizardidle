@@ -2927,3 +2927,9 @@ Date: 2026-11-29 10:46
 Author's note: for shamman reviver, i found good amount of shammans (named druid) in the original art, re use them
 ```
 
+
+```
+Date: 2026-11-29 09:20
+Author's note: i think we should only offer one quest ever per boss, collecting trophies again and again is weird. thoughts?
+```
+

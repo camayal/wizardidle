@@ -63,7 +63,7 @@ const base = (kind, giver, text, target, rewardKind) => ({ id: Date.now() * 10 +
 const MAKERS = {
     wanted(giver, zone, how) {       // how: 'rare' (a rare enemy) or 'boss'; unset = by config.quests.pWantedRare
         const z = zone || pickRandomItem(ZONES().join(','));
-        const rares = raresOf(z), boss = pickRandomItem(reachableBosses(bossesOf(zones[z])).join(','));
+        const rares = raresOf(z), boss = pickRandomItem(reachableBosses(bossesOf(zones[z])).filter((b) => !(qs().bossHunts || []).includes(b)).join(','));     // one hunt per boss, ever
         const wantRare = how ? how === 'rare' : YesOrNot(config.quests.pWantedRare, 0);
         if (rares.length && (wantRare || !boss)) {
             const s = pickRandomItem(rares.join(','));
@@ -72,6 +72,7 @@ const MAKERS = {
             return w;
         }
         if (!boss) return null;
+        (qs().bossHunts = qs().bossHunts || []).push(boss);
         const w = base('wanted', giver, `Defeat ${enemyTypes[boss].name} of the ${zoneName(z)}`, { zone: z, boss }, 'xp');
         w.story = huntStory('boss', boss, enemyTypes[boss].name, zoneName(z));
         return w;

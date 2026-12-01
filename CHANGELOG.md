@@ -7,6 +7,7 @@
 - Faith playtests (tools/faith_sim.py, sim `set=faith.reviveFe:5` style dotted keys, history line has `pray`): see docs/playtests/2026-11-26-faith-*.
 
 ## Unreleased
+- A boss is offered as a hunt only once per wizard: no more collecting the same trophy again and again.
 - Fixed: the yes / no bubble of quest givers, strangers and the wanted posts no longer shows a flipped mark; the bubble is drawn empty and the mark goes on top the right way round.
 - The shaman who revives a fallen wizard now walks in from the right, stops at the usual spot, casts a green healing spell and walks out (no dream); four looks, taken from the druid art.
 - Fixed: the scrolls (Stats, Kill, Faith) no longer jump to another line while you read; the gap under the title was growing as you scrolled, and the page now also keeps your place when it refreshes.

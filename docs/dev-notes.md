@@ -259,11 +259,6 @@ when both are in place in the trophy room, it need to be clar the new trophy is 
 ```
 
 ```
-Date: 2026-11-29 09:20
-Author's note: i think we should only offer one quest ever per boss, collecting trophies again and again is weird. thoughts?
-```
-
-```
 Date: 2026-11-29 09:22
 Author's note: miracles are almost override other spells, i dont like that. miracles should be very good. i think we sould leave protective miracles for when the wizard is fully healed, and attack should only be when is final blow.
 ```
