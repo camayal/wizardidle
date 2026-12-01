@@ -7,6 +7,7 @@
 - Faith playtests (tools/faith_sim.py, sim `set=faith.reviveFe:5` style dotted keys, history line has `pray`): see docs/playtests/2026-11-26-faith-*.
 
 ## Unreleased
+- Midas now leaves in a golden aura and back through his portal (img/bosses/midas/anim_midas_aura_a); reading time raised to about 55 ms a character (up to 12 s a line) so long lines are read whole.
 - Dev tests: trophy room order, Midas escape, god face (Mercy and Wrath) for the miracle rules, and reading time lines.
 - Hunters' guild: the hunter is already at the trophy wall when the wizard walks in, and the new trophy is hung (and shows) before he leaves.
 - Miracles: the Mercy shield only rises when a heal touch leaves him fully healed, and the Wrath strike only falls as the final blow (otherwise the touch is a normal one).

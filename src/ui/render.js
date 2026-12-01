@@ -1008,9 +1008,9 @@ function print(data, minor = false, release = false, cat = 'journey') {
     if (run.simulation) return;
     if (prefs['line_' + cat] === false) return;
     if (minor && !prefs.fightLines) return;
-    if (prefs.readTime && !minor && (cat == 'journey' || cat == 'quests' || cat == 'dreams')) {     // time to read: about 25 ms per character beyond what a normal beat (1.5 s) already gives, at most 4 s
+    if (prefs.readTime && !minor && (cat == 'journey' || cat == 'quests' || cat == 'dreams')) {     // time to read: 55 ms per character (about 220 words a minute) counted from the print, so the next step waits for the whole line; at most 12 s a line
         const chars = String(data).replace(/<[^>]*>/g, '').length;
-        if (chars > 60) loop.holdForReading(Math.min(4000, (chars - 60) * 25));
+        if (chars > 40) loop.holdForReading(Math.min(12000, chars * 55));
     }
     if (!release && performance.now() < holdUntil) {
         held.push([data, minor, cat]);

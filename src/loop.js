@@ -41,7 +41,7 @@ export function thawGame() {
 
 // A long line was printed: the master and event clocks wait ms (at least what is left of an earlier wait), scaled by the dev speed.
 export function holdForReading(ms) {
-    readUntil = Math.max(readUntil, now() + ms / speed);
+    readUntil = Math.max(readUntil, now()) + ms / speed;       // lines printed together add up
 }
 
 // The time clocks are measured in: real time, or the virtual time of a simulation.

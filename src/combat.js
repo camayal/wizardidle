@@ -23,7 +23,7 @@ const print = printIn('fight');      // the console category (Settings: Text in 
 import { enemyMove, playEnemyMove } from './ui/enemyMoves.js';
 import { mutedLanding } from './data/bossAttacks.js';
 import { hasBossAttacks, playBossAttack, playHydraAttack, startHydraIdle } from './ui/bossAttacks.js';
-import { playEntrance, playLeave } from './ui/entrances.js';
+import { playAura, playEntrance, playLeave } from './ui/entrances.js';
 import { applyBossEffect, attackPrevented, bossAttackFor, resetBossEffects, startOfTurn } from './bossEffects.js';
 import { beliefMoment, isAtheist, isDoubting, selfReliance } from './belief.js';
 import { art } from './media.js';
@@ -93,9 +93,12 @@ function midasEscapes() {
     print(fx('Whisper', `${fight.enemyName} flickers, laughs and says "Not this time. We will meet again." Then he teleports away in a rain of gold light`));
     stats.count("kill.midasEscaped");
     addXP(4);
-    clearNPC();
-    clearFight();
-    nextEvent();
+    const npc = state.npc || fight.enemy;
+    playAura(npc, "anim_midas_aura_a", 6, 150, () => playLeave(npc, () => {      // a golden aura grows around him, then he goes back through his portal
+        clearNPC();
+        clearFight();
+        nextEvent();
+    }));
 }
 
 // The fight is won: counters and achievements, faith, loot and XP, then back to the road.

@@ -363,6 +363,33 @@ export function playLeave(npc, done) {
     }, STEP_MS);
 }
 
+// A strip laid over the enemy's sprite for a few frames (Midas's golden aura before he leaves through his portal): `done` runs after
+// the last frame. The game waits meanwhile; `done` may freeze it again before it is thawed here.
+export function playAura(npc, strip, frames, ms, done) {
+    if (!npc || run.simulation || !document.hasFocus()) return done && done();
+    imageNow(art(strip));
+    loop.freezeGame();
+    cancelNPCDraw();
+    npcCanvas.width = npcCanvas.offsetWidth;
+    npcCanvas.height = npcCanvas.offsetHeight;
+    let k = 0, waited = 0;
+    loop.every("animNPC", () => {
+        const img = imageNow(art(`${npc}`)), fx = imageNow(art(strip));
+        if (!img || !fx) { if (++waited > 40) k = frames; else return; }
+        if (k >= frames) {
+            loop.stop("animNPC");
+            if (done) done();
+            loop.thawGame();
+            return;
+        }
+        const [bx, by, bw, bh] = npcBox(npc), ctx = pixelContext(npcCanvas), fw = fx.naturalWidth / frames;
+        ctx.clearRect(0, 0, npcCanvas.width, npcCanvas.height);
+        drawFrame(ctx, img, 0, 0, img.naturalWidth, img.naturalHeight, bx, by, bw, bh);
+        drawFrame(ctx, fx, k * fw, 0, fw, fx.naturalHeight, bx, by, bw, bh);
+        k++;
+    }, ms);
+}
+
 function leave(npc, gone, done) {
     arrivalSound(npc, "leave");
     const hydra = /^(mother|hydskon|icedra)\d+$/.exec(npc);
