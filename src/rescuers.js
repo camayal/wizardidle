@@ -9,7 +9,7 @@ import { pickRandomItem, YesOrNot } from './utils.js';
 import { stats } from './stats.js';
 import { zones } from './data/zones.js';
 import { destinations } from './travelGraph.js';
-import { clearNPC, loadNPC, loadBackground, printIn, showStage, sleepInDark, wizardName } from './ui/render.js';
+import { clearNPC, loadNPC, loadBackground, npcVisit, printIn, showStage, sleepInDark, wizardName } from './ui/render.js';
 import { pickDream } from './dream.js';
 import { run, ui } from './runtime.js';
 import { hideTableau, showTableau } from './ui/camp.js';
@@ -77,6 +77,10 @@ export function carryAway() {
 // the rescuer stays a moment and leaves. `rise()` (combat.js) stands him up in the dark; `done()` goes on with the next event.
 export function rescueScene(rescuer, rise, done) {
     run.fallBy = "rescuer";
+    if (rescuer.who == "shaman" && !run.simulation) {      // the author, 2026-11-27: no dream; he walks in from the right, casts a natural healing, walks out
+        npcVisit(`rescuer_shaman${["", "2", "3", "4"][Math.floor(Math.random() * 4)]}`, rise, done);
+        return;
+    }
     const dream = pickDream();                   // the dream of the fall (run.storyDream = "fall"), played now instead of at the next rest
     const kind = rescuer.who, art = RESCUER_ART.has(kind) && !run.simulation;
     sleepInDark(dream, () => {

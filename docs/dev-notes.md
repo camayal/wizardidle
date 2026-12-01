@@ -83,15 +83,6 @@ Author's note: the wizar is teleporting from the pier to the actuall town. no pa
 - Handoff 2026-11-26 (dev, end of session): rescuers are DONE except the gravedigger's sin push (thinker: what it is, how long, how he leaves sin, reward, who it affects) and the own potion (needs a potion item and loot hooks). Built this session, all UNTESTED in a browser: rescue as a scene (src/rescuers.js rescueScene: fade, dream, wake at x=32; camp overlay and folk in src/ui/camp.js; dev tests Faith > Rescue scene), caravan relocation to open zones, story rescuers (staff VI-VII, Last Escape X, reforged staff XI) and the chapter X belief lock, the tall Wrath (sword a, pillar b; spell canvas grows upward), the viewer ALWAYS tall (no setting; scenes without tall art show black above; 67 zone scenes, 28 connector scenes and casadados need tall art, list in the review drop tall_todo.txt, waiting for the author's order), the quest bubble mark unmirrored, the faith line after a fall. Next: the author's three connector notes (intersection as a connection, walk into the next scene after a connection, pier teleporting to town skipping the bridge), a browser test pass, chapter VIII death scene, Last Escape burn counter.
 
 ```
-Date: 2026-11-26 06:53
-Author's note: problem with the dialogs
-
-npc bublle with tfake text
-wizard, yes or no my recommendation is to have a buble empty and put fake text or ok or reject on top to avoid problems of flipped bubble texxt
-end of the cojverstion
-```
-
-```
 Date: 2026-11-26 09:48
 Author's note: lamina7 y lamina6 need rework on the tall scene the junktion is not nice, perhaps the overlay need to be considered in the artistic desing
 ```
@@ -114,11 +105,6 @@ Author's note: the caravan resque scene need to be revamp
 ```
 Date: 2026-11-27 08:07
 Author's note: ghost of previews wizards need to float right to left to reach the fallen wizard. we dont  need to put the level of the died wizard., we need to animate that moment with a healing spell or something
-```
-
-```
-Date: 2026-11-27 08:09
-Author's note: same shamman, while the wizard is down, the shammen enters walking right lto left, stop in usual npc spot and cast a spell natural healing spell, then leave walking, no dream is needed
 ```
 
 ```
@@ -351,11 +337,6 @@ thoughts?
 ```
 
 ```
-Date: 2026-11-29 10:46
-Author's note: for shamman reviver, i found good amount of shammans (named druid) in the original art, re use them
-```
-
-```
 Date: 2026-11-29 10:50
 Author's note: divine orders is not working in the way we have them. we need to make icons that are self explainatory so we dont need text. i put some examples in the review forlder, we need to adapt them to have our art to use them they can be in the same rock style buttons.
 ```
@@ -368,11 +349,6 @@ Author's note: i want a big change with tundra and wizard towwer regions. that s
 ```
 Date: 2026-11-29 10:52
 Author's note: trapdoor in healers cabin is very drawer-looking now. can we improve that [[wa
-```
-
-```
-Date: 2026-11-29 10:56
-Author's note: we need to get rid of inflation or making it a little less intense by level, 10 coins for a bed becaime 756 in lvl 55, make no sense
 ```
 
 ```

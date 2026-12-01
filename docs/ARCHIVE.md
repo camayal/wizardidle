@@ -2907,3 +2907,23 @@ casa dados per regions, how many games won, lose, tie
 
 (from the note 2026-11-27 09:45) revive stats, by good by  carabans, etc
 Answers: the Rainbow could be picked as the Tundra's zone boss at random before the seven spectra fell; now it is left out of the boss pool (fights and wanted quests) until all seven are dead. 'Lost' is not a belief level: chapter X sets state.player.beliefLost (belief stops moving, he is an Atheist for good, the invisible hand works weaker), shown as Lost on the Faith scroll (docs/plans/for_implementation_faith.md section 9).
+
+```
+Date: 2026-11-26 06:53
+Author's note: problem with the dialogs
+
+npc bublle with tfake text
+wizard, yes or no my recommendation is to have a buble empty and put fake text or ok or reject on top to avoid problems of flipped bubble texxt
+end of the cojverstion
+```
+
+```
+Date: 2026-11-27 08:09
+Author's note: same shamman, while the wizard is down, the shammen enters walking right lto left, stop in usual npc spot and cast a spell natural healing spell, then leave walking, no dream is needed
+```
+
+```
+Date: 2026-11-29 10:46
+Author's note: for shamman reviver, i found good amount of shammans (named druid) in the original art, re use them
+```
+

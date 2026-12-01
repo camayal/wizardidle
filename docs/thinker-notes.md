@@ -113,3 +113,10 @@ Today (src/combat.js battle()): dice only. Wizard heals 17% when hurt, polymorph
 Dev's draft: step 1 wizard AI (heal when one more hit could drop him under ~35% HP, else attack, polymorph only on regular enemies with real HP, never count on the god); step 2 boss AI (strong or status attack when he is healthy, heal or defend when low, a bounded finishing attack when he is low: strongest normal attack, no extra damage, cooldown, not right after a heal); regular enemies simple, rares a little variety; a shared difficulty knob in config.js; tune with tools/playtest.py (check first that it simulates god touches).
 Open for the thinker and author: protective ward spell (heal-only first or ward now: needs a new spell, art and an effect); does the AI get smarter with level; do bosses read the wizard's HP at all (finishing attack) or only their own; how the kill rates are measured and what counts as 'with god help'.
 ```
+
+```
+Date: 2026-11-29 10:56
+Author's note: we need to get rid of inflation or making it a little less intense by level, 10 coins for a bed becaime 756 in lvl 55, make no sense
+```
+
+(Passed on by dev 2026-12-01: price inflation by level; dev needs the target curve, then flattens it in config.js.)

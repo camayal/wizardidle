@@ -804,7 +804,9 @@ function showBubble(kind, target = "npc") {
     if (run.simulation) return;
     const c = target === "wizard" ? el("overlayCanvas") : state.npc.startsWith("prop_") ? npcCanvas : el("overlayCanvas");
     const unit = ui.charWidth / 32;
-    withImage("bubble", art(`bubble_${kind}`), (img) => {
+    // The bubble is flipped for an NPC on the left, so the picture is drawn flipped as an EMPTY bubble (bubble_quest) and the yes / no
+    // mark goes on top the right way round (the old overdraw left the flipped mark peeking out: the mark is not centred in the bubble).
+    withImage("bubbleBody", art("bubble_quest"), (body) => withImage("bubble", art(`bubble_${kind}`), (img) => {
         c.width = c.offsetWidth;
         c.height = c.offsetHeight;
         let [x, y] = target === "wizard" ? [wizardX(), ui.headLevel]
@@ -814,12 +816,13 @@ function showBubble(kind, target = "npc") {
         let bx = target === "wizard" ? x + 14 * unit : x - 14 * unit;
         if (target !== "wizard" && ui.facing < 0 && c !== npcCanvas) bx = c.width - bx - bw;
         const mirroredDraw = target !== "wizard" && !(ui.facing < 0 && c !== npcCanvas);
-        if (mirroredDraw) { ctx.save(); ctx.translate(bx + bw / 2, 0); ctx.scale(-1, 1); ctx.translate(-(bx + bw / 2), 0); }
+        const flipOnly = mirroredDraw && ui.facing >= 0;       // flipped here, nothing flips it back: the mark must be redrawn upright
         const by = Math.max(0, y - 14 * unit);
-        ctx.drawImage(img, bx, by, bw, 20 * unit);
+        if (mirroredDraw) { ctx.save(); ctx.translate(bx + bw / 2, 0); ctx.scale(-1, 1); ctx.translate(-(bx + bw / 2), 0); }
+        ctx.drawImage(flipOnly ? body : img, bx, by, bw, 20 * unit);
         if (mirroredDraw) ctx.restore();
-        if (mirroredDraw && ui.facing >= 0) ctx.drawImage(img, 5, 2, 16, 9, bx + 5 * unit, by + 2 * unit, 16 * unit, 9 * unit);
-    });
+        if (flipOnly && kind != "quest") ctx.drawImage(img, 5, 2, 16, 9, bx + 5 * unit, by + 2 * unit, 16 * unit, 9 * unit);
+    }));
 }
 
 // Remove the enemy (or object) from the right side of the scene.
@@ -887,6 +890,39 @@ function loadNPC(npc, squareSideIn=ui.squareSide, headLevelIn=ui.headLevel, char
         npcCanvas.height = npcCanvas.offsetHeight;
         const [x, y, w, h] = npcBox(state.npc, squareSideIn, headLevelIn, charWidthIn, charHeightIn);
         pixelContext(npcCanvas).drawImage(img, x, y, w, h);
+    });
+}
+
+// A visitor on foot (the shaman rescuer): walks in from the right edge to the usual NPC spot, stops and casts a healing spell
+// (green motes rising over the wizard), calls `healed` (he stands up), then walks out right again; `done` after he is gone.
+// Stills have no walk strip, so a little bob stands for the steps. Not drawn (simulation, page in the background): the calls are made at once.
+function npcVisit(npc, healed, done) {
+    state.npc = npc;
+    if (run.simulation || !document.hasFocus()) { healed(); return done(); }
+    loop.freezeGame();
+    withImage("npc", art(npc), (img) => {
+        const unit = ui.charWidth / 32, [spot, y, w, h] = npcBox(npc), W = npcCanvas.width = npcCanvas.offsetWidth;
+        npcCanvas.height = npcCanvas.offsetHeight;
+        const ctx = pixelContext(npcCanvas), motes = Array.from({ length: 9 }, (_, i) => ({ dx: (i * 7 % 11) * unit * 1.4, t: i * 2 }));
+        let x = W, phase = "in", tick = 0;
+        const draw = (bob) => { ctx.clearRect(0, 0, npcCanvas.width, npcCanvas.height); ctx.drawImage(img, x, y - bob, w, h); };
+        const end = () => { loop.stop("npcVisit"); loop.thawGame(); clearNPC(); done(); };
+        loop.every("npcVisit", () => {
+            if (state.npc != npc) return end();
+            tick++;
+            if (phase == "in") { x -= WALK_STEP * unit; if (x <= spot) { x = spot; phase = "cast"; tick = 0; } draw((tick % 2) * unit); }
+            else if (phase == "cast") {
+                draw(0);
+                const wx = wizardX();
+                motes.forEach((m) => {
+                    const age = (tick + m.t) % 14, a = 1 - age / 14;
+                    ctx.fillStyle = `rgba(120, 230, 120, ${a})`;
+                    ctx.fillRect(wx + m.dx, ui.headLevel + ui.charWidth - age * unit * 2.2, unit * 2, unit * 2);
+                });
+                if (tick == 10) healed();
+                if (tick >= 20) { phase = "out"; tick = 0; }
+            } else { x += WALK_STEP * unit; draw((tick % 2) * unit); if (x >= W) end(); }
+        }, 100);
     });
 }
 
@@ -1079,6 +1115,7 @@ export {
     loadBackground,
     loadCanvasChar,
     loadNPC,
+    npcVisit,
     npcCanvas,
     pjCanvas,
     print,
