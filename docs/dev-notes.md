@@ -8,11 +8,7 @@ earlier one.
 
 [] Border scenes (2026-12-01): borders in the game now: gruta_duenon, pradera_pantano (Prairie west), pantano_pradera (Prairie east, art flipped), pradera_dunas, cueva_mina_w and _e (all wired from the author's console marks; la_Pradera1 and la_Pradera8 are ordinary scenes). Still without a border: Bosque-Poblado, Bosque-Tundra, Castillo-Pantano, Castillo-Pradera, Desierto-Poblado, Desierto-Pradera, Pantano-Tundra, Poblado-Pradera, Pradera-Tundra, Torre-Tundra (Poblado, Ciudad, Castillo and Torre are in progress: minimaps and the full tower). For the author in the travel console: border_pantano_pradera still carries the old links of the former la_Pradera12 (bridge_swamp, la_playa1, la_Pradera3, el_Pantano3 far): it is not a bridge, so retarget them (it needs Pantano stages on its left and Prairie stages on its right); border_pradera_pantano and the others kept their old links too.
 
-- SKIP UNTIL 2026-11-26 (author): Own music (2026-11-18): built as code, no WAVs: Music mode in the dev console (src/dev/music.js, src/synth.js, songs/). Still open for the author: where songs play in the game, stingers only, loops, or both (musician suggests stingers first). The musician can drop songs as <name>.song.txt in the review drop.
-
-
-
-- Rainbow and the seven spectra (2026-11-24): all wired; only a browser test is left (author).
+- NOT YET (author, 2026-12-01): Own music (2026-11-18): built as code, no WAVs: Music mode in the dev console (src/dev/music.js, src/synth.js, songs/). Still open for the author: where songs play in the game, stingers only, loops, or both (musician suggests stingers first). The musician can drop songs as <name>.song.txt in the review drop.
 
 ## Next for dev: connectors as scenes (2026-11-20, updated)
 Built and committed, all untested in a browser (no node in the dev session): bridges, stairs, cave and mine mouths, the ladder, enter_mine_S (a guess: the tunnel behind mouth_dunas_mina's underground side), and the pier (dead end, 3 s stop, back left). Code: src/data/connectors.js (scenes, mouth and ladder opening x read off the art, pier steps), travel.js (crossing, connectorTests, visitPier), render.walkAcross (steps: dir, start, end, fade, pause), travelGraph.connectorsBetween / reachesPoint. Connectors play only on trips that change zone. Dev panel > Connectors forces any walk (ends the running event first).
@@ -73,7 +69,7 @@ Author's note: we need to convert the intersection into a conection. he appears 
 
 ```
 Date: 2026-11-26 09:48
-Author's note: lamina7 y lamina6 need rework on the tall scene the junktion is not nice, perhaps the overlay need to be considered in the artistic desing
+Author's note: lamina7 y lamina6 (now the borders border_cueva_mina_w and border_cueva_mina_e, 2026-12-01; for artist) need rework on the tall scene the junktion is not nice, perhaps the overlay need to be considered in the artistic desing
 ```
 
 ```
@@ -184,8 +180,6 @@ Date: 2026-11-29 09:15
 Author's note: other activities or events to implement are:
 
 The wandering merchant – Appears randomly, selling unusual objects with unknown properties.
-
-
 
 The wishing wells  – Make offerings for random blessings, curses, or nothing. outside the castle and in the city
 

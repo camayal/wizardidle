@@ -230,6 +230,7 @@ function faithSection() {
         line('Time as a believer', hoursText(stats.get('belief.time.believer') || 0)) +
         line('Time as a doubter', hoursText(stats.get('belief.time.doubter') || 0)) +
         line('Time as an atheist', hoursText(stats.get('belief.time.atheist') || 0)) +
+        line('Boss hits that raised belief', n(stats.get('belief.moment.bossHit'))) +
         section('Where faith came from') +
         line('From prayers', n(stats.get('faith.gain.prayer'))) +
         line('From offerings', n(stats.get('faith.gain.offering'))) +
