@@ -329,7 +329,8 @@ function layoutPortrait(){
     setStyles("marco", { left: 0, width: s * 1.0625, height: marcoH, backgroundImage: `url('${art("frame")}')` });
     setEach(CANVASES, { width: s, height: sceneH, left: sceneLeft });
     setStyles("esceneCanvas", { height: sceneH + extra });
-    setStyles("spellCanvas", { height: sceneH + extra, marginTop: -extra });       // the spells may reach the top of a tall scene (the Wrath strike)
+    setStyles("spellCanvas", { height: sceneH + extra, marginTop: -extra });
+    setStyles("overlayCanvas", { height: sceneH + extra, marginTop: -extra });       // front layers are scene sized (256 x 96)       // the spells may reach the top of a tall scene (the Wrath strike)
     divineSpots(s, sceneLeft);
     const backW = s + (s * 0.075), borderPx = 16 * backW / 320;
     setStyles("console", { display: "block", fontSize: em, width: s, height: parseInt(backConsoleH) * 0.94, left: s * 0.03 });
@@ -427,6 +428,7 @@ function layoutLandscapeMobile(showConsole = false){
     setEach(CANVASES, { width: s, height: sceneH, left: sceneLeft, top: esceneTop + extra });
     setStyles("esceneCanvas", { height: sceneH + extra, top: esceneTop });
     setStyles("spellCanvas", { height: sceneH + extra, marginTop: -extra });
+    setStyles("overlayCanvas", { height: sceneH + extra, marginTop: -extra });       // front layers are scene sized (256 x 96)
     if (consoleVisible) {
         setStyles("console", { fontSize: em, width: s, height: Math.max(0, consoleH * 0.94 - consoleInset), left: s * 0.03, top: consoleTop + consoleInset });
         setStyles("backConsole", { width: backW, height: consoleH, left: s * -0.01, top: consoleTop, borderImageWidth: `${borderPx}px` });

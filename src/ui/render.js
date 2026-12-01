@@ -16,6 +16,7 @@ import { stats } from '../stats.js';
 import { spells } from '../data/spells.js';
 import { art } from '../media.js';
 import { overlays } from '../data/overlays.js';
+import { SCENE_ROWS } from '../data/sceneRows.js';
 import { connectorSceneInfo, headLevelShare } from '../data/connectors.js';
 import { markup } from './text.js';
 import { showTrophyWall } from './trophyWall.js';
@@ -805,6 +806,7 @@ function showBubble(kind, target = "npc") {
         c.height = c.offsetHeight;
         let [x, y] = target === "wizard" ? [wizardX(), ui.headLevel]
             : state.npc ? npcBox(state.npc) : [ui.squareSide * 6, ui.headLevel];
+        if (c === el("overlayCanvas")) y += c.height * (SCENE_ROWS - 64) / SCENE_ROWS;       // that canvas covers the whole scene: the characters' rows are its lower 64
         if (target === "wizard" && ui.facing < 0) x = c.width - x - ui.charWidth;
         const ctx = pixelContext(c), bw = 26 * unit;
         let bx = target === "wizard" ? x + 14 * unit : x - 14 * unit;

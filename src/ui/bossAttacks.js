@@ -17,6 +17,7 @@ import { drawFrame, imageNow, loadNPC, looksRandom, npcBox, npcCanvas, pixelCont
 import { el } from './dom.js';
 import { art } from '../media.js';
 import { prefs } from '../prefs.js';
+import { SCENE_ROWS } from '../data/sceneRows.js';
 
 const FW = 104, FH = 80;            // a boss frame; the 64 x 64 boss rests at (36, 12) in it
 const SHAKE = [0, 1, -1, 2, -2, 2, -2, 1, -1, 2, -2, 1, -1, 1, 0, 0];     // the earthquake, px per frame
@@ -24,6 +25,11 @@ const SHAKEN = ["esceneCanvas", "backPropCanvas", "pjCanvas", "npcCanvas", "spel
 
 // The canvas for scene spells: over the whole scene, above the characters.
 let sceneCanvas;
+// The pjCanvas box is the lower 64 rows of the scene; the scene spell box grows upward over the other rows.
+function placeSceneLayer() {
+    const scene = el("pjCanvas").style, h = parseFloat(scene.height) || 0, up = h * (SCENE_ROWS - 64) / 64;
+    Object.assign(sceneCanvas.style, { left: scene.left, top: scene.top, width: scene.width, height: `${h + up}px`, marginTop: `${-up}px` });
+}
 function sceneLayer() {
     if (!sceneCanvas) {
         sceneCanvas = document.createElement("canvas");
@@ -32,18 +38,15 @@ function sceneLayer() {
         sceneCanvas.style.pointerEvents = "none";
         el("spellCanvas").after(sceneCanvas);
     }
-    const scene = el("pjCanvas").style;       // the lower 64 rows: scene spells keep their 256 x 64 shape
-    Object.assign(sceneCanvas.style, { left: scene.left, top: scene.top, width: scene.width, height: scene.height,
-        zIndex: (parseInt(getComputedStyle(el("spellCanvas")).zIndex) || 0) + 1 });
+    placeSceneLayer();
+    Object.assign(sceneCanvas.style, { zIndex: (parseInt(getComputedStyle(el("spellCanvas")).zIndex) || 0) + 1 });
     sceneCanvas.width = el("pjCanvas").offsetWidth;
-    sceneCanvas.height = el("pjCanvas").offsetHeight;
+    sceneCanvas.height = Math.round(el("pjCanvas").offsetHeight * SCENE_ROWS / 64);       // the whole scene: scene spells are 256 x 96 per frame
     return sceneCanvas;
 }
 // A scroll opened mid-spell moves the scene: the scene spell follows it (only the box moves).
 document.addEventListener("wizardidle:layout", () => {
-    if (!sceneCanvas) return;
-    const scene = el("pjCanvas").style;
-    Object.assign(sceneCanvas.style, { left: scene.left, top: scene.top, width: scene.width, height: scene.height });
+    if (sceneCanvas) placeSceneLayer();
 });
 
 function shakeScene(px) {
@@ -64,12 +67,12 @@ function drawSceneFrame(layer, spell, s, frames) {
     const ctx = pixelContext(layer);
     ctx.clearRect(0, 0, layer.width, layer.height);
     if (!spell || s < 0 || s >= frames + DISSIPATE) return;
-    if (s < frames) return ctx.drawImage(spell, s * 256, 0, 256, 64, 0, 0, layer.width, layer.height);
+    if (s < frames) return ctx.drawImage(spell, s * 256, 0, 256, SCENE_ROWS, 0, 0, layer.width, layer.height);
     const j = s - frames + 1, grow = 1 + 0.05 * j;
     ctx.save();
     ctx.globalAlpha = 1 - j / (DISSIPATE + 1);
     const w = layer.width * grow, h = layer.height * grow;
-    ctx.drawImage(spell, (frames - 1) * 256, 0, 256, 64, (layer.width - w) / 2, layer.height - h - j * layer.height / 64, w, h);
+    ctx.drawImage(spell, (frames - 1) * 256, 0, 256, SCENE_ROWS, (layer.width - w) / 2, layer.height - h - j * layer.height / SCENE_ROWS, w, h);
     ctx.restore();
 }
 
