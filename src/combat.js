@@ -6,7 +6,7 @@ import { enemySprites, enemyTypes } from './data/enemies.js';
 import { bossesOf, zones } from './data/zones.js';
 import { npcSpells, spells } from './data/spells.js';
 import { onKill, onFall, secret as questSecret } from './quests.js';
-import { isSpectrum, pickSpectrum, spectrumKilled, spectrumSeen } from './spectra.js';
+import { isSpectrum, pickSpectrum, reachableBosses, spectrumKilled, spectrumSeen } from './spectra.js';
 import { capitalize, getRandomInt, pickRandomItem, roundNumbertoLetter, YesOrNot } from './utils.js';
 import { config, RAREMULTIPLIER, selfrevivetime } from './config.js';
 import { stat, state, world } from './state.js';
@@ -277,6 +277,7 @@ function scheduleSelfRevive() {
         };
         const finish = () => {
             stats.count("death.selfRevive");
+            stats.count(rescuer ? `revive.by.${rescuer.who}` : "revive.alone");
             playSound("heal");
             updateHeading();
             nextEvent();
@@ -338,7 +339,7 @@ function getEnemy(plain = false) {      // plain: a normal enemy only (a fight o
     fight.hydraCombat = false;
     const spectrum = plain || run.forceEnemy || run.forceBoss ? "" : pickSpectrum();     // a secret spectrum of the Tundra (src/spectra.js)
     if (spectrum) run.forceEnemy = spectrum;
-    if (!plain && !spectrum && (run.forceBoss || YesOrNot(config.balance.pGetBoss, 0))) {
+    if (!plain && !spectrum && (run.forceBoss || (YesOrNot(config.balance.pGetBoss, 0) && bossPool().length))) {
         setUpBoss();
     } else {
         setUpEnemy();
@@ -363,6 +364,11 @@ function getEnemy(plain = false) {      // plain: a normal enemy only (a fight o
 }
 
 // The zone boss: 2.5x HP, 5x gold.
+// The bosses this zone can throw at him now: the Rainbow only after the seven spectra (src/spectra.js).
+function bossPool() {
+    return reachableBosses(bossesOf(zones[state.zone.current]));
+}
+
 function setUpBoss() {
     resetBossEffects();
     playSound("boss");
@@ -370,8 +376,9 @@ function setUpBoss() {
     fight.bossCombat = true;
     fight.bossMultiplier = 2.5;
     fight.bossGoldMultiplier = 5;
-    const here = bossesOf(zones[state.zone.current]);       // a zone may have a couple of bosses
-    const boss = here.includes(run.forceBoss) ? run.forceBoss : pickRandomItem(here.join(","));
+    const all = bossesOf(zones[state.zone.current]);       // a zone may have a couple of bosses
+    const here = bossPool();
+    const boss = all.includes(run.forceBoss) ? run.forceBoss : pickRandomItem((here.length ? here : all).join(","));
     run.forceBoss = undefined;
     fight.enemy = boss;
     stats.count(`combat.boss.${boss}`);

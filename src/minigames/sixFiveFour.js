@@ -245,6 +245,7 @@ function finalScoreSixFiveFour(nameDicePlayer){
                 }
 
                 stats.count(winnerDice == gamblingManName ? "dice.losses" : "dice.wins");
+                stats.count(`dice.zone.${state.zone.current}.${winnerDice == gamblingManName ? "losses" : "wins"}`);
                 if (winnerDice != gamblingManName) stats.add("gold.dice.won", Math.round(betForDice * 2));
                 if (winnerDice == gamblingManName){
                     playSound("coins");
@@ -259,6 +260,7 @@ function finalScoreSixFiveFour(nameDicePlayer){
             }else{
                 print(`Nobody won (${cargoFirstPlayer} vs. ${cargo})`)
                 stats.count("dice.ties");
+                stats.count(`dice.zone.${state.zone.current}.ties`);
                 state.player.gold = state.player.gold + betForDice;
                 updateHeading();
             }

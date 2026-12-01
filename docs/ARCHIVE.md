@@ -2885,3 +2885,25 @@ it is happening after all game reload
 Dev study (2026-12-01, code only, nothing run): handlers in main.js and the disable/enable swap in scrolls.js look fine, so the likely cause is something covering btn1/btn2 until the next layout (a click on another button runs responsiveLayout). Check after a reload, in the console: `const r=btn1.getBoundingClientRect(); document.elementsFromPoint(r.x+r.width/2,r.y+r.height/2).map(e=>e.id||e.className)` and `btn1.onclick`. A covering element means a layout/overlay bug (suspects: hotspotLayer spots sized before the first layout, the dev bar); a null onclick means the enable/disable swap.
 ```
 Cause: #scroll had no z-index until the first scroll was closed, so its invisible roll (#scrollBackUp, z-index 2) sat over btn1/btn2 above #main (z-index 1). Fixed with #scroll { z-index: 0 } in index.html.
+
+## Archived by dev 2026-12-01 (quest, revive and dice stats; rainbow; Lost belief)
+```
+Date: 2026-11-27 08:06
+Author's note: in one play test the wizard found rainbow boss without finding all the spectra, somehting is wrong there
+```
+
+```
+Date: 2026-11-27 10:23
+Author's note: I see in belif that we have a lost category. review this what is the argument of that?
+```
+
+```
+Date: 2026-11-27 09:49
+Author's note: more stats, 
+casa dados per regions, how many games won, lose, tie
+```
+
+(from the note 2026-11-27 09:45) related with quest, by kind and failed, canceled, and sucessed
+
+(from the note 2026-11-27 09:45) revive stats, by good by  carabans, etc
+Answers: the Rainbow could be picked as the Tundra's zone boss at random before the seven spectra fell; now it is left out of the boss pool (fights and wanted quests) until all seven are dead. 'Lost' is not a belief level: chapter X sets state.player.beliefLost (belief stops moving, he is an Atheist for good, the invisible hand works weaker), shown as Lost on the Faith scroll (docs/plans/for_implementation_faith.md section 9).

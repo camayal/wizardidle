@@ -44,6 +44,10 @@ export function spectrumKilled(sprite) {
     return SPECTRA.every((c) => sp().killed.includes(c));
 }
 
+// The Rainbow is only met once all seven spectra are dead (it is made of them): a boss list without it until then.
+export const rainbowReady = () => SPECTRA.every((c) => sp().killed.includes(c));
+export const reachableBosses = (list) => list.filter((boss) => boss !== "rainbow" || rainbowReady());
+
 // A find may be the prism, once the quest is given and he does not have it yet.
 export function prismFound() {
     if (!sp().quest || sp().prism || !YesOrNot(config.balance.prismChance, 0)) return false;

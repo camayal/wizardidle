@@ -68,6 +68,55 @@ function battlesSection() {
         line('Critical hits', `${attacks ? Math.round(100 * stats.get('combat.critics') / attacks) : 0}% of attacks`);
 }
 
+// Stats whose key is `prefix<name>.<last>` for one of the endings in `lasts`, grouped by name: { name: { last: n } }.
+function grouped(prefix, lasts) {
+    const rows = {};
+    for (const [key, value] of Object.entries(state.stats)) {
+        if (!key.startsWith(prefix) || typeof value != 'number') continue;
+        const [name, last, extra] = key.slice(prefix.length).split('.');
+        if (extra !== undefined || !lasts.includes(last)) continue;
+        (rows[name] = rows[name] || {})[last] = value;
+    }
+    return rows;
+}
+const cap = (s) => s[0].toUpperCase() + s.slice(1);
+
+// How he got up after a fall: your touch, or one of the rescuers (the caravan, the shaman, the gravedigger, a ghost, the story's helpers), or alone.
+const REVIVE_NAMES = { pagan: 'Pagan caravan', shaman: 'Shaman', digger: 'Gravedigger', ghost: 'A ghost', staff: 'The corrupt staff', escape: 'The Last Escape', reforged: 'The reforged staff' };
+function revivalsSection() {
+    if (!stats.get('death.falls')) return '';
+    const by = Object.entries(state.stats).filter(([key, value]) => key.startsWith('revive.by.') && typeof value == 'number');
+    const rows = by.map(([key, value]) => line(`&nbsp;&nbsp;${REVIVE_NAMES[key.slice(10)] || key.slice(10)}`, n(value))).join('');
+    return section('Getting back up') +
+        line('By your touch', n(stats.get('god.touches'))) +
+        line('Alone', n(stats.get('revive.alone'))) +
+        (by.length ? line('By a rescuer', n(by.reduce((sum, [, value]) => sum + value, 0))) + rows : '');
+}
+
+function questsSection() {
+    const done = stats.get('quest.done'), failed = stats.get('quest.failed') + stats.get('quest.lost') + stats.get('quest.abandoned'), cancelled = stats.get('quest.cancelled');
+    if (!done && !failed && !cancelled) return '';
+    const kinds = grouped('quest.', ['done', 'failed', 'lost', 'abandoned', 'cancelled']);
+    let rows = '';
+    for (const kind of Object.keys(kinds).sort()) {
+        const k = kinds[kind], f = (k.failed || 0) + (k.lost || 0) + (k.abandoned || 0);
+        rows += line(`&nbsp;&nbsp;${cap(kind)}`, `${n(k.done || 0)} done, ${n(f)} failed, ${n(k.cancelled || 0)} cancelled`);
+    }
+    return section('Quests') + line('Succeeded', n(done)) + line('Failed', n(failed)) + line('Cancelled', n(cancelled)) + rows;
+}
+
+function diceSection() {
+    if (!stats.get('dice.games')) return '';
+    const played = grouped('dice.zone.', ['wins', 'losses', 'ties']);
+    let rows = '';
+    for (const z of Object.keys(played)) {
+        const r = played[z];
+        rows += line(`&nbsp;&nbsp;${zones[z] ? zones[z].name : z}`, `won ${n(r.wins || 0)}, lost ${n(r.losses || 0)}, tied ${n(r.ties || 0)}`);
+    }
+    return section('Dice houses') + line('Games played', n(stats.get('dice.games'))) +
+        line('Won', n(stats.get('dice.wins'))) + line('Lost', n(stats.get('dice.losses'))) + line('Tied', n(stats.get('dice.ties'))) + rows;
+}
+
 function magicSection() {
     const school = favourite('spell.school.');
     return section('Magic') +
@@ -221,7 +270,7 @@ export function faithPageHtml() {
 
 export function statsPageHtml(secondsInGame) {
     return "<div id='stats'><span class='titles' id='titleStats'>Stats</span>" +
-        wizardSection(secondsInGame) + battlesSection() + magicSection() + travelsSection() +
-        goldSection() + faithTotalsSection() + achievementsSection() +
+        wizardSection(secondsInGame) + battlesSection() + revivalsSection() + magicSection() + questsSection() + travelsSection() +
+        diceSection() + goldSection() + faithTotalsSection() + achievementsSection() +
         '</div>';
 }

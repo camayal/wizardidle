@@ -112,11 +112,6 @@ Author's note: the caravan resque scene need to be revamp
 ```
 
 ```
-Date: 2026-11-27 08:06
-Author's note: in one play test the wizard found rainbow boss without finding all the spectra, somehting is wrong there
-```
-
-```
 Date: 2026-11-27 08:07
 Author's note: ghost of previews wizards need to float right to left to reach the fallen wizard. we dont  need to put the level of the died wizard., we need to animate that moment with a healing spell or something
 ```
@@ -136,15 +131,7 @@ Date: 2026-11-27 09:45
 Author's note: we need alot of stats, i am planning to create a agent monitor to keep this, indicate me whto to do.
 
 stats for now:
-related with quest, by kind and failed, canceled, and sucessed
-revive stats, by good by  carabans, etc
 belief, max time in a giving belif, 
-```
-
-```
-Date: 2026-11-27 09:49
-Author's note: more stats, 
-casa dados per regions, how many games won, lose, tie
 ```
 
 ```
@@ -192,11 +179,6 @@ Author's note: [[wa improve past wizard gost, the lower part is weird, a little 
 ```
 Date: 2026-11-27 10:22
 Author's note: we need to have a copy of the trophy wall in the hunters wall in some scroll. perhaps in achivements? perhaps in bestiary. or perhaps in quests? i think quest can be better,
-```
-
-```
-Date: 2026-11-27 10:23
-Author's note: I see in belif that we have a lost category. review this what is the argument of that?
 ```
 
 ```

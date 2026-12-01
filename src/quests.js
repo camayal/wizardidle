@@ -9,6 +9,7 @@
 
 import { art } from './media.js';
 import { zones, places, bossesOf } from './data/zones.js';
+import { reachableBosses } from './spectra.js';
 import { doneStory, GUILD_TELL, huntStory, LINES, pickFrom, REWARD_STORIES, SPOTS } from './data/questTexts.js';
 import { enemySprites, enemyTypes } from './data/enemies.js';
 import { config } from './config.js';
@@ -62,7 +63,7 @@ const base = (kind, giver, text, target, rewardKind) => ({ id: Date.now() * 10 +
 const MAKERS = {
     wanted(giver, zone, how) {       // how: 'rare' (a rare enemy) or 'boss'; unset = by config.quests.pWantedRare
         const z = zone || pickRandomItem(ZONES().join(','));
-        const rares = raresOf(z), boss = pickRandomItem(bossesOf(zones[z]).join(','));
+        const rares = raresOf(z), boss = pickRandomItem(reachableBosses(bossesOf(zones[z])).join(','));
         const wantRare = how ? how === 'rare' : YesOrNot(config.quests.pWantedRare, 0);
         if (rares.length && (wantRare || !boss)) {
             const s = pickRandomItem(rares.join(','));
