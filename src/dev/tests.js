@@ -17,6 +17,8 @@
 import { config } from '../config.js';
 import { saveGame, state, world } from '../state.js';
 import { fight, run, ui } from '../runtime.js';
+import { stats } from '../stats.js';
+import { godFace } from '../miracles_spells.js';
 import * as loop from '../loop.js';
 import { enemySprites, enemyTypes } from '../data/enemies.js';
 import { bossesOf, places, zones } from '../data/zones.js';
@@ -264,6 +266,11 @@ const actions = [
     { group: 'Quests', name: 'Reachability: stages the walk can reach from each stage', run() { const all = Object.keys(travelGraph.byName); const bad = all.map((n) => [n, quests.reachable(n).size]).filter(([, k]) => k < all.length); devPrint(bad.length ? `${bad.length} of ${all.length} stages cannot reach every stage: ${bad.slice(0, 12).map(([n, k]) => `${n} (${k})`).join(', ')}` : `all ${all.length} stages reach every stage`); } },
     { group: 'Quests', name: 'Trophy room: hang all 15 trophies and go in (to see how many fit)', run() { for (const b of quests.TROPHIES) hang(b); enterPlace(TROPHY_ROOM); devPrint(`${quests.TROPHIES.length} trophies hung`); } },
     { group: 'Quests', name: 'Trophy room: take every trophy down', run() { state.trophies = []; devPrint('wall emptied'); } },
+    { group: 'Quests', name: 'Trophy room: hunter at the wall first, wizard walks in, the next trophy is hung before he leaves', run() { state.trophies = (state.trophies || []).filter((b) => b !== 'midas'); const hunter = 'cazador_a'; enterPlace('el_poblado_cazadores', hunter, () => { devPrint('hunter in the hall'); setTimeout(() => enterPlace(TROPHY_ROOM, hunter, () => { devPrint('hunter at the wall, wizard in'); setTimeout(() => { hang(quests.TROPHIES.find((b) => !state.trophies.includes(b))); devPrint('trophy hung (it must show now)'); }, 1500); }), 1500); }); } },
+    { group: 'Faith', name: 'Midas escape: Midas with 1 HP, wizard under level 140 (he must teleport away, no hoard)', run() { if (state.player.lvl >= 140) { devPrint('level 140 or more: Midas really dies; lower the level first (wizard picker)', true); return; } liveFight(() => { run.forceBoss = 'midas'; return bossIn('la_Torre'); }, ''); const w = setInterval(() => { if (fight.enemy == 'midas' && fight.enemyHP > 1) { fight.enemyHP = 1; clearInterval(w); } }, 100); setTimeout(() => clearInterval(w), 20000); } },
+    { group: 'Faith', name: 'Miracle rules: make the god Mercy (heals) so touches raise the shield only when fully healed', run() { stats.add('god.heals', 100); devPrint('god face now: ' + godFace() + ' (touch to heal in a fight: the shield rises only when the touch leaves him at full HP)'); } },
+    { group: 'Faith', name: 'Miracle rules: make the god Wrath (hits): the strike falls only below 30% enemy life', run() { stats.add('god.hits', 1000); devPrint('god face now: ' + godFace() + ' (touch the enemy: a plain touch until it is under 30% life, then the Wrath strike finishes it)'); } },
+    { group: 'Console', name: 'Reading time: print a short, a long and a very long line (the story waits after the long ones; Settings > Time to read long lines)', run() { print('A short line.'); print('A long line of the journey that goes on and on so the reader needs a few more seconds to follow every word of it before the next thing happens.'); print('A very long line of the journey, with many words, meant to hold the story for the full four seconds: the wizard walks along the road, remembers an old song about the king and the exile, hums it quietly, stops to look at the sky, and then goes on.'); devPrint('watch how long the next event waits'); } },
     ...['pagan', 'shaman', 'digger', 'ghost'].map((k) => ({ group: 'Faith', name: `Rescue scene: ${k} (fade, dream, wake beside the rescuer)`, run() { const r = rescuerOf(k); rescueScene(r, () => { if (r.carry) carryAway(); drawWizard(); }, () => { devPrint(`${k} rescue done`); nextEvent(); }); } })),
     { group: 'Quests', name: 'Cancel the quest (the god)', run() { devPrint(quests.cancel() ? 'cancelled' : 'no quest'); } },
     { group: 'Game', name: 'Cabin: where would it stand now?', run() { const c = cabinSpot(); devPrint(`cabin: ${c.zone}${c.stage}, background ${c.bg}`); } },

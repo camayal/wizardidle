@@ -7,6 +7,7 @@
 - Faith playtests (tools/faith_sim.py, sim `set=faith.reviveFe:5` style dotted keys, history line has `pray`): see docs/playtests/2026-11-26-faith-*.
 
 ## Unreleased
+- Dev tests: trophy room order, Midas escape, god face (Mercy and Wrath) for the miracle rules, and reading time lines.
 - Hunters' guild: the hunter is already at the trophy wall when the wizard walks in, and the new trophy is hung (and shows) before he leaves.
 - Miracles: the Mercy shield only rises when a heal touch leaves him fully healed, and the Wrath strike only falls as the final blow (otherwise the touch is a normal one).
 - The ghost of a past wizard no longer shows a level; it floats in from the right and heals him with a spell when it arrives.
