@@ -2,7 +2,7 @@
 // author on 2026-11-13; see src/ui/bossAttacks.js).
 //
 // Each boss has 2-3 attacks: img/bosses/<boss>/anim_<boss>_<attack>.png, found by name through art(), frames of 104 x 80 with the 64 x 64 boss
-// resting at (36, 12). scene: a scene spell (img/effects/scene/scene_<spell>.png, 256 x 64 frames today, to become 256 x 96, over the whole
+// resting at (36, 12). scene: a scene spell (img/effects/scene/scene_<spell>.png, 256 x 96 frames, over the whole
 // scene) that starts on boss frame sceneAt; path: scene px per frame for bosses that travel
 // (negative = toward the wizard); wizard: what happens to him and on which frame.
 
@@ -121,7 +121,7 @@ export const attackSounds = {
 // Moves whose landing spell stays silent (the author muted its school sound while approving the move's own).
 export const mutedLanding = new Set(["midas.golden_rays", "skeleton.curse"]);
 
-// Frames of each scene spell (256 x 64 each). Some are not used by bosses yet (story, powers).
+// Frames of each scene spell (256 x 96 each). Some are not used by bosses yet (story, powers).
 export const sceneSpells = {
     frost_breath: 16,
     earth_spikes: 16, ice_spikes: 16, arcane_flare: 16, sonic_boom: 14,

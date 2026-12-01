@@ -56,6 +56,7 @@ New idea: one line here, its text in the matching file. Nothing here is a commit
 Newest first; keep the last three, cut older ones to the archive.
 
 ### 2026-12-01: One kind of scene
+(Later the same day: spells and overlays redone at 96 rows by the artist and wired; sceneFxCanvas and overlayCanvas now cover all 96 rows, bubbles shifted by the extra rows in render.showBubble.)
 All scenes are tall now: short art archived in wizardidle-old-ideas/short-scenes, tall files moved into the zone folders under plain names, tallScenes.js and ui.tallScene gone (data/sceneRows.js holds SCENE_ROWS). Overlays (256x64, front layers) and the 64-row art coordinates of camp, hotspots and spells are untouched; check later whether overlays should be redrawn tall.
 
 ### 2026-11-25: Long phone screens

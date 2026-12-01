@@ -7,6 +7,7 @@
 - Faith playtests (tools/faith_sim.py, sim `set=faith.reviveFe:5` style dotted keys, history line has `pray`): see docs/playtests/2026-11-26-faith-*.
 
 ## Unreleased
+- The 39 scene spells and the 15 front overlays are redrawn at 256x96 (lightning now bolts out of a storm cloud; rains, columns and rays reach the top of the viewer): the scene spell layer and the overlay canvas cover the whole scene, quest bubbles keep their place. Art mode reads the strip's frame height from the file.
 - Only one kind of scene now: every scene is the tall 256x128 art, named plainly (img/places/<zone>/<scene>.png). The 186 old short scenes and the short frame are archived outside the project (wizardidle-old-ideas/short-scenes) and the tall/short switch is gone from the code.
 - New way between the volcano and the mine: a door from the lava chamber (El Volcan) into the Mine, walked like the cave and mine mouths, linked el_Volcan4 and la_Mina2 (mouth_volcan_mina, tall art; the mine side is a copy of la_mina2). The author moves its two map points in Modes > Travel.
 - Road strangers now walk onto the scene from the right edge before they speak, and walk off to the right when the talk is over (also when he ignores them: the stranger leaves, then he walks on). Nobody appears or vanishes.
