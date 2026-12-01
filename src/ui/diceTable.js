@@ -1,7 +1,7 @@
 // Wizard Idle - the table of a dice house and its dice, on their own canvas between the scene and the characters
 // (img/places/dice/: dice_table_<style>, dice_tumble_<style> a sheet of five rows, one per resting spot, 14 frames of 40 x 40 each,
 // dice_faces_<style> six 4 x 4 faces). Dice are told by their spot, 0 to 4; a set of dice is {spot: face}.
-// Every size and position below is in scene sprite px (the scene is 256 x 64). The wizard throws from the left
+// Every size and position below is in scene sprite px (the lower 64 rows of the scene, 256 x 64). The wizard throws from the left
 // (the strip as drawn); the gambler throws from the right (the strip mirrored over the table's middle).
 
 import { art } from '../media.js';

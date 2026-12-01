@@ -32,7 +32,7 @@ function sceneLayer() {
         sceneCanvas.style.pointerEvents = "none";
         el("spellCanvas").after(sceneCanvas);
     }
-    const scene = el("pjCanvas").style;       // the lower 64 rows: scene spells keep their 256 x 64 shape in a double-height scene
+    const scene = el("pjCanvas").style;       // the lower 64 rows: scene spells keep their 256 x 64 shape
     Object.assign(sceneCanvas.style, { left: scene.left, top: scene.top, width: scene.width, height: scene.height,
         zIndex: (parseInt(getComputedStyle(el("spellCanvas")).zIndex) || 0) + 1 });
     sceneCanvas.width = el("pjCanvas").offsetWidth;

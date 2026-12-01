@@ -40,7 +40,7 @@ export const pierSteps = [
     { scene: "pier_land", dir: -1 },
 ];
 
-// Centre of each mouth's opening in its scene, in scene pixels (read off the art, a 256 x 64 scene).
+// Centre of each mouth's opening in its scene, in scene pixels (read off the art, art px of the scene's lower 64 rows).
 export const mouthDoors = {
     mouth_tundra_volcan: 150, mouth_tundra_volcan_under: 169,
     mouth_pantano_cueva: 157, mouth_pantano_cueva_under: 171,
@@ -54,7 +54,7 @@ export const mouthDoors = {
     mouth_volcan_mina: 112, mouth_volcan_mina_under: 181,      // the lava chamber (el_Volcan4 art) and the mine side (la_Mina2's doorway, a copy of its art): both underground
     ladder_cueva4_mina2_cave: 150, ladder_cueva4_mina2_mine: 122,      // the ladder and the floor shaft
 };
-// The castle gate: a connector pair, outside (road, moat and drawbridge) and inside (steps and braziers); the gate arch is centred in both (256 x 64).
+// The castle gate: a connector pair, outside (road, moat and drawbridge) and inside (steps and braziers); the gate arch is centred in both (art px of the lower 64 rows).
 // Art and registry only: not on the travel graph yet (which castle stages are outside and inside is the author's call).
 export const gateDoors = { gate_castillo: 128, gate_castillo_in: 128 };
 export const DOOR_STOP = 48;     // the wizard's offset is the door minus this to stand in front of it

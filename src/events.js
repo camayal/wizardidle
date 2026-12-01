@@ -468,7 +468,7 @@ function innEV(){
 
 // See something: a statue to study (not in every zone), otherwise a rune or a book.
 // Finds and statues: the wizard walks to them (the author's idea). Scene x in sprite px of the
-// 256 x 64 scene; his place is x 32, so walking to x means an offset of x - 32.
+// lower 64 rows of the scene (256 x 64); his place is x 32, so walking to x means an offset of x - 32.
 const STATUE_X = { el_Bosque: 207, el_Castillo: 128, el_Desierto: 172, el_Duenon: 161, el_Heidan: 195, el_Pantano: 188,
     el_Volcan: 183, la_Ciudad: 148, la_Gruta: 220, la_Mina: 200, la_Pradera: 161, la_Torre: 208, la_Tundra: 212, las_Dunas: 180 };
 // Zones where his usual stop beside the statue lands in the lava: pixels to stop earlier

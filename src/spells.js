@@ -15,7 +15,7 @@ import { SCENE_ROWS } from './data/sceneRows.js';
 
 
 // Play a spell animation from img/<spell>.png on the wizard or the enemy (bigger on a critic) and its sound.
-// at: {x, y} in scene sprite px (256 x 64) to place the effect somewhere else, e.g. above a find.
+// at: {x, y} in scene sprite px (the lower 64 rows, 256 x 64) to place the effect somewhere else, e.g. above a find.
 function spell(img, pj, critic = 0, center = 0, at = null, silent = false){
     if (run.simulation) return;
     const frameWidth = spells[img].size || 30, frameHeight = spells[img].h || frameWidth, gap = spells[img].gap ?? 1;    // size of one frame in the sprite sheet and the gutter between frames (the 30 px ones)

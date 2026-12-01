@@ -121,7 +121,7 @@ export async function open(devTools) {
             <b>Scene:</b><input type="text" data-id="scene" list="hsScenes" placeholder="or type a name" size="20" spellcheck="false">
             <datalist id="hsScenes">${Object.values(regions()).flat().map((n) => `<option value="${n}">`).join('')}</datalist><button data-id="go">Show</button></div>
         <div data-id="thumbs" style="display:flex;flex-wrap:wrap;gap:4px;max-height:230px;overflow:auto;margin:4px 0"></div>
-        <div class="muted">Drag a rectangle on the scene to add a spot (sprite px of the 256 x 64 scene; a spot under 24 px wide is widened in the game). The outlines show only here. One touch per scene in the game; the first tap spends faith.</div>
+        <div class="muted">Drag a rectangle on the scene to add a spot (sprite px of the scene's lower 64 rows, 256 x 64; a spot under 24 px wide is widened in the game). The outlines show only here. One touch per scene in the game; the first tap spends faith.</div>
         <details class="muted"><summary>What are the kinds?</summary>${KIND_NAMES.map((k) => `<div><b>${k}</b>: ${esc(KINDS[k][0])}. ${esc(KINDS[k][1])}</div>`).join('')}</details>
         <div data-id="list"></div>
         <div class="row"><button data-id="save">Save to src/data/hotspots.js</button><span data-id="msg" class="muted"></span></div>`;

@@ -93,7 +93,7 @@ ui.heartIcon = `<img style="filter: hue-rotate(45deg)" class="imgInConsole" heig
 // Draw a background (a zone stage, altar, inn...) and move the map marker.
 // The two touch spots sit on the walk line, level with the characters.
 function placeDivine() {
-    const top = (parseFloat(el("pjCanvas").style.top) || 0) + (ui.headLevel || 0);       // the characters' canvas: the lower 64 rows of a double-height scene
+    const top = (parseFloat(el("pjCanvas").style.top) || 0) + (ui.headLevel || 0);       // the characters' canvas: the lower 64 rows
     for (const id of ["pjDivineBtn", "npcDivineBtn"]) el(id).style.top = top + "px";
 }
 
@@ -356,7 +356,7 @@ function drawWizardPose(pose) {
 
 // ------------------------------------------------------------------ walking in the scene
 // The wizard can leave his place to reach something (a find, a statue) and come back.
-// ui.wizardOffset is how far right of his place he is, in sprite pixels (the 256 x 64 scene
+// ui.wizardOffset is how far right of his place he is, in sprite pixels (the lower 64 rows, 256 x 64, of the scene
 // has the wizard's place at x 32). Everything drawn on him follows it.
 
 // Randomness for the looks only (where a blink appears): never the game's Math.random, so a

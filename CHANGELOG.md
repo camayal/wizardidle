@@ -2,7 +2,7 @@
 
 - Tall art for the 27 connector scenes (9 mouth pairs, ladder, border, both stairs) and the five healer cabin backgrounds (tall_curanderobg*) wired in img/places/tall and tallScenes.
 - Removed the leftover south mine tunnel scene (enter_mine_S): the south mine mouth now goes straight between outside and underground like the other mouths.
-- Tall art for the five underground zones (la_cueva, la_gruta, la_mina, el_duenon, el_volcan: 39 scenes) wired in img/places/tall and tallScenes. Not yet seen in a browser.
+- Tall art for the five underground zones (la_cueva, la_gruta, la_mina, el_duenon, el_volcan: 39 scenes) wired in img/places/tall and tallScenes.
 - Tall art for the tundra and forest (14 scenes, style A) wired in img/places/tall and tallScenes.
 - Faith playtests (tools/faith_sim.py, sim `set=faith.reviveFe:5` style dotted keys, history line has `pray`): see docs/playtests/2026-11-26-faith-*.
 
@@ -41,7 +41,7 @@
 - The wizard's age is gone from the Stats page (the system stays in the code); his level now sits small next to his name at the top, as "(lv. 65)".
 - Tower: removed the three door exit hotspots (la_torre1 and 2 wooden doors, la_torre3 dark archway); the bookshelves and palantir spots stay.
 - Removed the unused bare img/places/casadados.png (the dice houses are zone-prefixed with their own art) and its media.js rule.
-- Tall art for the seven castle scenes (el_castillo1 to 5, altar, estatua) wired in img/places/tall and tallScenes. Not yet seen in a browser.
+- Tall art for the seven castle scenes (el_castillo1 to 5, altar, estatua) wired in img/places/tall and tallScenes.
 - Castle gate connector pair wired (gate_castillo outside with moat and drawbridge, gate_castillo_in inside with steps and braziers; tall versions too): art, media rule, tallScenes and the scene registry. Not linked on the travel graph yet. Untested in a browser.
 - Getting up after a fall shows the faith he really lost (none, and no cost shown, when he had no faith left) instead of the full price.
 - The gravedigger (shovel over the shoulder, option a2) stands at the enemy's place when he raises the wizard (img/story/rescuer_digger.png, untested in a browser). All four rescuers now have art; his sin push is still not built.

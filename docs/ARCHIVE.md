@@ -3047,3 +3047,12 @@ Author's note: some times the stats in the xp box do not fix well, we need to de
 Date: 2026-11-26 09:50
 Author's note: we need to rutn lamina2 into a conector with a new volcan scene that shows the entrance, very similar to the mine (it is the same entrnce)
 ```
+
+## Taller scenes (author loved the tests, 2026-11-25; not now)
+Tests in the review drop (places/ext15/): five 384x96 expansions (1.5x), a forest mock with wizard and elf, and two tall scenes at the same width, double height: la_tundra_tall.png and la_ciudad_tall.png (an old experiment, now superseded by the 256x96 scenes). Future: redraw scenes taller (same width), new top half as real scenery. Open points: mountains in the tundra are flat and unoutlined (draw an outlined option); town roof is one straight ridge (try a stepped roofline or a gable, bigger towers, flags); forest and tundra tree tops are the artist's own design; the fight positions in the mock were a guess (ask dev for the wizard and enemy x,y and scale before the real mock). Needs a dev change before any wiring: scene height is 64 everywhere (layout, canvases, walk line row 28).
+Author's idea behind it: double the height of the scene viewer in the game (an experiment that became the 256x96 scenes), so every scene gets a taller picture. Dev job first (scene canvases, marco height, walk line, sprite anchors, console height on phones), then the artist redraws scenes taller one region at a time. Design call for thinker: which scenes first, and whether old 64-row scenes are padded.
+
+
+
+- City roofs (author, 2026-11-25): approved, all three styles kept and mixed. Batch of 7 tall scenes in the review drop places/tall/roofs/ (la_ciudad1 in style b, 2, 3, 4, 5, _altar, _estatua) waiting for dev to copy them into img/places/tall/tall_la_ciudad*.png. Method: upper floor moved down 4 rows, roofs redrawn above it, bottom 64 rows and the side walls in 3 and 4 untouched; casadados and taberna are interiors (no change). Script kept at C:/tmp/art/batch.py.
+- las_dunas4 stray pixels removed (tall and regular) in the review drop, 2026-11-25.

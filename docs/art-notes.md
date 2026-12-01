@@ -108,14 +108,6 @@ The scene needs to be modified: the firepit sits on the walkable line, so the wi
 - Rare proofs, lump similar ones (author via dev, 2026-11-24): the 18 proofs in style C are approved. To keep it simple, families that look alike share one container: e.g. esqueleto and golem the same box, animalejo and the other bagged ones the same bag. Only containers that differ in colour or shape stay separate. Report the groups (which families share which file, named by the shape and colour, e.g. proof_box_grey.png), so dev maps families to files.
 - Capricor trophy (author via dev, 2026-11-24): el_capricor is the one rare that gets a real trophy, a rare rare with a story. Its head, look C (outlined piece on the wooden plaque, 32x32, item_trophy_capricor.png). It is hung on the MAIN wall of the hunters hut, perhaps above the table: tell dev the spot (x, y in the 256x64 scene of el_poblado_cazadores.png) where a 32x32 plaque fits.
 
-## Taller scenes (author loved the tests, 2026-11-25; not now)
-Tests in the review drop (places/ext15/): five 384x96 expansions (1.5x), a forest mock with wizard and elf, and two tall scenes at the same width, double height: la_tundra_tall.png and la_ciudad_tall.png (an old experiment, now superseded by the 256x96 scenes). Future: redraw scenes taller (same width), new top half as real scenery. Open points: mountains in the tundra are flat and unoutlined (draw an outlined option); town roof is one straight ridge (try a stepped roofline or a gable, bigger towers, flags); forest and tundra tree tops are the artist's own design; the fight positions in the mock were a guess (ask dev for the wizard and enemy x,y and scale before the real mock). Needs a dev change before any wiring: scene height is 64 everywhere (layout, canvases, walk line row 28).
-Author's idea behind it: double the height of the scene viewer in the game (an experiment that became the 256x96 scenes), so every scene gets a taller picture. Dev job first (scene canvases, marco height, walk line, sprite anchors, console height on phones), then the artist redraws scenes taller one region at a time. Design call for thinker: which scenes first, and whether old 64-row scenes are padded.
-
-
-
-- City roofs (author, 2026-11-25): approved, all three styles kept and mixed. Batch of 7 tall scenes in the review drop places/tall/roofs/ (la_ciudad1 in style b, 2, 3, 4, 5, _altar, _estatua) waiting for dev to copy them into img/places/tall/tall_la_ciudad*.png. Method: upper floor moved down 4 rows, roofs redrawn above it, bottom 64 rows and the side walls in 3 and 4 untouched; casadados and taberna are interiors (no change). Script kept at C:/tmp/art/batch.py.
-- las_dunas4 stray pixels removed (tall and regular) in the review drop, 2026-11-25.
 
 ## Rescuers, the miracles again, and learning to draw folk (author via dev, 2026-11-26)
 

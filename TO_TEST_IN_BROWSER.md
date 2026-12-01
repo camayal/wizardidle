@@ -1,0 +1,32 @@
+# To test in the browser
+
+Everything dev built without a browser (no node on the dev machine) and has not seen running. The author deletes a line when it has been tested and works. Dev adds a line here for anything new it could not run (not in dev-notes or ideas.md any more). Details of each item: docs/dev-notes.md, CHANGELOG.md, ideas.md.
+
+## Scenes and art (2026-12-01)
+- [ ] Every scene still loads after the move (all 202 files now at img/places/<zone>/<scene>.png, no tall folder): walk each zone, the connectors, the border, the healer cabins (places/curandero/) and the tower (la_torre_* names); watch the console for 404s.
+- [ ] The viewer and frame (img/ui/frame.png, 96 rows) look right at the start of the game, with no flash of a wrong size (the tall switch is gone from the code, layout runs with SCENE_ROWS from the beginning).
+- [ ] Spells, Mercy shield, scroll heights and the Wrath strike still line up in the 96-row viewer.
+- [ ] The 5 healer cabin backgrounds and the volcano-to-mine door (mouth_volcan_mina) show their new art.
+
+## Travel, connectors and walking
+- [ ] Bridges, stairs, cave and mine mouths, the ladder, the pier (dead end, 3 s stop): every walk both ways, openings (mouthDoors), mirrored strip east to west.
+- [ ] One arrival rule after every connector walk; the pier visit crosses its bridge; road strangers walk in and out.
+- [ ] Gruta mouths (mouth_gruta_cueva, the big canyon entrance mouth_dunas-pradera_gruta with front overlays); Dunas2 underground inn.
+- [ ] Regions walk in the dev panel, Travel mode tools (Modes > Travel), crossFight un-mirroring after the last spell.
+
+## Houses, dice, inns
+- [ ] Dice house table and tumble (City, Town), the gambler, the desert tent dice (door x 180), the trophy room of the hunters' hut.
+
+## Quests, strangers, healer
+- [ ] Quest system end to end: offers at inns and boards, wanted posts, props behind the wizard, strangers and bubbles, delivery to a stranger recipient, secret quests (prism, rune, medusa), quest history, quest route on the map, one boss hunt per wizard, subject cooldown.
+- [ ] Healer cabin on a quest (src/cabin.js, four looks), Information scroll, hunters' guild report.
+
+## Faith and rescuers
+- [ ] Faith steps 1 to 8: candle and belief meter, own prayers and milestones, unanswered prayers, god's face and the miracles (Mercy, Wrath strike), invisible hand, winning back (sign, pilgrim, dream), free revive.
+- [ ] Rescuers: pagan caravan camp and carry-away, gravedigger, shaman walk-in, rescue scene fade and dream, story locks (chapters VI and VII).
+
+## Other
+- [ ] Rainbow and the seven spectra (fusion, prism, achievement logro_spectra).
+- [ ] Second tab dimension (read-only second tab, claim) and the 29 wired creature sounds.
+- [ ] Scroll tabs and the scroll jumping fixes, tabs remembered, stats pages (quest.*, revive.*, explore.pier, travel.crossing*).
+- [ ] The five small notes of 2026-12-01 (trophy room order, miracle rules, ghost float and heal, read-time setting, Midas escape).

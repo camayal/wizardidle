@@ -1,7 +1,7 @@
 // Wizard Idle - the tableau of a rescue (src/rescuers.js): the caravan's camp over whatever outdoor scene he wakes in, or a rescuer standing
 // at the enemy's place. The camp is a front overlay (img/places/overlays/overlay_caravan_camp.png, drawn with the scene's own front layer by
 // render.js loadBackground) plus the folk, the mule and the fire on the props canvas, redrawn every frame while it shows.
-// Positions are art px of the regular 64-row scene (feet on row 60); the characters' canvases cover those rows in the tall viewer too.
+// Positions are art px of the lower 64 rows of the scene (feet on row 60); the characters' canvases cover those rows.
 
 import { art } from '../media.js';
 import { run, ui } from '../runtime.js';

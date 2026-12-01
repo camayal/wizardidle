@@ -1,5 +1,5 @@
 // Wizard Idle - the trophy room of the hunters' hut: the empty wall of the round hut (img/places/el_poblado/el_poblado_cazadores_trofeos.png,
-// 256 x 64, no door) with the trophies he has hung (state.trophies, boss ids in the order he brought them), drawn on the props canvas.
+// 256 x 96, no door) with the trophies he has hung (state.trophies, boss ids in the order he brought them), drawn on the props canvas.
 // The plaques are 32 x 32 sprites shown at 24 px (img/objects/item_trophy_<boss>.png) put space by space in a zigzag: two rows, the lower one shifted
 // half a plaque and drawn over the upper one's feet. Room for SLOTS plaques; more are not drawn (the author checks how many fit).
 

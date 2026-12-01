@@ -6,7 +6,7 @@ Read this before opening any code. Plain JavaScript modules, no build step; the 
 
 - index.html: the page shell; loads src/main.js. manifest.json, browserconfig.xml, favicon.ico: install-as-app info.
 - service-worker.js: offline mode. Code files network first, art and sound cache first; each deploy gets its own cache.
-- CHANGELOG.md: what changed per release. ideas.md: status, one line per idea (text in docs/ideas/ or the plans), the last three journal entries. README.md: public readme.
+- TO_TEST_IN_BROWSER.md: checklist of what was built but never run in a browser (the author deletes lines when tested; dev adds new ones). CHANGELOG.md: what changed per release. ideas.md: status, one line per idea (text in docs/ideas/ or the plans), the last three journal entries. README.md: public readme.
 
 ## src/ (core)
 
