@@ -7,6 +7,8 @@
 - Faith playtests (tools/faith_sim.py, sim `set=faith.reviveFe:5` style dotted keys, history line has `pray`): see docs/playtests/2026-11-26-faith-*.
 
 ## Unreleased
+- Quests: a subject asked about lately (same kind and same target) is not offered again for a while (the last 4; placeholder).
+- A finished hunt now prints one short line, "Hunt done: report to the guild", instead of the long one.
 - New Information entry: why ANKs are the only shrines.
 - The notice board and wanted posts now stand behind the wizard instead of in front of him.
 - Stats page: "Secrets found: x of y" (seven spectra, the hydras, the prism, Medusa's shield, a rune's trail, a hidden shrine; list in src/data/secrets.js).

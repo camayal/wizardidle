@@ -133,7 +133,22 @@ export const isAtheist = () => beliefLevel() === 'atheist' || !!state.player.bel
 export function makeQuest(kind, giver = 'himself', zone, how) {
     if (SHRINE_KINDS.includes(kind) && isAtheist()) return null;
     const make = MAKERS[kind] || SECRETS[kind];
-    return make ? make(giver, zone, how) : null;
+    if (!make) return null;
+    if (!MAKERS[kind] || giver === 'god') return make(giver, zone, how);       // secrets and the god's orders ignore the cooldown
+    for (let i = 0; i < 6; i++) {                                            // a subject asked about lately is not offered again: roll another
+        const q = make(giver, zone, how);
+        if (!q || !recentSubject(q)) return q;
+        stats.count('quest.cooldownSkipped');
+    }
+    return null;
+}
+// The subject of a quest: its kind and what it is about (boss, rare, zones or scene).
+const subjectOf = (q) => { const t = q.target || {}; return `${q.kind}:${t.boss || t.enemy || (t.zones ? t.zones.join('+') : t.scene || t.zone)}`; };
+const recentSubject = (q) => qs().recent && qs().recent.includes(subjectOf(q));
+// Remember the subject of a quest he took, keeping only the last config.quests.subjectCooldown.
+function noteSubject(q) {
+    const Q = qs();
+    Q.recent = [subjectOf(q), ...(Q.recent || [])].slice(0, config.quests.subjectCooldown);
 }
 
 // A secret starts a quest and jumps the queue like the prism did.
@@ -201,6 +216,7 @@ export function offer(q, { secret = false } = {}) {
     if (!q) return false;
     q.secret = secret;
     const Q = qs();
+    if (!secret && (state.quest || Q.queue.length < config.quests.queueMax)) noteSubject(q);
     if (!state.quest) {
         state.quest = q;
         q.phase = startPhase(q);
@@ -445,7 +461,7 @@ export function onKill(name, boss) {
         q.phase = 'travel';
         q.searched = 0;
         stats.count('quest.hunted');
-        print(`<i>${wizardName()} has done what was asked. Now he must report it to the hunters' guild in the ${zoneName(GUILD_ZONE)}.</i>`);
+        print(`<i>Hunt done: report to the guild in the ${zoneName(GUILD_ZONE)}.</i>`);
     }
 }
 

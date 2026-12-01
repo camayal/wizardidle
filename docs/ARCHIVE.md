@@ -2838,3 +2838,19 @@ Author's note: add to the faqs the question about the ank. anks are the official
 Why anks as shrines? or Why if this god is only worshiped by one has so many shrines?
 Authority of Numinous Knowledge (ANK) is the officially sanctioned and only recognized institution where deities may be worshipped. They oversee religious ceremonies, maintain sacred traditions, and regulate access to divine worship. Worship outside an authorized ANK is forbidden.
 ```
+
+```
+Date: 2026-11-27 09:57
+Author's note: bosses should not be ever in the border or connectors
+```
+
+```
+Date: 2026-11-28 20:34
+Author's note: whith the amount of text, quest, and thing in the game console is a little clutter. i think we need to simplify some details, for example when the quest is completed just show something l in the same like indicate go to report.  easu as tjat. ideas [[wt?
+```
+
+```
+Date: 2026-11-29 09:16
+Author's note: we need to put a cooldown for quest over the same subjects
+```
+

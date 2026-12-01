@@ -160,6 +160,7 @@ export const config = {
         goldMult: 6,               // reward: gold = hpBase * rGold * this
         faithMult: 4,              // reward: faith = calculateFe() * this
         bossMult: 2.5,             // a boss hunt pays this many times the gold, faith and XP of a rare hunt (placeholder)
+        subjectCooldown: 4,        // placeholder (not playtested): the last this many quest subjects (kind and target) are not offered again
         logMax: 20,                // finished quests kept in the log
         xpMult: 12,                // reward: XP = xpPerEnemy * this
         pilgrimageShrines: 3,      // zones to pray in

@@ -184,11 +184,6 @@ Author's note: we can create a main quest line, that is for thinker, it can be r
 ```
 
 ```
-Date: 2026-11-27 09:57
-Author's note: bosses should not be ever in the border or connectors
-```
-
-```
 Game test
 Wizard: level 137, HP 1608 / 2954, gold 104747, faith 293693
 Zone: Prairie, stage 2
@@ -283,11 +278,6 @@ take advantage of this to make secondary scrolls to explain details about the ob
 ```
 
 ```
-Date: 2026-11-28 20:34
-Author's note: whith the amount of text, quest, and thing in the game console is a little clutter. i think we need to simplify some details, for example when the quest is completed just show something l in the same like indicate go to report.  easu as tjat. ideas [[wt?
-```
-
-```
 Date: 2026-11-29 09:09
 Author's note: along the lines with tarot, i would like to implement the following
 
@@ -312,11 +302,6 @@ The fairy circle – Enter a magical ring and risk losing time or encountering a
 
 
 The mysterious book – Decode passages to discover spells or hidden locations.
-```
-
-```
-Date: 2026-11-29 09:16
-Author's note: we need to put a cooldown for quest over the same subjects
 ```
 
 ```
