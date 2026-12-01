@@ -1008,6 +1008,10 @@ function print(data, minor = false, release = false, cat = 'journey') {
     if (run.simulation) return;
     if (prefs['line_' + cat] === false) return;
     if (minor && !prefs.fightLines) return;
+    if (prefs.readTime && !minor && (cat == 'journey' || cat == 'quests' || cat == 'dreams')) {     // time to read: about 25 ms per character beyond what a normal beat (1.5 s) already gives, at most 4 s
+        const chars = String(data).replace(/<[^>]*>/g, '').length;
+        if (chars > 60) loop.holdForReading(Math.min(4000, (chars - 60) * 25));
+    }
     if (!release && performance.now() < holdUntil) {
         held.push([data, minor, cat]);
         return;

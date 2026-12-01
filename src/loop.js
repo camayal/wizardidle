@@ -22,6 +22,7 @@ const clocks = new Map();   // name -> { fn, ms, due }
 let speed = 1;              // dev tools only: 10 runs every clock ten times faster
 let simulated = false;      // simulation mode (src/dev/sim.js): a virtual clock
 let virtualNow = 0;
+let readUntil = 0;           // the story clocks wait until then so a long console line can be read (print in ui/render.js)
 let frozen = 0, frozenAt = 0;       // scene transitions: the game's clocks wait (nested ok)
 const GAME_CLOCKS = new Set(["master", "event", "selfRevive"]);
 
@@ -36,6 +37,11 @@ export function thawGame() {
         const paused = now() - frozenAt;
         for (const [name, clock] of clocks) if (GAME_CLOCKS.has(name)) clock.due += paused;
     }
+}
+
+// A long line was printed: the master and event clocks wait ms (at least what is left of an earlier wait), scaled by the dev speed.
+export function holdForReading(ms) {
+    readUntil = Math.max(readUntil, now() + ms / speed);
 }
 
 // The time clocks are measured in: real time, or the virtual time of a simulation.
@@ -103,6 +109,7 @@ function tick() {
         // a clock run earlier in this tick may have stopped or replaced this one
         if (clocks.get(name) !== clock || time < clock.due) continue;
         if (frozen && GAME_CLOCKS.has(name)) continue;
+        if (time < readUntil && (name == "master" || name == "event")) continue;       // still reading
         // keep the rhythm; if the tab was asleep, don't fire a burst to catch up
         const ms = clock.ms / speed;
         clock.due = clock.due + ms > time ? clock.due + ms : time + ms;

@@ -34,6 +34,7 @@ export function faceLogro() {
 // After a heal touch (a believing wizard only): a Mercy god also raises a Mercy shield, a few times per fight.
 export function sanctuaryOnHeal() {
     if (!fight.enemy || godFace() != "mercy" || beliefLevel() == "atheist") return;
+    if (Math.round(state.player.hp) < Math.round(state.player.hpBase)) return;       // protection only once he is fully healed (author, 2026-11-29): a miracle must be very good, not a second heal
     if ((fight.sanctUses || 0) >= byLevel(config.face.sanctuaryPerFight)) return;
     fight.sanctUses = (fight.sanctUses || 0) + 1;
     fight.sanctHits = fight.sanctTotal = byLevel(config.face.sanctuaryHits);
@@ -54,6 +55,7 @@ export function sanctuaryAbsorb(enemyHit) {
 // The look and the strength of a Wrath strike (null if the god is not Wrath).
 export function smiteFor() {
     if (godFace() != "wrath" || beliefLevel() == "atheist") return null;
+    if (!fight.enemy || fight.enemyHP > fight.enemyHPbase * config.face.strikeFinishShare) return null;       // attack miracles only for the final blow (author, 2026-11-29)
     return { spell: beliefLevel() == "devout" ? "spellWrathStrike_pillar" : "spellWrathStrike_sword", bonus: config.face.smiteBonus };
 }
 

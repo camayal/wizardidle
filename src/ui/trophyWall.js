@@ -20,7 +20,7 @@ function load(name, then) {
 }
 
 export const hung = () => (state.trophies = state.trophies || []);
-export function hang(boss) { if (boss && !hung().includes(boss)) hung().push(boss); }
+export function hang(boss) { if (boss && !hung().includes(boss)) { hung().push(boss); paint(); } }       // paint now, so the new plaque shows before he leaves
 
 export const MAIN_HUT = 'el_poblado_cazadores';
 const CAPRICOR = { x: 222, y: -1 };           // the goat's head over the counter of the main hall (a rare rare with a story: not in the trophy room)

@@ -62,6 +62,7 @@ function battlesSection() {
     return section('Battles') +
         line('Enemies defeated', `${n(stats.get('kill.enemies') + stats.get('kill.rare'))} (${n(stats.get('kill.rare'))} rare)`) +
         line('Bosses defeated', `${n(stats.get('kill.bosses'))} of ${n(stats.get('combat.bosses'))} met`) +
+        (stats.get('kill.midasEscaped') ? line('Midas slipped away', n(stats.get('kill.midasEscaped'))) : '') +
         (state.hydraMysteryResolved ? line('Hydras defeated', `${n(stats.get('kill.hydras'))} (${n(stats.get('kill.hydraHeads'))} heads chopped off)`) : '') +
         line('Falls', n(stats.get('death.falls'))) +
         line('Longest flawless streak', combo ? `${n(combo.value)} fights (level ${combo.lvl})` : 0) +

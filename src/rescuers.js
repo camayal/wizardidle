@@ -14,13 +14,14 @@ import { pickDream } from './dream.js';
 import { run, ui } from './runtime.js';
 import { hideTableau, showTableau } from './ui/camp.js';
 import { markup } from './ui/text.js';
+import { spell } from './spells.js';
 
 const print = printIn('fight');
 
 // The art in the game: the pagans' camp (src/ui/camp.js), the shaman and the gravedigger (img/story/rescuer_<kind>.png, 32x32 stills at the enemy's place)
 // and the ghost (an animated strip, camp.js).
 const RESCUER_ART = new Set(["pagan", "shaman", "digger", "ghost"]);
-const STAY_MS = { pagan: 5000 };     // how long the rescuer stays once the light is back (the others 3 s)
+const STAY_MS = { pagan: 5000, ghost: 4500 };     // how long the rescuer stays once the light is back (the others 3 s)
 const CAMP_ZONES = new Set(["la_Pradera", "el_Desierto", "las_Dunas", "el_Bosque", "la_Tundra"]);     // open scenes where the caravan's camp fits (no swamp firepit, castle, caves, mines)
 
 const BY_ZONE = {
@@ -53,7 +54,7 @@ export function pickRescuer() {
     const dead = world.cemetery.filter((w) => w.name);
     if (dead.length && YesOrNot(config.rescuer.ghostChance, 0)) {
         const ghost = dead[Math.floor(Math.random() * dead.length)];
-        return { who: "ghost", share: 0, hp: 0.25, text: `The ghost of ${ghost.name} (lvl ${ghost.lvl}) lifts him up` };
+        return { who: "ghost", share: 0, hp: 0.25, text: `The ghost of ${ghost.name} floats in and lifts him up` };
     }
     const kind = BY_ZONE[state.zone.current];
     return kind ? { who: kind, ...RESCUERS[kind] } : null;
@@ -89,7 +90,7 @@ export function rescueScene(rescuer, rise, done) {
         else done();
     }, () => {
         ui.wizardOffset = 0;                     // he wakes at his usual place
-        if (art) showTableau(kind);              // before the move, so the new scene's front layer already has the camp
+        if (art) showTableau(kind, kind == "ghost" ? () => spell("spellHeal_8", true) : null);      // the ghost floats in from the right and heals on arrival; before the move, so the new scene's front layer already has the camp
         rise();                                  // standing, healed, and the caravan carries him away
         if (art) loadBackground(ui.currentBackGround, ui.mirrored);
         if (art && (kind == "shaman" || kind == "digger")) loadNPC(`rescuer_${kind}`);       // a still at the enemy's place

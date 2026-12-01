@@ -432,11 +432,11 @@ function guildEV() {
 function guildReport() {
     run.multipleEventsCounter += 1;
     switch (run.multipleEventsCounter) {
-        case 1: enterPlace("el_poblado_cazadores", pickRandomItem("cazador_a,cazador_b")); print(`${wizardName()} enters the hunters' guild`); break;
+        case 1: run.guildHunter = pickRandomItem("cazador_a,cazador_b"); enterPlace("el_poblado_cazadores", run.guildHunter); print(`${wizardName()} enters the hunters' guild`); break;
         case 2: quests.guildTell(); break;
         case 3: if (!quests.trophyBoss()) { run.multipleEventsCounter += 2; hang(quests.capricorTrophy()); quests.guildPay(); showBubble('yes'); break; }       // a trophy: on to the trophy room, the empty wall of the hut
-                print(`${wizardName()} walks to the trophy wall`); enterPlace(TROPHY_ROOM); break;
-        case 4: hang(quests.trophyBoss()); print(`${wizardName()} hangs the trophy on the wall`); break;
+                print(`The hunter leads the way to the trophy wall, ${wizardName()} follows`); enterPlace(TROPHY_ROOM, run.guildHunter); break;       // the hunter is at the wall first, then the wizard walks in
+        case 4: hang(quests.trophyBoss()); print(`${wizardName()} hangs the trophy on the wall`); break;       // hang() paints it now: it shows before he leaves
         case 5: quests.guildPay(); showBubble('yes'); break;
         case 6: clearFrontProp(); endEvent(); leavePlace(showStage, nextEvent);
     }

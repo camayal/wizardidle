@@ -2953,3 +2953,32 @@ main idea:
 3. each attack will fade (probably css) the shield a litle bit until it disapears.  animation in normal sequence.
 ```
 
+
+## Done 2026-12-01 (dev)
+```
+Date: 2026-11-27 08:07
+Author's note: ghost of previews wizards need to float right to left to reach the fallen wizard. we dont  need to put the level of the died wizard., we need to animate that moment with a healing spell or something
+```
+
+```
+Date: 2026-11-29 09:19
+Author's note: when wizard has a trophy the  hunter walks first to the trophy wall, then the wizard.
+
+when both are in place in the trophy room, it need to be clar the new trophy is added before wizard leaves. then walks away.
+```
+
+```
+Date: 2026-11-29 09:22
+Author's note: miracles are almost override other spells, i dont like that. miracles should be very good. i think we sould leave protective miracles for when the wizard is fully healed, and attack should only be when is final blow.
+```
+
+```
+Date: 2026-11-29 09:48
+Author's note: For history purposes, if there is the case that Midas will die before the actual part of the story, in the final blow rather than midas be defeated he teleport out of the scene and say i wil lsee you later, or something similar. like no this time. you know killing the maximum ruller of the world in a regular battle is not very epic
+```
+
+```
+Date: 2026-11-29 11:06
+Author's note: we need to introduce time regulation depending of the text we produce in a event, so people can read that properly (we can add setting to on or off this feature)
+```
+

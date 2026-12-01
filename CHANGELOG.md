@@ -7,6 +7,11 @@
 - Faith playtests (tools/faith_sim.py, sim `set=faith.reviveFe:5` style dotted keys, history line has `pray`): see docs/playtests/2026-11-26-faith-*.
 
 ## Unreleased
+- Hunters' guild: the hunter is already at the trophy wall when the wizard walks in, and the new trophy is hung (and shows) before he leaves.
+- Miracles: the Mercy shield only rises when a heal touch leaves him fully healed, and the Wrath strike only falls as the final blow (otherwise the touch is a normal one).
+- The ghost of a past wizard no longer shows a level; it floats in from the right and heals him with a spell when it arrives.
+- New setting "Time to read long lines" (on by default): after a long journey, quest or dream line the story waits a little so it can be read.
+- Midas cannot be killed before his chapter (level 140): at the final blow he teleports away saying "Not this time". New stat shown in Battles: Midas slipped away.
 - The Mercy shield now rises (animation played backwards), stays around the wizard and fades a little with every hit it takes until it is gone.
 - Inventory: the trophy or proof of a finished hunt shows in a slot with a blue dashed background until he reports at the guild.
 - Stats page: new Rest section (nights at inns, by region, nights camped, waking in the healer's hideout); Travels now also shows pier walks, fights on the road (won/lost), spectra fallen and the prism.

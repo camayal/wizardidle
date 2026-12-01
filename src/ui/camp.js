@@ -15,9 +15,9 @@ const CAMP = [
     { name: 'rescuer_pagan_elder', x: 126, y: 28, flip: true },
     { name: 'rescuer_pagan_singer', x: 146, y: 28, flip: true },
 ];
-const GHOST = [{ name: 'rescuer_ghost', x: 192, y: 28, frames: 4, ms: 180 }];      // beside the wizard's place, over the enemy's spot
+const GHOST = [{ name: 'rescuer_ghost', x: 192, y: 28, frames: 4, ms: 180, from: 280, drift: 2200 }];      // floats in from the right (author, 2026-11-27) to beside the wizard, over the enemy's spot
 
-let pieces = [], camp = false, running = false;
+let pieces = [], camp = false, running = false, startedAt = 0, onArrive = null;
 const images = {};
 const load = (name) => images[name] || (images[name] = Object.assign(new Image(), { src: art(name) }));
 
@@ -35,16 +35,25 @@ function draw(now) {
             const img = load(p.name);
             if (!img.complete || !img.naturalWidth) continue;
             const w = p.w || 32, h = p.h || 32, f = p.frames ? Math.floor(now / p.ms) % p.frames : 0;
-            if (p.flip) { ctx.save(); ctx.translate((p.x + w) * u, 0); ctx.scale(-1, 1); ctx.drawImage(img, f * w, 0, w, h, 0, p.y * u, w * u, h * u); ctx.restore(); }
-            else ctx.drawImage(img, f * w, 0, w, h, p.x * u, p.y * u, w * u, h * u);
+            let px = p.x, py = p.y;
+            if (p.drift) {          // floating in from the right with a little bob; a callback fires on arrival
+                const t = Math.min(1, (now - startedAt) / p.drift);
+                px = p.from + (p.x - p.from) * t;
+                py = p.y + (t < 1 ? Math.sin(now / 160) * 2 : 0);
+                if (t >= 1 && onArrive) { const cb = onArrive; onArrive = null; cb(); }
+            }
+            if (p.flip) { ctx.save(); ctx.translate((px + w) * u, 0); ctx.scale(-1, 1); ctx.drawImage(img, f * w, 0, w, h, 0, py * u, w * u, h * u); ctx.restore(); }
+            else ctx.drawImage(img, f * w, 0, w, h, px * u, py * u, w * u, h * u);
         }
     }
     requestAnimationFrame(draw);
 }
 
 // Show the caravan's camp (camp = true: the overlay is added by render.js on the next background load) or the ghost beside him.
-export function showTableau(kind) {
+export function showTableau(kind, arrived) {
     if (run.simulation) return;
+    startedAt = performance.now();
+    onArrive = arrived || null;
     camp = kind === 'pagan';
     pieces = camp ? CAMP : kind === 'ghost' ? GHOST : [];
     pieces.forEach((p) => load(p.name));

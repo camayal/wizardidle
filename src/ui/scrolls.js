@@ -503,6 +503,7 @@ function updateHelp(){
         (consoleOpen ? CONSOLE_LINES.map(l => switchRow('line_' + l.id, TAB + l.label)).join('') +
         switchRow('fightToggle', TAB + 'Each round of a fight') +
         switchRow('fxToggle', TAB + 'Text effects') : '') +
+        switchRow('readToggle', 'Time to read long lines') +
         switchRow('shakeToggle', 'Screen shake') +
         (canVibrate() ? switchRow('buzzToggle', 'Vibration') : '') +
         (canWake() ? switchRow('wakeToggle', 'Keep the screen awake') : '') +
@@ -589,6 +590,7 @@ function updateHelp(){
         flag("fightToggle", "fightLines");
         flag("fxToggle", "textFx");
         for (const l of CONSOLE_LINES) flag('line_' + l.id, 'line_' + l.id, consoleNotice);
+        flag("readToggle", "readTime");
         flag("shakeToggle", "shake");
         flag("buzzToggle", "vibrate", () => buzz(60));
         if (el("wakeToggle")) drawToggle(el("wakeToggle"), su, () => prefs.wake, () => setWake(!prefs.wake));

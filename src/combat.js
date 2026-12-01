@@ -78,9 +78,24 @@ function enemyFalls() {
         stats.max(`hydra.maxHeads.${fight.hydra}`, state.hydraHeads[fight.hydra]);   // for the bestiary picture
         stats.count("kill.hydraHeads");
         getHydra();
+    } else if (fight.enemy == "midas" && state.player.lvl < MIDAS_FALLS_AT) {
+        midasEscapes();
     } else {
         defeatEnemy();
     }
+}
+
+// Midas does not die before the story (chapter VII, level 140; author, 2026-11-29): at the final blow he teleports out and the fight ends
+// as a win without the hoard (only the XP of a boss). He is the world's ruler: killing him in a plain battle would not be epic.
+const MIDAS_FALLS_AT = 140;
+function midasEscapes() {
+    endEvent();
+    print(fx('Whisper', `${fight.enemyName} flickers, laughs and says "Not this time. We will meet again." Then he teleports away in a rain of gold light`));
+    stats.count("kill.midasEscaped");
+    addXP(4);
+    clearNPC();
+    clearFight();
+    nextEvent();
 }
 
 // The fight is won: counters and achievements, faith, loot and XP, then back to the road.
