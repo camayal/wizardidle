@@ -72,7 +72,6 @@ const MAKERS = {
             return w;
         }
         if (!boss) return null;
-        (qs().bossHunts = qs().bossHunts || []).push(boss);
         const w = base('wanted', giver, `Defeat ${enemyTypes[boss].name} of the ${zoneName(z)}`, { zone: z, boss }, 'xp');
         w.story = huntStory('boss', boss, enemyTypes[boss].name, zoneName(z));
         return w;
@@ -214,6 +213,9 @@ function promote() {
 
 // A new quest from any source. True when it was taken (current or queued); false when the queue is full.
 // A secret jumps the queue: it pauses the current quest, which waits at the front.
+// A boss hunt that was taken (not one he declined) uses the boss up: one hunt per boss, ever.
+const markHunt = (q) => { const b = q.kind === 'wanted' && q.target.boss; if (b) (qs().bossHunts = qs().bossHunts || []).push(b); };
+
 export function offer(q, { secret = false } = {}) {
     if (!q) return false;
     q.secret = secret;
@@ -223,6 +225,7 @@ export function offer(q, { secret = false } = {}) {
         state.quest = q;
         q.phase = startPhase(q);
         stats.count('quest.started');
+        markHunt(q);
         return true;
     }
     if (secret && !state.quest.secret) {
@@ -233,11 +236,13 @@ export function offer(q, { secret = false } = {}) {
         state.quest = q;
         q.phase = startPhase(q);
         stats.count('quest.started');
+        markHunt(q);
         return true;
     }
     if (Q.queue.length >= config.quests.queueMax) { stats.count('quest.turnedDown'); return false; }
     Q.queue.push(q);
     stats.count('quest.started');
+    markHunt(q);
     return true;
 }
 
