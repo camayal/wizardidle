@@ -474,3 +474,4 @@ All scenes are tall now: short art archived in wizardidle-old-ideas/short-scenes
 2026-12-01 | dev | ghost art c2 (author's pick) copied to img/story/rescuer_ghost.png
 2026-12-01 | dev | guild report rewritten to the author's scene: events.js guildReport routes wall/bench/plain, render.js npcStroll + walkToWall + showBubble 'talk' (scribbles), quests.handIn (trophy leaves the inventory before pay), trophyWall.wizardStop; untested in a browser; Capricor 'bench' read as: wizard stands by the hunter, head appears on the main wall; idea: a hunter sound or pause on the turn
 2026-12-01 | dev | guild walk timing: render.js walkToWall runs hunter and wizard together (npcStroll onAhead) and waits for the wall image; dev test now leaves the hut at the end (it looked frozen: nothing continued the event)
+2026-12-01 | dev | npcStroll smooth (rAF like walkWizardTo) with turn beats (4 ticks leaving, 500 ms at the wall); untested

@@ -7,6 +7,7 @@
 - Faith playtests (tools/faith_sim.py, sim `set=faith.reviveFe:5` style dotted keys, history line has `pray`): see docs/playtests/2026-11-26-faith-*.
 
 ## Unreleased
+- Guild trophy walk timing: the hunter now walks as smoothly as the wizard (every screen refresh, not in 100 ms jumps), pauses a beat after turning to the right before he sets off, and a beat after turning to the wizard at the wall before the wizard walks in.
 - Guild trophy walk: the wizard sets off right behind the hunter instead of waiting for him to leave, and nobody walks into the trophy wall until its picture is drawn (no more walking in over the old hall). The dev test now ends by leaving the hut.
 - Hunters' guild report, new scene: he tells the hunter (a bubble of scribbles over his head), the hunter answers (another), then for a boss trophy the hunter turns and walks right out of the hall, the wizard follows, the hunter walks into the trophy wall, turns to him, and the wizard walks to where the plaque will hang; it appears, leaves the inventory, and then the hunter pays. Capricor: he walks next to the hunter, the head appears, he is paid and walks back. Other hunts: told, answered, paid in the hall.
 - New art for the ghost rescuer: it leans toward him with both hands out, a healing sparkle and a long ectoplasm tail.

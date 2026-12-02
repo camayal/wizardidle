@@ -1024,15 +1024,25 @@ function npcStroll(npc, way, done, onAhead) {
             ctx.restore();
         };
         const end = () => { loop.stop("npcStroll"); loop.thawGame(); if (!inward) clearNPC(); if (done) done(); };
-        draw(0, inward);                                 // leaving: he turns to the right on the spot first
-        loop.every("npcStroll", () => {
+        let turned = false;                              // arriving: he has reached his spot and turns to the wizard (a short beat), then done
+        draw(0, true);                                   // leaving: he turns to the right on the spot (a short beat), then walks
+        // smooth like the wizard's own walk (every screen refresh, same speed), the steps' bob every 100 ms; the clock below moves him if the page is not painting
+        let last = performance.now();
+        const move = (t, again) => {
+            if (!loop.isRunning("npcStroll") || turned) return;
             if (state.npc != npc) return end();
-            tick++;
-            x += WALK_STEP * unit;
+            if (!inward && tick < 4) { last = t; if (again) requestAnimationFrame((n) => move(n, true)); return; }       // leaving: the turn beat
+            const dt = Math.min(Math.max(t - last, 0), 100);
+            last = t;
+            x += WALK_STEP * unit * dt / 100 * loop.getSpeed();
             if (!inward && onAhead && x - spot > 40 * unit) { const go = onAhead; onAhead = null; go(); }       // far enough ahead: the wizard sets off behind him
-            if (inward ? x >= spot : x >= W) { x = inward ? spot : W; draw(0, false); return end(); }
+            if (inward && x >= spot) { x = spot; draw(0, false); turned = true; loop.every("npcStroll", end, 500); return; }       // turned to the wizard, a beat, then he walks in
+            if (!inward && x >= W) { x = W; return end(); }
             draw((tick % 2) * unit);
-        }, 100);
+            if (again) requestAnimationFrame((n) => move(n, true));
+        };
+        loop.every("npcStroll", () => { tick++; if (performance.now() - last > 250) move(performance.now(), false); }, 100);
+        requestAnimationFrame((t) => move(t, true));
     });
 }
 
