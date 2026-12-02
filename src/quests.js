@@ -628,6 +628,10 @@ function offerKind(giver) {
 
 // A giver offers a job: the offer waits for the wizard's answer (decideOffer) while the god may suggest one (suggest).
 // True when something was offered.
+// The console's short line of an offer (author, 2026-12-01): the kind of job and, for a hunt, the creature; the scroll in the bubble holds the details.
+const KIND_LABEL = { delivery: 'Delivery', explore: 'Exploration', study: 'Study', shrine: 'Shrine', pilgrimage: 'Pilgrimage', hidden: 'Hidden shrine', seek: 'Looking for work', medusa: 'Artefact', hunt: 'Hunt' };
+export const briefOf = (q) => q.kind === 'wanted' ? (q.target.boss ? `Boss hunt: ${enemyTypes[q.target.boss].name}` : `Hunt: ${enemySprites[q.target.enemy].altName}`) : KIND_LABEL[q.kind] || q.text;
+
 export function beginOffer(giver) {
     const z = state.zone.current, cur = state.quest;
     if (cur && cur.kind === 'seek' && cur.target.zone === z && cur.target.giver === giver) complete(cur);     // he came to ask for work: that errand is done
@@ -638,10 +642,10 @@ export function beginOffer(giver) {
     if (!q) { run.questOffer = null; return false; }
     run.questOffer = { q, giver, hint: '' };
     const name = wizardName();
-    const tell = q.story ? `${q.text}. ${q.story}` : q.text, pic = `<img src='${art('scroll_' + scrollOf(q))}' style='height:1.3em;vertical-align:middle;image-rendering:pixelated'/> `;       // the scroll keeps the short line, the console tells the whole story
-    print(giver === 'inn' ? `<i>${pic}${oldMan ? 'The old man' : 'The innkeeper'} has a job for ${name}. ${tell}</i>`
-        : giver === 'human' ? `<i>${pic}The stranger explains his trouble to ${name}. ${tell}</i>`
-        : `<i>${pic}${name} reads ${giver === 'board' ? 'a notice on the board' : 'a wanted poster'}. ${tell}</i>`);
+    const tell = briefOf(q), pic = ` <img src='${art('scroll_' + scrollOf(q))}' style='height:1.3em;vertical-align:middle;image-rendering:pixelated'/>`;       // short line, the scroll (icon at the end) holds the details
+    print(giver === 'inn' ? `<i>${oldMan ? 'The old man' : 'The innkeeper'} has a job for ${name}: ${tell}${pic}</i>`
+        : giver === 'human' ? `<i>The stranger explains his trouble to ${name}: ${tell}${pic}</i>`
+        : `<i>${name} reads ${giver === 'board' ? 'a notice on the board' : 'a wanted poster'}: ${tell}${pic}</i>`);
     stats.count(`quest.offers.${giver}`);
     return true;
 }

@@ -831,6 +831,7 @@ function drawFrontProp(npc, squareSideIn, headLevelIn, charWidthIn, charHeightIn
 // With no one standing there (an innkeeper the scene does not draw) the bubble floats where an NPC would stand.
 function showBubble(kind, target = "npc", scroll = "") {
     if (run.simulation) return;
+    if (kind === "yes" || kind === "no") target = "wizard";      // the tick and the cross are his answer: next to his head, whoever the giver is
     clearBubble();          // one bubble at a time, whichever canvas the last one was on
     const c = target === "wizard" ? el("overlayCanvas") : state.npc.startsWith("prop_") ? npcCanvas : el("overlayCanvas");
     const unit = ui.charWidth / 32;
