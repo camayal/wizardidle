@@ -15,6 +15,7 @@ import * as loop from './loop.js';
 import { config } from './config.js';
 import { addXP } from './wizard.js';
 import { steer, onStep } from './quests.js';
+import { playTowerPan, towerFirstArrival } from './ui/towerPan.js';
 import { drawWizard, loadBackground, printIn, setFacing, showStage, walkAcross, walkThroughScene, walkWizardTo, wizardName } from './ui/render.js';
 const print = printIn('journey');      // the console category (Settings: Text in the console)
 
@@ -258,10 +259,16 @@ function changeLocality() {
             break;
         }
         //change background
-        showStage();
-        print(`${wizardName()} is entering to the ${zones[state.zone.current].name}, ${pickRandomItem(zones[state.zone.current].legend)}`);
-        ui.wizardOffset = OFF_SCENE_LEFT;    // and into the new zone from the left
-        walkWizardTo(0);
+        {
+            const enter = () => {
+                showStage();
+                print(`${wizardName()} is entering to the ${zones[state.zone.current].name}, ${pickRandomItem(zones[state.zone.current].legend)}`);
+                ui.wizardOffset = OFF_SCENE_LEFT;    // and into the new zone from the left
+                walkWizardTo(0);
+            };
+            if (towerFirstArrival()) playTowerPan({ onDone: enter });     // the camera climbs the Tower the first time (src/ui/towerPan.js)
+            else enter();
+        }
         break;
     case 3:
         //cancel the Interval, put 0 to the counter and trigger a new event

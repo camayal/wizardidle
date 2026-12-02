@@ -62,6 +62,7 @@ function newState() {
         npc: '',                      // sprite currently on the right side of the scene
         forceEvent: '',               // debug: comma-separated event numbers to force
         hydraMysteryResolved: false,
+        towerSeen: false,             // he has seen the Tower's camera pan on his first arrival (src/ui/towerPan.js)
         petrifiedOnce: false,         // Medusa turned him to stone at least once (src/bossEffects.js)
         artefacts: [],                // what he carries: { sprite, name } of each artefact found (the inventory page)
         petrifyImmune: false,         // he found the artefact against her gaze

@@ -167,6 +167,7 @@ function travelsSection() {
         line('Secrets found', `${SECRETS.filter((s) => s.found()).length} of ${SECRETS.length}`) +
         (stats.get('explore.pier') ? line('Walks out on the pier', n(stats.get('explore.pier'))) : '') +
         (stats.get('travel.crossingFights') ? line('Stopped on the road (won/lost)', `(${n(stats.get('travel.crossingWon'))}/${n(stats.get('travel.crossingLost'))})`) : '') +
+        (stats.get('explore.towerPans') ? line('Came home to the Tower', n(stats.get('explore.towerPans'))) : '') +
         (stats.get('spectra.killed') ? line('Spectra fallen', `${n(stats.get('spectra.killed'))} of 7`) : '') +
         (stats.get('spectra.prism') ? line('Prism found', 'yes') : '');
 }
