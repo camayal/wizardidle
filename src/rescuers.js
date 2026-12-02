@@ -94,10 +94,23 @@ function thankCaravan() {
     print(`${wizardName()} thanks the caravan and leaves them ${gold} gold`);
 }
 
+// The shaman asks for reagents or gold (author, 2026-12-01). Reagents wait for the professions: for now there are none, so he takes gold,
+// a share of the purse (config.rescuer.shamanShare). He has already healed him; a wizard with no gold is healed all the same.
+const reagentsOwned = () => 0;       // placeholder: the reagent count of the professions (docs/PROFESSIONS.md) goes here
+function payShaman() {
+    const gold = Math.floor(state.player.gold * config.rescuer.shamanShare);
+    if (reagentsOwned() > 0 || gold < 1) return print(`The shaman asks for reagents or gold, but ${wizardName()} has neither to give, and he is healed all the same`);
+    state.player.gold -= gold;
+    stats.add("gold.givenToShaman", gold);
+    stats.count("revive.shamanPaid");
+    updateHeading();
+    print(`The shaman asks for reagents or gold: ${wizardName()} pays ${gold} gold`);
+}
+
 export function rescueScene(rescuer, rise, done) {
     run.fallBy = "rescuer";
     if (rescuer.who == "shaman" && !run.simulation) {      // the author, 2026-11-27: no dream; he walks in from the right, casts a natural healing, walks out
-        npcVisit(`rescuer_shaman${["", "2", "3", "4"][Math.floor(Math.random() * 4)]}`, rise, done);
+        npcVisit(`rescuer_shaman${["", "2", "3", "4"][Math.floor(Math.random() * 4)]}`, () => { rise(); payShaman(); }, done);
         return;
     }
     const kind = rescuer.who, art = RESCUER_ART.has(kind) && !run.simulation;
@@ -119,6 +132,7 @@ function fall(rescuer, rise, done, art) {
             if (!art) return done();
             setTimeout(() => walkThroughScene(reset, done), 1800);      // he thanks them, then walks across in front of the camp and out; the next scene walks him in
         } else if (art) setTimeout(() => { reset(); done(); }, STAY_MS[kind] || 3000);       // a real-time beat; the game is thawed here
+        else if (!RESCUER_ART.has(kind) && !run.simulation) { spell("spellHeal_8", true); setTimeout(done, 1500); }     // the story's helpers (staff, Last Escape): the regular healing spell, then on
         else done();
     }, () => {
         ui.wizardOffset = 0;                     // he wakes at his usual place

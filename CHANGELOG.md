@@ -7,6 +7,7 @@
 - Faith playtests (tools/faith_sim.py, sim `set=faith.reviveFe:5` style dotted keys, history line has `pray`): see docs/playtests/2026-11-26-faith-*.
 
 ## Unreleased
+- The shaman who heals him now asks for reagents or gold (reagents are a placeholder until professions, so he takes a share of the gold), and the story's helpers (the staff, the Last Escape) raise him with the regular healing spell. The stats page shows gold paid to shamans.
 - The pagan caravan rescue is now a scene: the caravan walks in from the right in file, the leader stops beside the fallen wizard, the scene fades into the camp (fire in the middle near him, nobody overlapping, the folk a few pixels higher than him), then he thanks them and leaves them a share of his gold and walks out in front of the camp. The stats page shows the gold given to the caravan.
 - Hunts (wanted creatures, bosses and the god's "Hunt in my name" order) now pay gold as well as XP; the stats page shows gold from quests.
 - A nudge the wizard accepts now interrupts what he is doing: if he is walking out of the scene he stops where he stands, if he is studying a find he drops it and walks out; a fight is never interrupted. A spot behind the walking wizard is not a nudge at all (nothing happens, no faith spent). Other events (inn, shrine, loot) still finish first.

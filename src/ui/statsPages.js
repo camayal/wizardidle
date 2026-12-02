@@ -187,6 +187,7 @@ function goldSection() {
         line('From quests', n(stats.get('gold.fromQuests'))) +
         line('Spent at inns', n(stats.get('gold.spentAtInns'))) +
         line('Given to the caravan', n(stats.get('gold.givenToCaravan'))) +
+        line('Paid to shamans', n(stats.get('gold.givenToShaman'))) +
         line('Lost in battle', n(stats.get('gold.lostInBattle')));
 }
 
