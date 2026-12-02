@@ -9,7 +9,7 @@ import { pickRandomItem, YesOrNot } from './utils.js';
 import { stats } from './stats.js';
 import { zones } from './data/zones.js';
 import { destinations } from './travelGraph.js';
-import { clearNPC, loadNPC, loadBackground, npcVisit, printIn, showStage, sleepInDark, wizardName } from './ui/render.js';
+import { clearNPC, loadNPC, loadBackground, npcVisit, printIn, showStage, sleepInDark, updateHeading, walkThroughScene, wizardName } from './ui/render.js';
 import { pickDream } from './dream.js';
 import { run, ui } from './runtime.js';
 import { hideTableau, showTableau } from './ui/camp.js';
@@ -83,17 +83,42 @@ function consoleDream(dream) {
     return line.replace(/[,.]$/, '');
 }
 
+// The wizard thanks the caravan and leaves them some gold (a share of his purse, config.rescuer.thanksShare).
+function thankCaravan() {
+    const gold = Math.floor(state.player.gold * config.rescuer.thanksShare);
+    if (gold < 1) return print(`${wizardName()} thanks the caravan, but has nothing to give them`);
+    state.player.gold -= gold;
+    stats.add("gold.givenToCaravan", gold);
+    stats.count("revive.caravanThanked");
+    updateHeading();
+    print(`${wizardName()} thanks the caravan and leaves them ${gold} gold`);
+}
+
 export function rescueScene(rescuer, rise, done) {
     run.fallBy = "rescuer";
     if (rescuer.who == "shaman" && !run.simulation) {      // the author, 2026-11-27: no dream; he walks in from the right, casts a natural healing, walks out
         npcVisit(`rescuer_shaman${["", "2", "3", "4"][Math.floor(Math.random() * 4)]}`, rise, done);
         return;
     }
-    const dream = pickDream();                   // the dream of the fall (run.storyDream = "fall"), played now instead of at the next rest
     const kind = rescuer.who, art = RESCUER_ART.has(kind) && !run.simulation;
+    if (kind == "pagan" && art) {        // the author, 2026-12-01: the caravan walks in right to left, the leader reaches him, the scene fades into the camp
+        showTableau("paganWalk", () => setTimeout(() => fall(rescuer, rise, done, true), 600));
+        return;
+    }
+    fall(rescuer, rise, done, art);
+}
+
+// The fade, the dream and what is there when the light is back.
+function fall(rescuer, rise, done, art) {
+    const dream = pickDream();                   // the dream of the fall (run.storyDream = "fall"), played now instead of at the next rest
+    const kind = rescuer.who;
     sleepInDark(dream, () => {
-        const stay = () => { hideTableau(); clearNPC(); loadBackground(ui.currentBackGround, ui.mirrored); done(); };     // the scene is reloaded so its front layer drops the camp
-        if (art) setTimeout(stay, STAY_MS[kind] || 3000);       // a real-time beat; the game is thawed here
+        const reset = () => { hideTableau(); clearNPC(); loadBackground(ui.currentBackGround, ui.mirrored); };     // the scene is reloaded so its front layer drops the camp
+        if (kind == "pagan") {
+            thankCaravan();
+            if (!art) return done();
+            setTimeout(() => walkThroughScene(reset, done), 1800);      // he thanks them, then walks across in front of the camp and out; the next scene walks him in
+        } else if (art) setTimeout(() => { reset(); done(); }, STAY_MS[kind] || 3000);       // a real-time beat; the game is thawed here
         else done();
     }, () => {
         ui.wizardOffset = 0;                     // he wakes at his usual place

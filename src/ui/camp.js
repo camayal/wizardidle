@@ -7,13 +7,26 @@ import { art } from '../media.js';
 import { run, ui } from '../runtime.js';
 
 export const CAMP_OVERLAY = 'overlay_caravan_camp';
+// The camp (author, 2026-12-01): the fire is baked into the overlay (opaque x 111..122), the wagon stands at x 221+, the wizard at x 32..64.
+// Nobody overlaps another (checked on the opaque pixels of each sprite, flipped ones mirrored); the folk stand a few px higher than
+// the wizard (feet on row 60) so they look like they sit around the area; the hunter is the one beside the wizard, the rest across the fire.
 const CAMP = [
-    { name: 'rescuer_mule', x: 212, y: 24, w: 48, h: 40 },
-    { name: 'rescuer_pagan_hunter', x: 58, y: 28 },
-    { name: 'rescuer_pagan_bearer', x: 78, y: 28 },
+    { name: 'rescuer_mule', x: 183, y: 24, w: 48, h: 40, flip: true },
+    { name: 'rescuer_pagan_hunter', x: 70, y: 26 },
     { name: 'rescuer_campfire', x: 104, y: 32, w: 24, h: 24, frames: 4, ms: 120 },
-    { name: 'rescuer_pagan_elder', x: 126, y: 28, flip: true },
-    { name: 'rescuer_pagan_singer', x: 146, y: 28, flip: true },
+    { name: 'rescuer_pagan_elder', x: 120, y: 24, flip: true },
+    { name: 'rescuer_pagan_singer', x: 143, y: 27, flip: true },
+    { name: 'rescuer_pagan_bearer', x: 167, y: 21, flip: true },
+];
+// The caravan walks in from the right, right to left, in file; the hunter leads and stops beside the wizard (`lead`), the others stop behind him.
+const WALK_PX_S = 100;
+const stop = (name, x, extra = {}) => ({ name, x, from: 256 + (x - 62), walkIn: true, flip: true, y: 28, ...extra });
+const WALKIN = [
+    stop('rescuer_pagan_hunter', 62, { lead: true }),
+    stop('rescuer_pagan_elder', 92),
+    stop('rescuer_pagan_singer', 122),
+    stop('rescuer_pagan_bearer', 152),
+    stop('rescuer_mule', 182, { w: 48, h: 40, y: 24 }),
 ];
 const GHOST = [{ name: 'rescuer_ghost', x: 192, y: 28, frames: 4, ms: 180, from: 280, drift: 2200 }];      // floats in from the right (author, 2026-11-27) to beside the wizard, over the enemy's spot
 
@@ -36,7 +49,11 @@ function draw(now) {
             if (!img.complete || !img.naturalWidth) continue;
             const w = p.w || 32, h = p.h || 32, f = p.frames ? Math.floor(now / p.ms) % p.frames : 0;
             let px = p.x, py = p.y;
-            if (p.drift) {          // floating in from the right with a little bob; a callback fires on arrival
+            if (p.walkIn) {         // walking in from the right: a little bob while he moves; the leader's arrival fires the callback
+                px = Math.max(p.x, p.from - WALK_PX_S * (now - startedAt) / 1000);
+                if (px > p.x) py = p.y + Math.floor(now / 100) % 2;
+                else if (p.lead && onArrive) { const cb = onArrive; onArrive = null; cb(); }
+            } else if (p.drift) {          // floating in from the right with a little bob; a callback fires on arrival
                 const t = Math.min(1, (now - startedAt) / p.drift);
                 px = p.from + (p.x - p.from) * t;
                 py = p.y + (t < 1 ? Math.sin(now / 160) * 2 : 0);
@@ -49,13 +66,13 @@ function draw(now) {
     requestAnimationFrame(draw);
 }
 
-// Show the caravan's camp (camp = true: the overlay is added by render.js on the next background load) or the ghost beside him.
+// Show the caravan walking in ('paganWalk'), its camp (camp = true: the overlay is added by render.js on the next background load) or the ghost beside him.
 export function showTableau(kind, arrived) {
     if (run.simulation) return;
     startedAt = performance.now();
     onArrive = arrived || null;
     camp = kind === 'pagan';
-    pieces = camp ? CAMP : kind === 'ghost' ? GHOST : [];
+    pieces = camp ? CAMP : kind === 'paganWalk' ? WALKIN : kind === 'ghost' ? GHOST : [];
     pieces.forEach((p) => load(p.name));
     if (pieces.length && !running) { running = true; requestAnimationFrame(draw); }
 }

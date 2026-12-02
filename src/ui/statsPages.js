@@ -186,6 +186,7 @@ function goldSection() {
         line('Earned', n(stats.get('gold.fromEnemies') + stats.get('gold.fromBosses') + stats.get('gold.fromLoot') + stats.get('gold.fromQuests'))) +
         line('From quests', n(stats.get('gold.fromQuests'))) +
         line('Spent at inns', n(stats.get('gold.spentAtInns'))) +
+        line('Given to the caravan', n(stats.get('gold.givenToCaravan'))) +
         line('Lost in battle', n(stats.get('gold.lostInBattle')));
 }
 
