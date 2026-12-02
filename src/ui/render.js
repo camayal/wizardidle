@@ -374,12 +374,33 @@ const OFF_RIGHT = 240, OFF_LEFT = -72;   // offsets just past the right and left
 // Walk out of the scene to the right, change the scene, walk in from the left to his place
 // (the author's idea for leaving a find or a statue, and for changing zone), or on to stopAt
 // (an offset) to reach something in the new scene.
-function walkThroughScene(changeScene, onArrive, stopAt = 0) {
+// With cancellable, the god's nudge (src/nudge.js) may stop the walk out while the scene is still the old one (cancelWalkOut).
+function walkThroughScene(changeScene, onArrive, stopAt = 0, cancellable = false) {
+    if (cancellable) ui.walkOut = true;
     walkWizardTo(OFF_RIGHT, () => {
+        ui.walkOut = false;
         changeScene();
         ui.wizardOffset = OFF_LEFT;
         walkWizardTo(stopAt, onArrive);
     });
+}
+
+// The god's nudge arrived while he walks out of the scene: he stops where he stands, in the same scene. True when it stopped a walk.
+function cancelWalkOut() {
+    if (!ui.walkOut || !loop.isRunning("walkPJ")) return false;
+    ui.walkOut = false;
+    walkToken++;
+    loop.stop("walkPJ");
+    loop.thawGame();
+    if (!run.simulation) drawWizard();
+    return true;
+}
+
+// Is this x (scene px, as the player sees the scene) behind the walking wizard? A touch there is no nudge.
+function behindWizard(x) {
+    if (!loop.isRunning("walkPJ")) return false;
+    const cx = 32 + (ui.wizardOffset || 0) + 16, left = (ui.facing || 1) >= 0;
+    return left ? x < cx : x > 256 - cx;
 }
 
 // The way back: he walks out to the left, the scene changes, and he comes in from the left (the
@@ -1104,6 +1125,8 @@ consoleNotice();
 function printIn(cat) { return (data, minor, release, c) => print(data, minor, release, c || cat); }
 
 export {
+    cancelWalkOut,
+    behindWizard,
     printIn,
     consoleNotice,
     printDivine,

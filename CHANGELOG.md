@@ -7,6 +7,7 @@
 - Faith playtests (tools/faith_sim.py, sim `set=faith.reviveFe:5` style dotted keys, history line has `pray`): see docs/playtests/2026-11-26-faith-*.
 
 ## Unreleased
+- A nudge the wizard accepts now interrupts what he is doing: if he is walking out of the scene he stops where he stands, if he is studying a find he drops it and walks out; a fight is never interrupted. A spot behind the walking wizard is not a nudge at all (nothing happens, no faith spent). Other events (inn, shrine, loot) still finish first.
 - A nudge at a rune, a statue or a book no longer makes the study a sure success: it only raises the chance of learning from it.
 - The quest bubble over a notice board, an inn host or a stranger now shows a tiny scroll of the job's kind (sword for hunts, skull for bosses, box for parcels, eye, book, ankh, a yellow exclamation for looking for work and for a stranger calling out, a red seal for the rest) instead of grey squiggles; the same scroll opens the offer line in the console.
 - The shrine FAQ now says ANKHs: the Authority of Numinous Knowledge and Holiness.

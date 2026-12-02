@@ -17,7 +17,7 @@ import { logro } from './achievements.js';
 import { spell } from './spells.js';
 import { playSound } from './audio.js';
 import { TROPHY_ROOM, hang } from './ui/trophyWall.js';
-import { fx, clearFrontProp, clearNPC, drawWizard, enterPlace, leavePlace, loadBackground, loadNPC, looksRandom, npcWalk, playWizardAnim, printIn, showBlink, showBubble, showStage, sleepInDark, updateHeading, walkBackThroughScene, walkThroughScene, walkWizardTo, wizardName } from './ui/render.js';
+import { cancelWalkOut, fx, clearFrontProp, clearNPC, drawWizard, enterPlace, leavePlace, loadBackground, loadNPC, looksRandom, npcWalk, playWizardAnim, printIn, showBlink, showBubble, showStage, sleepInDark, updateHeading, walkBackThroughScene, walkThroughScene, walkWizardTo, wizardName } from './ui/render.js';
 const print = printIn('journey');      // the console category (Settings: Text in the console)
 import { counterText } from './ui/scrolls.js';
 import { playExit } from './ui/entrances.js';
@@ -105,6 +105,24 @@ function studyPhase(){
     run.multipleEventsCounter += 1;
     if (run.multipleEventsCounter >= 2 && run.multipleEventsCounter <= 4) return 2;
     return run.multipleEventsCounter;
+}
+
+// The god's nudge was followed (src/nudge.js): what he is doing gives way. Never a fight or a fall. A walk out of the scene
+// stops where he stands; a find being studied is dropped (he walks out like after a study); anything else (an inn, a shrine, a
+// loot) finishes first and the nudge waits for the next pick. Returns true when it interrupted.
+export function interruptForNudge() {
+    if (fight.enemy || fight.pjDead || run.softDead || run.pause) return false;
+    if (cancelWalkOut()) { nextEvent(); return true; }
+    if (loop.isRunning("event") && (run.previousEvent == "findRuneorBook" || run.previousEvent == "findStatue")) {
+        clearNPC();
+        run.objectToStudy = "";
+        ui.findSpot = null;
+        endFind();
+        endEvent();
+        walkThroughScene(newStage, nextEvent, 0, true);
+        return true;
+    }
+    return false;
 }
 
 // Hand control back to the event picker.
@@ -608,7 +626,7 @@ function findStatue(){
         endFind();
         endEvent();
         addXP(1);
-        walkThroughScene(newStage, nextEvent);  // walks on out of the scene, into the next one
+        walkThroughScene(newStage, nextEvent, 0, true);  // walks on out of the scene, into the next one (the god may stop it)
     }
 }
 
@@ -695,7 +713,7 @@ function findRuneOrBook(){
         endFind();
         endEvent();
         addXP(0.25);
-        walkThroughScene(newStage, nextEvent);  // walks on out of the scene, into the next one
+        walkThroughScene(newStage, nextEvent, 0, true);  // walks on out of the scene, into the next one (the god may stop it)
     }
 }
 
@@ -893,7 +911,7 @@ function getBotin() {
         case 2: openLoot(); break;
         case 3:
             endEvent();
-            walkThroughScene(newStage, nextEvent);  // walks on out of the scene, into the next one
+            walkThroughScene(newStage, nextEvent, 0, true);  // walks on out of the scene, into the next one (the god may stop it)
     }
 }
 

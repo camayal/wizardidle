@@ -1,7 +1,8 @@
 // Wizard Idle - the god nudges the wizard by touching a spot of the scene (docs/plans/HOTSPOTS.md, decided 2026-11-25).
 // A touch costs a flat amount of faith. He follows it by his belief (a refused nudge still costs the faith). One touch
 // of the environment per scene: any later tap in the same scene does nothing, silently. A followed nudge waits as
-// run.nudge for the next decision (travel, events) and expires after a few events.
+// run.nudge for the next decision (travel, events) and expires after a few events. A followed one also interrupts what he is
+// doing (events.js interruptForNudge: a walk out of the scene, a study; never a fight); a spot behind the walking wizard is no nudge.
 
 import { config } from './config.js';
 import { state } from './state.js';
@@ -13,7 +14,8 @@ import { calculateFe } from './wizard.js';
 import { NUDGE_TEXTS, THEN } from './data/nudgeTexts.js';
 import { YesOrNot } from './utils.js';
 import { clearFindSpot } from './ui/hotspots.js';
-import { printDivine, updateHeading, wizardName } from './ui/render.js';
+import { behindWizard, printDivine, updateHeading, wizardName } from './ui/render.js';
+import { interruptForNudge } from './events.js';
 
 export const nudgeCost = () => Math.round(calculateFe() * config.faith.nudgeCostFe);
 
@@ -25,6 +27,7 @@ export const newScene = () => { usedIn = null; };
 export function touchSpot(spot) {
     if (spot.kind == 'idea') return false;                   // an author's note from the Hotspots tool: no effect in the game
     if (run.questOffer || run.questAttn) return false;       // a job is waiting: the touches mean "take it" or "leave it"
+    if (spot.kind != 'find' && spot.kind != 'dream' && behindWizard(spot.x + spot.w / 2)) return 'silent';     // he is walking away from it: too late, no cost
     if (usedIn) return 'silent';                             // one touch per scene: the rest do nothing
     if (run.nudge || state.player.faith < nudgeCost()) return 'silent';
     usedIn = spot;
@@ -40,6 +43,7 @@ export function touchSpot(spot) {
     const travels = spot.kind == 'exit' || spot.kind == 'mouth';
     if (follows && spot.kind == 'dream') { run.godDream = spot.to || 'nightmare'; stats.count('nudge.used.dream'); }       // tonight's sleep (src/dream.js)
     else if (follows) run.nudge = { kind: spot.kind, to: spot.to, label: spot.label, fresh: true, life: travels ? config.faith.nudgeTravelLife : config.faith.nudgeLife };
+    if (follows && spot.kind != 'find' && spot.kind != 'dream') interruptForNudge();       // what he is doing gives way (a walk out, a study), never a fight
     return 'done';
 }
 
