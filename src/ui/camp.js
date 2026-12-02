@@ -8,25 +8,25 @@ import { run, ui } from '../runtime.js';
 
 export const CAMP_OVERLAY = 'overlay_caravan_camp';
 // The camp (author, 2026-12-01): the fire is baked into the overlay (opaque x 111..122), the wagon stands at x 221+, the wizard at x 32..64.
-// Nobody overlaps another (checked on the opaque pixels of each sprite, flipped ones mirrored); the folk stand a few px higher than
-// the wizard (feet on row 60) so they look like they sit around the area; the hunter is the one beside the wizard, the rest across the fire.
+// Nobody overlaps another (checked on the opaque pixels of each sprite, flipped ones mirrored); the folk stand on the wizard's own walk line (y 28; the pagans'
+// sprites face left, the mule's right, so only the mule is flipped walking in) and the mule a little higher; the hunter is the one beside the wizard, the rest across the fire.
 const CAMP = [
-    { name: 'rescuer_mule', x: 183, y: 24, w: 48, h: 40, flip: true },
-    { name: 'rescuer_pagan_hunter', x: 70, y: 26 },
+    { name: 'rescuer_mule', x: 183, y: 18, w: 48, h: 40, flip: true },
+    { name: 'rescuer_pagan_hunter', x: 70, y: 28 },
     { name: 'rescuer_campfire', x: 104, y: 32, w: 24, h: 24, frames: 4, ms: 120 },
-    { name: 'rescuer_pagan_elder', x: 120, y: 24, flip: true },
-    { name: 'rescuer_pagan_singer', x: 143, y: 27, flip: true },
-    { name: 'rescuer_pagan_bearer', x: 167, y: 21, flip: true },
+    { name: 'rescuer_pagan_elder', x: 120, y: 28, flip: true },
+    { name: 'rescuer_pagan_singer', x: 143, y: 28, flip: true },
+    { name: 'rescuer_pagan_bearer', x: 167, y: 28, flip: true },
 ];
-// The caravan walks in from the right, right to left, in file; the hunter leads and stops beside the wizard (`lead`), the others stop behind him.
+// The caravan walks in from the right, right to left, in file (the wizard leaves the other way, to the left); the hunter leads and stops beside the wizard (`lead`), the others stop behind him.
 const WALK_PX_S = 100;
-const stop = (name, x, extra = {}) => ({ name, x, from: 256 + (x - 62), walkIn: true, flip: true, y: 28, ...extra });
+const stop = (name, x, extra = {}) => ({ name, x, from: 256 + (x - 62), walkIn: true, y: 28, ...extra });
 const WALKIN = [
     stop('rescuer_pagan_hunter', 62, { lead: true }),
     stop('rescuer_pagan_elder', 92),
     stop('rescuer_pagan_singer', 122),
     stop('rescuer_pagan_bearer', 152),
-    stop('rescuer_mule', 182, { w: 48, h: 40, y: 24 }),
+    stop('rescuer_mule', 182, { w: 48, h: 40, y: 18, flip: true }),
 ];
 const GHOST = [{ name: 'rescuer_ghost', x: 192, y: 28, frames: 4, ms: 180, from: 280, drift: 2200 }];      // floats in from the right (author, 2026-11-27) to beside the wizard, over the enemy's spot
 

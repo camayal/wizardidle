@@ -17,7 +17,7 @@ import { logro } from './achievements.js';
 import { spell } from './spells.js';
 import { playSound } from './audio.js';
 import { TROPHY_ROOM, hang } from './ui/trophyWall.js';
-import { cancelWalkOut, fx, clearFrontProp, clearNPC, drawWizard, enterPlace, leavePlace, loadBackground, loadNPC, looksRandom, npcWalk, playWizardAnim, printIn, showBlink, showBubble, showStage, sleepInDark, updateHeading, walkBackThroughScene, walkThroughScene, walkWizardTo, wizardName } from './ui/render.js';
+import { clearBubble, cancelWalkOut, fx, clearFrontProp, clearNPC, drawWizard, enterPlace, leavePlace, loadBackground, loadNPC, looksRandom, npcWalk, playWizardAnim, printIn, showBlink, showBubble, showStage, sleepInDark, updateHeading, walkBackThroughScene, walkThroughScene, walkWizardTo, wizardName } from './ui/render.js';
 const print = printIn('journey');      // the console category (Settings: Text in the console)
 import { counterText } from './ui/scrolls.js';
 import { playExit } from './ui/entrances.js';
@@ -290,7 +290,7 @@ function readBoard() {
     const g = run.questMeet, name = wizardName(), recipient = g === 'recipient', human = g === 'human' || recipient;
     const finish = () => {
         run.previousEvent = "board"; addXP(0.25); endEvent();
-        if (human) { npcWalk(state.npc, "out", nextEvent); return; }      // the stranger walks off to the right
+        if (human) { clearBubble(); npcWalk(state.npc, "out", nextEvent); return; }      // the stranger walks off to the right
         walkThroughScene(() => { clearNPC(); newStage(); }, nextEvent);      // the board or post stays until he walks out, then he walks into the next scene
     };
     switch (run.multipleEventsCounter) {
@@ -305,6 +305,7 @@ function readBoard() {
             if (!quests.stops()) {
                 print(`${name} ignores the stranger and walks on`);
                 endEvent();
+                clearBubble();
                 npcWalk(state.npc, "out", () => walkBackThroughScene(newStage, nextEvent));      // he leaves first, then the wizard walks on
                 break;
             }
@@ -313,7 +314,7 @@ function readBoard() {
         break;
     case 3:         // the job is told in full (the god may suggest an answer while it waits)
         if (recipient) { quests.handOver(); showBubble('yes'); run.multipleEventsCounter = 4; break; }
-        if (!quests.beginOffer(g)) { print(`${name} finds nothing for him there`); endEvent(); if (human) npcWalk(state.npc, "out", nextEvent); else { clearNPC(); nextEvent(); } break; }
+        if (!quests.beginOffer(g)) { print(`${name} finds nothing for him there`); endEvent(); clearBubble(); if (human) npcWalk(state.npc, "out", nextEvent); else { clearNPC(); nextEvent(); } break; }
         if (g !== 'human' && g !== 'post') showBubble('quest', 'npc', quests.scrollOf(run.questOffer && run.questOffer.q));
         break;
     case 4:

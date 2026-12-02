@@ -106,6 +106,7 @@ function loadBackground(back, mirror = false) {
     ui.mirrored = mirror;           // a border or bridge crossed the other way is the same art mirrored, so he always walks right
     ui.headLevel = ui.objectSize * headLevelShare(back);     // the walk line: raised only in the connector scenes
     if (run.simulation) return;     // in a simulation only what's on the scene matters
+    clearBubble();                  // a new scene never keeps the last one's bubble
     trace(`scene ${back} mirror=${mirror} zone=${state.zone.current}${state.zone.stage} offset=${ui.wizardOffset} facing=${ui.facing} overlay=${overlays.has(back.toLowerCase())}`);
     placeDivine();
     showHotspots(back);             // its clickable spots (a new scene visit)
@@ -376,12 +377,23 @@ const OFF_RIGHT = 240, OFF_LEFT = -72;   // offsets just past the right and left
 // (an offset) to reach something in the new scene.
 // With cancellable, the god's nudge (src/nudge.js) may stop the walk out while the scene is still the old one (cancelWalkOut).
 function walkThroughScene(changeScene, onArrive, stopAt = 0, cancellable = false) {
+    if (!run.simulation) clearBubble();
     if (cancellable) ui.walkOut = true;
     walkWizardTo(OFF_RIGHT, () => {
         ui.walkOut = false;
         changeScene();
         ui.wizardOffset = OFF_LEFT;
         walkWizardTo(stopAt, onArrive);
+    });
+}
+
+// Out to the LEFT and into the next scene from its right edge (heading left, the one arrival rule): the caravan's camp, where nobody stands that way.
+function walkLeftThroughScene(changeScene, onArrive) {
+    if (!run.simulation) clearBubble();
+    walkWizardTo(OFF_LEFT, () => {
+        changeScene();
+        ui.wizardOffset = OFF_RIGHT;
+        walkWizardTo(0, onArrive);
     });
 }
 
@@ -406,6 +418,7 @@ function behindWizard(x) {
 // The way back: he walks out to the left, the scene changes, and he comes in from the left (the
 // author: from a shrine he goes back the way he came).
 function walkBackThroughScene(changeScene, onArrive) {
+    if (!run.simulation) clearBubble();
     walkWizardTo(OFF_LEFT, () => {
         changeScene();
         ui.wizardOffset = OFF_LEFT;
@@ -818,6 +831,7 @@ function drawFrontProp(npc, squareSideIn, headLevelIn, charWidthIn, charHeightIn
 // With no one standing there (an innkeeper the scene does not draw) the bubble floats where an NPC would stand.
 function showBubble(kind, target = "npc", scroll = "") {
     if (run.simulation) return;
+    clearBubble();          // one bubble at a time, whichever canvas the last one was on
     const c = target === "wizard" ? el("overlayCanvas") : state.npc.startsWith("prop_") ? npcCanvas : el("overlayCanvas");
     const unit = ui.charWidth / 32;
     // The bubble is flipped for an NPC on the left, so the picture is drawn flipped as an EMPTY bubble (bubble_quest) and the yes / no
@@ -846,8 +860,17 @@ function showBubble(kind, target = "npc", scroll = "") {
     })));
 }
 
+// Take the quest bubble away. The overlay canvas holds nothing else (the front layer is its CSS background); the props' own canvas
+// (npcCanvas) holds only a bubble while a notice board or post stands (those are on backPropCanvas).
+function clearBubble() {
+    const o = el("overlayCanvas");
+    o.getContext("2d").clearRect(0, 0, o.width, o.height);
+    if (state.npc && state.npc.startsWith("prop_")) npcCanvas.getContext("2d").clearRect(0, 0, npcCanvas.width, npcCanvas.height);
+}
+
 // Remove the enemy (or object) from the right side of the scene.
 function clearNPC() {
+    clearBubble();
     npcCanvas.getContext("2d").clearRect(0, 0, npcCanvas.width, npcCanvas.height);
     clearFrontProp();
     state.npc = "";
@@ -1145,6 +1168,8 @@ export {
     fadeScene,
     leavePlace,
     walkThroughScene,
+    walkLeftThroughScene,
+    clearBubble,
     npcBox,
     npcWalk,
     cancelNPCDraw,

@@ -9,7 +9,7 @@ import { pickRandomItem, YesOrNot } from './utils.js';
 import { stats } from './stats.js';
 import { zones } from './data/zones.js';
 import { destinations } from './travelGraph.js';
-import { clearNPC, loadNPC, loadBackground, npcVisit, printIn, showStage, sleepInDark, updateHeading, walkThroughScene, wizardName } from './ui/render.js';
+import { clearNPC, loadNPC, loadBackground, npcVisit, printIn, showStage, sleepInDark, updateHeading, walkLeftThroughScene, wizardName } from './ui/render.js';
 import { pickDream } from './dream.js';
 import { run, ui } from './runtime.js';
 import { hideTableau, showTableau } from './ui/camp.js';
@@ -130,7 +130,7 @@ function fall(rescuer, rise, done, art) {
         if (kind == "pagan") {
             thankCaravan();
             if (!art) return done();
-            setTimeout(() => walkThroughScene(reset, done), 1800);      // he thanks them, then walks across in front of the camp and out; the next scene walks him in
+            setTimeout(() => walkLeftThroughScene(reset, done), 1800);      // he thanks them, then walks across in front of the camp and out; the next scene walks him in
         } else if (art) setTimeout(() => { reset(); done(); }, STAY_MS[kind] || 3000);       // a real-time beat; the game is thawed here
         else if (!RESCUER_ART.has(kind) && !run.simulation) { spell("spellHeal_8", true); setTimeout(done, 1500); }     // the story's helpers (staff, Last Escape): the regular healing spell, then on
         else done();
