@@ -510,7 +510,7 @@ export const LINES = {
         devout: ["{name} hears you, but something holds him back and he walks on."],
         believer: ["{name} hears a voice, thinks it is only his thoughts and walks on."],
         doubter: ["{name} hears something, shrugs it off and walks on."],
-        atheist: ["For some reason {name} feels like praying, but he walks on anyway."],
+        atheist: ["What a weird thought, {name} thinks, and walks on.", "A strange idea crosses {name}'s mind. He shrugs it off."],
     },
     resist_offer: {
         devout: ["{name} hears you, but his heart says otherwise"],

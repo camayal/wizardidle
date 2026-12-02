@@ -339,6 +339,5 @@ Date: 2026-11-29 21:49
 Author's note: when Midas is defeated we need to add the event when enters in the towers room where the midas picture is that the wizard cast a fire spell the picture is in flmames and them burned. from that point that scene will only show the burned picture. (marked as secret)
 ```
 
-- Divine orders icon-only (author, 2026-12-01): when the artist hands over the new rock buttons (picture, no text) in the review drop, wire them in src/quests.js scrollHtml (orderBtn, ORDER_ICONS, ORDER_NAMES) and index.html .orderBtn: drop the <span> label, keep the names as the button title/aria-label, the buttons become small squares (aspect 1/1, three in a row, not stretched wide).
 
 - Quest bubble with scrolls (author, 2026-12-01): when the artist hands over bubble_scroll_<kind> in the review drop, showBubble('quest') in src/ui/render.js takes the kind of the offered quest (run.questOffer.q, use cardKey in src/quests.js) and draws bubble_scroll_<kind> (fall back to bubble_quest). Mind the flip logic (the empty-body trick for NPCs on the left): the scroll must not be drawn mirrored, so keep the scroll as a separate overlay from the bubble body or ask the artist for a body with the scroll centred (symmetrical in the flip). Replaces the "wanted post card" idea from the same day.

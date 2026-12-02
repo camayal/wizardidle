@@ -77,6 +77,12 @@ const MAKERS = {
         w.story = huntStory('boss', boss, enemyTypes[boss].name, zoneName(z));
         return w;
     },
+    hunt(giver) {       // the god's order "Hunt in my name": a few animalejos of one region
+        const z = pickRandomItem(ZONES().filter((x) => zones[x].enemies.toLowerCase().split(',').includes('animalejo')).join(','));
+        if (!z) return null;
+        const [lo, hi] = config.quests.huntOrderKills, need = lo + Math.floor(Math.random() * (hi - lo + 1));
+        return base('hunt', giver, `Hunt ${need} creatures of the ${zoneName(z)} in the god's name`, { zone: z, need, count: 0 }, 'xp');
+    },
     explore(giver) {
         const all = ZONES().filter((x) => x !== state.zone.current);
         const fresh = all.filter((x) => !knowsZone(x));     // the giver mostly tells of places he has not seen; now and then of one he knows
@@ -449,7 +455,9 @@ export function eventPick() {
 // The target turns up: the next event is made for it.
 function turnUp(q) {
     q.cool = config.quests.turnUpCooldown; q.searched = 0;       // the odds start over after each meeting (he may have lost the fight)
-    if (q.kind === 'wanted') {
+    if (q.kind === 'hunt') {
+        if (YesOrNot(config.quests.pWantedBoost, 0)) run.forceEnemy = pickRandomItem(Object.keys(enemySprites).filter((s) => /^animalejo\d+$/.test(s)).join(','));
+    } else if (q.kind === 'wanted') {
         if (!YesOrNot(config.quests.pWantedBoost, 0)) return 0;
         if (q.target.boss) run.forceBoss = q.target.boss; else run.forceEnemy = q.target.enemy;
     }
@@ -466,6 +474,12 @@ function turnUp(q) {
 // What happened in the game: the quest may be done.
 export function onKill(name, boss) {
     const q = state.quest;
+    if (q && q.kind === 'hunt' && !boss && state.zone.current === q.target.zone && /^animalejo/.test(name || '')) {       // a creature of the god's hunt
+        q.target.count++;
+        stats.count('quest.huntKills');
+        if (q.target.count >= q.target.need) complete(q);
+        return;
+    }
     if (!q || q.kind !== 'wanted' || state.zone.current !== q.target.zone) return;
     if (q.target.report) return;
     if (boss ? q.target.boss === name : q.target.enemy === name) {       // the hunt is done: he goes to the guild in the Town to report it
@@ -555,7 +569,7 @@ function needs() {
 
 const TILT = { greedy: { wanted: 1, delivery: 1, seek: 1 }, pious: { shrine: 1, pilgrimage: 1, hidden: 1 }, curious: { explore: 1, study: 1 } };
 const NEEDS = { wanted: (n) => n.gold * 0.6 + n.strength, shrine: (n) => n.faith, pilgrimage: (n) => n.faith * 0.6, hidden: (n) => n.faith * 0.3,
-    explore: () => 0.4, study: () => 0.35, delivery: (n) => n.gold * 0.7, seek: (n) => 0.3 + n.gold * 0.3 };
+    explore: () => 0.4, study: () => 0.35, delivery: (n) => n.gold * 0.7, seek: (n) => 0.3 + n.gold * 0.3, hunt: (n) => n.strength };
 
 export function wishKind() {
     const n = needs(), c = config.quests, tilt = TILT[qs().persona] || {};
@@ -707,12 +721,17 @@ export function meetNow(giver, after = 4000) {
 
 // ---- the god's orders and cancel (the Faith scroll): obeyed by belief ----
 
-export const GOD_ORDERS = ['shrine', 'pilgrimage', 'hidden'];
-export const ORDER_NAMES = { shrine: 'Pray at<br>a shrine', pilgrimage: 'A<br>pilgrimage', hidden: 'Find the<br>hidden shrine' };
+// The orders the god can give, each with the level where it unlocks (the story's chapters: II = 30, III = 50, V = 110; docs/plans/for_implementation_faith.md section 14).
+// Only built orders are listed; the buttons carry just a picture (names in the hover text).
+export const ORDER_UNLOCK = { shrine: 0, pilgrimage: 0, hunt: 0, hidden: 30 };
+export const GOD_ORDERS = Object.keys(ORDER_UNLOCK);
+export const ORDER_NAMES = { shrine: 'Pray at a shrine', pilgrimage: 'A pilgrimage', hunt: 'Hunt in my name', hidden: 'Find the hidden shrine' };
+export const orderOpen = (k) => state.player.lvl >= ORDER_UNLOCK[k];       // shown on the Faith scroll
+const orderBarred = (k) => isAtheist() && SHRINE_KINDS.includes(k);        // an atheist keeps the orders that are not worship
 
 export function godOrder(kind) {
     const Q = qs(), name = wizardName();
-    if (Q.orderWait > 0 || !GOD_ORDERS.includes(kind) || isAtheist()) return false;
+    if (Q.orderWait > 0 || !GOD_ORDERS.includes(kind) || !orderOpen(kind) || orderBarred(kind)) return false;
     if (!canTake()) { print(`<i>${name} has too much to do already</i>`); return false; }
     const q = makeQuest(kind, 'god');
     if (!q) return false;
@@ -722,6 +741,7 @@ export function godOrder(kind) {
     stats.count('quest.obeyed');
     offer(q);
     print(`<i>${say('obey_order', q)}</i>`);
+    stats.count(`quest.orders.${kind}`);
     return true;
 }
 
@@ -815,10 +835,11 @@ const CARD = {
     seek: ['Looking for work', 'Ask at the inn if anyone needs a wizard.'],
     prism: ['The lost colours', 'Find the prism that gathers them.'],
     medusa: ['A shield', 'Find what shields him from her gaze.'],
+    hunt: ['A hunt in the god's name', 'Hunt the creatures of the region. It was your idea, or so it seemed.'],
     rune: ['A rune trail', 'Follow the trail to its end.'],
 };
 const cardKey = (q) => (q.kind === 'wanted' ? (q.target.boss ? 'boss' : 'rare') : q.kind);
-const PIC = { rare: 'rare', boss: 'boss', delivery: 'parcel', explore: 'visit', study: 'study', shrine: 'shrine', pilgrimage: 'pilgrimage', hidden: 'hidden', seek: 'work', prism: 'prism', medusa: 'medusa', rune: 'rune' };
+const PIC = { rare: 'rare', boss: 'boss', delivery: 'parcel', explore: 'visit', study: 'study', shrine: 'shrine', pilgrimage: 'pilgrimage', hidden: 'hidden', seek: 'work', hunt: 'rare', prism: 'prism', medusa: 'medusa', rune: 'rune' };
 function infoCard(q) {
     const k = cardKey(q), [title, line] = CARD[k] || ['A quest', q.text];
     return secondaryScrollHtml({ sprite: 'quest_scroll_' + PIC[k], title, text: `${q.text}.<br>${line}` });
@@ -826,9 +847,11 @@ function infoCard(q) {
 export function scrollHtml() {
     const Q = qs(), q = state.quest;
     const all = q ? [q, ...Q.queue] : [...Q.queue];
-    let h = `<br><span class='subtitles'>Divine orders</span><br><div class='questOrders'>`;
-    h += Q.orderWait > 0 ? `<div style="grid-column:1/-1;text-align:center;font-style:italic;color:#7a6a58;margin:1em 0">Your will has been heard. The wizard is following your order; the heavens need a while before the next one can be given.</div>`
-        : GOD_ORDERS.map((k) => `<button class='orderBtn' ${STATES('order_plate')} data-quest='order:${k}' title='${isAtheist() ? 'He no longer believes' : ORDER_NAMES[k].replace(/<br>/g, ' ')}' aria-label='${ORDER_NAMES[k].replace(/<br>/g, ' ')}' ${isAtheist() ? 'disabled' : ''}>${orderIcon(k)}</button>`).join('');
+    let h = `<br><div class='questOrders'>`;
+    h += GOD_ORDERS.filter(orderOpen).map((k) => {
+        const off = Q.orderWait > 0 || orderBarred(k), name = ORDER_NAMES[k];       // waiting for the heavens or barred: the button is greyed, no words
+        return `<button class='orderBtn' ${STATES('order_plate')} data-quest='order:${k}' title='${isAtheist() && orderBarred(k) ? 'He no longer believes' : name}' aria-label='${name}' ${off ? 'disabled' : ''}>${orderIcon(k)}</button>`;
+    }).join('');
     h += `</div><br><span class='subtitles'>Errands</span><br>`;
     if (!all.length) h += `<p>No quest now</p>`;
     h += all.map((x, i) => `<div class='questRow'><div class='questText' data-info='${x.id}'>${x.kind === 'delivery' ? `<img class='parcel' src='${art(parcelOf(x))}'/>` : trophyOf(x) ? `<img class='parcel' src='${art(trophyOf(x))}'/>` : ''}${x.text}<br><small>${i === 0 ? `now, ${x.target.report ? 'to report at the guild' : PHASE[x.phase] || x.phase}` : `waiting #${i}`}; from ${x.giver}</small></div>` +

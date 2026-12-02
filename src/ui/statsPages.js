@@ -116,7 +116,8 @@ function questsSection() {
         const k = kinds[kind], f = (k.failed || 0) + (k.lost || 0) + (k.abandoned || 0);
         rows += line(`&nbsp;&nbsp;${cap(kind)}`, `(${n(k.done || 0)}/${n(f)}/${n(k.cancelled || 0)})`);
     }
-    return section('Quests (done/failed/cancelled)') + line('All', `(${n(done)}/${n(failed)}/${n(cancelled)})`) + rows;
+    return section('Quests (done/failed/cancelled)') + line('All', `(${n(done)}/${n(failed)}/${n(cancelled)})`) + rows +
+        line('Creatures hunted in your name', n(stats.get('quest.huntKills')));
 }
 
 function diceSection() {

@@ -7,6 +7,7 @@
 - Faith playtests (tools/faith_sim.py, sim `set=faith.reviveFe:5` style dotted keys, history line has `pray`): see docs/playtests/2026-11-26-faith-*.
 
 ## Unreleased
+- New divine order "Hunt in my name": he hunts 3 to 5 creatures (animalejos) of one region, counted on the stats page. Orders now unlock by level (the hidden shrine at 30), and an atheist keeps the orders that are not worship, brushing them off with "what a weird thought". While the heavens wait, the buttons just grey out instead of a text message.
 - The divine orders are now small square rock buttons with a picture and no text (shrine, pilgrimage, hidden shrine); the name shows on hover. All nine order icons (including statue, donations, hunt, cleanse, climb) are in img/ui/faith for the orders still to be built.
 - A rescue dream in the console no longer stops mid-sentence: when its first line is cut, the second joins it. The healer's place reads "hideaway" on the stats page too.
 - The faith meter is redrawn: a thin lit band around a bigger dark centre, and a larger candle (64x48) for each belief level and for the lost state, which now has a plain dark window.

@@ -3080,3 +3080,5 @@ Author's note: faith floating indicator is not something i liked a lot. I was pl
 Date: 2026-11-29 10:50
 Author's note: divine orders is not working in the way we have them. we need to make icons that are self explainatory so we dont need text. i put some examples in the review forlder, we need to adapt them to have our art to use them they can be in the same rock style buttons.
 ```
+
+- Divine orders icon-only (author, 2026-12-01): when the artist hands over the new rock buttons (picture, no text) in the review drop, wire them in src/quests.js scrollHtml (orderBtn, ORDER_ICONS, ORDER_NAMES) and index.html .orderBtn: drop the <span> label, keep the names as the button title/aria-label, the buttons become small squares (aspect 1/1, three in a row, not stretched wide).

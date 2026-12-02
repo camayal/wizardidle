@@ -37,3 +37,4 @@ Everything dev built without a browser (no node on the dev machine) and has not 
 - [ ] Faith meter redraw (img/ui/faith/, beliefMeter in src/ui/statsPages.js): thinner lit band, bigger candle (64x48 frames, flicker over 256 px), the needle still sits on the stone ring and sweeps with the lit glass, the lost window is the dark one (option A) with the cold candle; check all four belief levels.
 - A rescue by caravan/staff: the dream line in the console reads as a full sentence (e.g. fall.carried, light.stair).
 - Divine orders: three square rock buttons with icons on the Faith scroll's Quests page (size 4.2em, border-image rim, press moves the icon, atheist greyed with hover text)
+- Hunt in my name order: button appears at the start, hunts 3-5 animalejos in Prairie/Cave/Forest then completes; hidden-shrine button appears at level 30; buttons grey during the wait; atheist sees shrine buttons greyed and hunt open
