@@ -339,4 +339,4 @@ Date: 2026-11-29 21:49
 Author's note: when Midas is defeated we need to add the event when enters in the towers room where the midas picture is that the wizard cast a fire spell the picture is in flmames and them burned. from that point that scene will only show the burned picture. (marked as secret)
 ```
 
-- Divine orders icon-only (author, 2026-12-01): when the artist hands over the new rock buttons (picture, no text) in the review drop, wire them in src/quests.js scrollHtml (orderBtn, ORDER_ICONS, ORDER_NAMES) and index.html .orderBtn: drop the <span> label, keep the names as the button title/aria-label, adjust the aspect ratio to the new size.
+- Divine orders icon-only (author, 2026-12-01): when the artist hands over the new rock buttons (picture, no text) in the review drop, wire them in src/quests.js scrollHtml (orderBtn, ORDER_ICONS, ORDER_NAMES) and index.html .orderBtn: drop the <span> label, keep the names as the button title/aria-label, the buttons become small squares (aspect 1/1, three in a row, not stretched wide).
