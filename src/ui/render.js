@@ -1006,7 +1006,7 @@ function npcWalk(npc, way, done) {
 // The guild hunter turns and walks: "out" from his spot to the right edge facing right (then he is cleared), "in" from the left edge to
 // his spot facing right, where he turns to face the wizard (drawn as loaded). A still sprite, a little bob for the steps. Not drawn
 // (simulation, page in the background): he is simply gone or there.
-function npcStroll(npc, way, done) {
+function npcStroll(npc, way, done, onAhead) {
     const inward = way == "in";
     if (inward) state.npc = npc;
     if (run.simulation || !document.hasFocus()) { if (!inward) clearNPC(); else loadNPC(npc); return done && done(); }
@@ -1029,6 +1029,7 @@ function npcStroll(npc, way, done) {
             if (state.npc != npc) return end();
             tick++;
             x += WALK_STEP * unit;
+            if (!inward && onAhead && x - spot > 40 * unit) { const go = onAhead; onAhead = null; go(); }       // far enough ahead: the wizard sets off behind him
             if (inward ? x >= spot : x >= W) { x = inward ? spot : W; draw(0, false); return end(); }
             draw((tick % 2) * unit);
         }, 100);
@@ -1038,13 +1039,27 @@ function npcStroll(npc, way, done) {
 // The guild's trophy walk: the hunter and then the wizard walk out of the hut's main hall to the right, the wall scene loads, the hunter walks in
 // to his spot and turns, and the wizard walks in to `stopAt` (an offset: where the plaque will hang).
 function walkToWall(bg, npc, stopAt, done) {
-    npcStroll(npc, "out", () => walkWizardTo(OFF_RIGHT, () => {
+    const src = art(bg.toLowerCase());
+    imageNow(src);                                      // start loading the wall on the way
+    let joined = 0;
+    const arrived = () => {
+        if (++joined < 2) return;                       // the hunter is gone and the wizard is off the right edge
         clearNPC();
         loadBackground(bg);
         ui.wizardOffset = OFF_LEFT;
         if (!run.simulation) drawWizard();
-        npcStroll(npc, "in", () => walkWizardTo(stopAt, done));
-    }));
+        let waited = 0;
+        const ready = () => {                           // hold on the empty edge until the wall is drawn, so nobody walks in over the old hall
+            if (!run.simulation && !imageNow(src) && waited++ < 100) return;
+            loop.stop("wallReady");
+            npcStroll(npc, "in", () => walkWizardTo(stopAt, done));
+        };
+        if (run.simulation || imageNow(src)) ready(); else loop.every("wallReady", ready, 50);
+    };
+    let started = false;
+    const wizardGoes = () => { if (started) return; started = true; walkWizardTo(OFF_RIGHT, arrived); };
+    npcStroll(npc, "out", arrived, wizardGoes);
+    if (run.simulation || !document.hasFocus()) wizardGoes();
 }
 
 // Drop loadNPC's draw that is still waiting for its image (an arrival draws the enemy itself;
