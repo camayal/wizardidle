@@ -159,6 +159,7 @@ export const config = {
         maxDemotions: 3,           // the quest is dropped the 3rd time its search runs out (or at once when it is the only one); never a secret
         huntOrderKills: [3, 5],    // placeholder: "Hunt in my name" (the god's order) asks for this many creatures (min, max)
         pWantedBoost: 1,           // placeholder: the forced fight when the wanted target "turns up" (1 = always that enemy)
+        huntGoldMult: 3,           // a hunt (wanted creature, boss, the god's hunt order) also pays gold = hpBase * rGold * this (placeholder, half a parcel); a boss hunt x bossMult
         goldMult: 6,               // reward: gold = hpBase * rGold * this
         faithMult: 4,              // reward: faith = calculateFe() * this
         bossMult: 2.5,             // a boss hunt pays this many times the gold, faith and XP of a rare hunt (placeholder)

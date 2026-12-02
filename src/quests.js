@@ -287,12 +287,14 @@ const rewardLine = (kind, n) => pickFrom(REWARD_STORIES[kind]).replace('{n}', n)
 function reward(q) {
     const c = config.quests, p = state.player;
     const m = q.target.boss ? c.bossMult : 1;       // a boss hunt pays more of everything
-    if (q.reward === 'gold') {
-        const gold = Math.round(p.hpBase * config.balance.rGold * c.goldMult * m);
+    const pay = (mult) => {
+        const gold = Math.round(p.hpBase * config.balance.rGold * mult * m);
         p.gold += gold;
+        stats.add('gold.fromQuests', gold);
         updateHeading();
         return rewardLine('gold', gold);
-    }
+    };
+    if (q.reward === 'gold') return pay(c.goldMult);
     if (q.reward === 'faith') {
         const f = Math.round(calculateFe() * c.faithMult * m * p.faithMultiplier);
         faithChange(f, 'quest');
@@ -301,6 +303,7 @@ function reward(q) {
     }
     if (q.reward === 'study') return '';        // a study quest gives what the find gives, boosted (onStudy)
     addXP(c.xpMult * m);
+    if (q.kind === 'wanted' || q.kind === 'hunt') return `${rewardLine('xp')} ${pay(c.huntGoldMult)}`;       // a hunt pays in coin as well
     return rewardLine('xp');
 }
 

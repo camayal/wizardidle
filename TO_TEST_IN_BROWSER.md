@@ -41,3 +41,4 @@ Everything dev built without a browser (no node on the dev machine) and has not 
 - Quest bubble: board, inn host, stranger calling out and the parcel recipient show the 26x22 bubble with the right scroll, not mirrored wrongly on the left; offer line in the console starts with the little scroll
 - Nudge at a rune, statue or book: a followed nudge only raises the chance the study works (+0.3), it can still fail; the 'guided / sudden inspiration' line shows only on a success after a nudge
 - Nudge interrupts: touch the shelves (or a shrine/exit spot) while he walks out of the scene toward it side: he stops where he stands and goes for it; a spot behind him does nothing and costs no faith; while he studies a rune/book/statue a followed nudge elsewhere drops the study; in a fight nothing is interrupted
+- Hunt rewards: finishing a wanted hunt, a boss hunt or Hunt in my name gives XP and gold (console line has both, purse goes up, Stats > Gold shows From quests)
