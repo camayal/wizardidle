@@ -47,3 +47,4 @@ Everything dev built without a browser (no node on the dev machine) and has not 
 - Shaman rescue (Forest/Swamp/Tundra fall): after the green herb healing the console says he pays N gold (or has nothing); story helpers (levels 130-148, 190+): the regular heal spell shows when the light is back
 - Bubbles: after a quest bubble (stranger, board, post, inn host) nothing stays at the giver's spot once he leaves or the scene changes; caravan: pagans walk facing left, mule right, wizard leaves the camp to the left and arrives from the right of the next scene
 - Tower pan (2026-12-02): first arrival of a new wizard at the Tower: camera climbs la_torre_full (7 s), 3 console lines, then he walks in; not again for that wizard; Stats > Travels line. Check the bottom of la_torre_full matches the tower exterior scene.
+- Tower scenes (2026-12-02): walk la_Torre1-5 and the altar/statue: pictures still load after the rename (media.js FILE_OF); la_torre_exterior is the new crop.

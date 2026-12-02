@@ -7,6 +7,7 @@
 - Faith playtests (tools/faith_sim.py, sim `set=faith.reviveFe:5` style dotted keys, history line has `pray`): see docs/playtests/2026-11-26-faith-*.
 
 ## Unreleased
+- Tower exterior scene redone from the final full tower (its bottom 96 rows). The six old Tower scene pictures are named by room (galeria, pentagrama, comedor, tortura, celdas, mapa); the stage ids stay la_Torre1..5 until the sub-map gives rooms their own ids.
 - The Tower's first arrival: the first time a wizard comes to the Tower the camera starts on its foot and climbs the whole tower (final picture, no snow bands) while the console says it was his old home, he was cast out and he will not be welcome. Once per wizard; Stats > Travels shows 'Came home to the Tower'. The pan is reusable for the return to Midas.
 - Guild trophy walk timing: the hunter now walks as smoothly as the wizard (every screen refresh, not in 100 ms jumps), pauses a beat after turning to the right before he sets off, and a beat after turning to the wizard at the wall before the wizard walks in.
 - Guild trophy walk: the wizard sets off right behind the hunter instead of waiting for him to leave, and nobody walks into the trophy wall until its picture is drawn (no more walking in over the old hall). The dev test now ends by leaving the hut.
