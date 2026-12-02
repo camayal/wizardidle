@@ -145,4 +145,9 @@ function fall(rescuer, rise, done, art) {
 }
 
 // For the dev tests: the rescuer of a kind ("pagan", "shaman", "digger") or the ghost.
-export const rescuerOf = (kind) => kind == "ghost" ? { who: "ghost", share: 0, hp: 0.25, text: "A ghost lifts him up" } : { who: kind, ...RESCUERS[kind] };
+const STORY_OF = {
+    staff: { who: "staff", share: 0, hp: 0.5, text: "The corrupt staff drags him up" },
+    escape: { who: "escape", share: 0, hp: 1, text: "The Last Escape heals him" },
+    reforged: { who: "reforged", share: 0, hp: 0.5, text: `${world.staffName || 'Orrovan'} drags him up, burning` },
+};
+export const rescuerOf = (kind) => kind == "ghost" ? { who: "ghost", share: 0, hp: 0.25, text: "A ghost lifts him up" } : STORY_OF[kind] || { who: kind, ...RESCUERS[kind] };
