@@ -36,3 +36,4 @@ Everything dev built without a browser (no node on the dev machine) and has not 
 - [ ] Stats and faith pages hide lines still at none (src/ui/statsPages.js, line() and tidy()): a fresh wizard shows only lines with something in them and no empty section titles; lines appear as stats become non-zero; Name, Level and Completion behave.
 - [ ] Faith meter redraw (img/ui/faith/, beliefMeter in src/ui/statsPages.js): thinner lit band, bigger candle (64x48 frames, flicker over 256 px), the needle still sits on the stone ring and sweeps with the lit glass, the lost window is the dark one (option A) with the cold candle; check all four belief levels.
 - A rescue by caravan/staff: the dream line in the console reads as a full sentence (e.g. fall.carried, light.stair).
+- Divine orders: three square rock buttons with icons on the Faith scroll's Quests page (size 4.2em, border-image rim, press moves the icon, atheist greyed with hover text)

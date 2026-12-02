@@ -798,9 +798,9 @@ const trophyOf = (q) => {
 // What he carries only for a while: the trophy or proof of a finished hunt, until he reports at the guild (the inventory shows it on a different background).
 export const carried = () => [state.quest, ...qs().queue].filter((q) => q && trophyOf(q)).map((q) => ({ name: `${q.target.boss ? enemyTypes[q.target.boss].name : enemySprites[q.target.enemy].altName}: ${q.target.boss && TROPHIES.includes(q.target.boss) ? 'trophy' : 'proof'} for the guild`, sprite: trophyOf(q) }));
 const PHASE = { travel: 'on the road', search: 'searching' };
-const ORDER_ICONS = { shrine: 'icon_order_shrine_mid', pilgrimage: 'icon_order_pilgrim_mid', hidden: 'icon_order_hidden_mid' };   // drawn in the socket of order_plate_*
+const ORDER_ICONS = { shrine: 'order_icon_shrine', pilgrimage: 'order_icon_pilgrim', hidden: 'order_icon_hidden', statue: 'order_icon_statue', donation: 'order_icon_donation', donationBig: 'order_icon_donation_big', hunt: 'order_icon_hunt', cleanse: 'order_icon_cleanse', climb: 'order_icon_climb' };   // 30x30 pictures drawn inside the rock of order_plate_*; only the orders in GOD_ORDERS show
 const STATES = (stem) => `style="--n:url(${art(stem + '_normal')});--p:url(${art(stem + '_pressed')});--d:url(${art(stem + '_disabled')})"`;
-const orderIcon = (k) => `<img class='orderIcon' src='${art(ORDER_ICONS[k])}'/>`;      // sits in the plate's socket
+const orderIcon = (k) => `<img class='orderIcon' src='${art(ORDER_ICONS[k])}'/>`;      // fills the square button
 const mvBtn = (act, i, stem, off, cls = '') => `<button class='stoneBtn ${cls}' ${STATES(stem)} data-quest='${act}:${i}' ${off ? 'disabled' : ''}></button>`;
 // The little scroll of a quest (tap its name): a picture by kind, a title and a few plain lines. The long story is in the console.
 const CARD = {
@@ -828,7 +828,7 @@ export function scrollHtml() {
     const all = q ? [q, ...Q.queue] : [...Q.queue];
     let h = `<br><span class='subtitles'>Divine orders</span><br><div class='questOrders'>`;
     h += Q.orderWait > 0 ? `<div style="grid-column:1/-1;text-align:center;font-style:italic;color:#7a6a58;margin:1em 0">Your will has been heard. The wizard is following your order; the heavens need a while before the next one can be given.</div>`
-        : GOD_ORDERS.map((k) => `<button class='orderBtn' ${STATES('order_plate')} data-quest='order:${k}' ${isAtheist() ? "disabled title='He no longer believes'" : ''}>${orderIcon(k)}<span>${ORDER_NAMES[k]}</span></button>`).join('');
+        : GOD_ORDERS.map((k) => `<button class='orderBtn' ${STATES('order_plate')} data-quest='order:${k}' title='${isAtheist() ? 'He no longer believes' : ORDER_NAMES[k].replace(/<br>/g, ' ')}' aria-label='${ORDER_NAMES[k].replace(/<br>/g, ' ')}' ${isAtheist() ? 'disabled' : ''}>${orderIcon(k)}</button>`).join('');
     h += `</div><br><span class='subtitles'>Errands</span><br>`;
     if (!all.length) h += `<p>No quest now</p>`;
     h += all.map((x, i) => `<div class='questRow'><div class='questText' data-info='${x.id}'>${x.kind === 'delivery' ? `<img class='parcel' src='${art(parcelOf(x))}'/>` : trophyOf(x) ? `<img class='parcel' src='${art(trophyOf(x))}'/>` : ''}${x.text}<br><small>${i === 0 ? `now, ${x.target.report ? 'to report at the guild' : PHASE[x.phase] || x.phase}` : `waiting #${i}`}; from ${x.giver}</small></div>` +

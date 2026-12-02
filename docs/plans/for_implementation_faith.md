@@ -190,6 +190,60 @@ Measured per level: faith, belief and time at each level, touches the god could 
 
 Playtests after step 1 and again after each step that adds an amount.
 
+## 14. Divine orders (proposal, 2026-12-01)
+
+The orders on the Faith scroll's Quests page become **icon-only square buttons** (art-notes: "Divine orders as icon-only buttons"). Built today: shrine, pilgrimage, hidden shrine, obeyed by belief (QUESTS.md), with a wait between orders. No amount below is final (section 12).
+
+**The author's list:** pray at a shrine (your symbol), a pilgrimage, find the hidden shrine, find a knowledge statue, make a donation, make a gigantic donation.
+
+**Notes on the author's list**
+- **Who gets the donation?** Nothing in the story says so. In a land of a hundred deities with no temple of yours, the gold could go to the beggars at a city gate "in your name" (Mercy), or to your own shrine (only after chapter II). This also decides whether an atheist can donate (to the poor, with no deity in it).
+- **The gigantic donation** is the same act at a bigger size. A huge gold sink feels better when it **leaves something you can see**, so it could become **Raise a shrine** (F below). Faith has a max (section 2), so a gigantic donation that only pays faith can run into the cap and waste.
+- **Knowledge statue:** fits chapter III (Knowledge) and reuses the study quest kind. Its reward is XP or a secret hint, not faith, so it may be a non-worship order (see the atheist question).
+- **Your symbol:** the author says ankh. STORY.md chapter X has him "break the cross" of your shrine, and the rough icon sheet shows a stone cross. One symbol must be yours everywhere: the shrine order, your shrine in II, its breaking in X, and the candle if it carries one.
+
+**New proposals** (each reuses an existing quest kind where it can; the icon is judged by whether one shape reads inside a small square button)
+
+| # | Order | What he does | Why it fits | Cost / reward | Belief | Icon (ease) |
+|---|---|---|---|---|---|---|
+| A | **Hunt in my name** | Hunts the nearest rare or boss (wanted kind) | The Wrath face; a deity who asks for deeds, not only prayers | Time / faith and XP | Believer always; Doubter sometimes; Atheist rarely, as his own idea | A sword point down with a small ray of light (easy) |
+| B | **Keep a vigil** | At his next camp he stays up praying instead of sleeping | Faith at night; it hooks into the dream system (SLEEP.md): the vigil night brings a dream from you, maybe a secret | Time (a skipped rest) / belief, a chosen dream | Devout, Believer; greyed for an Atheist (it is prayer) | A crescent moon over a small kneeling figure (easy). No candle: the candle already means belief on this scroll |
+| C | **Spread my name** | Goes to the nearest town and preaches | The story's core line: "a land of a hundred gods where no one remembers your name" | Time / faith; pilgrim NPCs (the winning-back pilgrim) show up more often in that world | Devout always, Believer usually, Doubter rarely (shame); greyed for an Atheist | A raised open hand with your symbol over it (easy). Not a speech bubble: it would look like the quest-offer bubble |
+| D | **Honour the fallen** | Goes to where a cemetery wizard fell and prays or lays a flower | Connects the cemetery, the ghost rescuer and the letter relic. Only regular cemetery wizards: erased ones were unmade and have no ghost to honour | Time / belief; the next ghost rescue is likelier; a small chance of the letter relic | Open to an Atheist (honouring the dead isn't worship), obeyed rarely | A small tombstone with a flower (easy) |
+| E | **Climb to hear me** | Goes to a high place (Tower top, top of the Heidan stairs, a peak) | Hearing you better up high; chapter III "he wants proof". Hidden things are the most fun reward | Time / a whisper that reveals a secret (a spectrum's place, the hidden shrine, a rare's zone) | Doubter often (wants proof); Atheist rarely, as curiosity | A mountain peak with a star above it (easy) |
+| F | **Raise a shrine** | Pays a lot of gold and builds a small wayside shrine at the next good spot | STORY.md "Wayside shrines": a later wizard of the same world finds it ("a shrine raised by Merlin, lvl 87"). A trace that lasts across wizards is the strongest pull for an idle player | Much gold / a lasting place that gives more faith to later wizards | Devout, Believer; greyed below | A small stone shrine with a hammer leaning on it (medium) |
+| G | **Break an idol** | Finds a shrine of another deity and breaks it | The world has a hundred deities. It foreshadows "shall strike a god down", and in X he breaks your shrine the same way: you taught him that | Risk (the idol's followers send hunters or a boss) / big faith | Devout always, Believer sometimes, Doubter refuses ("not my fight"); greyed for an Atheist | A cracked statue with a hammer (medium). Dark tone: the author decides |
+| H | **Guide a pilgrim** (later) | Walks a pilgrim NPC to a shrine (delivery kind) | Mercy face; reuses the pilgrim | Time / faith, a little gold | Like A | Two small figures walking: **fails the one-shape test** at button size. A pilgrim's staff with a scallop shell could work, but it is close to the pilgrimage icon (the walking wizard with a staff); to settle when it comes |
+| I | **Cleanse a cursed place** (later) | Goes to Duenon (or another place of the dead) and purifies it | Sets you against the afterlife deities who court him; ties to Duenon sinking (art-notes) | Fights / faith; later the map shows less corruption | Devout, Believer | A water drop with a spark (easy) |
+
+**Engagement**
+- **Too many buttons:** the author's six plus nine is about fifteen squares, too many for one row. Answer: **unlock orders by chapter.** Each new button is a reward moment ("a new order"), and the row stays short early. A possible order: shrine and donation at the start, pilgrimage and hidden shrine after your shrine in II, statue and Climb in III, the rest later.
+- **The atheist's scroll is all grey today** (QUESTS.md decision: faith orders greyed for an atheist). Section 1 wants the believer and atheist games equally good. Non-worship orders (A hunt, D honour the fallen, E climb, a donation to the poor, the statue) could stay open to him, obeyed rarely and told as his own idea, like whispers.
+- **Chapters VI to XI:** VI has "no altars" and X locks him as Atheist. Worship orders would be greyed there; non-worship ones may stay.
+
+**Donation icons stay neutral** so the art doesn't wait on who receives the gold: a hand dropping a coin (donation), a heap or chest of coins (gigantic donation).
+
+**Open questions** (asked one at a time; only the first two block the art)
+1. ~~Which orders make the final list?~~ (decided)
+2. ~~Which symbol is yours?~~ (decided: the ankh)
+3. ~~Do non-worship orders stay open to an atheist?~~ (decided: yes)
+7. What counts as an excess of gold for the gigantic donation? (playtests)
+4. Do orders unlock by chapter?
+5. Who receives a donation?
+6. Which orders work in chapters VI to XI?
+
+**Dev's answers (2026-12-01):** (1) Today every order is a quest with a stage; a donation needs a new quest kind that finishes on the spot. (2) Giving an order costs no faith, only the wait (one order at a time). (3) The cemetery keeps no zone or stage, only name, level, age, dates, kills, falls and achievements (so D Honour the fallen would need a new field, if it ever comes back).
+
+### Decisions (divine orders)
+
+| Date | Question | Decision |
+|---|---|---|
+| 2026-12-01 | Which orders make the final list | **Eight:** pray at a shrine, pilgrimage, hidden shrine, knowledge statue, donation, **Hunt in my name** (kill some animalejos in one specific region), **Cleanse a cursed place** (for a while the random chance of corrupt enemies goes up, and he must kill 1 to 5 of them), **Climb to hear me**. Not for now: the gigantic donation, B vigil, C spread my name, D honour the fallen, F raise a shrine, G break an idol, H guide a pilgrim. The donation needs a new quest kind that finishes on the spot (dev) |
+| 2026-12-01 | Which symbol is yours | **Always the ankh**, similar or identical to the ankh in the Faith UI and in the shrine (altar) scenes. STORY.md chapter X now has him break the ankh, not a cross. The cross belongs to other deities (the Tower altar's magenta cross) |
+| 2026-12-01 | The ankh, precisely | **The altar-scene ankh everywhere.** The Faith ribbon icon (icon_faith_faith) may be redrawn later to match |
+| 2026-12-01 | The gigantic donation | **Back, as a ninth order** (icon order_icon_donation_big). Offered only while he has an **excess of gold**; what counts as excess is an open question (no number without playtests), dev wires it |
+| 2026-12-01 | Non-worship orders and an atheist | **Open to an atheist:** hunt in my name, knowledge statue, climb to hear me, cleanse, and the donations (per the donation question). As usual he takes it as his own idea; some he ignores, or brushes off ("what a weird thought"). Shrine, pilgrimage and hidden shrine stay greyed for him. Reverses part of the QUESTS.md row "Atheists and shrines" |
+
 ---
 
 ## Decisions (author, 2026-11-25)

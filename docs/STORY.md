@@ -446,7 +446,7 @@ A slot whose variant is "—" prints nothing. Faith slots are left out where the
   - *normal:* So was his prayer.
   - *echo:* So was his prayer. You have watched it go before. It does not get easier.
 
-**Console, lvl 190 (event, the broken shrine), step by step:** {name} leaves the road. He knows where he is going. · He walks back to the {shrineZone}, to the shrine where he first felt you. · It is still there. The candle is still lit. · He breaks the cross with his bare hands. Cracks run through the stone, and it bursts apart. *(the shattering animation)* · The candle gutters and goes out. A thin smoke rises. · Somewhere, you feel it.
+**Console, lvl 190 (event, the broken shrine), step by step:** {name} leaves the road. He knows where he is going. · He walks back to the {shrineZone}, to the shrine where he first felt you. · It is still there. The candle is still lit. · He breaks the ankh with his bare hands. Cracks run through the stone, and it bursts apart. *(the shattering animation)* · The candle gutters and goes out. A thin smoke rises. · Somewhere, you feel it.
 
 **Echo (console, as the candle goes out):** You have watched this candle go out before.
 
