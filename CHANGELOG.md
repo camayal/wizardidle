@@ -7,6 +7,7 @@
 - Faith playtests (tools/faith_sim.py, sim `set=faith.reviveFe:5` style dotted keys, history line has `pray`): see docs/playtests/2026-11-26-faith-*.
 
 ## Unreleased
+- The explanation cards (inventory, quests, tombs) now follow the text size setting: their text is the scroll's own size (the title a little bigger) instead of a size taken from the card's width, which made it huge; on a narrow screen it still shrinks to fit.
 - Quest offers in the console are now one short line (the kind of job, and the creature for a hunt) with the scroll icon at the end; the details are on the quest scroll. The tick and the cross of his answer always appear beside the wizard's head.
 - The ghost that revives a fallen wizard now floats in from the left, stops beside his body, casts the healing spell, lingers a moment and fades away (it used to arrive from the right and stay).
 - Quest bubbles no longer stay stuck on the screen (the X or tick left at the giver's spot): they are cleared when the giver walks off, when he walks away, and with every new scene. In the caravan rescue the pagans now walk the right way round, stand on the wizard's own walk line with the mule a little higher, and he leaves the camp to the left, clear of the mule.
