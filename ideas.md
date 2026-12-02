@@ -471,3 +471,4 @@ All scenes are tall now: short art archived in wizardidle-old-ideas/short-scenes
 2026-12-01 | dev | ghost rescuer: camp.js GHOST from -40 to x 66 (beside the body), drift 2200, stay 1800, fade 900 (alpha out, then gone); heal callback on arrival unchanged; sprite is front-facing so no flip; untested in a browser
 2026-12-01 | dev | offer console line short: quests.js briefOf(q) (KIND_LABEL, Hunt: rare / Boss hunt: boss), icon moved to the end, no story text; render.js showBubble forces yes/no to the wizard's head; untested in a browser
 2026-12-01 | dev | explanation cards font: index.html .questFrame b/span font-size min(cqw, 1.25em / 1em) so the card text follows the scroll's em (text size setting) and only shrinks when the card narrows; card width unchanged; if text now overflows the 62% box on a big setting, widen the frame or let the span scroll; untested in a browser
+2026-12-01 | dev | ghost art c2 (author's pick) copied to img/story/rescuer_ghost.png
