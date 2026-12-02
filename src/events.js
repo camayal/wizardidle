@@ -574,8 +574,8 @@ function findStatue(){
         break;
         case 2:
         //examine and get or not
-        const guided = studyFocus();      // the god pointed at it: the study succeeds, and the line says he was guided
-        if (guided || YesOrNot(stat("pStudy"),0.15)){//increase the prob a little to avoid never activate 
+        const guided = studyFocus();      // the god pointed at it: better odds (config.faith.nudgeStudyBoost), and the line says he was guided if it works
+        if (YesOrNot(stat("pStudy"), 0.15 + (guided ? config.faith.nudgeStudyBoost : 0))){//increase the prob a little to avoid never activate 
             stats.count("study.statueSuccess");
             spell("spellStudyGood_15",true,0,0,overStatue());
             learnTxt = pickRandomItem(guided ? GUIDED_STATUE : "finds powerful information in the statue,learns new mystical arts from the statue's inscriptions,feels the power of the statue");
@@ -659,8 +659,8 @@ function findRuneOrBook(){
         run.previousEvent = "findRuneorBook"
         break;
         case 2:
-        const guided = studyFocus();      // the god pointed at it: the study succeeds, and the line says he was guided
-        if (guided || YesOrNot(stat("pStudy"),0)){
+        const guided = studyFocus();      // the god pointed at it: better odds (config.faith.nudgeStudyBoost), and the line says he was guided if it works
+        if (YesOrNot(stat("pStudy"), guided ? config.faith.nudgeStudyBoost : 0)){
             playSound("statUp");
             stats.count("study.success");
             spell("spellStudyGood_15",true,0,0,aboveFind());

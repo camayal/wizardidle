@@ -92,7 +92,7 @@ Dev mode **Modes > Hotspots**: the scene picker, drag a rectangle on the scene, 
 4. **Cost:** flat, one number in config, tuned by playtests.
 - **One touch of the environment per scene (author, 2026-11-25):** the first tap in a scene visit counts; every later tap, on the same spot or another, does nothing and shows nothing (no text, no glow, no cost). A tap with too little faith, or while a nudge is still pending, is silent too, so nothing reveals where a spot is. During a fight, in an altar scene or while a job is waiting, a tap falls through to the old buttons.
 - **What got built for each kind (2026-11-25):**
-  - **find** (rune, book, statue): made by the code while he studies it (`showFindSpot`). A followed nudge makes that study succeed (`studyFocus`). It ends with the find.
+  - **find** (rune, book, statue): made by the code while he studies it (`showFindSpot`). A followed nudge only boosts the chance that study works (`studyFocus`, config.faith.nudgeStudyBoost; author 2026-12-01). It ends with the find.
   - **place** (authored, `to` = shrine, inn or study): a followed nudge decides the next event (`nudgeEvent`; a shrine or inn nudge makes him go in, like a quest's). Only for spots drawn on a scene that shows the building.
   - **exit** and **mouth** (authored, `to` = a stage, a zone or a connector point): steer the walk like a quest target, ahead of the quest (`steer`, `mode` and `eventPick` in quests.js), until he arrives or `nudgeTravelLife` events pass; the quest then takes over again (a detour).
   - **prop** (board, post, stranger): no new spot. The existing touches (stranger or giver: take the job; door: leave it) already do this.

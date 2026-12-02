@@ -63,7 +63,7 @@ export function nudgeEvent() {
     return event;
 }
 
-// While he studies a find the god pointed at: this study succeeds. True once, then the nudge is used up.
+// While he studies a find the god pointed at: this study gets better odds. True once, then the nudge is used up.
 export function studyFocus() {
     const n = run.nudge;
     if (!n || n.kind != 'find') return false;

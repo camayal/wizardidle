@@ -7,6 +7,7 @@
 - Faith playtests (tools/faith_sim.py, sim `set=faith.reviveFe:5` style dotted keys, history line has `pray`): see docs/playtests/2026-11-26-faith-*.
 
 ## Unreleased
+- A nudge at a rune, a statue or a book no longer makes the study a sure success: it only raises the chance of learning from it.
 - The quest bubble over a notice board, an inn host or a stranger now shows a tiny scroll of the job's kind (sword for hunts, skull for bosses, box for parcels, eye, book, ankh, a yellow exclamation for looking for work and for a stranger calling out, a red seal for the rest) instead of grey squiggles; the same scroll opens the offer line in the console.
 - The shrine FAQ now says ANKHs: the Authority of Numinous Knowledge and Holiness.
 - New divine order "Hunt in my name": he hunts 3 to 5 creatures (animalejos) of one region, counted on the stats page. Orders now unlock by level (the hidden shrine at 30), and an atheist keeps the orders that are not worship, brushing them off with "what a weird thought". While the heavens wait, the buttons just grey out instead of a text message.
