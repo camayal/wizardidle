@@ -190,7 +190,9 @@ Measured per level: faith, belief and time at each level, touches the god could 
 
 Playtests after step 1 and again after each step that adds an amount.
 
-## 14. Divine orders (proposal, 2026-12-01)
+## 14. Divine orders (proposal, 2026-12-01; PARKED 2026-12-01)
+
+**Parked:** the list, the ankh, atheist access and the chapter unlocks are decided (Decisions below); questions 5, 6 and 7 wait until the story is more polished.
 
 The orders on the Faith scroll's Quests page become **icon-only square buttons** (art-notes: "Divine orders as icon-only buttons"). Built today: shrine, pilgrimage, hidden shrine, obeyed by belief (QUESTS.md), with a wait between orders. No amount below is final (section 12).
 
@@ -228,9 +230,9 @@ The orders on the Faith scroll's Quests page become **icon-only square buttons**
 2. ~~Which symbol is yours?~~ (decided: the ankh)
 3. ~~Do non-worship orders stay open to an atheist?~~ (decided: yes)
 7. What counts as an excess of gold for the gigantic donation? (playtests)
-4. Do orders unlock by chapter?
-5. Who receives a donation?
-6. Which orders work in chapters VI to XI?
+4. ~~Do orders unlock by chapter?~~ (decided: yes)
+5. Who receives a donation? (parked)
+6. Which orders work in chapters VI to XI? (parked)
 
 **Dev's answers (2026-12-01):** (1) Today every order is a quest with a stage; a donation needs a new quest kind that finishes on the spot. (2) Giving an order costs no faith, only the wait (one order at a time). (3) The cemetery keeps no zone or stage, only name, level, age, dates, kills, falls and achievements (so D Honour the fallen would need a new field, if it ever comes back).
 
@@ -243,6 +245,8 @@ The orders on the Faith scroll's Quests page become **icon-only square buttons**
 | 2026-12-01 | The ankh, precisely | **The altar-scene ankh everywhere.** The Faith ribbon icon (icon_faith_faith) may be redrawn later to match |
 | 2026-12-01 | The gigantic donation | **Back, as a ninth order** (icon order_icon_donation_big). Offered only while he has an **excess of gold**; what counts as excess is an open question (no number without playtests), dev wires it |
 | 2026-12-01 | Non-worship orders and an atheist | **Open to an atheist:** hunt in my name, knowledge statue, climb to hear me, cleanse, and the donations (per the donation question). As usual he takes it as his own idea; some he ignores, or brushes off ("what a weird thought"). Shrine, pilgrimage and hidden shrine stay greyed for him. Reverses part of the QUESTS.md row "Atheists and shrines" |
+| 2026-12-01 | Do orders unlock by chapter | **Yes.** From the start: shrine, pilgrimage, donation, hunt in my name. After he finds your shrine in chapter II: hidden shrine. Chapter III: knowledge statue and climb to hear me. Chapter V: cleanse. The gigantic donation whenever he has excess gold |
+| 2026-12-01 | Who receives a donation; which orders work in chapters VI to XI | **Parked** until the story is more polished (author). Still open |
 
 ---
 
