@@ -835,7 +835,7 @@ const CARD = {
     seek: ['Looking for work', 'Ask at the inn if anyone needs a wizard.'],
     prism: ['The lost colours', 'Find the prism that gathers them.'],
     medusa: ['A shield', 'Find what shields him from her gaze.'],
-    hunt: ['A hunt in the god's name', 'Hunt the creatures of the region. It was your idea, or so it seemed.'],
+    hunt: ["A hunt in the god's name",'Hunt the creatures of the region. It was your idea, or so it seemed.'],
     rune: ['A rune trail', 'Follow the trail to its end.'],
 };
 const cardKey = (q) => (q.kind === 'wanted' ? (q.target.boss ? 'boss' : 'rare') : q.kind);
