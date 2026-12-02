@@ -141,8 +141,6 @@ function defeatEnemy() {
         stats.count("kill.enemies", 1, { world: true });
         stats.count(`kill.sprite.${fight.enemyAndNumber}`);
     }
-    /// Moved because the order of the prints was not rignt moved after victoryRewards
-    // onKill(fight.bossCombat ? fight.enemy : fight.enemyAndNumber, fight.bossCombat);     // a wanted quest (src/quests.js)
     stats.count("combat.combo");
     updateLongestCombo();
     recordWin(rounds);
@@ -165,7 +163,7 @@ function defeatEnemy() {
     }
 
     victoryRewards(faithText);
-    onKill(fight.bossCombat ? fight.enemy : fight.enemyAndNumber, fight.bossCombat);
+    onKill(fight.bossCombat ? fight.enemy : fight.enemyAndNumber, fight.bossCombat);     // a wanted quest (src/quests.js); after the reward line so the prints keep their order
     clearFight();
     if (run.crossFightDone) {                  // a fight on a crossing (travel.js): the walk goes on
         const resume = run.crossFightDone;

@@ -76,6 +76,13 @@ export function carryAway() {
 // The rescue as a scene (the author, 2026-11-26): no lifting animation. He fades out, the dream of the fall plays, and in the dark
 // he is set where the rescuer waits (the caravan's camp in another zone; the others beside him, in place); then the light is back,
 // the rescuer stays a moment and leaves. `rise()` (combat.js) stands him up in the dark; `done()` goes on with the next event.
+// The console keeps one short sentence: the first line, or the first two when the first stops mid-sentence.
+function consoleDream(dream) {
+    const [a, b] = dream.lines;
+    const line = !/[.!?]$/.test(a) && b ? `${a} ${b}` : a;
+    return line.replace(/[,.]$/, '');
+}
+
 export function rescueScene(rescuer, rise, done) {
     run.fallBy = "rescuer";
     if (rescuer.who == "shaman" && !run.simulation) {      // the author, 2026-11-27: no dream; he walks in from the right, casts a natural healing, walks out
@@ -95,7 +102,7 @@ export function rescueScene(rescuer, rise, done) {
         if (art) loadBackground(ui.currentBackGround, ui.mirrored);
         if (art && (kind == "shaman" || kind == "digger")) loadNPC(`rescuer_${kind}`);       // a still at the enemy's place
     });
-    if (dream) print(fx('Dream', `${wizardName()} dreams: ${markup(dream.lines[0].replace(/[,.]$/, ''), { name: wizardName() })}`), false, false, 'dreams');
+    if (dream) print(fx('Dream', `${wizardName()} dreams: ${markup(consoleDream(dream), { name: wizardName() })}`), false, false, 'dreams');
 }
 
 // For the dev tests: the rescuer of a kind ("pagan", "shaman", "digger") or the ghost.

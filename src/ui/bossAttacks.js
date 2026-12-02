@@ -11,7 +11,7 @@
 import { ui, run, fight } from '../runtime.js';
 import { state } from '../state.js';
 import * as loop from '../loop.js';
-import { attackSounds, bossAttacks, sceneSpells } from '../data/bossAttacks.js';  /// despite being in other module, this name is confusing, that bossAttacks.js is not the same as this file. if you think it is not confusing stay in this way and remove my comment.
+import { attackSounds, bossAttacks, sceneSpells } from '../data/bossAttacks.js';     // data/bossAttacks.js, not this file
 import { playSoundAt } from '../audio.js';
 import { drawFrame, imageNow, loadNPC, looksRandom, npcBox, npcCanvas, pixelContext, playWizardAnim } from './render.js';
 import { el } from './dom.js';

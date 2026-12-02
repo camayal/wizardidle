@@ -7,6 +7,7 @@
 - Faith playtests (tools/faith_sim.py, sim `set=faith.reviveFe:5` style dotted keys, history line has `pray`): see docs/playtests/2026-11-26-faith-*.
 
 ## Unreleased
+- A rescue dream in the console no longer stops mid-sentence: when its first line is cut, the second joins it. The healer's place reads "hideaway" on the stats page too.
 - The faith meter is redrawn: a thin lit band around a bigger dark centre, and a larger candle (64x48) for each belief level and for the lost state, which now has a plain dark window.
 - The stats and faith pages hide every line whose stat is still none (zero, 0%, 0h 0m) and any section left empty, so nothing is spoiled before he meets it.
 - The faith stats page shows how many boss hits raised his belief.

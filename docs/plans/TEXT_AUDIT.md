@@ -162,7 +162,7 @@ Achievement descriptions are made imperative ("Find", "Defeat", "Get killed by")
 | events.js | 45 | (Dunes statue returns) divine</i> and gains some faith (X)<i> | faith</i> (X)<i> (reads with the 554 fix below) |
 | events.js | 53 | and found some coins | and finds some coins |
 | events.js | 301 | sees something interesting and continues in the / advances in the | sees something interesting and goes on into the / advances through the |
-| events.js | 326 | is totally recovered (X) and the mysterious guy is gone | is fully recovered (X), and the mysterious healer is gone |
+| events.js | 326 | is totally recovered (X) and the mysterious guy is gone | is fully recovered (X) and the mysterious guy vanishes |
 | events.js | 381 | finds again the same shrine | finds the same shrine again |
 | events.js | 394 | but does not enter and continues | but does not go in, and walks on |
 | events.js | 433 | still is tired | is still tired |
