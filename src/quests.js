@@ -521,6 +521,7 @@ export function guildTell() {
 }
 export const trophyBoss = () => { const q = state.quest; return q && q.target.report && TROPHIES.includes(q.target.boss) ? q.target.boss : ''; };     // the boss whose trophy he hangs in the trophy room
 export const capricorTrophy = () => { const q = state.quest; return q && q.target.report && (q.target.enemy || '').replace(/\d+$/, '') === 'el_capricor' ? 'capricor' : ''; };     // hung on the hut's main wall, over the counter, not in the trophy room
+export function handIn() { if (state.quest && state.quest.target.report) state.quest.target.handedIn = true; }       // the trophy is on the wall: it leaves the inventory before he is paid
 export function guildPay() {
     const q = state.quest;
     if (!q || !q.target.report) return false;
@@ -826,7 +827,7 @@ const trophyOf = (q) => {
     return fam === 'el_capricor' ? 'item_trophy_capricor' : PROOFS[fam] ? `proof_${PROOFS[fam]}` : '';
 };
 // What he carries only for a while: the trophy or proof of a finished hunt, until he reports at the guild (the inventory shows it on a different background).
-export const carried = () => [state.quest, ...qs().queue].filter((q) => q && trophyOf(q)).map((q) => ({ name: `${q.target.boss ? enemyTypes[q.target.boss].name : enemySprites[q.target.enemy].altName}: ${q.target.boss && TROPHIES.includes(q.target.boss) ? 'trophy' : 'proof'} for the guild`, sprite: trophyOf(q) }));
+export const carried = () => [state.quest, ...qs().queue].filter((q) => q && !q.target.handedIn && trophyOf(q)).map((q) => ({ name: `${q.target.boss ? enemyTypes[q.target.boss].name : enemySprites[q.target.enemy].altName}: ${q.target.boss && TROPHIES.includes(q.target.boss) ? 'trophy' : 'proof'} for the guild`, sprite: trophyOf(q) }));
 const PHASE = { travel: 'on the road', search: 'searching' };
 const ORDER_ICONS = { shrine: 'order_icon_shrine', pilgrimage: 'order_icon_pilgrim', hidden: 'order_icon_hidden', statue: 'order_icon_statue', donation: 'order_icon_donation', donationBig: 'order_icon_donation_big', hunt: 'order_icon_hunt', cleanse: 'order_icon_cleanse', climb: 'order_icon_climb' };   // 30x30 pictures drawn inside the rock of order_plate_*; only the orders in GOD_ORDERS show
 const STATES = (stem) => `style="--n:url(${art(stem + '_normal')});--p:url(${art(stem + '_pressed')});--d:url(${art(stem + '_disabled')})"`;

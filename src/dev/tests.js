@@ -24,7 +24,7 @@ import { enemySprites, enemyTypes } from '../data/enemies.js';
 import { bossesOf, places, zones } from '../data/zones.js';
 import { addXP, setLevelValues } from '../wizard.js';
 import { pauseToggle } from '../game.js';
-import { clearNPC, drawWizard, drawWizardPose, enterPlace, loadNPC, playWizardAnim, print, showStage, updateHeading, walkAcross } from '../ui/render.js';
+import { clearNPC, drawWizard, drawWizardPose, enterPlace, loadNPC, playWizardAnim, print, showStage, updateHeading, walkAcross, walkToWall } from '../ui/render.js';
 import { ARRIVALS, PORTALS, entranceKind } from '../ui/entrances.js';
 import { meleeMoveOf } from '../ui/enemyMoves.js';
 import { endEvent, nextEvent } from '../events.js';
@@ -32,7 +32,7 @@ import { carryAway, rescueScene, rescuerOf } from '../rescuers.js';
 import { connectorTests, regionTrip, stagesFor, withFight } from '../travel.js';
 import { SPECTRA, SPECTRA_ZONE } from '../spectra.js';
 import * as quests from '../quests.js';
-import { TROPHY_ROOM, hang } from '../ui/trophyWall.js';
+import { TROPHY_ROOM, hang, wizardStop } from '../ui/trophyWall.js';
 import * as travelGraph from '../travelGraph.js';
 import { cabinSpot } from '../cabin.js';
 import { scrollOpen } from '../ui/scrolls.js';
@@ -266,7 +266,7 @@ const actions = [
     { group: 'Quests', name: 'Reachability: stages the walk can reach from each stage', run() { const all = Object.keys(travelGraph.byName); const bad = all.map((n) => [n, quests.reachable(n).size]).filter(([, k]) => k < all.length); devPrint(bad.length ? `${bad.length} of ${all.length} stages cannot reach every stage: ${bad.slice(0, 12).map(([n, k]) => `${n} (${k})`).join(', ')}` : `all ${all.length} stages reach every stage`); } },
     { group: 'Quests', name: 'Trophy room: hang all 15 trophies and go in (to see how many fit)', run() { for (const b of quests.TROPHIES) hang(b); enterPlace(TROPHY_ROOM); devPrint(`${quests.TROPHIES.length} trophies hung`); } },
     { group: 'Quests', name: 'Trophy room: take every trophy down', run() { state.trophies = []; devPrint('wall emptied'); } },
-    { group: 'Quests', name: 'Trophy room: hunter at the wall first, wizard walks in, the next trophy is hung before he leaves', run() { state.trophies = (state.trophies || []).filter((b) => b !== 'midas'); const hunter = 'cazador_a'; enterPlace('el_poblado_cazadores', hunter, () => { devPrint('hunter in the hall'); setTimeout(() => enterPlace(TROPHY_ROOM, hunter, () => { devPrint('hunter at the wall, wizard in'); setTimeout(() => { hang(quests.TROPHIES.find((b) => !state.trophies.includes(b))); devPrint('trophy hung (it must show now)'); }, 1500); }), 1500); }); } },
+    { group: 'Quests', name: 'Trophy room: both walk right out of the hall, hunter turns at the wall, wizard walks to the plaque spot, the next trophy is hung', run() { state.trophies = (state.trophies || []).filter((b) => b !== 'midas'); const hunter = 'cazador_a'; enterPlace('el_poblado_cazadores', hunter, () => { devPrint('hunter in the hall'); setTimeout(() => walkToWall(TROPHY_ROOM, hunter, wizardStop(), () => { devPrint('hunter turned at the wall, wizard at the plaque spot'); setTimeout(() => { hang(quests.TROPHIES.find((b) => !state.trophies.includes(b))); devPrint('trophy hung (it must show now)'); }, 1500); }), 1500); }); } },
     { group: 'Faith', name: 'Midas escape: Midas with 1 HP, wizard under level 140 (he must teleport away, no hoard)', run() { if (state.player.lvl >= 140) { devPrint('level 140 or more: Midas really dies; lower the level first (wizard picker)', true); return; } liveFight(() => { run.forceBoss = 'midas'; return bossIn('la_Torre'); }, ''); const w = setInterval(() => { if (fight.enemy == 'midas' && fight.enemyHP > 1) { fight.enemyHP = 1; clearInterval(w); } }, 100); setTimeout(() => clearInterval(w), 20000); } },
     { group: 'Faith', name: 'Miracle rules: make the god Mercy (heals) so touches raise the shield only when fully healed', run() { stats.add('god.heals', 100); devPrint('god face now: ' + godFace() + ' (touch to heal in a fight: the shield rises only when the touch leaves him at full HP)'); } },
     { group: 'Faith', name: 'Miracle rules: make the god Wrath (hits): the strike falls only below 30% enemy life', run() { stats.add('god.hits', 1000); devPrint('god face now: ' + godFace() + ' (touch the enemy: a plain touch until it is under 30% life, then the Wrath strike finishes it)'); } },

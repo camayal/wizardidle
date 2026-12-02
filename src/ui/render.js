@@ -832,6 +832,7 @@ function drawFrontProp(npc, squareSideIn, headLevelIn, charWidthIn, charHeightIn
 function showBubble(kind, target = "npc", scroll = "") {
     if (run.simulation) return;
     if (kind === "yes" || kind === "no") target = "wizard";      // the tick and the cross are his answer: next to his head, whoever the giver is
+    // "talk": an empty bubble with scribbled lines for words (he tells the hunter the boss is dead, the hunter answers); the wizard's by default
     clearBubble();          // one bubble at a time, whichever canvas the last one was on
     const c = target === "wizard" ? el("overlayCanvas") : state.npc.startsWith("prop_") ? npcCanvas : el("overlayCanvas");
     const unit = ui.charWidth / 32;
@@ -840,7 +841,7 @@ function showBubble(kind, target = "npc", scroll = "") {
     // A quest bubble (26x22) is the empty bubble with a small scroll of the job's kind on top (img/story/scroll_<kind>, 13x12), drawn upright at x 6, y 2
     // whichever way the bubble faces; yes / no are 26x20 as before.
     const questScroll = kind === "quest" && scroll, bh = questScroll ? 22 : 20;
-    withImage("scrollPic", art(`scroll_${questScroll || "plain"}`), (pic) => withImage("bubbleBody", art(questScroll ? "bubble_quest_empty" : "bubble_quest"), (body) => withImage("bubble", art(questScroll ? "bubble_quest_empty" : `bubble_${kind}`), (img) => {
+    withImage("scrollPic", art(`scroll_${questScroll || "plain"}`), (pic) => withImage("bubbleBody", art(questScroll ? "bubble_quest_empty" : "bubble_quest"), (body) => withImage("bubble", art(questScroll ? "bubble_quest_empty" : kind === "talk" ? "bubble_quest" : `bubble_${kind}`), (img) => {
         c.width = c.offsetWidth;
         c.height = c.offsetHeight;
         let [x, y] = target === "wizard" ? [wizardX(), ui.headLevel]
@@ -858,6 +859,10 @@ function showBubble(kind, target = "npc", scroll = "") {
         if (mirroredDraw) ctx.restore();
         if (flipOnly && kind != "quest") ctx.drawImage(img, 5, 2, 16, 9, bx + 5 * unit, by + 2 * unit, 16 * unit, 9 * unit);
         if (questScroll) ctx.drawImage(pic, bx + 6 * unit, by + 2 * unit, 13 * unit, 12 * unit);
+        if (kind === "talk") {                  // three scribbled lines, upright whichever way the bubble faces
+            ctx.fillStyle = "#4a3a2a";
+            [[6, 3, 13], [6, 6, 10], [6, 9, 12]].forEach(([lx, ly, lw]) => ctx.fillRect(bx + lx * unit, by + ly * unit, lw * unit, unit));
+        }
     })));
 }
 
@@ -996,6 +1001,50 @@ function npcWalk(npc, way, done) {
             draw((tick % 2) * unit);
         }, 100);
     });
+}
+
+// The guild hunter turns and walks: "out" from his spot to the right edge facing right (then he is cleared), "in" from the left edge to
+// his spot facing right, where he turns to face the wizard (drawn as loaded). A still sprite, a little bob for the steps. Not drawn
+// (simulation, page in the background): he is simply gone or there.
+function npcStroll(npc, way, done) {
+    const inward = way == "in";
+    if (inward) state.npc = npc;
+    if (run.simulation || !document.hasFocus()) { if (!inward) clearNPC(); else loadNPC(npc); return done && done(); }
+    clearBubble();
+    loop.freezeGame();
+    withImage("npc", art(npc), (img) => {
+        const unit = ui.charWidth / 32, [spot, y, w, h] = npcBox(npc), W = npcCanvas.width = npcCanvas.offsetWidth;
+        npcCanvas.height = npcCanvas.offsetHeight;
+        const ctx = pixelContext(npcCanvas);
+        let x = inward ? -w : spot, tick = 0;
+        const draw = (bob, flipped = true) => {
+            ctx.clearRect(0, 0, npcCanvas.width, npcCanvas.height);
+            ctx.save();
+            if (flipped) { ctx.translate(x + w, 0); ctx.scale(-1, 1); ctx.drawImage(img, 0, y - bob, w, h); } else ctx.drawImage(img, x, y - bob, w, h);
+            ctx.restore();
+        };
+        const end = () => { loop.stop("npcStroll"); loop.thawGame(); if (!inward) clearNPC(); if (done) done(); };
+        draw(0, inward);                                 // leaving: he turns to the right on the spot first
+        loop.every("npcStroll", () => {
+            if (state.npc != npc) return end();
+            tick++;
+            x += WALK_STEP * unit;
+            if (inward ? x >= spot : x >= W) { x = inward ? spot : W; draw(0, false); return end(); }
+            draw((tick % 2) * unit);
+        }, 100);
+    });
+}
+
+// The guild's trophy walk: the hunter and then the wizard walk out of the hut's main hall to the right, the wall scene loads, the hunter walks in
+// to his spot and turns, and the wizard walks in to `stopAt` (an offset: where the plaque will hang).
+function walkToWall(bg, npc, stopAt, done) {
+    npcStroll(npc, "out", () => walkWizardTo(OFF_RIGHT, () => {
+        clearNPC();
+        loadBackground(bg);
+        ui.wizardOffset = OFF_LEFT;
+        if (!run.simulation) drawWizard();
+        npcStroll(npc, "in", () => walkWizardTo(stopAt, done));
+    }));
 }
 
 // Drop loadNPC's draw that is still waiting for its image (an arrival draws the enemy itself;
@@ -1173,6 +1222,7 @@ export {
     clearBubble,
     npcBox,
     npcWalk,
+    walkToWall,
     cancelNPCDraw,
     looksRandom,
     showBlink,

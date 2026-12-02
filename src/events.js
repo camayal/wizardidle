@@ -16,8 +16,8 @@ import { afterChapter } from './story.js';
 import { logro } from './achievements.js';
 import { spell } from './spells.js';
 import { playSound } from './audio.js';
-import { TROPHY_ROOM, hang } from './ui/trophyWall.js';
-import { clearBubble, cancelWalkOut, fx, clearFrontProp, clearNPC, drawWizard, enterPlace, leavePlace, loadBackground, loadNPC, looksRandom, npcWalk, playWizardAnim, printIn, showBlink, showBubble, showStage, sleepInDark, updateHeading, walkBackThroughScene, walkThroughScene, walkWizardTo, wizardName } from './ui/render.js';
+import { TROPHY_ROOM, hang, wizardStop } from './ui/trophyWall.js';
+import { clearBubble, cancelWalkOut, fx, clearFrontProp, clearNPC, drawWizard, enterPlace, leavePlace, loadBackground, loadNPC, looksRandom, npcWalk, playWizardAnim, printIn, showBlink, showBubble, showStage, sleepInDark, updateHeading, walkBackThroughScene, walkThroughScene, walkToWall, walkWizardTo, wizardName } from './ui/render.js';
 const print = printIn('journey');      // the console category (Settings: Text in the console)
 import { counterText } from './ui/scrolls.js';
 import { playExit } from './ui/entrances.js';
@@ -446,16 +446,26 @@ function guildEV() {
     run.previousEvent = "guild";
     startEvent(guildReport, config.quests.stepTime);
 }
+const BESIDE_HUNTER = 128;       // the wizard's offset when he stands next to the hunter at his spot
 function guildReport() {
     run.multipleEventsCounter += 1;
+    const leave = () => { clearFrontProp(); endEvent(); leavePlace(showStage, nextEvent); };
+    const pay = () => { quests.guildPay(); showBubble('yes'); };
     switch (run.multipleEventsCounter) {
-        case 1: run.guildHunter = pickRandomItem("cazador_a,cazador_b"); enterPlace("el_poblado_cazadores", run.guildHunter); print(`${wizardName()} enters the hunters' guild`); break;
-        case 2: quests.guildTell(); break;
-        case 3: if (!quests.trophyBoss()) { run.multipleEventsCounter += 2; hang(quests.capricorTrophy()); quests.guildPay(); showBubble('yes'); break; }       // a trophy: on to the trophy room, the empty wall of the hut
-                print(`The hunter leads the way to the trophy wall, ${wizardName()} follows`); enterPlace(TROPHY_ROOM, run.guildHunter); break;       // the hunter is at the wall first, then the wizard walks in
-        case 4: hang(quests.trophyBoss()); print(`${wizardName()} hangs the trophy on the wall`); break;       // hang() paints it now: it shows before he leaves
-        case 5: quests.guildPay(); showBubble('yes'); break;
-        case 6: clearFrontProp(); endEvent(); leavePlace(showStage, nextEvent);
+        case 1: run.guildHunter = pickRandomItem("cazador_a,cazador_b");       // the way this report goes, kept while the quest is still there
+                run.guildRoute = quests.trophyBoss() ? 'wall' : quests.capricorTrophy() ? 'bench' : 'plain';
+                enterPlace("el_poblado_cazadores", run.guildHunter); print(`${wizardName()} enters the hunters' guild`); break;
+        case 2: quests.guildTell(); showBubble('talk', 'wizard'); break;       // he tells it: a bubble of scribbles over his head
+        case 3: showBubble('talk', 'npc'); break;                              // the hunter answers
+        case 4:
+            if (run.guildRoute == 'plain') { quests.handIn(); pay(); run.multipleEventsCounter = 6; break; }
+            if (run.guildRoute == 'bench') { clearBubble(); walkWizardTo(BESIDE_HUNTER); break; }       // to the hunter's side, to lay Capricor's head down
+            print(`The hunter leads the way to the trophy wall, ${wizardName()} follows`);
+            walkToWall(TROPHY_ROOM, run.guildHunter, wizardStop()); break;       // hunter first, he turns at his spot, then the wizard to the plaque's place
+        case 5: quests.handIn(); hang(run.guildRoute == 'bench' ? quests.capricorTrophy() : quests.trophyBoss());       // shows now, and leaves the inventory
+                print(`${wizardName()} hangs the trophy on the wall`); break;
+        case 6: pay(); break;
+        case 7: if (run.guildRoute == 'bench') walkWizardTo(0, leave); else leave();
     }
 }
 

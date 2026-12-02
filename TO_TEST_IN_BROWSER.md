@@ -27,6 +27,7 @@ Everything dev built without a browser (no node on the dev machine) and has not 
 - [ ] Rescuers: pagan caravan camp and carry-away, gravedigger, shaman walk-in, rescue scene fade and dream, story locks (chapters VI and VII).
 
 ## Other
+- [ ] Guild report scene (2026-12-01): scribble bubble on the wizard, then on the hunter; boss trophy: hunter flips and walks right, wizard follows, hunter walks in at the wall and turns, wizard stops under the next plaque, plaque shows and leaves the inventory, then pay; Capricor: wizard beside the hunter, head appears, walks back; plain hunt: paid in the hall.
 - [ ] Rainbow and the seven spectra (fusion, prism, achievement logro_spectra).
 - [ ] Second tab dimension (read-only second tab, claim) and the 29 wired creature sounds.
 - [ ] Scroll tabs and the scroll jumping fixes, tabs remembered, stats pages (quest.*, revive.*, explore.pier, travel.crossing*).

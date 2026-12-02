@@ -19,7 +19,10 @@ function load(name, then) {
     if (img.complete && img.naturalWidth) then(img); else img.addEventListener('load', () => then(img), { once: true });
 }
 
-export const hung = () => (state.trophies = state.trophies || []);
+// Where the wizard stops (offset from his place) to hang the next plaque: under it, but short of the hunter's spot.
+export const wizardStop = () => Math.max(0, Math.min(slotAt(Math.min(hung().filter((b) => b !== 'capricor').length, SLOTS - 1)).x - 36, 128));
+
+export const hung =() => (state.trophies = state.trophies || []);
 export function hang(boss) { if (boss && !hung().includes(boss)) { hung().push(boss); paint(); } }       // paint now, so the new plaque shows before he leaves
 
 export const MAIN_HUT = 'el_poblado_cazadores';

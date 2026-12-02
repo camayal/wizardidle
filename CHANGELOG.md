@@ -7,6 +7,7 @@
 - Faith playtests (tools/faith_sim.py, sim `set=faith.reviveFe:5` style dotted keys, history line has `pray`): see docs/playtests/2026-11-26-faith-*.
 
 ## Unreleased
+- Hunters' guild report, new scene: he tells the hunter (a bubble of scribbles over his head), the hunter answers (another), then for a boss trophy the hunter turns and walks right out of the hall, the wizard follows, the hunter walks into the trophy wall, turns to him, and the wizard walks to where the plaque will hang; it appears, leaves the inventory, and then the hunter pays. Capricor: he walks next to the hunter, the head appears, he is paid and walks back. Other hunts: told, answered, paid in the hall.
 - New art for the ghost rescuer: it leans toward him with both hands out, a healing sparkle and a long ectoplasm tail.
 - The explanation cards (inventory, quests, tombs) now follow the text size setting: their text is the scroll's own size (the title a little bigger) instead of a size taken from the card's width, which made it huge; on a narrow screen it still shrinks to fit.
 - Quest offers in the console are now one short line (the kind of job, and the creature for a hunt) with the scroll icon at the end; the details are on the quest scroll. The tick and the cross of his answer always appear beside the wizard's head.
