@@ -38,3 +38,4 @@ Everything dev built without a browser (no node on the dev machine) and has not 
 - A rescue by caravan/staff: the dream line in the console reads as a full sentence (e.g. fall.carried, light.stair).
 - Divine orders: three square rock buttons with icons on the Faith scroll's Quests page (size 4.2em, border-image rim, press moves the icon, atheist greyed with hover text)
 - Hunt in my name order: button appears at the start, hunts 3-5 animalejos in Prairie/Cave/Forest then completes; hidden-shrine button appears at level 30; buttons grey during the wait; atheist sees shrine buttons greyed and hunt open
+- Quest bubble: board, inn host, stranger calling out and the parcel recipient show the 26x22 bubble with the right scroll, not mirrored wrongly on the left; offer line in the console starts with the little scroll

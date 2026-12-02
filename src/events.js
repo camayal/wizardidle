@@ -278,11 +278,11 @@ function readBoard() {
     switch (run.multipleEventsCounter) {
     case 1:         // the first beat: the stranger calls out (he may be ignored), or he reads what is pinned
         if (recipient) print(`<i>The stranger looks up: he has been waiting for ${name}'s parcel</i>`);
-        else if (human) { print(`<i>The stranger waves and calls out, trying to get ${name}'s attention</i>`); quests.attentionBegin(); showBubble('quest'); }
+        else if (human) { print(`<i>The stranger waves and calls out, trying to get ${name}'s attention</i>`); quests.attentionBegin(); showBubble('quest', 'npc', 'work'); }
         else print(`${name} looks over ${g === 'board' ? 'the notices pinned on the board' : 'the wanted poster'}`);
         break;
     case 2:         // he stops to help or walks on to the left
-        if (recipient) { print(`${name} walks up to the stranger and takes out the parcel`); showBubble('quest'); }
+        if (recipient) { print(`${name} walks up to the stranger and takes out the parcel`); showBubble('quest', 'npc', 'parcel'); }
         else if (human) {
             if (!quests.stops()) {
                 print(`${name} ignores the stranger and walks on`);
@@ -296,7 +296,7 @@ function readBoard() {
     case 3:         // the job is told in full (the god may suggest an answer while it waits)
         if (recipient) { quests.handOver(); showBubble('yes'); run.multipleEventsCounter = 4; break; }
         if (!quests.beginOffer(g)) { print(`${name} finds nothing for him there`); endEvent(); if (human) npcWalk(state.npc, "out", nextEvent); else { clearNPC(); nextEvent(); } break; }
-        if (g !== 'human' && g !== 'post') showBubble('quest');
+        if (g !== 'human' && g !== 'post') showBubble('quest', 'npc', quests.scrollOf(run.questOffer && run.questOffer.q));
         break;
     case 4:
         showBubble(quests.decideOffer() ? 'yes' : 'no', human ? 'wizard' : 'npc');
@@ -711,7 +711,7 @@ function searchInn(){
             if (!placesWithInn) run.multipleEventsCounter = 3;      // camping: no host to talk to
             break;
         case 2:         // the host may have a job: he tells it (bubble), the god may nudge before the answer
-            if (quests.innVisit()) { showBubble('quest'); startEvent(searchInn, config.quests.stepTime); }       // a job to read: slower beats
+            if (quests.innVisit()) { showBubble('quest', 'npc', quests.scrollOf(run.questOffer && run.questOffer.q)); startEvent(searchInn, config.quests.stepTime); }       // a job to read: slower beats
             else run.multipleEventsCounter = 3;
             break;
         case 3: showBubble(quests.decideOffer() ? 'yes' : 'no'); break;

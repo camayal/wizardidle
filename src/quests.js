@@ -127,6 +127,9 @@ const MAKERS = {
     },
 };
 export const KINDS = Object.keys(MAKERS);
+// The little scroll a job shows in the offer bubble and the console (img/story/scroll_<name>): by the kind of quest.
+const SCROLL_OF = { hunt: 'hunt', delivery: 'parcel', explore: 'explore', study: 'study', shrine: 'shrine', pilgrimage: 'shrine', hidden: 'shrine', seek: 'work' };
+export const scrollOf = (q) => (!q ? 'plain' : q.kind === 'wanted' ? (q.target.boss ? 'boss' : 'hunt') : SCROLL_OF[q.kind] || 'plain');
 const MEDUSA_ZONE = 'el_Desierto';       // where Medusa lives (her gaze, and the artefact against it)
 // Secrets (they start from a find, never from a wish or an offer): the prism for the lost colours, a rune's trail, the hidden shrine told by a whisper.
 const SECRETS = {
@@ -632,10 +635,10 @@ export function beginOffer(giver) {
     if (!q) { run.questOffer = null; return false; }
     run.questOffer = { q, giver, hint: '' };
     const name = wizardName();
-    const tell = q.story ? `${q.text}. ${q.story}` : q.text;       // the scroll keeps the short line, the console tells the whole story
-    print(giver === 'inn' ? `<i>${oldMan ? 'The old man' : 'The innkeeper'} has a job for ${name}. ${tell}</i>`
-        : giver === 'human' ? `<i>The stranger explains his trouble to ${name}. ${tell}</i>`
-        : `<i>${name} reads ${giver === 'board' ? 'a notice on the board' : 'a wanted poster'}. ${tell}</i>`);
+    const tell = q.story ? `${q.text}. ${q.story}` : q.text, pic = `<img src='${art('scroll_' + scrollOf(q))}' style='height:1.3em;vertical-align:middle;image-rendering:pixelated'/> `;       // the scroll keeps the short line, the console tells the whole story
+    print(giver === 'inn' ? `<i>${pic}${oldMan ? 'The old man' : 'The innkeeper'} has a job for ${name}. ${tell}</i>`
+        : giver === 'human' ? `<i>${pic}The stranger explains his trouble to ${name}. ${tell}</i>`
+        : `<i>${pic}${name} reads ${giver === 'board' ? 'a notice on the board' : 'a wanted poster'}. ${tell}</i>`);
     stats.count(`quest.offers.${giver}`);
     return true;
 }

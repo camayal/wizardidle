@@ -795,13 +795,16 @@ function drawFrontProp(npc, squareSideIn, headLevelIn, charWidthIn, charHeightIn
 
 // Quest bubbles point to the giver, or to the wizard for his answer (img/story/bubble_quest, _yes, _no: 26x20).
 // With no one standing there (an innkeeper the scene does not draw) the bubble floats where an NPC would stand.
-function showBubble(kind, target = "npc") {
+function showBubble(kind, target = "npc", scroll = "") {
     if (run.simulation) return;
     const c = target === "wizard" ? el("overlayCanvas") : state.npc.startsWith("prop_") ? npcCanvas : el("overlayCanvas");
     const unit = ui.charWidth / 32;
     // The bubble is flipped for an NPC on the left, so the picture is drawn flipped as an EMPTY bubble (bubble_quest) and the yes / no
     // mark goes on top the right way round (the old overdraw left the flipped mark peeking out: the mark is not centred in the bubble).
-    withImage("bubbleBody", art("bubble_quest"), (body) => withImage("bubble", art(`bubble_${kind}`), (img) => {
+    // A quest bubble (26x22) is the empty bubble with a small scroll of the job's kind on top (img/story/scroll_<kind>, 13x12), drawn upright at x 6, y 2
+    // whichever way the bubble faces; yes / no are 26x20 as before.
+    const questScroll = kind === "quest" && scroll, bh = questScroll ? 22 : 20;
+    withImage("scrollPic", art(`scroll_${questScroll || "plain"}`), (pic) => withImage("bubbleBody", art(questScroll ? "bubble_quest_empty" : "bubble_quest"), (body) => withImage("bubble", art(questScroll ? "bubble_quest_empty" : `bubble_${kind}`), (img) => {
         c.width = c.offsetWidth;
         c.height = c.offsetHeight;
         let [x, y] = target === "wizard" ? [wizardX(), ui.headLevel]
@@ -813,12 +816,13 @@ function showBubble(kind, target = "npc") {
         if (target !== "wizard" && ui.facing < 0 && c !== npcCanvas) bx = c.width - bx - bw;
         const mirroredDraw = target !== "wizard" && !(ui.facing < 0 && c !== npcCanvas);
         const flipOnly = mirroredDraw && ui.facing >= 0;       // flipped here, nothing flips it back: the mark must be redrawn upright
-        const by = Math.max(0, y - 14 * unit);
+        const by = Math.max(0, y - (bh - 6) * unit);
         if (mirroredDraw) { ctx.save(); ctx.translate(bx + bw / 2, 0); ctx.scale(-1, 1); ctx.translate(-(bx + bw / 2), 0); }
-        ctx.drawImage(flipOnly ? body : img, bx, by, bw, 20 * unit);
+        ctx.drawImage(flipOnly ? body : img, bx, by, bw, bh * unit);
         if (mirroredDraw) ctx.restore();
         if (flipOnly && kind != "quest") ctx.drawImage(img, 5, 2, 16, 9, bx + 5 * unit, by + 2 * unit, 16 * unit, 9 * unit);
-    }));
+        if (questScroll) ctx.drawImage(pic, bx + 6 * unit, by + 2 * unit, 13 * unit, 12 * unit);
+    })));
 }
 
 // Remove the enemy (or object) from the right side of the scene.
