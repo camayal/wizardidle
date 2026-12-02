@@ -3075,3 +3075,8 @@ Date: 2026-11-29 20:57
 Author's note: faith floating indicator is not something i liked a lot. I was planning that maybe try to make the window a little narrower, perhaps 50% that empty space can be filled by a larger candel. in this way more than a window, it will be a semicircular "bar"
 (dev, 2026-12-01: the "floating indicator" is the animated tick on the meter ring, faith_meter_marker; it stays as it is. The narrower window with a larger candle needs new art (window, lit glass and candle strips are all drawn at 96x64 / 40x40, scaled in whole steps in src/ui/statsPages.js beliefMeter), so it waits for the artist; no code change now.)
 ```
+
+```
+Date: 2026-11-29 10:50
+Author's note: divine orders is not working in the way we have them. we need to make icons that are self explainatory so we dont need text. i put some examples in the review forlder, we need to adapt them to have our art to use them they can be in the same rock style buttons.
+```

@@ -77,7 +77,6 @@ Date: 2026-11-26 09:48
 Author's note: cueva6 needs that the little water has a small wall opening and look like a little cave with the pond inside
 ```
 
-
 ```
 Date: 2026-11-27 08:05
 Author's note: the caravan resque scene need to be revamp
@@ -102,7 +101,6 @@ Author's note: we need to add quest givers in the books the wizard sometimes stu
 Date: 2026-11-27 09:57
 Author's note: we can create a main quest line, that is for thinker, it can be related with the main story never cancellable it can be in another part below Divine orders, can be something called Fate path or something similar. [[wt need to be involved
 ```
-
 
 ```
 Date: 2026-11-27 10:01
@@ -183,9 +181,7 @@ The wandering merchant – Appears randomly, selling unusual objects with unknow
 
 The wishing wells  – Make offerings for random blessings, curses, or nothing. outside the castle and in the city
 
-
 The fairy circle – Enter a magical ring and risk losing time or encountering another realm. Thys may end into a boss fight of another zone if things goes wrong
-
 
 The mysterious book – Decode passages to discover spells or hidden locations.
 ```
@@ -227,7 +223,6 @@ if wizard kills the dog it will disapear from that wizard game,
 also after 3 happens, other dogs can appear in city and town as animalejo (only the one in the poster is special)
 If the dog is killed we need to change the poster for other thing like a beerimage or similar, more tavern promotional.
 
-
 multiple achiements need to be related with this event:
 1. finding the dog, something like Wow the dog from the poster
 2. when dog kills wizard in bite event (wizard need to be very low level to die here) -- legendari ach for sure
@@ -236,11 +231,6 @@ multiple achiements need to be related with this event:
 5. being killed by the dog in battle and being bite by the dog
 
 thoughts?
-```
-
-```
-Date: 2026-11-29 10:50
-Author's note: divine orders is not working in the way we have them. we need to make icons that are self explainatory so we dont need text. i put some examples in the review forlder, we need to adapt them to have our art to use them they can be in the same rock style buttons.
 ```
 
 ```
@@ -280,7 +270,6 @@ for this first phase those are only decoration, in future develoment sessions we
 Date: 2026-11-29 11:07
 Author's note: we need to indicate clearly what is the dice houses in the scene art with a poster or similar.
 ```
-
 
 ```
 Date: 2026-11-29 11:10
@@ -322,7 +311,6 @@ Date: 2026-11-29 20:55
 Author's note: In order to fit better with some modifications we have in the game, I think it is imperative to have an Alchemist hut in the swamp; this would be a merchant, quest giver, and also an inn.
 ```
 
-
 ```
 Date: 2026-11-29 21:04
 Author's note: For thinker to consult artist. some of the old scenes have obstacles in the middle of the walkline. better approach to fix that:
@@ -351,3 +339,4 @@ Date: 2026-11-29 21:49
 Author's note: when Midas is defeated we need to add the event when enters in the towers room where the midas picture is that the wizard cast a fire spell the picture is in flmames and them burned. from that point that scene will only show the burned picture. (marked as secret)
 ```
 
+- Divine orders icon-only (author, 2026-12-01): when the artist hands over the new rock buttons (picture, no text) in the review drop, wire them in src/quests.js scrollHtml (orderBtn, ORDER_ICONS, ORDER_NAMES) and index.html .orderBtn: drop the <span> label, keep the names as the button title/aria-label, adjust the aspect ratio to the new size.
