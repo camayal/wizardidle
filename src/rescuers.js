@@ -136,7 +136,7 @@ function fall(rescuer, rise, done, art) {
         else done();
     }, () => {
         ui.wizardOffset = 0;                     // he wakes at his usual place
-        if (art) showTableau(kind, kind == "ghost" ? () => spell("spellHeal_8", true) : null);      // the ghost floats in from the right and heals on arrival; before the move, so the new scene's front layer already has the camp
+        if (art) showTableau(kind, kind == "ghost" ? () => spell("spellHeal_8", true) : null);      // the ghost floats in from the left, heals on arrival and fades away; before the move, so the new scene's front layer already has the camp
         rise();                                  // standing, healed, and the caravan carries him away
         if (art) loadBackground(ui.currentBackGround, ui.mirrored);
         if (art && (kind == "shaman" || kind == "digger")) loadNPC(`rescuer_${kind}`);       // a still at the enemy's place

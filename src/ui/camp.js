@@ -28,7 +28,8 @@ const WALKIN = [
     stop('rescuer_pagan_bearer', 152),
     stop('rescuer_mule', 182, { w: 48, h: 40, y: 18, flip: true }),
 ];
-const GHOST = [{ name: 'rescuer_ghost', x: 192, y: 28, frames: 4, ms: 180, from: 280, drift: 2200 }];      // floats in from the right (author, 2026-11-27) to beside the wizard, over the enemy's spot
+// The ghost (author, 2026-12-01): floats in from the LEFT to beside the body (the wizard stands at x 32..64), heals, lingers, then fades away.
+const GHOST = [{ name: 'rescuer_ghost', x: 66, y: 28, frames: 4, ms: 180, from: -40, drift: 2200, stay: 1800, fade: 900 }];
 
 let pieces = [], camp = false, running = false, startedAt = 0, onArrive = null;
 const images = {};
@@ -48,7 +49,7 @@ function draw(now) {
             const img = load(p.name);
             if (!img.complete || !img.naturalWidth) continue;
             const w = p.w || 32, h = p.h || 32, f = p.frames ? Math.floor(now / p.ms) % p.frames : 0;
-            let px = p.x, py = p.y;
+            let px = p.x, py = p.y, alpha = 1;
             if (p.walkIn) {         // walking in from the right: a little bob while he moves; the leader's arrival fires the callback
                 px = Math.max(p.x, p.from - WALK_PX_S * (now - startedAt) / 1000);
                 if (px > p.x) py = p.y + Math.floor(now / 100) % 2;
@@ -58,9 +59,16 @@ function draw(now) {
                 px = p.from + (p.x - p.from) * t;
                 py = p.y + (t < 1 ? Math.sin(now / 160) * 2 : 0);
                 if (t >= 1 && onArrive) { const cb = onArrive; onArrive = null; cb(); }
+                if (t >= 1 && p.fade) {         // lingers while the spell plays, then vanishes
+                    const gone = (now - startedAt - p.drift - p.stay) / p.fade;
+                    if (gone >= 1) continue;
+                    alpha = 1 - Math.max(0, gone);
+                }
             }
+            ctx.globalAlpha = alpha;
             if (p.flip) { ctx.save(); ctx.translate((px + w) * u, 0); ctx.scale(-1, 1); ctx.drawImage(img, f * w, 0, w, h, 0, py * u, w * u, h * u); ctx.restore(); }
             else ctx.drawImage(img, f * w, 0, w, h, px * u, py * u, w * u, h * u);
+            ctx.globalAlpha = 1;
         }
     }
     requestAnimationFrame(draw);
