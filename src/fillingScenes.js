@@ -51,11 +51,12 @@ function legScenes(zone, a, b, count) {
 }
 
 // The region of a leg: the zone of its stage; a leg between stages of two zones is the same region walked either way: the one with real art
-// (data/filling.js floors), else the one that sorts first; a region without filling scenes (the Tower, the Castle) takes the whole leg out.
+// (data/filling.js floors; the Prairie wins over a neighbour that has art too), else the one that sorts first; a region without filling scenes (the Tower, the Castle) takes the whole leg out.
 function zoneOfLeg(a, b) {
     const za = places[a] && places[a].zone, zb = places[b] && places[b].zone;
     if (!za || !zb || za === zb) return za || zb;
     if (noFilling.has(za) || noFilling.has(zb)) return noFilling.has(za) ? za : zb;
+    if (za === 'la_Pradera' || zb === 'la_Pradera') return 'la_Pradera';      // its road legs (to the Town, the City, the Castle) keep the Prairie's art
     return realFloors[za] ? za : realFloors[zb] ? zb : za < zb ? za : zb;
 }
 // The filling scenes of a trip between two stages, from the graph's cheapest route node by node: each leg inside a region gets its own,

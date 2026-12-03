@@ -35,6 +35,7 @@ const WIZARD_ANIM = { cast: 'cast', walk: 'walk', pray: 'pray', fall_sit: 'fall'
 const STORY = /^(rescuer_|god_|anim_god_|anim_shrine_|healer|curandero|mistico|comerciante|jugon|viejo|stranger_|cazador_|bubble_|scroll_)/;
 const OBJECTS = /^(chest\d|pot\d|bag$|barrel$|box$|libro\d|runa\d|item_|proof_|prop_|d[1-6]$|ship$|captain$|crew$|sleepingbag$|stuff$|staff_\d+$)/;
 const APP = /^(favicon|apple-touch-icon|mstile|icon\d*$|safari-pinned-tab)/;
+const FILLING_FOLDER = { bosque: 'el_bosque', desierto: 'el_desierto', dunas: 'las_dunas', pantano: 'el_pantano', tundra: 'la_tundra', poblado: 'el_poblado', ciudad: 'la_ciudad', playa: 'la_playa', duenon: 'el_duenon', volcan: 'el_volcan', cueva: 'la_cueva', gruta: 'la_gruta', mina: 'la_mina', heidan: 'el_heidan' };
 const UI = /^(tower_map_[a-z0-9]+|xp|achivement|attack|bocadillo|boss|CloseBtn|console|console_border|continue|crash|emptyLongBtn|frame|gold|heal|heart\d*|helpbtn|initBack|learn|mapa|mapaunderground|mapaboveground|mapbtn|matar|muerto|nubes|plegariabtn|scroll\w*|spirit|star|start|statsbtn|archbtn|diebtn|settingsbtn|slider_\w+|toggle_\w+|settings_btn_\w+|map_(?:wizard|quest_x)\w*|xp)$/;
 
 // The folder of an image (without img/), or '' when no rule knows the name.
@@ -53,7 +54,8 @@ export function artFolder(name) {
     if (name == 'oveja' || name == 'gallina') return 'enemies/polymorph';
     if (/^spell/.test(name)) return 'effects/spells';
     if (/^scene_/.test(name)) return 'effects/scene';
-    if ((m = /^(pradera)_(floor|prop)_/.exec(name))) return `places/filling/la_${m[1]}`;     // filling scene floors and props, one folder per region (data/filling.js)
+    if ((m = /^(pradera)_(floor|prop)_/.exec(name))) return `places/filling/la_${m[1]}`;
+    if ((m = /^(bosque|desierto|dunas|pantano|tundra|poblado|ciudad|playa|duenon|volcan|cueva|gruta|mina|heidan)_(floor|prop)_/.exec(name))) return `places/filling/${FILLING_FOLDER[m[1]]}`;      // the other regions' filling art     // filling scene floors and props, one folder per region (data/filling.js)
     if (/^curanderobg/.test(name)) return 'places/curandero';     // the healer's cabin backgrounds
     if (/^overlay_/.test(name)) return 'places/overlays';      // front layer of a scene (data/overlays.js)
     if (/^dice_(table|tumble|faces)_/.test(name)) return 'places/dice';     // the dice house's table and its dice (ui/diceTable.js)

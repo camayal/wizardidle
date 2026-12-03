@@ -8,6 +8,8 @@
 
 ## Unreleased
 
+- Filling scenes get the artist's art for every region but the Tower and the Castle (Forest, Desert, Dunes, Swamp, Tundra, Town, City, Beach, Dueñon, Volcano, Cave, Grotto, Mine, Heidan): 4 road floors, 4 off-road floors and 10-16 props each (285 files in img/places/filling/<region>). Regions with no road legs marked yet keep their road sets ready.
+
 - Phone landscape: the scene is centred vertically as well as horizontally when there is no console under it (it used to hug the top of the screen).
 - On any device, while a scroll (map, stats...) is open, a change of HP, gold or faith shows the translucent HP/gold/faith bar for three seconds (along the top of the scene, or over the scroll in phone landscape), so the scroll need not be closed.
 - The map no longer scrolls sideways into empty space on phones: the map page is clipped to the scroll.
