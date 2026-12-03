@@ -58,6 +58,7 @@ Read this before opening any code. Plain JavaScript modules, no build step; the 
 - bossAttacks.js: plays boss attack strips, scene spells, earthquake shake, Medusa's gaze.
 - enemyMoves.js: how normal enemies attack (sprite moved by code plus an effect).
 - entrances.js: how enemies arrive (glide, float, rise, jump, flicker, walk; mages also fade in; rare mages and the mage bosses through fx_portal_* strips).
+- towerMap.js: the Tower's floor maps on the map scroll: a pile of loose pages over the world map, the wizard's floor straight on top, the others crooked; tap a square of the floor column to bring that floor up (page slides in from the bottom); room names are text over the pictures. Data in data/towerFloors.js (FLOORS with labels, ROOM_AT: scene -> floor and x/y until the Tower graph exists). `?tower=3` (dev) shows the pile anywhere.
 - text.js: `markup(html, slots)`: game texts are HTML; `[sprite]` becomes an inline icon, `{name}` and other slots are filled.
 - dom.js: `el(id)` shortcut. src/minigames/sixFiveFour.js: the dice game in town houses.
 

@@ -1,0 +1,40 @@
+// Wizard Idle - the Tower's floor maps (docs/plans/TOWER.md). Each floor has a 250 x 250 map picture (img/ui/tower_map_<id>.png, no
+// text on it: the names are drawn over it by ui/towerMap.js). All positions are in map pixels of that picture, like the world maps.
+// `y` is where the floor's square sits in the floor column on the right of every picture (x 232), for the click targets.
+// Labels: [text, x, y]. ROOM_AT: the scene's place on a floor (the wizard's marker), until the Tower graph (dev tool, floor layers
+// f7 ... fb2) gives every room its own point: then pointSpot() takes over and this table can go.
+export const FLOORS = [
+    { id: '7', name: 'Floor 7', y: 82, labels: [["Midas's room", 121, 56], ['Study', 157, 98], ['Map room', 50, 138], ['Top landing', 117, 160], ['Bedchamber', 170, 172], ['Observatory', 89, 203], ['Gallery', 117, 234]] },
+    { id: '6', name: 'Floor 6', y: 93, labels: [['Throne room', 118, 72], ['Portal room', 120, 186]] },
+    { id: '5', name: 'Floor 5', y: 104, labels: [['Council chamber', 119, 69], ['Greenhouse', 55, 130], ["Seers' chamber", 186, 130], ['Grand library', 118, 192]] },
+    { id: '4', name: 'Floor 4', y: 115, labels: [['Treasury', 89, 78], ['Hall of a Hundred Gods', 183, 131], ['Altar room', 87, 184], ['Turret', 211, 173]] },
+    { id: '3', name: 'Floor 3', y: 126, labels: [['Lecture hall', 120, 70], ['Pentagram study', 59, 131], ['Scriptorium', 182, 130], ['Library', 119, 192]] },
+    { id: '2', name: 'Floor 2', y: 137, labels: [['Infirmary', 88, 78], ['Duelling hall', 184, 131], ['Barracks', 89, 184]] },
+    { id: '1', name: 'Floor 1', y: 148, labels: [["Petitioners' hall", 117, 69], ['Statue hall', 58, 131], ['Dining hall', 183, 131], ['Kitchen', 119, 192]] },
+    { id: 'G', name: 'Ground floor', y: 159, labels: [['Entrance hall', 119, 81], ['Main door', 118, 187]] },
+    { id: 'B1', name: 'Basement 1, the prison', y: 171, labels: [['Torture room', 137, 54], ["Jailer's post", 180, 148], ['Cells', 59, 171], ['Prison ring', 113, 212]] },
+    { id: 'B2', name: 'Basement 2', y: 184, labels: [['Cistern', 88, 77], ['Crypt', 184, 130], ['Vault', 87, 184]] },
+];
+
+export const floorOf = (id) => FLOORS.find((f) => f.id === id);
+export const layerOfFloor = (id) => `f${String(id).toLowerCase()}`;       // the layer name in the travel graph: f7, fg, fb1
+export const floorOfLayer = (layer) => FLOORS.find((f) => layerOfFloor(f.id) === layer);
+export const mapFile = (id) => `tower_map_${String(id).toLowerCase()}`;
+
+const R = (floor, x, y) => ({ floor, x, y });
+export const ROOM_AT = {
+    la_torre_entrada: R('G', 119, 81), la_torre_vestibulo: R('G', 118, 187),
+    la_torre_antesala: R('1', 117, 69), la_torre_estatua: R('1', 58, 131), la_torre_comedor: R('1', 183, 131), la_torre_cocina: R('1', 119, 192),
+    la_torre_enfermeria: R('2', 88, 78), la_torre_duelo: R('2', 184, 131), la_torre_barracas: R('2', 89, 184),
+    la_torre_aula: R('3', 120, 70), la_torre_pentagrama: R('3', 59, 131), la_torre_scriptorium: R('3', 182, 130), la_torre_galeria: R('3', 119, 192),
+    la_torre_tesoro: R('4', 89, 78), la_torre_panteon: R('4', 183, 131), la_torre_altar: R('4', 87, 184),
+    la_torre_consejo: R('5', 119, 69), la_torre_herbolario: R('5', 55, 130), la_torre_videntes: R('5', 186, 130), la_torre_biblioteca: R('5', 118, 192),
+    la_torre_trono: R('6', 118, 72), la_torre_portales: R('6', 120, 186), la_torre_portales_sellado: R('6', 120, 186),
+    la_torre_escalera_cima: R('7', 117, 160), la_torre_estudio: R('7', 157, 98), la_torre_mapa: R('7', 50, 138), la_torre_dormitorio: R('7', 170, 172),
+    la_torre_telescopio: R('7', 89, 203), la_torre_trofeos: R('7', 117, 234),
+    la_torre_carcelero: R('B1', 180, 148), la_torre_celdas: R('B1', 59, 171), la_torre_tortura: R('B1', 137, 54),
+    la_torre_cripta: R('B2', 184, 130), la_torre_boveda: R('B2', 87, 184), la_torre_cisterna: R('B2', 88, 77),
+};
+// The five numbered stages of the Tower are these rooms (their pictures: media.js FILE_OF).
+ROOM_AT.la_torre1 = ROOM_AT.la_torre_galeria; ROOM_AT.la_torre2 = ROOM_AT.la_torre_pentagrama; ROOM_AT.la_torre3 = ROOM_AT.la_torre_comedor;
+ROOM_AT.la_torre4 = ROOM_AT.la_torre_tortura; ROOM_AT.la_torre5 = ROOM_AT.la_torre_celdas; ROOM_AT.la_torre6 = ROOM_AT.la_torre_mapa;

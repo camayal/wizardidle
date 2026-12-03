@@ -21,8 +21,10 @@ import { loadBackground } from '../ui/render.js';
 import { art } from '../media.js';
 import { el } from '../ui/dom.js';
 import { connectorScenesOf } from '../data/connectors.js';
+import { FLOORS, floorOfLayer, layerOfFloor, mapFile } from '../data/towerFloors.js';
 
 const MAPS = { above: 'img/ui/mapaboveground.png', ground: 'img/ui/mapa.png', under: 'img/ui/mapaunderground.png' };
+for (const f of FLOORS) MAPS[layerOfFloor(f.id)] = `img/ui/${mapFile(f.id)}.png`;       // the Tower's floors: add a room as a point on its floor (future/connector/border)
 const ZOOM = 2, COLORS = { move: '#2fd02f', dest: '#f2d21c', far: '#e03030' }, FUTURE = '#f0f';
 const NAMES = { move: 'Accessible', dest: 'Difficult', far: 'Impossible' };
 const DRAFT = 'wizardidle2:travelDraft';
@@ -93,6 +95,12 @@ function draw() {
     ctx.imageSmoothingEnabled = false;
     ctx.clearRect(0, 0, c.width, c.height);
     if (imgs[layer] && imgs[layer].complete) ctx.drawImage(imgs[layer], 0, 0, c.width, c.height);
+    const floor = floorOfLayer(layer);
+    if (floor) {            // a Tower floor: the room names are text, so they are drawn here too (grey, to find where a room goes)
+        ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 3; ctx.strokeStyle = '#fff'; ctx.fillStyle = '#555';
+        for (const [t, x, y] of floor.labels) { ctx.strokeText(t, x * ZOOM, y * ZOOM); ctx.fillText(t, x * ZOOM, y * ZOOM); }
+        ctx.textAlign = 'start';
+    }
     const kinds = {};               // node -> colour of its direct link with the source
     if (src) {
         for (const [j, cost] of neighbors(src)) if (j !== byName[src]) kinds[j] = edgeKind(src, j, cost);

@@ -25,6 +25,8 @@ import { alertScroll } from './scrollCards.js';
 import { art } from '../media.js';
 import { connectorSceneInfo } from '../data/connectors.js';
 import { pointSpot } from '../travelGraph.js';
+import { ROOM_AT, floorOfLayer } from '../data/towerFloors.js';
+import { showTowerPile } from './towerMap.js';
 
 let scrollIDContent;
 
@@ -172,7 +174,7 @@ document.addEventListener("DOMContentLoaded", () => el("backMapa").addEventListe
 function localizarBocadillo(){
     // a connector scene sits on the map at its connector's point, on that point's layer
     const info = connectorSceneInfo(ui.currentBackGround), spot = info && pointSpot(info.point);
-    const mine = spot ? ({ ground: "ground", under: "underground", above: "above" })[spot.layer] : mapPageFor(state.zone.current);
+    const mine = spot ? ({ ground: "ground", under: "underground", above: "above" })[spot.layer] || "ground" : mapPageFor(state.zone.current);
     const page = MAP_PAGES[ui.scrollViews.map] ? ui.scrollViews.map : mine;
     el("backMapa").src = art(MAP_PAGES[page]);
     drawQuestPath(page);
@@ -180,6 +182,14 @@ function localizarBocadillo(){
     el("zoneMap").innerHTML = "Map";      // the scroll's title; the region's name hangs under the map
     el("zoneName").innerHTML = page == mine && !ui.currentBackGround.startsWith("curanderobg") ? (info ? info.label[0].toUpperCase() + info.label.slice(1) : `The ${zones[state.zone.current].name}`) : "";
     placeZoneName();
+    // a Tower room: the floor pages lie on the world map, the wizard's marker on his floor's page (ui/towerMap.js)
+    const at = spot || pointSpot(ui.currentBackGround), floor = at && floorOfLayer(at.layer);      // a room of the Tower graph (floor layers f7 ... fb2)
+    const room = ROOM_AT[ui.currentBackGround.toLowerCase()] || (floor ? { floor: floor.id, x: at.x * 250, y: at.y * 250 } : null);
+    const devFloor = DEV ? new URLSearchParams(location.search).get("tower") : null;      // ?tower=3 shows the pile on floor 3 anywhere
+    if (page == "ground" && showTowerPile(room, devFloor)) {
+        el("zoneName").innerHTML = "The Tower";
+        return hide();
+    }
     if (ui.currentBackGround.startsWith("curanderobg")) return hide();
     if (page != mine || ui.currentBackGround.match(/_altar/) || ui.currentBackGround.match(/_estatua/)) return hide();
     const localidad = spot || places[ui.currentBackGround];

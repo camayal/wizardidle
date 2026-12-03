@@ -18,6 +18,9 @@ from PIL import Image, ImageDraw, ImageFilter
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SIZE = 250
 LAYERS = {'ground': 'mapa', 'under': 'mapaunderground', 'above': 'mapaboveground'}
+# The Tower's floor maps (img/ui/tower_map_<id>.png, src/data/towerFloors.js): one layer per floor; rooms are points the author adds in the dev tool.
+for _f in ['7', '6', '5', '4', '3', '2', '1', 'g', 'b1', 'b2']:
+    LAYERS['f' + _f] = 'tower_map_' + _f
 UNDER_ZONES = {'la_Mina', 'la_Cueva', 'el_Volcan'}
 ABOVE_ZONES = {'el_Heidan'}
 
