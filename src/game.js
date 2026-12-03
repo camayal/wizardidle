@@ -20,9 +20,10 @@ import * as loop from './loop.js';
 import { art } from './media.js';
 import { settleAway, watchHidden } from './away.js';
 import { faithChange } from './faith.js';
+import { logro } from './achievements.js';
 import { silenceTick } from './milestones.js';
 
-const version = "2.20.1117"; // 2.<big changes>.<commits>, kept by tools/version.py (docs/VERSIONS.md); v1: "02nov2020_10pm"
+const version = "2.20.1118"; // 2.<big changes>.<commits>, kept by tools/version.py (docs/VERSIONS.md); v1: "02nov2020_10pm"
 let uniqueID;
 ui.objectSize = defineObjectSize();
 ui.headLevel = ui.objectSize * headLevelShare(ui.currentBackGround);      // row 28 of 256; row 24 in the connector scenes
@@ -82,16 +83,25 @@ function start() {
     };
     const away = settleAway();      // the time the god was not watching (src/away.js)
     watchHidden();
-    if (state.meta.bossLock) {      // the game was closed in the middle of a boss fight: the fight is lost, he falls, then gets up weakened by the weak-revive below
+    let fledBoss = false;
+    if (state.meta.bossLock) {      // the game was closed in the middle of a boss fight: the fight is lost and he lies fallen until the god's touch
         state.meta.bossLock = false;
         if (away != "dead" && away != "soft" && state.player.hp > 0) {
+            fledBoss = true;
+            const hope = state.player.hpBase * 0.25;
             state.player.hp = 0;
+            state.meta.softDead = true;
+            state.meta.awayHours = 0;
+            fight.pjDead = true;
+            run.softDead = true;        // a touch now saves him (src/divine.js)
+            faithChange(-hope, "lostHope");
             stats.count("combat.bossFled");
             stats.count("death.falls", 1, { world: true });
-            print(fx('Bad', `${wizardName()} left a boss fight unfinished and was struck down while the god looked away`));
+            logro.set(logro.logro_gallina);
+            print(fx('Bad', `${wizardName()} left a boss fight unfinished and was struck down while the god looked away (${ui.spiritIcon}-${roundNumbertoLetter(hope)}). He loses hope and lies there until a touch lifts him`));
         }
     }
-    if (away != "soft" && state.player.hp <= 0){//perfom a weak revive if the player does not revive after reload, loss faith
+    if (away != "soft" && !fledBoss && state.player.hp <= 0){//perfom a weak revive if the player does not revive after reload, loss faith
         state.player.hp = state.player.hpBase * 0.1;
             const feperdida = state.player.hpBase * 0.25;
             faithChange(-feperdida, "lostHope");
@@ -101,7 +111,7 @@ function start() {
     drawWizard();
     showStage();
     //load previous locality random scenery
-    if (away == "none" || away == "drift") nextEvent();    // fallen (soft): waits for the god's touch; dead: the poem
+    if ((away == "none" || away == "drift") && !fledBoss) nextEvent();    // fallen (soft): waits for the god's touch; dead: the poem
     startWatchdog();
     loop.every("silence", silenceTick, 60000);      // belief drifts down while the god is silent (src/milestones.js)
     //trigger event selecter

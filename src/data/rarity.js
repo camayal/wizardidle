@@ -18,7 +18,7 @@ const tiers = [
 /// NOTE FOR DEV: I THINK RARITY SHOULD BE IN src/data/achievements.js, NOT HERE. 
 /// We can leave tiers because probably in the future we can use the same tier system for other things, but rarity is specific to achievements.d
 const rarityOf = {
-    logro_lvl2: "common", logro_primerbossderrotado: "common", logro_primeraderrotaporboss: "common", logro_attack500: "common",
+    logro_lvl2: "common", logro_primerbossderrotado: "common", logro_primeraderrotaporboss: "common", logro_gallina: "uncommon", logro_attack500: "common",
     logro_ultimocapricor: "common", logro_killedbysheep: "common",
     logro_attack1000: "uncommon", logro_killedbychicken: "uncommon",
     logro_level140: "rare", logro_level200: "rare", logro_hategod: "rare", logro_runas: "rare", logro_hydramystery: "rare",

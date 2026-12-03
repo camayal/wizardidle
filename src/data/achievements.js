@@ -25,6 +25,7 @@ export const achievements = {
     logro_libros: {name:"logro_libros", title:"The librarian", description:"Like Alexandria, but pixelated. Find 1000 books."},
     logro_muchapradera: {name:"logro_muchapradera", planned:true, title:"", description:""},
     logro_muchopoblado: {name:"logro_muchopoblado", planned:true, title:"", description:""},
+    logro_gallina: {name:"logro_gallina", title:"Chicken run", description:"Running away from a boss by closing the game? The god pays dearly for it. Abandon a boss fight."},
     logro_primeraderrotaporboss: {name:"logro_primeraderrotaporboss", title:"Poor little creature", description:"Never underestimate a boss. Get killed by a boss for the first time."},//ok
     logro_primerbossderrotado: {name:"logro_primerbossderrotado", title:"Piece of cake", description:"Who's the boss now? Defeat a boss."},//ok
     logro_ricachon: {name:"logro_ricachon", planned:true, title:"", description:""},
