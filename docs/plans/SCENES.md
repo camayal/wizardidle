@@ -1,5 +1,8 @@
 # Scenes plan: a finite world composed from parts
 
+> **Superseded in part (author, 2026-12-03; the change dated 11-21).** No more fully random worlds (that was a design mistake). Now: **fixed locations marked in the travel graph**, with very important, recognisable elements, plus **filling scenes** (the new word for "dynamic scenes") shown *between* fixed places to give a sense of length: city to the bridge is 1-2 filling scenes, city to some parts of the Prairie 4. A trip is a journey, not instant. The per-run seed, ~100 scenes and "compose from parts" below are no longer the goal; the rest (path never blocked, protected spots, front layer, tint and weather) still applies where it fits. Open questions for the dev + artist kickoff are in progress.
+
+
 Replace the 36 fixed backgrounds with scenes **composed from the author's own parts**, so one wizard's world is varied but finite and every place stays recognisable. In the author's words: ***"limited, not boring, but not infinite."*** Decided by the author on 2026-11-13. It builds on the "Dynamic scenes" and "Map revamp" entries in `ideas.md`. Nothing is built yet.
 
 ---
