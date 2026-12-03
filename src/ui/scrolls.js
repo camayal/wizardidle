@@ -145,6 +145,7 @@ const LAYER_PAGE = { ground: "ground", under: "underground", above: "above" };
 const offTheMap = () => { const bg = String(ui.currentBackGround); return bg.startsWith("curanderobg") || /_altar|_estatua/.test(bg); };
 // Centripetal Catmull-Rom (alpha 0.5) through the route's nodes, sampled into points: passes through every node,
 // no loops or overshoot on uneven spacing, so the dotted way curves smoothly from node to node.
+const SMOOTH_ROUTE = false;      // off for testing: the red dotted line is straight between nodes again (true = Catmull-Rom curve)
 function smoothRoute(pts, steps = 10){
     if (pts.length < 3) return pts;
     const d = (a, b) => Math.max(Math.hypot(b.x - a.x, b.y - a.y) ** 0.5, 1e-6);
@@ -189,7 +190,7 @@ function drawQuestPath(page){
     const on = path.filter((p) => LAYER_PAGE[p.layer] == page);
     let html = "";
     // the dotted way is a developer option
-    if (DEV && on.length > 1) html += `<polyline points="${smoothRoute(on).map((p) => `${p.x.toFixed(4)},${p.y.toFixed(4)}`).join(" ")}" fill="none" stroke="#c0392b" stroke-width="0.008" stroke-dasharray="0.012 0.014" stroke-linecap="round" stroke-linejoin="round"/>`;
+    if (DEV && on.length > 1) html += `<polyline points="${(SMOOTH_ROUTE ? smoothRoute(on) : on).map((p) => `${p.x.toFixed(4)},${p.y.toFixed(4)}`).join(" ")}" fill="none" stroke="#c0392b" stroke-width="0.008" stroke-dasharray="0.012 0.014" stroke-linecap="round" stroke-linejoin="round"/>`;
     const goal = path[path.length - 1];
     if (LAYER_PAGE[goal.layer] == page && questNamesPlace()) html += `<image href="${art("map_quest_x")}" x="${goal.x - 0.018}" y="${goal.y - 0.018}" width="0.036" height="0.036" style="image-rendering:pixelated"/>`;      // the red-ink X (9 px of the 250 px map), centred on the goal
     svg.innerHTML = html;
