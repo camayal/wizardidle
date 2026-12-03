@@ -8,6 +8,8 @@
 
 ## Unreleased
 
+- Connectors (bridges, borders, stairs, mouths) now fade lightly into the filling scenes after them too, as the filling scenes already did into the connector.
+
 - Filling scenes now have the default light fade when the scene changes (they used to cut from one to the next).
 
 - The translucent bar over a scroll stays up its three seconds when the scroll is closed (it follows the scene to its new place), and its heart now changes with the HP like the normal one.

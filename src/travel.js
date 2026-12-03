@@ -98,7 +98,8 @@ function crossing(origin, target, fromStair = false) {
     const fill = origin === target ? { before: [], after: [] } : fillingLegs(origin, target);
     if (!fill.before.length && !fill.after.length) { if (walk) planFight(walk.steps); return walk; }
     if (!walk) return { steps: fill.before.concat(fill.after).map((s) => ({ ...s, dir: 1 })), dir: 1, passOn: false, fillingOnly: true };      // a plain move: only filling scenes (no fights: they would wake a travelling event)
-    const steps = [...fill.before.map((s) => ({ ...s, dir: walk.steps[0].dir })), ...walk.steps, ...fill.after.map((s) => ({ ...s, dir: walk.steps[walk.steps.length - 1].dir }))];
+    const crossed = walk.steps.map((s, i) => i === walk.steps.length - 1 && fill.after.length && !s.fade ? { ...s, fade: 'soft' } : s);      // the connector fades lightly into the filling scenes after it (and the ones before it already fade into it)
+    const steps = [...fill.before.map((s) => ({ ...s, dir: walk.steps[0].dir })), ...crossed, ...fill.after.map((s) => ({ ...s, dir: walk.steps[walk.steps.length - 1].dir }))];
     planFight(steps);
     return { ...walk, steps, dir: steps[0].dir };
 }
