@@ -1,5 +1,6 @@
 # Changelog
 
+- Faith meter redrawn as a true semicircle (even glass band); map zoom edges a little softer.
 - Quest route on the map is now a smooth curve (centripetal Catmull-Rom) through the route nodes instead of straight segments.
 - Tall art for the 27 connector scenes (9 mouth pairs, ladder, border, both stairs) and the five healer cabin backgrounds (tall_curanderobg*) wired in img/places/tall and tallScenes.
 - Removed the leftover south mine tunnel scene (enter_mine_S): the south mine mouth now goes straight between outside and underground like the other mouths.

@@ -92,3 +92,4 @@ Quest X on the map: take a quest that names its place, open the map; the red X s
 - [ ] Scrolls: the lower roll hangs from the paper's bottom edge on every page, in portrait, desktop and phone landscape, also after rotating with a scroll open.
 - [ ] Map zoomed: the picture's edges fade softly; at zoom 1 nothing changes; markers, quest cross and Tower pages still line up on the map while zoomed and panned.
 - Map quest route: dotted line should curve smoothly through each node, passing exactly over them (dev option on).
+- Faith meter: needle sits on the new semicircle's stone ring and the lit glass follows it. Map zoom edge blur a bit softer.
