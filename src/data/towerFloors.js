@@ -12,7 +12,7 @@ export const FLOORS = [
     { id: '2', name: 'Floor 2', y: 137, labels: [['Infirmary', 88, 78], ['Duelling hall', 184, 131], ['Barracks', 89, 184]] },
     { id: '1', name: 'Floor 1', y: 148, labels: [["Petitioners' hall", 117, 69], ['Statue hall', 58, 131], ['Dining hall', 183, 131], ['Kitchen', 119, 192]] },
     { id: 'G', name: 'Ground floor', y: 159, labels: [['Entrance hall', 119, 81], ['Main door', 118, 187]] },
-    { id: 'B1', name: 'Basement 1, the prison', y: 171, labels: [['Torture room', 137, 54], ["Jailer's post", 180, 148], ['Cells', 59, 171], ['Prison ring', 113, 212]] },
+    { id: 'B1', name: 'Basement 1', y: 171, labels: [['Torture room', 137, 54], ["Jailer's post", 180, 148], ['Cells', 59, 171], ['Prison ring', 113, 212]] },
     { id: 'B2', name: 'Basement 2', y: 184, labels: [['Cistern', 88, 77], ['Crypt', 184, 130], ['Vault', 87, 184]] },
 ];
 
@@ -32,7 +32,7 @@ export const ROOM_AT = {
     la_torre_trono: R('6', 118, 72), la_torre_portales: R('6', 120, 186), la_torre_portales_sellado: R('6', 120, 186),
     la_torre_escalera_cima: R('7', 117, 160), la_torre_estudio: R('7', 157, 98), la_torre_mapa: R('7', 50, 138), la_torre_dormitorio: R('7', 170, 172),
     la_torre_telescopio: R('7', 89, 203), la_torre_trofeos: R('7', 117, 234),
-    la_torre_carcelero: R('B1', 180, 148), la_torre_celdas: R('B1', 59, 171), la_torre_tortura: R('B1', 137, 54),
+    la_torre_carcelero: R('B1', 180, 148), la_torre_calabozos: R('B1', 113, 212), la_torre_celdas: R('B1', 59, 171), la_torre_tortura: R('B1', 137, 54),
     la_torre_cripta: R('B2', 184, 130), la_torre_boveda: R('B2', 87, 184), la_torre_cisterna: R('B2', 88, 77),
 };
 // The five numbered stages of the Tower are these rooms (their pictures: media.js FILE_OF).

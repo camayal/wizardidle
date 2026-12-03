@@ -11,7 +11,7 @@ import { stats } from '../stats.js';
 const WIDTH = 0.7;              // a page is this share of the world map's width
 const FLIP_MS = 550;
 let shown = null;               // { room, floor } of the open pile, or null
-let stack = [], pages = {}, zTop = 0, pw = 0;
+let stack = [], pages = {}, zTop = 0, pw = 0, flipping = false;
 
 // How crooked a page lies: the same for the same floor, so the pile does not shuffle every time it opens.
 const messy = (i) => ({ r: ((i * 37) % 13 - 6) * 0.9, x: ((i * 53) % 11 - 5) * 0.012, y: ((i * 29) % 9 - 4) * 0.012 });
@@ -32,13 +32,22 @@ function style() {
     document.head.appendChild(s);
 }
 
+// A name of two words or more on two lines, cut at the space nearest the middle.
+function lines(t) {
+    const spaces = [...t].map((c, i) => c === ' ' ? i : -1).filter((i) => i >= 0);
+    if (!spaces.length) return t;
+    const cut = spaces.reduce((a, b) => Math.abs(b - t.length / 2) < Math.abs(a - t.length / 2) ? b : a);
+    return `${t.slice(0, cut)}
+${t.slice(cut + 1)}`;
+}
+
 function pageFor(floor, i) {
     const page = document.createElement('div');
     page.style.cssText = `position:absolute;width:${pw}px;height:${pw}px;transition:transform ${FLIP_MS}ms cubic-bezier(.2,.8,.2,1);` +
-        'box-shadow:0 2px 8px rgba(0,0,0,.55);image-rendering:pixelated;background:#cdb88b';
+        'image-rendering:pixelated';
     const img = document.createElement('img');
     img.src = art(mapFile(floor.id));
-    img.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none';
+    img.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))';       // the shadow follows the torn edges of the picture, not a square
     page.appendChild(img);
     const text = (t, x, y, size, extra = '') => {
         const s = document.createElement('span');
@@ -47,8 +56,8 @@ function pageFor(floor, i) {
         s.style.cssText = `left:${x / 2.5}%;top:${y / 2.5}%;font-size:${pw * size}px;${extra}`;
         page.appendChild(s);
     };
-    for (const [t, x, y] of floor.labels) text(t, x, y, 0.04);
-    text(floor.name, 125, 22, 0.07, 'font-weight:bold');
+    for (const [t, x, y] of floor.labels) text(lines(t), x, y, 0.046, 'white-space:pre;text-align:center;line-height:1.05');       // two words or more: split over two lines
+    text(floor.name, 125, 22, 0.07, 'background:none;text-shadow:none');
     text('7', 232, 69, 0.04);
     text('B2', 232, 198, 0.04);
     const hits = document.createElement('div');
@@ -83,16 +92,22 @@ function sync() {                 // only the top page answers to the column squ
 
 function goTo(id) {
     if (!pages[id] || id === top()) return;
-    const prev = top(), page = pages[id];
-    page.style.transition = 'none';
-    page.style.transform = `translate(0px, ${pw * 1.15}px) rotate(${messy(indexOf(id)).r}deg)`;      // below the pile, out of sight
-    page.style.zIndex = String(++zTop);
-    void page.offsetWidth;
-    page.style.transition = `transform ${FLIP_MS}ms cubic-bezier(.2,.8,.2,1)`;
-    page.style.transform = place(indexOf(id), true);
+    if (flipping) return;
+    const prev = top(), page = pages[id], at = indexOf(id), m = messy(at);
+    flipping = true;
+    // 1: the page slides out of the pile, sideways and down, still underneath the others (it comes from the back)
+    page.style.transition = `transform ${FLIP_MS * 0.45}ms ease-out`;
+    page.style.transform = `translate(${(m.x >= 0 ? 1 : -1) * pw * 0.42}px, ${pw * 0.3}px) rotate(${m.r * 2}deg)`;
     stack = stack.filter((x) => x !== id).concat(id);
-    if (prev) pages[prev].style.transform = place(indexOf(prev), false);
-    sync();
+    setTimeout(() => {
+        // 2: now it is free, it goes over the pile and lands straight on top; the old top page settles crooked
+        page.style.zIndex = String(++zTop);
+        page.style.transition = `transform ${FLIP_MS * 0.55}ms cubic-bezier(.2,.8,.2,1)`;
+        page.style.transform = place(at, true);
+        if (prev) pages[prev].style.transform = place(indexOf(prev), false);
+        sync();
+        setTimeout(() => { flipping = false; }, FLIP_MS * 0.55);
+    }, FLIP_MS * 0.45);
     playSound('scroll');
     stats.count('explore.towerMapFlips');
 }
@@ -100,7 +115,7 @@ function goTo(id) {
 function remove() {
     const old = document.getElementById('towerPile');
     if (old) old.remove();
-    shown = null; pages = {}; stack = [];
+    shown = null; pages = {}; stack = []; flipping = false;
 }
 
 // The map scroll opens: the pile starts again on the wizard's own floor.
