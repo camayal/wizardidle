@@ -8,6 +8,8 @@
 
 ## Unreleased
 
+- Map: the Swamp bridge is redrawn east-west across the north-south creek (it used to lie along the water). Same picture on the aboveground map, which is identical to the ground one today.
+
 - The zoomed map's edges are softly blurred instead of a straight cut.
 
 - The lower roll of the scrolls hangs from the paper's bottom edge: it sat a few pixels too high because the paper's own top offset was not counted.
