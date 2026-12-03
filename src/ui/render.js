@@ -17,6 +17,7 @@ import { spells } from '../data/spells.js';
 import { art } from '../media.js';
 import { overlays } from '../data/overlays.js';
 import { SCENE_ROWS } from '../data/sceneRows.js';
+import { composeFilling, fillingArt, isFilling, walkedFilling } from '../fillingScenes.js';
 import { arrivalScene, connectorSceneInfo, headLevelShare } from '../data/connectors.js';
 import { markup } from './text.js';
 import { showTrophyWall } from './trophyWall.js';
@@ -106,19 +107,21 @@ function loadBackground(back, mirror = false) {
     ui.mirrored = mirror;           // a border or bridge crossed the other way is the same art mirrored, so he always walks right
     ui.headLevel = ui.objectSize * headLevelShare(back);     // the walk line: raised only in the connector scenes
     if (run.simulation) return;     // in a simulation only what's on the scene matters
+    if (isFilling(back) && !fillingArt(back)) { composeFilling(back).then(() => loadBackground(back, mirror)); return; }      // a filling scene is made from its parts first
     clearBubble();                  // a new scene never keeps the last one's bubble
     trace(`scene ${back} mirror=${mirror} zone=${state.zone.current}${state.zone.stage} offset=${ui.wizardOffset} facing=${ui.facing} overlay=${overlays.has(back.toLowerCase())}`);
     placeDivine();
     showHotspots(back);             // its clickable spots (a new scene visit)
     // the old background stays until the new image has loaded (no flash of the page behind)
-    const file = back.toLowerCase();
-    withImage("background", art(file), () => {
+    const file = back.toLowerCase(), made = fillingArt(file);
+    const picture = made ? made.url : art(file);
+    withImage("background", picture, () => {
         // drawn from the bottom: an interior (96 rows) leaves black above
-        esceneCanvas.style.background = `url('${art(file)}') no-repeat bottom / 100% auto #000`;
+        esceneCanvas.style.background = `url('${picture}') no-repeat bottom / 100% auto #000`;
         esceneCanvas.style.transform = mirror ? "scaleX(-1)" : "";
         // the front layer of this scene, if it has one (cleared otherwise)
         const front = el("overlayCanvas").style, name = back.toLowerCase();
-        const layers = [campShowing() ? `url('${art(CAMP_OVERLAY)}') no-repeat` : "", overlays.has(name) ? `url('${art(`overlay_${name}`)}') no-repeat` : ""].filter(Boolean);       // the caravan's camp over the scene's own front layer
+        const layers = [campShowing() ? `url('${art(CAMP_OVERLAY)}') no-repeat` : "", overlays.has(name) ? `url('${art(`overlay_${name}`)}') no-repeat` : "", made && made.front ? `url('${made.front}') no-repeat` : ""].filter(Boolean);       // the caravan's camp over the scene's own front layer
         front.background = layers.length ? layers.join(", ") : "none";
         front.backgroundSize = "contain";
         front.transform = mirror ? "scaleX(-1)" : "";      // the front layer is mirrored with its scene
@@ -433,6 +436,7 @@ function walkAcross(steps, changeScene, onArrive) {
     const play = (i) => {
         const s = steps[i], more = i + 1 < steps.length;
         ui.wizardOffset = startOf(s);
+        if (s.filling) walkedFilling(s.scene);
         trace(`step ${i + 1}/${steps.length} ${s.scene} dir=${s.dir} mirror=${!!s.mirror} from=${ui.wizardOffset} to=${s.end != null ? s.end : side(s.dir)}${s.fade ? " fade" : ""}${s.border ? " border" : ""}`);
         const target = s.end != null ? s.end : side(s.dir);
         const walkOn = (onReached) => s.fightSpot == null ? walkWizardTo(target, onReached)

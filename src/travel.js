@@ -5,6 +5,8 @@ import { places, zones } from './data/zones.js';
 import { toll } from './secretRoutes.js';
 import { connectorsBetween, destinations, moves, reachesPoint, spotX } from './travelGraph.js';
 import { arrivalScene, borderScenes, bridgeLeftZone, connectorScenes, deadEnds, DOOR_STOP, gateDoors, mouthDoors, pierSteps, STAIR_DOOR, STAIR_MID, stairDoors, stairScenes, towerStairFloor } from './data/connectors.js';
+import { fillingCount, fillingNames } from './fillingScenes.js';
+import { terrains } from './data/filling.js';
 import { pickRandomItem, YesOrNot } from './utils.js';
 import { state } from './state.js';
 import { stats } from './stats.js';
@@ -131,7 +133,20 @@ function crossingSteps(origin, target, fromStair = false) {
             steps.push(...doorSteps(c, chain[++i]));
         }
     }
+    if (steps.length) addFilling(origin, target, chain, steps);
     return steps.length ? { steps, dir: steps[0].dir, passOn: steps.some((s) => s.stay) } : null;
+}
+
+// Filling scenes (docs/plans/SCENES.md): between a stage of a zone that has them and the first connector point of the trip (or the last
+// connector point and the stage he arrives at) he walks through composed scenes, so the trip has length. They follow the walking
+// direction of the neighbouring connector step, and keep the same names for the same segment so a wizard's road is recognisable.
+function addFilling(origin, target, chain, steps) {
+    if (steps.some((s) => s.fade || s.exit != null || s.border)) return;      // not before doors, the Tower's stairs or a border: only plain walks (bridges, stairs of the ground)
+    const mk = (zone, segment, a, b, dir) => fillingNames(zone, segment, fillingCount(a, b)).map((scene) => ({ scene, dir, filling: true }));
+    const first = chain[0], last = chain[chain.length - 1];
+    const oz = places[origin].zone, tz = places[target].zone;
+    if (terrains[oz]) steps.unshift(...mk(oz, first, origin, first, steps[0].dir));
+    if (terrains[tz]) steps.push(...mk(tz, last, last, target, steps[steps.length - 1].dir));
 }
 
 // Dev tools: a pair of stages {from, to} whose real trip walks exactly these steps (same scenes, same directions),

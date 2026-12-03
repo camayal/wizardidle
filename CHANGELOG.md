@@ -7,7 +7,8 @@
 - Faith playtests (tools/faith_sim.py, sim `set=faith.reviveFe:5` style dotted keys, history line has `pray`): see docs/playtests/2026-11-26-faith-*.
 
 ## Unreleased
-- 2026-12-03 (dev): version 2.20 marks the Tower as a big change (docs/VERSIONS.md, tools/version.py bump).
+
+2026-12-03 (dev): filling scenes, first engine (src/fillingScenes.js, data/filling.js): a trip between a City stage and a bridge now walks 1-4 composed scenes first (count from the travel graph, floor and props picked by a seed per wizard, front layer supported, props never cover the walk band). Placeholder floors for now; stat "Filling scenes walked".- 2026-12-03 (dev): version 2.20 marks the Tower as a big change (docs/VERSIONS.md, tools/version.py bump).
 - 2026-12-03 (dev): Tower stair fades go all the way to black and run slower (about 1.5 s), the first stair scene too, to give the feeling of moving.
 - 2026-12-03 (dev): the god's touch on the wizard is disabled while a rescuer (or his getting up alone) is reviving him, so it can no longer clash with the rescue scene.
 - 2026-12-03 (dev): every plain scene change now has a light, short fade (the default; walking out and into the next scene, the way back, a dead end, entering a zone); doors, mouths and the Tower keep the full fade. Climbing several floors at once uses a longer, gentler fade between stair scenes (no flash). render.fadeScene(change, done, ready, kind: soft or slow).

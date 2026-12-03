@@ -3092,3 +3092,8 @@ Author's note: divine orders is not working in the way we have them. we need to 
 - **Tower B2 stair scene (author via dev, 2026-12-02)**: every Tower floor now has a stair scene (la_torre_escalera_g, _1 to _6, _b1, _b2) showing the shared la_torre_escalera picture (f7 has its own landing, la_torre_escalera_cima). B2 needs NEW art, file la_torre_escalera_b2, 256x96: the stair does not go below that point, so the spiral ends at the bottom (no flight down, no dark arch down at the left); the way back up only. Until it arrives B2 shows the shared picture (FILE_OF in src/media.js).
 
 - Swamp scene with a sewer mouth (art note, 2026-12-02): done, closed and open gate pictures wired as mouth_pantano_cisterna, secret route swamp_cistern.
+
+```
+Date: 2026-12-03
+Author's note: for @dev, filling scenes (dynamic scenes, see docs/plans/SCENES.md "Kickoff decisions"): engine first with placeholder art, first trip city to the bridge. Composed from parts, seed per wizard, events as in exploring, count from travelGraph.dynamicScenes.
+```
