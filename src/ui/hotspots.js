@@ -21,6 +21,7 @@ export function showHotspots(scene) {
     if (!layer) return;
     layer.textContent = '';
     for (const spot of spotsOf(scene)) {
+        if (spot.kind == 'walk_obstacle') continue;      // an author's mark for the future jump/Blink: no button, nothing to touch
         const b = document.createElement('button');
         b.className = 'spot';
         const w = Math.max(MIN_W, spot.w), x = Math.max(0, Math.min(W - w, spot.x + (spot.w - w) / 2));

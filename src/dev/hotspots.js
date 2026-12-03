@@ -23,6 +23,7 @@ const KINDS = {
     place: ['an inside place for the next event', '"leads to" = shrine, inn, study or book. His next event happens there.'],
     dream: ['feeds tonight\'s sleep', '"leads to" = the dream (nightmare). If he follows, that is what he dreams tonight.'],
     idea: ['a note for the author (no effect in the game)', 'Write your idea in the "idea" box: what this spot could do someday. The game ignores it; it is only saved in hotspots.js.'],
+    walk_obstacle: ['something on the walk line (no effect yet)', 'Drag the rectangle over what blocks the walk line (a shaft, a firepit, a table). The game ignores it for now; later the wizard will jump it or Blink past it. Use "label" to say what it is.'],
 };
 const KIND_NAMES = Object.keys(KINDS);
 let side, tools, scene = '', draft = {}, overlay = null, timer = null, drag = null;

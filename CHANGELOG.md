@@ -1,5 +1,6 @@
 # Changelog
 
+- Hotspots tool: new kind "walk_obstacle" to mark what blocks the walk line (shaft, firepit, tables) for the future jump/Blink. Saved with the other spots; the game ignores it (no button).
 - Achievement pictures wired: Chicken run, Fragile, Hardened Heart, Tocayo and the three deity ones (eyes set).
 - Gold and faith icons in the HUD get the same white edge as the heart. Abandoning a boss fight (closing the game) now leaves the wizard fallen until the god's touch, with the loss of hope; new achievement "Chicken run" (icon pending from the artist).
 - Faith/HUD heart gets a white edge so it shows when nearly empty. Closing the game in a boss fight is now futile: on the next load the wizard is struck down (falls, then gets up weak with the usual loss of belief).
