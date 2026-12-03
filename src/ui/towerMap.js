@@ -173,11 +173,10 @@ export function showTowerPile(room, floorOnly, viewed) {
     });
     if (room) mark(pages[room.floor], room);
     swipes(box);
-    const x = document.createElement('div');       // the close button, on the corner of the pile
-    x.textContent = '×';
+    const x = document.createElement('img');       // the close button (artist's wax seal), on the corner of the pile
+    x.src = art('tower_map_close');
     x.title = 'Close';
-    x.style.cssText = `position:absolute;z-index:${FLOORS.length + 50};left:${-pw * 0.02}px;top:${-pw * 0.02}px;width:${pw * 0.08}px;height:${pw * 0.08}px;line-height:${pw * 0.08}px;` +
-        `text-align:center;font-size:${pw * 0.07}px;cursor:pointer;color:#e7d3a6;background:#3a2412;border-radius:50%;box-shadow:0 1px 3px rgba(0,0,0,.6)`;
+    x.style.cssText = `position:absolute;z-index:${FLOORS.length + 50};left:${-pw * 0.02}px;top:${-pw * 0.02}px;width:${pw * 0.09}px;image-rendering:pixelated;cursor:pointer`;
     x.onclick = (e) => { e.stopPropagation(); closeTowerPile(); };
     x.addEventListener('pointerup', (e) => e.stopPropagation());
     box.appendChild(x);
