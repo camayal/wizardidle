@@ -42,10 +42,28 @@ export const ROOM_AT = {
 };
 // The portal room is one place with two looks: sealed at first, open once the story opens it. Both scenes are linked the same way in the
 // travel graph (stages for la_torre_portales and la_torre_portales_sellado, both to the throne room), so the game only picks which one to show.
-// `chapter` is the story chapter the player has reached; `openFrom` is the chapter that opens the portals (chapter 10, when the wizard takes control of the Tower).
-export const PORTALS_OPEN_CHAPTER = 10;
-export function portalScene(chapter, openFrom = PORTALS_OPEN_CHAPTER) {
-    return TOWER_STAGE[chapter >= openFrom ? 'la_torre_portales' : 'la_torre_portales_sellado'];
+// The story is keyed by player level (story.js), so `lvl` is the wizard's level; the look flips at Chapter X (lvl 190), when the wizard takes
+// control of the Tower. Whether the room can be reached at all is the lock below (it opens when Midas dies, 140).
+export const PORTALS_OPEN_LVL = 190;
+export function portalScene(lvl, openFrom = PORTALS_OPEN_LVL) {
+    return TOWER_STAGE[lvl >= openFrom ? 'la_torre_portales' : 'la_torre_portales_sellado'];
+}
+
+// The story locks (docs/plans/TOWER.md, "What unlocks when"), by the wizard's level like the rest of the story. Levels that move the doors:
+// 139 the staff drags him in (floors 4, 5 and the throne room open), 140 Midas dies (the portal room, floor 7 and B2 open), 149 the lynching
+// (the mages shut floors 6 and 7: the stair stops at floor 5), 200 Chapter XI (floors 6 and 7 reopen). Floors G, 1, 2, 3 and B1 are always open.
+export const TOWER_LOCKS = { climb: 139, midasDead: 140, shut: 149, reopen: 200 };
+// The room a Tower stage id ("la_Torre24") stands for, or '' for the exterior and any other stage.
+export const roomOfStage = (stage) => { const n = /^la_Torre(\d+)$/i.exec(stage); return n && Number(n[1]) >= 2 ? TOWER_ROOMS[n[1] - 2] || '' : ''; };
+// True when the story keeps this stage shut at that level.
+export function towerLocked(stage, lvl) {
+    const room = roomOfStage(stage);
+    if (!room) return false;
+    const L = TOWER_LOCKS, floor = ROOM_AT[room].floor;
+    if ((floor === '6' || floor === '7') && lvl >= L.shut && lvl < L.reopen) return true;      // the mages close the top
+    if (floor === '4' || floor === '5' || room === 'la_torre_trono') return lvl < L.climb;
+    if (floor === '6' || floor === '7' || floor === 'B2') return lvl < L.midasDead;      // the portal room, the king's room, what they hid
+    return false;
 }
 // The scene and the map marker are looked up by stage id (lowercase), so every room is also listed under its number.
 for (const [room, stage] of Object.entries(TOWER_STAGE)) if (ROOM_AT[room]) ROOM_AT[stage.toLowerCase()] = ROOM_AT[room];

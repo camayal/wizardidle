@@ -13,7 +13,8 @@ import { travelGraph as g } from './data/travelGraph.js';
 import { places } from './data/zones.js';
 import { config } from './config.js';
 import { travelOverrides } from './data/travelOverrides.js';
-import { portalScene, PORTALS_OPEN_CHAPTER, TOWER_STAGE } from './data/towerFloors.js';
+import { portalScene, towerLocked, TOWER_STAGE } from './data/towerFloors.js';
+import { state } from './state.js';
 
 // Manual verdicts of a pair of stages (see data/travel.json); the dev tools edit this object.
 const overrides = { ...travelOverrides };
@@ -106,12 +107,10 @@ function linkMap() {
     return nb;
 }
 
-// The Tower's portal room is one place with two looks (towerFloors.js portalScene): only the look the story has reached is ever offered.
-// A story flag calls setPortalsOpen(true) when the wizard takes the Tower (not wired yet: it starts sealed).
-let portalsOpen = false;
-const setPortalsOpen = (open) => { portalsOpen = !!open; };
+// The Tower's story locks (towerFloors.js): a room the story keeps shut is never offered, and the portal room shows only the look the
+// story has reached (portalScene). Both read the wizard's level, like the story.
 const PORTAL_LOOKS = [TOWER_STAGE.la_torre_portales, TOWER_STAGE.la_torre_portales_sellado];
-const wrongLook = (n) => PORTAL_LOOKS.includes(n) && n !== portalScene(portalsOpen ? PORTALS_OPEN_CHAPTER : 0);
+const shut = (n) => towerLocked(n, state.player.lvl) || (PORTAL_LOOKS.includes(n) && n !== portalScene(state.player.lvl));
 
 function linked(stage) {
     const nb = linkMap();
@@ -120,7 +119,7 @@ function linked(stage) {
         for (const n of nb[todo.pop()] || []) {
             if (seen.has(n)) continue;
             seen.add(n);
-            if (wrongLook(n)) continue;
+            if (shut(n)) continue;
             if (places[n]) found[n] = true; else todo.push(n);     // a stage ends the walk, a connector passes it on
         }
     }
@@ -194,4 +193,4 @@ rebuild();
 // The direct links of a spot: [[node, cost], ...], after the manual verdicts (the dev tools draw them).
 const neighbors = (spot) => adj[nodeOf(spot)] || [];
 
-export { dynamicScenes, reachesPoint, connectorsBetween, spotX, pointSpot, neighbors, byName, rebuild, travelCost, route, routeIds, destinations, moves, overrides, pairKey, verdict, setPortalsOpen, SIZE };
+export { dynamicScenes, reachesPoint, connectorsBetween, spotX, pointSpot, neighbors, byName, rebuild, travelCost, route, routeIds, destinations, moves, overrides, pairKey, verdict, SIZE };
