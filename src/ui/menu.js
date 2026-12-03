@@ -71,6 +71,7 @@ function btnCloseEvent(){
 
 // Toolbar: open the map with the wizard's position.
 function mapBtn(){
+    ui.mapTouched = false;                                  // the map follows the wizard until the player touches it
     ui.scrollViews.map = mapPageFor(state.zone.current);   // opens on the wizard's own layer; the ribbons switch it
     forgetTowerPile();                                      // the Tower's floor pages start on his own floor
     el("pjMapa").src = art("map_wizard_b");      // the red-ink wizard, feet on the spot (the bubble marker is retired)

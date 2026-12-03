@@ -12,6 +12,7 @@ const WIDTH = 0.7;              // a page is this share of the world map's width
 const FLIP_MS = 550;
 let shown = null;               // { room, floor } of the open pile, or null
 let tapped = false;             // he opened the pile by tapping the Tower on the world map (starts on the ground floor when he is not inside)
+let turned = false;             // he turned a page himself: the pile stays on that floor while the wizard moves (otherwise it follows the wizard's room)
 let closed = false;             // he closed the pile: the world map shows bare until he taps the Tower on it (or opens the map again)
 let stack = [], pages = {}, zTop = 0, pw = 0, flipping = false;
 
@@ -93,6 +94,7 @@ function sync() {                 // only the top page answers to the column squ
 function goTo(id) {
     if (!pages[id] || id === top()) return;
     if (flipping) return;
+    turned = true;
     const prev = top(), page = pages[id], at = indexOf(id), m = messy(at);
     flipping = true;
     // 1: the page slides out of the pile, sideways and down, still underneath the others (it comes from the back)
@@ -136,7 +138,7 @@ function remove() {
 }
 
 // The map scroll opens: the pile starts again on the wizard's own floor.
-export function forgetTowerPile() { remove(); closed = false; tapped = false; }
+export function forgetTowerPile() { remove(); closed = false; tapped = false; turned = false; }
 
 // Close the pile (the x on its corner): the world map shows bare; the map scroll draws itself again.
 export function closeTowerPile() { closed = true; tapped = false; remove(); document.dispatchEvent(new Event('wizardidle:maprefresh')); stats.count('explore.towerMapClosed'); }
@@ -149,7 +151,7 @@ export const towerPileClosed = () => closed;
 // Returns true when the pile is shown.
 export function showTowerPile(room, floorOnly, viewed) {
     if (closed) { remove(); return false; }
-    const keep = shown && el('mapa').style.display === 'block' ? top() : null;     // the map is open and he turned pages: stay on that floor when the scene changes
+    const keep = shown && turned && el('mapa').style.display === 'block' ? top() : null;     // the map is open and he turned pages: stay on that floor when the scene changes
     remove();
     const id = viewed || keep || (room ? room.floor : floorOnly || (tapped ? 'G' : null));        // viewed: the floor on top (kept when the window is resized)
     if (!id || !floorOf(id)) return false;

@@ -140,6 +140,8 @@ function mapPageFor(zone){
 
 // The quest's way ahead on the open map page: a dotted line along the route (only the part on this layer) and a ring on the goal.
 const LAYER_PAGE = { ground: "ground", under: "underground", above: "above" };
+// The wizard is out of the map (a secret altar, a statue, the healer's hideout): the map shows no marker and no quest route either.
+const offTheMap = () => { const bg = String(ui.currentBackGround); return bg.startsWith("curanderobg") || /_altar|_estatua/.test(bg); };
 function drawQuestPath(page){
     let svg = el("questPath");
     if (!svg) {
@@ -148,7 +150,7 @@ function drawQuestPath(page){
         svg.style.cssText = "position:absolute; pointer-events:none; z-index:2";
         el("mapa").appendChild(svg);
     }
-    const path = questPath();
+    const path = offTheMap() ? null : questPath();
     const img = el("backMapa"), w = img.offsetWidth || parseFloat(img.style.width), h = img.offsetHeight || w;
     if (!path || !w) { svg.innerHTML = ""; return; }
     Object.assign(svg.style, { left: `${img.offsetLeft}px`, top: `${img.offsetTop}px`, width: `${w}px`, height: `${h}px` });
@@ -192,7 +194,9 @@ function localizarBocadillo(){
     // a connector scene sits on the map at its connector's point, on that point's layer
     const info = connectorSceneInfo(ui.currentBackGround), spot = info && pointSpot(info.point);
     const mine = spot ? ({ ground: "ground", under: "underground", above: "above" })[spot.layer] || "ground" : mapPageFor(state.zone.current);
-    const page = MAP_PAGES[ui.scrollViews.map] ? ui.scrollViews.map : mine;
+    // the map follows the wizard (his layer, his floor) until the player touches it (a ribbon, a Tower page): then it stays where he looks
+    const page = ui.mapTouched && MAP_PAGES[ui.scrollViews.map] ? ui.scrollViews.map : mine;
+    if (!ui.mapTouched && ui.scrollViews.map != page) { ui.scrollViews.map = page; if (ui.scrollCurrentContent == "map") placeScrollTabs("map"); }
     el("backMapa").src = art(MAP_PAGES[page]);
     drawQuestPath(page);
     const hide = () => { el("pjMapa").style.display ="none"; };
@@ -299,6 +303,7 @@ function ribbonAt(index) {
             const set = ui.scrollCurrentContent;
             if (!tabPages(set) || ui.scrollViews[set] == ribbon.dataset.page) return;
             ui.scrollViews[set] = ribbon.dataset.page;
+            if (set == "map") ui.mapTouched = true;
             playSound("scroll");
             placeScrollTabs(set);                         // the ribbons move at once...
             setTimeout(() => PAGE_RENDER[set](), 0);      // ...and the page, which can be slow to build, after they were painted
