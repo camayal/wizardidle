@@ -600,12 +600,12 @@ const FADE_STEP_MS = 80;            // the fade has 9 steps: about 0.7 s
 
 // Fade the scene to dark, change it, fade back in (about 0.7 s), then done(). With
 // ready, it stays dark until ready() says the new scene can show (its image has loaded).
-// kind: "" the full fade (doors, mouths); "soft" a light dip every plain scene change gets (about 0.4 s, never fully dark); "slow" a gentle long one
-// for stair after stair in the Tower (about 1.2 s, no flash).
+// kind: "" the full fade (doors, mouths); "soft" a light dip every plain scene change gets (about 0.4 s, never fully dark); "slow" a slow, long one
+// for the Tower stairs (about 1.5 s, all the way to black, the slowness is what gives the feeling of moving).
 const FADES = {
     "": { steps: [0.3, 0.6, 0.85, 1, 1, 0.75, 0.45, 0.2, 0], ms: FADE_STEP_MS },
     soft: { steps: [0.12, 0.25, 0.4, 0.5, 0.35, 0.2, 0.08, 0], ms: 55 },
-    slow: { steps: [0.06, 0.14, 0.24, 0.36, 0.5, 0.64, 0.64, 0.5, 0.36, 0.24, 0.14, 0.06, 0], ms: 100 },
+    slow: { steps: [0.08, 0.2, 0.35, 0.5, 0.68, 0.85, 1, 1, 0.85, 0.68, 0.5, 0.35, 0.2, 0.08, 0], ms: 100 },
 };
 function fadeScene(change, done, ready, kind = "") {
     if (run.simulation || !document.hasFocus()) {

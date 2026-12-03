@@ -70,7 +70,7 @@ const towerStairSteps = (origin, chain, target, fromStair) => {
     const stair = chain.filter((c) => towerStairFloor(c) >= 0);
     const up = towerStairFloor(stair[stair.length - 1]) > towerStairFloor(stair[0]);
     const dir = up ? 1 : -1, mid = { dir, start: STAIR_MID, end: STAIR_MID, fade: "slow" };      // stair after stair: a long gentle fade, no flash
-    const first = { scene: stair[0], dir, end: STAIR_MID, fade: true };
+    const first = { scene: stair[0], dir, end: STAIR_MID, fade: "slow" };
     const steps = [];
     if (fromStair) steps.push({ ...mid, scene: stair[0], exit: STAIR_MID });      // already standing in the middle of this stair scene
     // floor 7 has no stair room: any of its rooms can lead to the stair, so he just walks out of the scene to the right and the stair scene follows
