@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-02 20:32:59.122367",
+ "saved": "2026-12-02 21:38:51.240213",
  "verdicts": {
   "border_cueva_mina_e|la_Cueva1": "move",
   "border_cueva_mina_e|la_Cueva3": "far",
@@ -167,6 +167,7 @@
   "el_Pantano3|mouth_pantano_cueva": "move",
   "el_Pantano4|el_Pantano5": "move",
   "el_Pantano5|la_Tundra2": "dest",
+  "el_Pantano5|mouth_pantano_cisterna": "move",
   "el_Pantano6|el_Pantano7": "move",
   "el_Pantano6|la_Tundra3": "move",
   "el_Poblado1|la_Pradera2": "move",
@@ -354,6 +355,7 @@
   "la_Torre35|la_Torre36": "move",
   "la_Torre35|la_Torre37": "move",
   "la_Torre36|la_Torre37": "move",
+  "la_Torre36|mouth_pantano_cisterna": "far",
   "la_Torre37|la_torre_escalera_b2": "move",
   "la_Torre3|la_torre_escalera_g": "move",
   "la_Torre4|la_Torre6": "move",
@@ -414,6 +416,10 @@
   "mouth_gruta_cueva": [
    103,
    169
+  ],
+  "mouth_pantano_cisterna": [
+   102,
+   77
   ]
  },
  "points": {

@@ -17,9 +17,9 @@ export const SECRET_ROUTES = {
     swamp_cistern: {
         name: 'the sewer mouth to the Cistern',
         text: 'a sewer mouth in the swamp whose tunnel runs under the tundra to the Tower\'s Cistern',
-        // The author sets these links by hand in the travel console (Modes > Travel), like any other; until the route is known and the
-        // story allows it, every manual link touching one of these points is hidden from the game (src/travelGraph.js).
-        links: [],
+        // The author links the swamp stage(s) to the mouth by hand in the travel console (Modes > Travel); the code adds the rest: the mouth to its
+        // twin and the twin to the Cistern. While the route is not active every manual link touching one of the points is hidden from the game.
+        links: [['mouth_pantano_cisterna', 'mouth_pantano_cisterna_under'], ['mouth_pantano_cisterna_under', 'la_Torre36']],
         points: ['mouth_pantano_cisterna', 'mouth_pantano_cisterna_under'],
         opens: ['la_Torre36'],      // the Cistern: never shut by the story locks once the route is active
         opensAt: TOWER_LOCKS.midasDead,      // the Cistern is on B2, which the story opens when Midas dies
