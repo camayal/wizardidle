@@ -16,8 +16,9 @@ export const SECRET_ROUTES = {
     swamp_cistern: {
         name: 'the sewer mouth to the Cistern',
         text: 'a sewer mouth in the swamp whose tunnel runs under the tundra to the Tower\'s Cistern',
-        links: [],      // waits for the swamp scene with the sewer mouth (art): mouth_pantano_cisterna and its twin, then the swamp stages that reach it
+        // the swamp stages that reach the mouth (the same ones as the cave mouth), the mouth and its twin inside, then the Cistern
+        links: [['el_Pantano1', 'mouth_pantano_cisterna'], ['el_Pantano2', 'mouth_pantano_cisterna'], ['el_Pantano3', 'mouth_pantano_cisterna'], ['mouth_pantano_cisterna', 'mouth_pantano_cisterna_under'], ['mouth_pantano_cisterna_under', 'la_Torre36']],
         opensAt: TOWER_LOCKS.midasDead,      // the Cistern is on B2, which the story opens when Midas dies
-        ready: false,
+        ready: true,
     },
 };

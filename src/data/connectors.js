@@ -49,6 +49,7 @@ export const pierSteps = [
 export const mouthDoors = {
     mouth_tundra_volcan: 150, mouth_tundra_volcan_under: 169,
     mouth_pantano_cueva: 157, mouth_pantano_cueva_under: 171,
+    mouth_pantano_cisterna: 156, mouth_pantano_cisterna_under: 128,      // the secret sewer into the Tower's Cistern (data/secretRoutes.js): the swamp side (closed or open gate picture by level, media.js) and a copy of the Cistern's art, no door drawn so he steps in at the middle
     mouth_desierto_mina: 138, mouth_desierto_mina_under: 166,
     "mouth_playa-pradera_mina": 171, "mouth_playa-pradera_mina_under": 166,
     mouth_pradera_cueva: 165, mouth_pradera_cueva_under: 171,

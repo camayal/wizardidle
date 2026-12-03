@@ -24,7 +24,8 @@
 import { DEV } from './config.js';
 import { enemySprites } from './data/enemies.js';
 import { bossesOf, zones } from './data/zones.js';
-import { TOWER_STAGE } from './data/towerFloors.js';
+import { TOWER_STAGE, TOWER_LOCKS } from './data/towerFloors.js';
+import { state } from './state.js';
 import { bossAttacks } from './data/bossAttacks.js';
 
 const BOSSES = new Set([...Object.keys(bossAttacks), ...Object.values(zones).flatMap(bossesOf)]);
@@ -109,6 +110,7 @@ for (const f of ['g', '1', '2', '3', '4', '5', '6', 'b1']) FILE_OF[`la_torre_esc
 
 // The path of an image by its plain name: art('el_golem1') -> 'img/enemies/el_golem/el_golem1.png'.
 export function art(name) {
+    if (String(name).toLowerCase() === 'mouth_pantano_cisterna') name = `mouth_pantano_cisterna_${state.player.lvl >= TOWER_LOCKS.midasDead ? 'open' : 'closed'}`;      // the secret sewer's grate opens when the story opens B2
     name = FILE_OF[name] || name;
     const folder = artFolder(name);
     if (!folder) unknown('image', name);

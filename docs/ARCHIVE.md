@@ -3090,3 +3090,5 @@ Author's note: divine orders is not working in the way we have them. we need to 
 - Trophy room (author picked B, 2026-11-24), built and UNTESTED in a browser: src/ui/trophyWall.js (slots, plaques on the props canvas), events.js guildReport steps 3 to 6, dev test Quests > Trophy room. Check how many 32 px plaques fit and the zigzag (ROW_Y 2/14, slotAt); the leave walk goes off the right edge (the room has no door). The 18 rare proofs (style C) wait in the review drop for approval; no wiring yet.
 
 - **Tower B2 stair scene (author via dev, 2026-12-02)**: every Tower floor now has a stair scene (la_torre_escalera_g, _1 to _6, _b1, _b2) showing the shared la_torre_escalera picture (f7 has its own landing, la_torre_escalera_cima). B2 needs NEW art, file la_torre_escalera_b2, 256x96: the stair does not go below that point, so the spiral ends at the bottom (no flight down, no dark arch down at the left); the way back up only. Until it arrives B2 shows the shared picture (FILE_OF in src/media.js).
+
+- Swamp scene with a sewer mouth (art note, 2026-12-02): done, closed and open gate pictures wired as mouth_pantano_cisterna, secret route swamp_cistern.
