@@ -158,7 +158,7 @@ function drawQuestPath(page){
     // the dotted way is a developer option
     if (DEV && on.length > 1) html += `<polyline points="${on.map((p) => `${p.x},${p.y}`).join(" ")}" fill="none" stroke="#c0392b" stroke-width="0.008" stroke-dasharray="0.012 0.014" stroke-linecap="round" stroke-linejoin="round"/>`;
     const goal = path[path.length - 1];
-    if (LAYER_PAGE[goal.layer] == page && questNamesPlace()) html += `<circle cx="${goal.x}" cy="${goal.y}" r="0.02" fill="none" stroke="#c0392b" stroke-width="0.006"/>`;
+    if (LAYER_PAGE[goal.layer] == page && questNamesPlace()) html += `<image href="${art("map_quest_x")}" x="${goal.x - 0.018}" y="${goal.y - 0.018}" width="0.036" height="0.036" style="image-rendering:pixelated"/>`;      // the red-ink X (9 px of the 250 px map), centred on the goal
     svg.innerHTML = html;
 }
 

@@ -7,6 +7,7 @@
 - Faith playtests (tools/faith_sim.py, sim `set=faith.reviveFe:5` style dotted keys, history line has `pray`): see docs/playtests/2026-11-26-faith-*.
 
 ## Unreleased
+- 2026-12-03 (dev): the quest destination on the map is the artist's red-ink X (img/ui/map_quest_x.png) instead of the red circle. Untested.
 - 2026-12-03 (dev): the map's 'you are here' is the artist's red-ink wizard (img/ui/map_wizard_b.png, feet on the spot) instead of the speech bubble plus tier pose, on the world maps and the Tower pile. Untested.
 - 2026-12-03 (dev): the underground map is the new ink line map (artist's mapa_ink_under3, transparent outside the torn edge). Check the mine, cave and volcano points in Modes > Travel. All three world maps are now ink. Untested.
 - 2026-12-03 (dev): the aboveground map is the new ink line map (artist's mapa_ink_above2, transparent outside the torn edge). Check the Heidan points in Modes > Travel. Untested.

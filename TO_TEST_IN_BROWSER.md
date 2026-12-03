@@ -63,3 +63,4 @@ Everything dev built without a browser (no node on the dev machine) and has not 
 Tower map pile: open the map inside the Tower, tap the x on the pile corner (closes, marker on the Tower gate of the world map), tap the Tower on the world map (pile opens again, on the ground floor if outside). Check the tap target position on the new ground map, and a window resize with the pile closed.
 New ink ground map (mapa_ink6): check the city, town, Tower, bridges and grotto points still line up in Modes > Travel.
 Map wizard marker: the red-ink wizard stands with his feet on his point on all three maps and on the Tower page; check size on a phone, and on busy areas (mountains, forest).
+Quest X on the map: take a quest that names its place, open the map; the red X sits centred on the goal, on the right layer page.
