@@ -112,7 +112,7 @@ function scrollOpen(currentContent,height = (window.innerHeight - (ui.objectSize
     el("scroll").style.zIndex = 150;
     scrollBack.style.minHeight = `${height * 0.97}px`;
     content.style.minHeight = `${height * 0.92}px`;
-    sbd.style.top = `${height * 0.97}px`;
+    sbd.style.top = `${(parseFloat(scrollBack.style.top) || 0) + height * 0.97}px`;      // the lower roll hangs from the paper's bottom edge (the paper starts at the scroll's own top offset)
 
     scrollBack.addEventListener("transitionend", showCloseButton);
     placeScrollTabs(currentContent);

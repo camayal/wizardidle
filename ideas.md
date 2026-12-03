@@ -525,3 +525,4 @@ All scenes are tall now: short art archived in wizardidle-old-ideas/short-scenes
 - 2026-12-03 (dev): scroll HUD bar: place()/refresh() split, follows the scene when the scroll closes, heart follows hpIcon src while the bar is up.
 - 2026-12-03 (dev): filling steps carry fade 'soft' (fillingScenes legScenes) so walkAcross dips between filling scenes and into the real one.
 - 2026-12-03 (dev): the last connector step gets fade 'soft' when filling scenes follow it (travel.js crossing).
+- 2026-12-03 (dev): scrollBackDown top now includes the scroll's top offset (scrolls.js scrollOpen, layout.js both layouts).

@@ -378,7 +378,7 @@ function layoutPortrait(){
     if (parseInt(el("scrollBackCenter").style.minHeight) > 0) {     // the scroll is open: resize it too
         setStyles("scrollBackCenter", { minHeight: scrollH * 0.97 });
         setStyles("scrollText", { minHeight: scrollH * 0.92 });
-        setStyles("scrollBackDown", { top: scrollH * 0.97 });
+        setStyles("scrollBackDown", { top: scrollTop + scrollH * 0.97 });
     }
     document.dispatchEvent(new Event("wizardidle:layout"));    // e.g. the stats scroll tab fits itself again
     setStyles("zoneMap", { fontSize: em * 2.5 });
@@ -479,7 +479,7 @@ function layoutLandscapeMobile(showConsole = false){
     if (parseInt(el("scrollBackCenter").style.minHeight) > 0) {     // the scroll is open: resize it too
         setStyles("scrollBackCenter", { minHeight: scrollH * 0.97 });
         setStyles("scrollText", { minHeight: scrollH * 0.92 });
-        setStyles("scrollBackDown", { top: scrollH * 0.97 });
+        setStyles("scrollBackDown", { top: H * 0.02 + scrollH * 0.97 });
     }
     document.dispatchEvent(new Event("wizardidle:layout"));    // e.g. the stats scroll tab fits itself again
 }
