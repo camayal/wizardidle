@@ -152,7 +152,8 @@ def build():
     BRIDGES = [(x, y) for _, k, x, y in waypoints if k == 'bridge']
     mouths = [(n,) + at(n, x, y) for n, x, y in ENTRANCES]
     stairs = at('stairs', *STAIRS)
-    terr = {l: terrain_map(l) for l in LAYERS}
+    manual = bool(cfg.get('manualLinksOnly'))
+    terr = {} if manual else {l: terrain_map(l) for l in LAYERS}      # the map art is read only to compute links; by hand the picture's style does not matter
     nodes, index, warns = [], {}, []
 
     def node(layer, x, y, kind='scene', name=''):
@@ -166,7 +167,7 @@ def build():
     for name, p in places.items():
         layer = layer_of(p['zone'])
         x, y = p['x'], p['y']
-        sx, sy = snap(terr[layer], x, y)
+        sx, sy = (x, y) if manual else snap(terr[layer], x, y)
         if (sx, sy) != (x, y):
             warns.append(f'{name} stands in the sea at {x},{y}: moved to the shore {sx},{sy}')
         anchors[name] = node(layer, sx, sy)
