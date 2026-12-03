@@ -502,3 +502,5 @@ All scenes are tall now: short art archived in wizardidle-old-ideas/short-scenes
 2026-12-03 dev: Tower stair walk built (travel.js towerStairSteps; walkAcross step.exit). Door x provisional.
 2026-12-03 dev: Tower walk dev scenarios (tour, random) + showStage shows the gate once the Tower is seen.
 2026-12-03 dev: Tower one floor at a time (linked hop limit), gate/stair door walks stay in scene, walks have no events.
+2026-12-03 dev: Tower stairs fade mid-scene, land at the stair door and walk on out; calabozos2 is a pier-like dead end (connectors.js deadEnds, render.walkDeadEnd).
+2026-12-03 dev idea: full right-to-left (clockwise/anticlockwise Tower, east-to-west and north-to-south trips): today only crossings (walkAcross dir -1, mirror) and crossing fights (setFacing) go right to left; plain moves (walkThroughScene), events, shrines, inns, entrances and normal fights are left-to-right. Needs a trip heading (ui.heading from the map or Tower order) that picks the exit side, the entry side and the mirrored fight spot. Thinker/author call first.

@@ -73,6 +73,10 @@ const STAIR_FLOORS = ['b2', 'b1', 'g', '1', '2', '3', '4', '5', '6', 'cima'];
 export const towerStairFloor = (point) => { const m = /^la_torre_escalera_(.+)$/.exec(point); return m ? STAIR_FLOORS.indexOf(m[1]) : -1; };
 export const STAIR_DOOR = 200;      // provisional: the door of every stair room (art px, near its right side) until each room's door is drawn
 export const stairDoors = {};       // stage -> door x of that stair room, when it differs from STAIR_DOOR
+export const STAIR_MID = 80;      // the stair scene fades out in its middle (his offset when he stands at the centre of the scene), going up or down
+// A dead-end room (a room with one way in): he walks in left to right to `stop`, stays `stay` ms like at the pier's end, and leaves the way he came, right to left,
+// into the next scene from its right edge. stage -> { stop: his offset, stay: ms }.
+export const deadEnds = { la_Torre31: { stop: 100, stay: 3000 } };      // la_torre_calabozos2
 export const DOOR_STOP = 48;     // the wizard's offset is the door minus this to stand in front of it
 
 // Every connector scene as a scene of its own (the registry the map, the console and the tools read):

@@ -7,6 +7,7 @@
 - Faith playtests (tools/faith_sim.py, sim `set=faith.reviveFe:5` style dotted keys, history line has `pray`): see docs/playtests/2026-11-26-faith-*.
 
 ## Unreleased
+- 2026-12-03 (dev): Tower stairs: the stair scene fades out in its middle (also the top one); he comes out of the new floor's stair door and walks straight out of that room into the next one (no walk to his usual place); the dead-end dungeon room (calabozos2) is walked like the pier: in to its end, a stop, and back right to left into the next room.
 - 2026-12-03 (dev): the Tower is walked one floor at a time: a room only offers the stair rooms of the floor above and below (travelGraph linked(): at most one stair-to-stair link per trip). Before, any stair room of any floor was a move, so he jumped from the ground floor to Midas's room in one stair scene (and events like pots then happened there).
 - 2026-12-03 (dev): the Tower door walks: going in, he walks to the gate's door (no walking out of the scene and back in), the scene fades and he appears at the vestibule's door (the 'exittower' hotspot of la_Torre3) instead of crossing the inside-gate scene; going out he walks to the vestibule's door, fades and appears at the gate's door. The stair walk also stays in its scene now. A step can say `land` (where he appears).
 - 2026-12-03 (dev): the Tower walk scenarios have no events at all (no board, loot, dice or pier). The Tower's gate and stair scenes are listed in Modes > Hotspots under Tower so their doors can be marked. Untested.

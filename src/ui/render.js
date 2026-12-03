@@ -452,7 +452,7 @@ function walkAcross(steps, changeScene, onArrive) {
                 ui.wizardOffset = more ? startOf(steps[i + 1]) : s.land != null ? s.land : entry(s.dir);      // land: where he appears in the real scene (a door)      // the one arrival rule: into the real scene from the edge he was heading to
                 if (!run.simulation) drawWizard();
             };
-            const next = () => more ? play(i + 1) : walkWizardTo(0, onArrive);      // and always walks in to his place
+            const next = () => more ? play(i + 1) : s.stay ? (onArrive && onArrive()) : walkWizardTo(0, onArrive);      // and always walks in to his place (stay: he keeps the spot he landed at, a door he walks on from)
             const go = () => { if (s.fade) fadeScene(show, next); else { show(); next(); } };
             if (s.pause && !run.simulation && document.hasFocus()) {     // a stop at `end` (the pier's end), then on
                 loop.freezeGame();
@@ -465,6 +465,16 @@ function walkAcross(steps, changeScene, onArrive) {
         const info = connectorSceneInfo(steps[0].scene);
         if (info && !run.simulation && steps[0].exit == null) print(`${wizardName()} comes to ${info.label}`);      // (exit set: he is already in this scene)
         play(0);
+    });
+}
+
+// A dead-end room: out to `stop` (left to right), a pause of `stay` ms like the pier's end, then back right to left out of the scene and into the next one from its right edge.
+function walkDeadEnd(stop, stay, changeScene, onArrive) {
+    if (!run.simulation) clearBubble();
+    const back = () => walkWizardTo(OFF_LEFT, () => { changeScene(); ui.wizardOffset = OFF_RIGHT; walkWizardTo(0, onArrive); });
+    walkWizardTo(stop, () => {
+        if (stay && !run.simulation && document.hasFocus()) { loop.freezeGame(); loop.every("crossPause", () => { loop.stop("crossPause"); loop.thawGame(); back(); }, stay); }
+        else back();
     });
 }
 
@@ -1245,6 +1255,7 @@ export {
     leavePlace,
     walkThroughScene,
     walkLeftThroughScene,
+    walkDeadEnd,
     clearBubble,
     npcBox,
     npcWalk,
