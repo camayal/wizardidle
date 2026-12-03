@@ -176,7 +176,7 @@ export function showTowerPile(room, floorOnly, viewed) {
     const x = document.createElement('img');       // the close button (artist's wax seal), on the corner of the pile
     x.src = art('tower_map_close');
     x.title = 'Close';
-    x.style.cssText = `position:absolute;z-index:${FLOORS.length + 50};left:${-pw * 0.02}px;top:${-pw * 0.02}px;width:${pw * 0.09}px;image-rendering:pixelated;cursor:pointer`;
+    x.style.cssText = `position:absolute;z-index:${FLOORS.length + 50};right:${-pw * 0.02}px;top:${-pw * 0.02}px;width:${pw * 0.09}px;image-rendering:pixelated;cursor:pointer`;
     x.onclick = (e) => { e.stopPropagation(); closeTowerPile(); };
     x.addEventListener('pointerup', (e) => e.stopPropagation());
     box.appendChild(x);
