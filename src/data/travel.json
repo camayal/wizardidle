@@ -434,6 +434,265 @@
    "x": 187,
    "y": 47,
    "note": ""
+  },
+  "la_torre_entrada": {
+   "kind": "future",
+   "layer": "fg",
+   "x": 119,
+   "y": 81,
+   "note": ""
+  },
+  "la_torre_vestibulo": {
+   "kind": "future",
+   "layer": "fg",
+   "x": 118,
+   "y": 187,
+   "note": ""
+  },
+  "la_torre_antesala": {
+   "kind": "future",
+   "layer": "f1",
+   "x": 117,
+   "y": 69,
+   "note": ""
+  },
+  "la_torre_estatua": {
+   "kind": "future",
+   "layer": "f1",
+   "x": 58,
+   "y": 131,
+   "note": ""
+  },
+  "la_torre_comedor": {
+   "kind": "future",
+   "layer": "f1",
+   "x": 183,
+   "y": 131,
+   "note": ""
+  },
+  "la_torre_cocina": {
+   "kind": "future",
+   "layer": "f1",
+   "x": 119,
+   "y": 192,
+   "note": ""
+  },
+  "la_torre_enfermeria": {
+   "kind": "future",
+   "layer": "f2",
+   "x": 88,
+   "y": 78,
+   "note": ""
+  },
+  "la_torre_duelo": {
+   "kind": "future",
+   "layer": "f2",
+   "x": 184,
+   "y": 131,
+   "note": ""
+  },
+  "la_torre_barracas": {
+   "kind": "future",
+   "layer": "f2",
+   "x": 89,
+   "y": 184,
+   "note": ""
+  },
+  "la_torre_aula": {
+   "kind": "future",
+   "layer": "f3",
+   "x": 120,
+   "y": 70,
+   "note": ""
+  },
+  "la_torre_pentagrama": {
+   "kind": "future",
+   "layer": "f3",
+   "x": 59,
+   "y": 131,
+   "note": ""
+  },
+  "la_torre_scriptorium": {
+   "kind": "future",
+   "layer": "f3",
+   "x": 182,
+   "y": 130,
+   "note": ""
+  },
+  "la_torre_galeria": {
+   "kind": "future",
+   "layer": "f3",
+   "x": 119,
+   "y": 192,
+   "note": ""
+  },
+  "la_torre_tesoro": {
+   "kind": "future",
+   "layer": "f4",
+   "x": 89,
+   "y": 78,
+   "note": ""
+  },
+  "la_torre_panteon": {
+   "kind": "future",
+   "layer": "f4",
+   "x": 183,
+   "y": 131,
+   "note": ""
+  },
+  "la_torre_altar": {
+   "kind": "future",
+   "layer": "f4",
+   "x": 87,
+   "y": 184,
+   "note": ""
+  },
+  "la_torre_consejo": {
+   "kind": "future",
+   "layer": "f5",
+   "x": 119,
+   "y": 69,
+   "note": ""
+  },
+  "la_torre_herbolario": {
+   "kind": "future",
+   "layer": "f5",
+   "x": 55,
+   "y": 130,
+   "note": ""
+  },
+  "la_torre_videntes": {
+   "kind": "future",
+   "layer": "f5",
+   "x": 186,
+   "y": 130,
+   "note": ""
+  },
+  "la_torre_biblioteca": {
+   "kind": "future",
+   "layer": "f5",
+   "x": 118,
+   "y": 192,
+   "note": ""
+  },
+  "la_torre_trono": {
+   "kind": "future",
+   "layer": "f6",
+   "x": 118,
+   "y": 72,
+   "note": ""
+  },
+  "la_torre_portales": {
+   "kind": "future",
+   "layer": "f6",
+   "x": 120,
+   "y": 186,
+   "note": ""
+  },
+  "la_torre_portales_sellado": {
+   "kind": "future",
+   "layer": "f6",
+   "x": 120,
+   "y": 186,
+   "note": ""
+  },
+  "la_torre_escalera_cima": {
+   "kind": "future",
+   "layer": "f7",
+   "x": 117,
+   "y": 168,
+   "note": ""
+  },
+  "la_torre_estudio": {
+   "kind": "future",
+   "layer": "f7",
+   "x": 56,
+   "y": 144,
+   "note": ""
+  },
+  "la_torre_mapa": {
+   "kind": "future",
+   "layer": "f7",
+   "x": 117,
+   "y": 187,
+   "note": ""
+  },
+  "la_torre_dormitorio": {
+   "kind": "future",
+   "layer": "f7",
+   "x": 79,
+   "y": 75,
+   "note": ""
+  },
+  "la_torre_telescopio": {
+   "kind": "future",
+   "layer": "f7",
+   "x": 155,
+   "y": 75,
+   "note": ""
+  },
+  "la_torre_trofeos": {
+   "kind": "future",
+   "layer": "f7",
+   "x": 178,
+   "y": 144,
+   "note": ""
+  },
+  "la_torre_carcelero": {
+   "kind": "future",
+   "layer": "fb1",
+   "x": 185,
+   "y": 128,
+   "note": ""
+  },
+  "la_torre_calabozos": {
+   "kind": "future",
+   "layer": "fb1",
+   "x": 78,
+   "y": 186,
+   "note": ""
+  },
+  "la_torre_calabozos2": {
+   "kind": "future",
+   "layer": "fb1",
+   "x": 70,
+   "y": 76,
+   "note": ""
+  },
+  "la_torre_celdas": {
+   "kind": "future",
+   "layer": "fb1",
+   "x": 160,
+   "y": 181,
+   "note": ""
+  },
+  "la_torre_tortura": {
+   "kind": "future",
+   "layer": "fb1",
+   "x": 156,
+   "y": 72,
+   "note": ""
+  },
+  "la_torre_cripta": {
+   "kind": "future",
+   "layer": "fb2",
+   "x": 184,
+   "y": 130,
+   "note": ""
+  },
+  "la_torre_boveda": {
+   "kind": "future",
+   "layer": "fb2",
+   "x": 87,
+   "y": 184,
+   "note": ""
+  },
+  "la_torre_cisterna": {
+   "kind": "future",
+   "layer": "fb2",
+   "x": 88,
+   "y": 77,
+   "note": ""
   }
  },
  "kinds": {}

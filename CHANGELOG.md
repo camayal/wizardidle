@@ -490,3 +490,4 @@ n- Toolbar buttons could stay dead after the game opened, with only the ? workin
 - Tower: Basement 1 redesigned (small hub, jailer's post, torture room, special cell, ring gate, two cell rows ending in a wall); new scene Cells 2.
 - Tower map: swipe up or down on the pile to go one floor up or down; label tidy (no Top landing, Turret or Ring gate; Hall of a Hundred Gods on three lines; Scribes' study; Ring of cells).
 - Travel dev tool: Tower floors in a dropdown (Tower...) beside the map buttons
+- Tower: a travel point per room (37) pre-placed on its floor map at the label spot, kind future, so the tower graph can be traced with the travel tool; special cell scene texture glitches fixed.
