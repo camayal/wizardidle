@@ -10,6 +10,7 @@
 // The graph itself still knows nothing else about scenes.
 
 import { travelGraph as g } from './data/travelGraph.js';
+import { towerStairFloor } from './data/connectors.js';
 import { places } from './data/zones.js';
 import { config } from './config.js';
 import { travelOverrides } from './data/travelOverrides.js';
@@ -139,13 +140,17 @@ const shut = (n) => !secretEnds().has(n) && towerLocked(n, state.player.lvl) || 
 
 function linked(stage) {
     const nb = linkMap();
-    const found = {}, seen = new Set([stage]), todo = [stage];
+    // The Tower's stair points chain through every floor, but a trip climbs ONE floor at a time (one stair crossing, one scene of the stair): a walk may
+    // pass at most one stair-to-stair link, so only the stair rooms of the floor above and below are offered, never floor 7 from the ground floor.
+    const found = {}, seen = new Set([`${stage}|0`]), todo = [[stage, 0]];
     while (todo.length) {
-        for (const n of nb[todo.pop()] || []) {
-            if (seen.has(n)) continue;
-            seen.add(n);
+        const [cur, hops] = todo.pop();
+        for (const n of nb[cur] || []) {
+            const h = hops + (towerStairFloor(cur) >= 0 && towerStairFloor(n) >= 0 ? 1 : 0);
+            if (h > 1 || seen.has(`${n}|${h}`)) continue;
+            seen.add(`${n}|${h}`);
             if (shut(n)) continue;
-            if (places[n]) found[n] = true; else todo.push(n);     // a stage ends the walk, a connector passes it on
+            if (places[n]) found[n] = true; else todo.push([n, h]);     // a stage ends the walk, a connector passes it on
         }
     }
     for (const n of Object.keys(found)) if (verdict(stage, n) === 'far') delete found[n];

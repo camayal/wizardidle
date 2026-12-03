@@ -71,3 +71,4 @@ Quest X on the map: take a quest that names its place, open the map; the red X s
 - Tower stair walk stops at each room's marked door (jailer's room: door on the left).
 - Hotspots mode: la_Torre31 (calabozos2) thumbnail and scene load.
 - Dev scenarios 'Tower walk: first visit...' and 'back again, random rooms': check the console lines, that no room is missed, doors and stairs each way, and the gate scene (never the plain exterior) after the first pan.
+- Tower: walking is floor by floor (never G to floor 7), the gate walk (gate door, fade, vestibule door and back), no re-walk into the same scene; gate/stair scenes listed in Hotspots > Tower.

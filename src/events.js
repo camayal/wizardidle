@@ -219,6 +219,7 @@ const GAMBLER = { la_Ciudad: "jugon", el_Poblado: "jugon_poblado", el_Desierto: 
 // Explore: maybe loot, maybe a dice house in town, maybe change zone, otherwise walk on.
 // A restless wizard (see restless) goes straight to another zone.
 function exploreEV() {
+    if (run.towerWalk) return exploreOn();      // dev Tower walks: no board, loot, dice or pier, only the walk
     const giver = quests.giverHere();       // a board or a wanted post stands here and he reads it (src/quests.js)
     if (giver) {
         run.questMeet = giver;

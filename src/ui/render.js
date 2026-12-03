@@ -449,7 +449,7 @@ function walkAcross(steps, changeScene, onArrive) {
                 if (more) loadBackground(steps[i + 1].scene, steps[i + 1].mirror); else changeScene();
                 // after the last scene he comes into the real one from the edge he was heading to; out of a border he is
                 // already in the region, so he enters from the left as usual
-                ui.wizardOffset = more ? startOf(steps[i + 1]) : entry(s.dir);      // the one arrival rule: into the real scene from the edge he was heading to
+                ui.wizardOffset = more ? startOf(steps[i + 1]) : s.land != null ? s.land : entry(s.dir);      // land: where he appears in the real scene (a door)      // the one arrival rule: into the real scene from the edge he was heading to
                 if (!run.simulation) drawWizard();
             };
             const next = () => more ? play(i + 1) : walkWizardTo(0, onArrive);      // and always walks in to his place
@@ -463,7 +463,7 @@ function walkAcross(steps, changeScene, onArrive) {
     walkWizardTo(steps[0].exit != null ? steps[0].exit : side(steps[0].dir), () => {      // exit: the edge he leaves the scene by, when it is not the one he walks toward
         loadBackground(steps[0].scene, steps[0].mirror);
         const info = connectorSceneInfo(steps[0].scene);
-        if (info && !run.simulation) print(`${wizardName()} comes to ${info.label}`);
+        if (info && !run.simulation && steps[0].exit == null) print(`${wizardName()} comes to ${info.label}`);      // (exit set: he is already in this scene)
         play(0);
     });
 }

@@ -78,6 +78,7 @@ function regions() {
     out['Bridges, stairs, pier, ladder'] = conn.filter((n) => !/^mouth_|^border_/.test(connectorSceneInfo(n).point));
     out['Mouths (outside and inside)'] = conn.filter((n) => /^mouth_/.test(connectorSceneInfo(n).point));
     out['Borders'] = conn.filter((n) => /^border_/.test(connectorSceneInfo(n).point));
+    out[`${zones.la_Torre.name} (la_Torre)`].push('gate_la_torre', 'gate_la_torre_in', 'la_torre_escalera_g', 'la_torre_escalera_cima', 'la_torre_escalera_b2');      // the Tower's gate and stair scenes, to mark their doors here
     for (const k of Object.keys(out)) out[k] = out[k].filter((n) => n).sort();
     return out;
 }

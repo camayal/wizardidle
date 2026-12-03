@@ -32,11 +32,33 @@ const doorSteps = (a, b) => [
     { scene: a, dir: 1, end: mouthDoors[a] - DOOR_STOP, fade: true },
     { scene: b, dir: 1, start: mouthDoors[b] - DOOR_STOP },
 ];
+// The door a scene marks (Modes > Hotspots: an exit; `to` narrows it), as an x in scene px, or `fallback`.
+const doorOf = (scene, fallback, to) => {
+    const h = (hotspots[String(scene).toLowerCase()] || []).find((s) => s.kind === "exit" && (!to || s.to === to));
+    return h ? h.x + h.w / 2 : fallback;
+};
+// A walk inside the scene he already stands in: no walking out of it and back in, he goes from where he is to the door (dir: the side of the door).
+const walkToDoor = (scene, door, rest) => {
+    const here = ui.wizardOffset || 0, dir = door < 128 ? -1 : 1, stop = door - DOOR_STOP;
+    const shown = ui.currentBackGround && String(ui.currentBackGround).toLowerCase() === String(scene).toLowerCase();
+    return { scene, dir, end: shown ? (dir > 0 ? Math.max(stop, here) : Math.min(stop, here)) : stop, ...(shown ? { start: here, exit: here } : {}), fade: true, ...rest };
+};
 // A gate (the Tower's): the same walk as a mouth, left to right going in; going out he walks right to left up to the door, the scene fades and
 // the real stage (the exterior, shown as the gate, outside) takes over. The inside scene has a name ending in _in.
-const gateSteps = (a, b) => b.endsWith("_in")
-    ? [{ scene: a, dir: 1, end: gateDoors[a] - DOOR_STOP, fade: true }, { scene: b, dir: 1, start: gateDoors[b] - DOOR_STOP }]
-    : [{ scene: a, dir: -1, end: gateDoors[a] - DOOR_STOP, fade: true }];
+// The Tower's vestibule (the stage inside the gate) marks its own door to the outside (hotspot exit "exittower"): then the inside gate scene is
+// not shown at all, he walks to the vestibule's door, the scene fades and he comes out of the gate door; going in he appears at the vestibule's door.
+const gateSteps = (a, b, origin, target) => {
+    const into = b.endsWith("_in"), room = into ? target : origin;
+    const roomDoor = (hotspots[room.toLowerCase()] || []).find((h) => h.kind === "exit" && h.to === "exittower");
+    const outside = into ? a : b, outDoor = doorOf(outside, gateDoors[outside]);
+    if (roomDoor) {
+        const inDoor = roomDoor.x + roomDoor.w / 2;
+        return into ? [walkToDoor(a, outDoor, { land: inDoor - DOOR_STOP })] : [walkToDoor(origin, inDoor, { land: outDoor - DOOR_STOP })];
+    }
+    return into
+        ? [{ scene: a, dir: 1, end: gateDoors[a] - DOOR_STOP, fade: true }, { scene: b, dir: 1, start: gateDoors[b] - DOOR_STOP }]
+        : [{ scene: a, dir: -1, end: gateDoors[a] - DOOR_STOP, fade: true }];
+};
 // A change of floor in the Tower: he walks to the door of the stair room he is in (and the scene fades), crosses that floor's stair scene
 // (up left to right, down right to left) and the scene fades into the stair room of the other floor.
 const towerStairSteps = (origin, chain) => {
@@ -45,12 +67,7 @@ const towerStairSteps = (origin, chain) => {
     const last = { scene: stair[0], dir: up ? 1 : -1, fade: true };
     // floor 7 has no stair room: any of its rooms can lead to the stair, so he just walks out of the scene to the right and the stair scene follows
     if (stair[0] === "la_torre_escalera_cima") return [{ ...last, exit: OFF_SCENE_RIGHT }];
-    // the first step is the room he stands in: he stays where he is and walks to the door (no walk out of the scene and back in)
-    const here = ui.wizardOffset || 0;
-    const spot = (hotspots[origin.toLowerCase()] || []).find((h) => h.kind === "exit" && h.to === "stairs");      // the door the author marked (Modes > Hotspots, exit to "stairs")
-    const door = spot ? spot.x + spot.w / 2 : stairDoors[origin] ?? STAIR_DOOR, dir = door < 128 ? -1 : 1;      // a door on the left half of the scene is walked to leftward
-    const stop = door - DOOR_STOP;
-    return [{ scene: origin, dir, start: here, exit: here, end: dir > 0 ? Math.max(stop, here) : Math.min(stop, here), fade: true }, last];
+    return [walkToDoor(origin, doorOf(origin, stairDoors[origin] ?? STAIR_DOOR, "stairs")), last];      // the door the author marked (exit to "stairs")
 };
 const LADDER = "ladder_cueva4_mina2", LADDER_CAVE = "ladder_cueva4_mina2_cave", LADDER_MINE = "ladder_cueva4_mina2_mine";
 
@@ -92,7 +109,7 @@ function crossingSteps(origin, target) {
             const fromCave = places[origin].zone === "la_Cueva";
             steps.push(...(fromCave ? doorSteps(LADDER_CAVE, LADDER_MINE) : doorSteps(LADDER_MINE, LADDER_CAVE)));
         } else if (gateDoors[c] !== undefined && chain[i + 1] && gateDoors[chain[i + 1]] !== undefined) {
-            steps.push(...gateSteps(c, chain[++i]));
+            steps.push(...gateSteps(c, chain[++i], origin, target));
         } else if (mouthDoors[c] !== undefined && chain[i + 1] && mouthDoors[chain[i + 1]] !== undefined) {
             steps.push(...doorSteps(c, chain[++i]));
         }
