@@ -138,3 +138,8 @@ The scene needs to be modified: the firepit sits on the walkable line, so the wi
 Date: 2026-12-03
 Author's note (via dev): remove the drawn stair door from la_torre_pentagrama (la_Torre13, floor 3) and la_torre_antesala (la_Torre4, floor 1). They do not lead to the actual stairs, so they must not show a door. Tall and short files.
 ```
+
+```
+Date: 2026-12-03
+Author's note: for @artist, filling scenes (docs/plans/SCENES.md "Kickoff decisions"): dev builds the engine first with placeholders. Then you cut floors, props and a front layer for city to the bridge (the wizard's path never blocked, props he can pass behind). Wait for dev's go before drawing.
+```

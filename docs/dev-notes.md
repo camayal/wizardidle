@@ -350,3 +350,8 @@ also there are some moments in which the bubble do not disapear, stay there
 Date: 2026-12-03 (dev, from the author's chat)
 Full right-to-left (for [[wt first, then dev): make walks, battles, events, everything work both ways, so the Tower can be walked clockwise and anticlockwise and trips east to west or north to south get their own scenes. Today only crossings (walkAcross dir -1, mirror) and crossing fights (setFacing) go right to left; plain moves (walkThroughScene), events, shrines, inns, entrances and normal fights are left to right. Needs a trip heading (ui.heading, from map position or Tower room order) that picks the exit side, the entry side and the mirrored fight spot.
 ```
+
+```
+Date: 2026-12-03
+Author's note: for @dev, filling scenes (dynamic scenes, see docs/plans/SCENES.md "Kickoff decisions"): engine first with placeholder art, first trip city to the bridge. Composed from parts, seed per wizard, events as in exploring, count from travelGraph.dynamicScenes.
+```

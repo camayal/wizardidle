@@ -1,6 +1,15 @@
 # Scenes plan: a finite world composed from parts
 
-> **Superseded in part (author, 2026-12-03; the change dated 11-21).** No more fully random worlds (that was a design mistake). Now: **fixed locations marked in the travel graph**, with very important, recognisable elements, plus **filling scenes** (the new word for "dynamic scenes") shown *between* fixed places to give a sense of length: city to the bridge is 1-2 filling scenes, city to some parts of the Prairie 4. A trip is a journey, not instant. The per-run seed, ~100 scenes and "compose from parts" below are no longer the goal; the rest (path never blocked, protected spots, front layer, tint and weather) still applies where it fits. Open questions for the dev + artist kickoff are in progress.
+> **Superseded in part (author, 2026-12-03; the change dated 11-21).** No more fully random worlds (that was a design mistake). Now: **fixed locations marked in the travel graph**, with very important, recognisable elements, plus **filling scenes** (the new word for "dynamic scenes") shown *between* fixed places to give a sense of length: city to the bridge is 1-2 filling scenes, city to some parts of the Prairie 4. A trip is a journey, not instant. The per-run seed, ~100 scenes and "compose from parts" below are no longer the goal; the rest (path never blocked, protected spots, front layer, tint and weather) still applies where it fits. 
+>
+> **Kickoff decisions (author, 2026-12-03):**
+> - **Look:** filling scenes are **composed from parts** (floor + props + front layer cut by the artist), not reused whole scenes.
+> - **Events:** the same as exploring today (fights, finds, events); not walk-only.
+> - **Memory:** a **seed per wizard**, so each wizard's roads differ but a trip is recognisable ("a bit of fixed, a bit of random": fixed floor/road per segment, the seed picks the variants).
+> - **Count:** from the travel graph, `ceil(cost / sceneLength)` per trip.
+> - **First proof:** **city to the bridge** (1-2 filling scenes); city to the Prairie (about 4) next.
+> - **Order:** **engine first with placeholders** (existing art), then the artist cuts the parts and draws what is missing.
+> - **Still open:** the vocabulary in code (`filling`), how many floor/prop variants per terrain, and whether a filling scene can be a rare variant.
 
 
 Replace the 36 fixed backgrounds with scenes **composed from the author's own parts**, so one wizard's world is varied but finite and every place stays recognisable. In the author's words: ***"limited, not boring, but not infinite."*** Decided by the author on 2026-11-13. It builds on the "Dynamic scenes" and "Map revamp" entries in `ideas.md`. Nothing is built yet.
