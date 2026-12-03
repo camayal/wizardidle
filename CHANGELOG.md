@@ -8,6 +8,7 @@
 
 ## Unreleased
 
+2026-12-03 (dev): Prairie filling scenes get the artist's art (img/places/filling/la_pradera: 4 road floors that join edge to edge, 11 back props, 4 front props; the seed also picks each prop's x). Road floors and props are only for legs that run along the road (data/filling.js roadNodes, for now Pradera 7, 8, 9, 15); every other Prairie leg keeps the placeholder floors and no props. WALK_BAND is now the road rows 68-92.
 2026-12-03 (dev): map: the wizard's marker no longer disappears in the filling scenes; it sits on the road, spread evenly along the leg between its two nodes (fillingScenes.fillingSpot, read by the map scroll like a connector's point).
 2026-12-03 (dev): fixed a freeze for good: when a guild report levelled him up and a chapter scroll opened, closing the scroll started a second event over the guild one (both share one step counter) and the game stopped forever (the wizard stuck in the Poblado). Closing a chapter now only restarts the event picker when no event is still running. Playtest: 16 of 16 runs reach level 200 (before, 4 of 6 stuck at level 10 or 130).
 2026-12-03 (dev): Tower: a scene change inside a room (the "look elsewhere" step of the events) no longer picks a room that is reached through the stairs or the gate, so the wizard no longer jumps from one floor to another (f3 to f4) without showing the stairs. The Tower's exterior (only linked through the gate) stays in its scene instead of dropping into a room.

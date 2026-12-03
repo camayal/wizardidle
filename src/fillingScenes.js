@@ -8,7 +8,7 @@ import { stats } from './stats.js';
 import { art } from './media.js';
 import { byName, dynamicScenes, legLength, pointSpot, routeIds } from './travelGraph.js';
 import { places } from './data/zones.js';
-import { noFilling, props, propsPerScene, WALK_BAND } from './data/filling.js';
+import { floors as realFloors, noFilling, props, propsPerScene, roadNodes, WALK_BAND } from './data/filling.js';
 
 const PREFIX = 'filling_';
 const W = 256, H = 96;
@@ -85,14 +85,21 @@ export function fillingSpot(scene) {
 }
 
 // What a scene is made of, decided by the seed alone: { floor, mirror, props: [{art, x, y, front}] }.
+// Does the leg a filling scene belongs to run along the road (data/filling.js roadNodes: both its ends are road points)?
+function onRoad(name, zone) {
+    const m = /_(\d+)_(\d+)_\d+$/.exec(name), road = (roadNodes[zone] || []).map((n) => byName[n]);
+    return !!m && road.includes(Number(m[1])) && road.includes(Number(m[2]));
+}
+
 function recipeOf(name) {
-    const zone = meta.get(name), rnd = seeded(name);
-    const floors = Object.keys(places).filter((n) => places[n].zone === zone && /\d$/.test(n));      // the region's own stages, as placeholder floors
-    const pool = (props[zone] || []).slice(), chosen = [];
+    const zone = meta.get(name), rnd = seeded(name), road = onRoad(name, zone);
+    const floors = (road && realFloors[zone]) || Object.keys(places).filter((n) => places[n].zone === zone && /\d$/.test(n));      // a road leg gets the region's real floors, any other its own stages as placeholders
+    const pool = (road ? props[zone] || [] : []).slice(), chosen = [];
     for (let i = 0; i < propsPerScene && pool.length; i++) {
         const p = pool.splice(Math.floor(rnd() * pool.length), 1)[0];
         const free = p.front || p.y + (p.h || 0) <= WALK_BAND.top || p.y >= WALK_BAND.bottom;      // the path is never blocked
-        if (free) chosen.push(p);
+        const x = p.x != null ? p.x : 16 + Math.floor(rnd() * Math.max(1, 240 - (p.w || 0) - 16 + 1));      // the seed picks where along the scene it stands
+        if (free) chosen.push({ ...p, x });
     }
     return { floor: floors[Math.floor(rnd() * floors.length)], mirror: rnd() < 0.5, props: chosen };
 }

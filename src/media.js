@@ -53,6 +53,7 @@ export function artFolder(name) {
     if (name == 'oveja' || name == 'gallina') return 'enemies/polymorph';
     if (/^spell/.test(name)) return 'effects/spells';
     if (/^scene_/.test(name)) return 'effects/scene';
+    if ((m = /^(pradera)_(floor|prop)_/.exec(name))) return `places/filling/la_${m[1]}`;     // filling scene floors and props, one folder per region (data/filling.js)
     if (/^curanderobg/.test(name)) return 'places/curandero';     // the healer's cabin backgrounds
     if (/^overlay_/.test(name)) return 'places/overlays';      // front layer of a scene (data/overlays.js)
     if (/^dice_(table|tumble|faces)_/.test(name)) return 'places/dice';     // the dice house's table and its dice (ui/diceTable.js)
