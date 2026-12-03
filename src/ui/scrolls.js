@@ -219,7 +219,7 @@ function localizarBocadillo(){
     const mapWidth = el("backMapa").style.width;
     el("pjMapa").style.display ="block";
     el("pjMapa").style.left = `${parseInt(mapWidth) * localidad.x}px`;
-    el("pjMapa").style.top = `${parseInt(mapWidth) * localidad.y}px`;
+    el("pjMapa").style.top = `${parseInt(mapWidth) * (localidad.y + 0.074)}px`;      // the old bubble's tip: its bottom-left corner, 0.074 of the map below the stored point
     el("pjMapa").style.transform = "translate(-50%, -89%)";      // his feet (pixel 5,12 of the 11x14 sprite) on the spot
 }
 

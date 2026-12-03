@@ -82,7 +82,7 @@ function pageFor(floor, i) {
 function mark(page, room) {
     const pj = document.createElement('img');
     pj.src = el('pjMapa').src;
-    pj.style.cssText = `position:absolute;left:${room.x / 2.5}%;top:${room.y / 2.5}%;width:${pw * 0.044}px;transform:translate(-50%,-89%);image-rendering:pixelated;pointer-events:none`;       // feet on the spot
+    pj.style.cssText = `position:absolute;left:${room.x / 2.5}%;top:calc(${room.y / 2.5}% + ${pw * 0.074}px);width:${pw * 0.044}px;transform:translate(-50%,-89%);image-rendering:pixelated;pointer-events:none`;       // feet on the spot
     page.appendChild(pj);
 }
 
