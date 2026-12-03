@@ -59,7 +59,7 @@ export function artFolder(name) {
     if (/^border_/.test(name)) return 'places/borders';     // border scenes: a static scene joining two regions (data/connectors.js)
     if (/^(bridge|gate|mouth|ladder|pier|stairs)_/.test(name)) return 'places/connectors';     // the connector scenes (bridges, castle gate, cave and mine mouths, ladders, pier, stairs)
     if (/^fx_/.test(name)) return 'effects/fx';
-    if ((m = /^([a-z]+_[a-z]+?)(\d+|_[a-z]+(?:_[a-z]+)*)$/.exec(name)) && ZONES.has(m[1])) return `places/${m[1]}`;
+    if ((m = /^([a-z]+_[a-z]+?)(\d+|_[a-z]+\d*(?:_[a-z]+\d*)*)$/.exec(name)) && ZONES.has(m[1])) return `places/${m[1]}`;
     if (STORY.test(name)) return 'story';
     if (OBJECTS.test(name)) return 'objects';
     if (/^(logro_|no_logro$)/.test(name)) return 'ui/achievements';

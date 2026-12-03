@@ -7,6 +7,7 @@
 - Faith playtests (tools/faith_sim.py, sim `set=faith.reviveFe:5` style dotted keys, history line has `pray`): see docs/playtests/2026-11-26-faith-*.
 
 ## Unreleased
+- 2026-12-03 (dev): fixed the broken picture of the second B1 cells scene (la_torre_calabozos2) in the hotspot picker and anywhere the game asked for it: the media folder rule did not accept a digit at the end of a Tower room name. Untested.
 - 2026-12-03 (dev): the Tower stair walk stops at the door the author marked in each stair room (hotspot exit to "stairs"); a door on the left half (the jailer's post) is walked to leftward. Untested.
 - 2026-12-03 (dev): changing floor in the Tower is now a walk: he goes to the door of the floor's stair room (provisional x 200, `stairDoors` in data/connectors.js), the scene fades, he crosses the floor's stair scene (up left to right, down right to left) and fades into the other floor's stair room. On floor 7 any room can lead to the stair: he just walks out to the right. No fights on it. Untested.
 - 2026-12-03 (dev): fixed: a wizard on a Tower floor (an unlinked room) could walk straight out to the Tundra, because rooms borrowed the exterior's old exit. Tower rooms no longer borrow it, and a stage with no way out of its zone just keeps exploring. He leaves the zone from the exterior only. Untested.
