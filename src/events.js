@@ -28,6 +28,7 @@ import { cabinSpot } from './cabin.js';
 import { pickDream } from './dream.js';
 import { markup } from './ui/text.js';
 import * as quests from './quests.js';
+import * as secretRoutes from './secretRoutes.js';
 import { moves } from './travelGraph.js';
 import { beliefMoment, isAtheist, isDoubting, shrineChance } from './belief.js';
 import { faithChange } from './faith.js';
@@ -964,7 +965,7 @@ function openLoot() {
     stats.add(`gold.loot.${run.objectToBreak}`, goldBotin);
     stats.count(`loot.container.${run.objectToBreak}`);
     state.player.gold = state.player.gold + goldBotin;
-    if (run.objectToBreak == "chest") quests.onChest();
+    if (run.objectToBreak == "chest") { quests.onChest(); secretRoutes.onChest(); }
     if (Number(counterText("loot.container.chest")) > 100) logro.set(logro.logro_botines);
     if (Number(counterText("loot.container.pot")) > 100) logro.set(logro.logro_pots);
     run.previousEvent = "getBotin";

@@ -17,7 +17,8 @@ import { config } from '../config.js';
 import { art } from '../media.js';
 import { TOWER_ROOMS, TOWER_STAGE } from '../data/towerFloors.js';
 import { carried, questsPageHtml } from '../quests.js';
-import { secondaryScrollHtml } from './scrollCards.js';
+import { secondaryScrollHtml } from './scrollCards.js';
+
 
 // How many different Tower rooms he has stood in (explore.scene.<stage> is counted on every move).
 const towerRoomsSeen = () => TOWER_ROOMS.filter((r) => stats.get(`explore.scene.${TOWER_STAGE[r]}`)).length;
@@ -173,6 +174,7 @@ function travelsSection() {
         (stats.get('travel.crossingFights') ? line('Stopped on the road (won/lost)', `(${n(stats.get('travel.crossingWon'))}/${n(stats.get('travel.crossingLost'))})`) : '') +
         (stats.get('explore.towerMapFlips') ? line('Tower map pages turned', n(stats.get('explore.towerMapFlips'))) : '') +
         (towerRoomsSeen() ? line('Tower rooms seen', n(towerRoomsSeen())) : '') +
+        (stats.get('secret.route.found') ? line('Secret routes learned', n(stats.get('secret.route.found'))) : '') +
         (stats.get('explore.towerPans') ? line('Came home to the Tower', n(stats.get('explore.towerPans'))) : '') +
         (stats.get('spectra.killed') ? line('Spectra fallen', `${n(stats.get('spectra.killed'))} of 7`) : '') +
         (stats.get('spectra.prism') ? line('Prism found', 'yes') : '');

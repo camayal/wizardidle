@@ -15,11 +15,16 @@ import { config } from './config.js';
 import { travelOverrides } from './data/travelOverrides.js';
 import { portalScene, towerLocked, TOWER_STAGE } from './data/towerFloors.js';
 import { state } from './state.js';
+import { SECRET_ROUTES } from './data/secretRoutes.js';
 
 // Manual verdicts of a pair of stages (see data/travel.json); the dev tools edit this object.
 const overrides = { ...travelOverrides };
 const pairKey = (a, b) => a < b ? `${a}|${b}` : `${b}|${a}`;
 const verdict = (a, b) => overrides[pairKey(a, b)] || '';
+
+// The links of the secret routes he knows (state.routes), as [a, b] pairs; both ways, like the manual links.
+const secretLinks = () => (state.routes || []).flatMap((id) => (SECRET_ROUTES[id] ? SECRET_ROUTES[id].links : []));
+const secretEnds = () => new Set(secretLinks().flat());
 
 const SIZE = 250;
 const byName = { ...g.anchors };     // stage names and the waypoints' names (bridges, pier, cave mouths, stairs) -> node
@@ -39,6 +44,10 @@ function rebuild() {
         else if (v === 'move') edges.set(key, t.accessibleCost);
         else edges.set(key, t.difficultMin);
     }
+    for (const [x, y] of secretLinks()) {        // a known secret route is an accessible link
+        const a = byName[x], b = byName[y];
+        if (a !== undefined && b !== undefined && a !== b) edges.set(a < b ? `${a},${b}` : `${b},${a}`, t.accessibleCost);
+    }
     adj = g.nodes.map(() => []);
     for (const [key, c] of edges) { const [a, b] = key.split(',').map(Number); adj[a].push([b, c]); adj[b].push([a, c]); }
     cache.clear();
@@ -55,8 +64,10 @@ function nodeOf(spot) {
     return best;
 }
 
-let cacheLvl = -1;                  // the level the cache was made at: the story locks change with it
+let cacheLvl = -1, cacheRoutes = '';                  // the level the cache was made at: the story locks change with it
 function from(src) {
+    const known = (state.routes || []).join();
+    if (known !== cacheRoutes) { cacheRoutes = known; rebuild(); }           // a new wizard or a route learned
     if (cacheLvl !== state.player.lvl) { cache.clear(); cacheLvl = state.player.lvl; }
     if (cache.has(src)) return cache.get(src);
     const dist = g.nodes.map(() => Infinity), prev = g.nodes.map(() => -1), done = g.nodes.map(() => false);
@@ -100,19 +111,19 @@ function route(a, b) {
 // Stages linked to a stage, directly or through such points, as {stage name: true}.
 function linkMap() {
     const nb = {};
+    const add = (a, b) => { (nb[a] = nb[a] || []).push(b); (nb[b] = nb[b] || []).push(a); };
     for (const [k, v] of Object.entries(overrides)) {
         if (v === 'far') continue;
-        const [a, b] = k.split('|');
-        (nb[a] = nb[a] || []).push(b);
-        (nb[b] = nb[b] || []).push(a);
+        add(...k.split('|'));
     }
+    for (const [a, b] of secretLinks()) add(a, b);
     return nb;
 }
 
 // The Tower's story locks (towerFloors.js): a room the story keeps shut is never offered, and the portal room shows only the look the
 // story has reached (portalScene). Both read the wizard's level, like the story.
 const PORTAL_LOOKS = [TOWER_STAGE.la_torre_portales, TOWER_STAGE.la_torre_portales_sellado];
-const shut = (n) => towerLocked(n, state.player.lvl) || (PORTAL_LOOKS.includes(n) && n !== portalScene(state.player.lvl));
+const shut = (n) => !secretEnds().has(n) && towerLocked(n, state.player.lvl) || (PORTAL_LOOKS.includes(n) && n !== portalScene(state.player.lvl));
 
 function linked(stage) {
     const nb = linkMap();

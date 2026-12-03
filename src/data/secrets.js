@@ -6,6 +6,7 @@ import { zones } from './zones.js';
 import { SPECTRA } from '../spectra.js';
 import { state } from '../state.js';
 import { stats } from '../stats.js';
+import { SECRET_ROUTES } from './secretRoutes.js';
 
 const hydras = [...new Set(Object.values(zones).map((z) => z.hidrasName).filter(Boolean))];
 
@@ -15,5 +16,6 @@ export const SECRETS = [
     { name: 'the prism', found: () => stats.get('quest.secret.prism') > 0 },
     { name: "Medusa's shield", found: () => stats.get('quest.secret.medusa') > 0 },
     { name: "a rune's trail", found: () => stats.get('quest.secret.rune') > 0 },
+    ...Object.entries(SECRET_ROUTES).map(([id, r]) => ({ name: r.name, found: () => stats.get(`secret.route.${id}`) > 0 })),
     { name: 'a hidden shrine', found: () => stats.get('quest.secret.hidden') > 0 },
 ];

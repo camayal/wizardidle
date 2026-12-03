@@ -32,6 +32,8 @@ import { carryAway, rescueScene, rescuerOf } from '../rescuers.js';
 import { connectorTests, regionTrip, stagesFor, withFight } from '../travel.js';
 import { SPECTRA, SPECTRA_ZONE } from '../spectra.js';
 import * as quests from '../quests.js';
+import * as secretRoutes from '../secretRoutes.js';
+import { SECRET_ROUTES } from '../data/secretRoutes.js';
 import { TROPHY_ROOM, hang, wizardStop } from '../ui/trophyWall.js';
 import * as travelGraph from '../travelGraph.js';
 import { cabinSpot } from '../cabin.js';
@@ -260,6 +262,7 @@ const actions = [
     ...EFFECTS.map((e) => ({ group: 'Console', name: `Text effect: ${e.name}`, run() { playEffect(e); } })),
 
     ...quests.KINDS.map((k) => ({ group: 'Quests', name: `Offer a quest: ${k}`, run() { const q = quests.makeQuest(k, 'dev'); devPrint(q ? (quests.offer(q) ? `quest: ${q.text}` : 'queue full: turned down') : 'no such quest could be made'); } })),
+    ...Object.keys(SECRET_ROUTES).map((id) => ({ group: 'Quests', name: `Learn secret route: ${id}`, run() { devPrint(secretRoutes.learn('dev', id) ? `learned ${id}` : `${id}: already known`); } })),
     { group: 'Quests', name: 'Offer a secret (jumps the queue)', run() { const q = quests.makeQuest('study', 'dev'); devPrint(q && quests.offer(q, { secret: true }) ? `secret: ${q.text}` : 'not taken'); } },
     { group: 'Quests', name: 'Quest state (current, queue, personality)', run() { const Q = quests.qs(), q = quests.current(); devPrint(q ? `${q.kind} ${q.phase} searched ${q.searched}: ${q.text}` : 'no quest'); devPrint(`queue ${Q.queue.length}: ${Q.queue.map((x) => x.text).join(' | ')}; personality ${Q.persona}; wish would be ${quests.wishKind()}`); } },
     ...['inn', 'board', 'post', 'human'].map((g) => ({ group: 'Quests', name: `Offer from the ${g} now (answers in 4 s: touch NPC / door to suggest)`, run() { devPrint(quests.meetNow(g) ? 'offer waiting' : 'nothing offered (queue full?)'); } })),

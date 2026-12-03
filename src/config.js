@@ -151,6 +151,9 @@ export const config = {
         manualLinksOnly: 1,        // 1: tools/travel_graph.py makes no links, every link is set by hand in the dev tools; 0: it computes them from the map
     },
     // Quests (docs/plans/QUESTS.md). Every number here is a PLACEHOLDER for the playtests (the plan gives none).
+    secretRoutes: {
+        pChest: 0.01,              // placeholder (not playtested): chance an opened chest holds the word of a secret route (src/secretRoutes.js)
+    },
     quests: {
         queueMax: 7,               // quests waiting behind the current one (8 in all; was 3, 4 in all); a full queue turns new offers down
         pWish: 0.06,               // chance per event, with no quest, that he sets one himself (from his needs)
