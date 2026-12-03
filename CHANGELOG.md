@@ -7,6 +7,7 @@
 - Faith playtests (tools/faith_sim.py, sim `set=faith.reviveFe:5` style dotted keys, history line has `pray`): see docs/playtests/2026-11-26-faith-*.
 
 ## Unreleased
+- 2026-12-03 (dev): the underground map is the new ink line map (artist's mapa_ink_under3, transparent outside the torn edge). Check the mine, cave and volcano points in Modes > Travel. All three world maps are now ink. Untested.
 - 2026-12-03 (dev): the aboveground map is the new ink line map (artist's mapa_ink_above2, transparent outside the torn edge). Check the Heidan points in Modes > Travel. Untested.
 - 2026-12-03 (dev): the Tower pile's close button is the artist's red wax seal (img/ui/tower_map_close.png) instead of the CSS circle. Untested.
 - 2026-12-03 (dev): ground map updated to mapa_ink7 (smaller city, transparent outside the torn edge). Check the city point in Modes > Travel. Untested.
