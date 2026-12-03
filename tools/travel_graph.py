@@ -35,10 +35,11 @@ BRIDGE_RADIUS = 7
 # mouth_<outside zone>_<inside zone>: where it comes from and where it goes
 ENTRANCES = [('mouth_pantano_cueva', 147, 31), ('mouth_pradera_cueva', 27, 114), ('mouth_duenon_cueva', 87, 224), ('mouth_playa-pradera_mina', 229, 64),
              ('mouth_dunas_mina', 33, 165), ('mouth_desierto_mina', 218, 182), ('mouth_tundra_volcan', 130, 120),
-             ('mouth_gruta_cueva', 100, 181), ('mouth_dunas-pradera_gruta', 64, 170)]
+             ('mouth_gruta_cueva', 100, 181), ('mouth_dunas-pradera_gruta', 64, 170),
+             ('mouth_pantano_cisterna', 138, 56)]      # the secret sewer (data/secretRoutes.js): its inside is the Tower's Cistern, a twin beside the door
 # Mouths whose inside is on the ground map, not under it (the big Grotto canyon: two scenes that are one, like a bridge).
 # The inside twin sits TWIN_GAP map pixels to the right of the outside door so both can be picked in the dev tools.
-GROUND_TWINS = {'mouth_dunas-pradera_gruta'}
+GROUND_TWINS = {'mouth_dunas-pradera_gruta', 'mouth_pantano_cisterna'}
 TWIN_GAP = 12
 STAIRS = (212, 205)                                      # the sacred stairs, ground -> Heidan (a guess, to confirm)
 

@@ -22,9 +22,18 @@ const overrides = { ...travelOverrides };
 const pairKey = (a, b) => a < b ? `${a}|${b}` : `${b}|${a}`;
 const verdict = (a, b) => overrides[pairKey(a, b)] || '';
 
-// The links of the secret routes he knows (state.routes), as [a, b] pairs; both ways, like the manual links.
-const secretLinks = () => (state.routes || []).flatMap((id) => { const r = SECRET_ROUTES[id]; return r && state.player.lvl >= (r.opensAt || 0) ? r.links : []; });
-const secretEnds = () => new Set(secretLinks().flat());
+// A secret route is active when he knows it and the story allows it (data/secretRoutes.js opensAt); the travel console shows every route (setSecretsShown).
+let showAll = false;
+const active = (id) => { const r = SECRET_ROUTES[id]; return !!r && (showAll || ((state.routes || []).includes(id) && state.player.lvl >= (r.opensAt || 0))); };
+const activeIds = () => Object.keys(SECRET_ROUTES).filter(active);
+// The links of the active routes, as [a, b] pairs; both ways, like the manual links.
+const secretLinks = () => activeIds().flatMap((id) => SECRET_ROUTES[id].links);
+// Stages a route's links end in or opens: the story locks do not shut them.
+const secretEnds = () => new Set([...secretLinks().flat(), ...activeIds().flatMap((id) => SECRET_ROUTES[id].opens || [])]);
+// Manual links (travel.json) touching a point of a route that is not active do not exist for the game.
+const hiddenPoints = () => new Set(Object.keys(SECRET_ROUTES).filter((id) => !active(id)).flatMap((id) => SECRET_ROUTES[id].points || []));
+const hiddenKey = (k, hidden) => hidden.size > 0 && k.split('|').some((x) => hidden.has(x));
+function setSecretsShown(on) { showAll = !!on; rebuild(); }
 
 const SIZE = 250;
 const byName = { ...g.anchors };     // stage names and the waypoints' names (bridges, pier, cave mouths, stairs) -> node
@@ -36,7 +45,9 @@ let adj = [];
 // Impossible none), so a quest route never uses a step that moves() and destinations() would not take. The dev tools call this after changing the verdicts.
 function rebuild() {
     const edges = new Map(), t = config.travel;      // only the author's links: the generated edges are walls he could not walk
+    const hidden = hiddenPoints();
     for (const [k, v] of Object.entries(overrides)) {
+        if (hiddenKey(k, hidden)) continue;
         const [x, y] = k.split('|'), a = byName[x], b = byName[y];
         if (a === undefined || b === undefined || a === b) continue;
         const key = a < b ? `${a},${b}` : `${b},${a}`;
@@ -66,7 +77,7 @@ function nodeOf(spot) {
 
 let cacheLvl = -1, cacheRoutes = '';                  // the level the cache was made at: the story locks change with it
 function from(src) {
-    const known = JSON.stringify(secretLinks());
+    const known = activeIds().join();
     if (known !== cacheRoutes) { cacheRoutes = known; rebuild(); }           // a new wizard or a route learned
     if (cacheLvl !== state.player.lvl) { cache.clear(); cacheLvl = state.player.lvl; }
     if (cache.has(src)) return cache.get(src);
@@ -112,8 +123,9 @@ function route(a, b) {
 function linkMap() {
     const nb = {};
     const add = (a, b) => { (nb[a] = nb[a] || []).push(b); (nb[b] = nb[b] || []).push(a); };
+    const hidden = hiddenPoints();
     for (const [k, v] of Object.entries(overrides)) {
-        if (v === 'far') continue;
+        if (v === 'far' || hiddenKey(k, hidden)) continue;
         add(...k.split('|'));
     }
     for (const [a, b] of secretLinks()) add(a, b);
@@ -206,4 +218,4 @@ rebuild();
 // The direct links of a spot: [[node, cost], ...], after the manual verdicts (the dev tools draw them).
 const neighbors = (spot) => adj[nodeOf(spot)] || [];
 
-export { dynamicScenes, reachesPoint, connectorsBetween, spotX, pointSpot, neighbors, byName, rebuild, travelCost, route, routeIds, destinations, moves, overrides, pairKey, verdict, SIZE };
+export { setSecretsShown, dynamicScenes, reachesPoint, connectorsBetween, spotX, pointSpot, neighbors, byName, rebuild, travelCost, route, routeIds, destinations, moves, overrides, pairKey, verdict, SIZE };

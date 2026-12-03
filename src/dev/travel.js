@@ -12,7 +12,7 @@
 
 import { travelGraph as g, travelGraphBuilt } from '../data/travelGraph.js';
 import { places } from '../data/zones.js';
-import { neighbors, overrides, pairKey, verdict, byName, rebuild, travelCost, routeIds, dynamicScenes, SIZE } from '../travelGraph.js';
+import { setSecretsShown, neighbors, overrides, pairKey, verdict, byName, rebuild, travelCost, routeIds, dynamicScenes, SIZE } from '../travelGraph.js';
 import { config } from '../config.js';
 import { travelPoints, travelKinds, travelPositions, travelSaved } from '../data/travelOverrides.js';
 import { sidePanel } from './panel.js';
@@ -307,6 +307,7 @@ const options = () => `<option value="">(drop to select)</option><optgroup label
 
 export async function open(devTools) {
     tools = devTools;
+    setSecretsShown(true);          // the console shows the links of every secret route
     tools.setSpeed(1);
     tools.resetScene();             // the game waits while the mode is open: the scene stays as picked
     side = sidePanel('right', 'Travel: curate the links', () => close());
@@ -433,6 +434,7 @@ export async function open(devTools) {
 export function close(resume = true) {
     if (!side) return;
     side.close();
+    setSecretsShown(false);
     side = null; p = null;
     if (alts) { clearInterval(alts.timer); alts.remove(); alts = null; }
     el('console').style.visibility = ''; el('backConsole').style.visibility = '';

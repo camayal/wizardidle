@@ -3,6 +3,7 @@
 // (src/travelGraph.js). A stage a route ends in is never shut by the Tower's story locks: the secret is the way round them.
 // opensAt: the wizard level (the story) before which the route can be neither found nor walked (default 0).
 // hpCost: share of his current health the crossing costs (never kills him: he keeps at least 1).
+// points: connector points whose manual links (travel.json) only exist while the route is active. opens: stages the story locks do not shut then.
 // links: pairs of stages or connector points. ready: false while the art is missing (it cannot be found yet).
 import { TOWER_LOCKS } from './towerFloors.js';
 export const SECRET_ROUTES = {
@@ -16,8 +17,11 @@ export const SECRET_ROUTES = {
     swamp_cistern: {
         name: 'the sewer mouth to the Cistern',
         text: 'a sewer mouth in the swamp whose tunnel runs under the tundra to the Tower\'s Cistern',
-        // the swamp stages that reach the mouth (the same ones as the cave mouth), the mouth and its twin inside, then the Cistern
-        links: [['el_Pantano1', 'mouth_pantano_cisterna'], ['el_Pantano2', 'mouth_pantano_cisterna'], ['el_Pantano3', 'mouth_pantano_cisterna'], ['mouth_pantano_cisterna', 'mouth_pantano_cisterna_under'], ['mouth_pantano_cisterna_under', 'la_Torre36']],
+        // The author sets these links by hand in the travel console (Modes > Travel), like any other; until the route is known and the
+        // story allows it, every manual link touching one of these points is hidden from the game (src/travelGraph.js).
+        links: [],
+        points: ['mouth_pantano_cisterna', 'mouth_pantano_cisterna_under'],
+        opens: ['la_Torre36'],      // the Cistern: never shut by the story locks once the route is active
         opensAt: TOWER_LOCKS.midasDead,      // the Cistern is on B2, which the story opens when Midas dies
         ready: true,
     },
