@@ -12,7 +12,7 @@
 
 import { travelGraph as g, travelGraphBuilt } from '../data/travelGraph.js';
 import { places } from '../data/zones.js';
-import { setSecretsShown, neighbors, overrides, pairKey, verdict, byName, rebuild, travelCost, routeIds, dynamicScenes, legLength, SIZE } from '../travelGraph.js';
+import { setSecretsShown, neighbors, overrides, roads, pairKey, verdict, byName, rebuild, travelCost, routeIds, dynamicScenes, legLength, SIZE } from '../travelGraph.js';
 import { config } from '../config.js';
 import { travelPoints, travelKinds, travelPositions, travelSaved } from '../data/travelOverrides.js';
 import { sidePanel } from './panel.js';
@@ -64,7 +64,7 @@ const layerOf = (n) => g.nodes[byName[n]][0];
 const isStage = (n) => n in g.anchors;
 const GROUND_TWIN = 'mouth_dunas-pradera_gruta_under';      // its inside is on the ground map, 12 px right of the door (tools/travel_graph.py)
 const pos = (i) => { const m = moved[baseOf(names[i][0] || '')]; return m ? [m[0] + (names[i][0] === GROUND_TWIN ? 12 : 0), m[1]] : [g.nodes[i][1], g.nodes[i][2]]; };
-const save = () => { try { localStorage.setItem(DRAFT, JSON.stringify({ base, verdicts: overrides, positions: moved, points, stageKinds })); } catch (e) { /* no storage: fine */ } };
+const save = () => { try { localStorage.setItem(DRAFT, JSON.stringify({ base, verdicts: overrides, roads, positions: moved, points, stageKinds })); } catch (e) { /* no storage: fine */ } };
 
 // The colour of a direct link source -> node j of cost c: the manual verdict if there is one, else the cost.
 function edgeKind(a, j, c) {
@@ -122,6 +122,12 @@ function draw() {
         }
         ctx.globalAlpha = 1;
         ctx.setLineDash([]);
+        ctx.lineWidth = 10;      // the road links of the source, a thick orange band under everything else
+        for (const key of Object.keys(roads)) {
+            const [a, b] = key.split('|'), other = a === src ? b : b === src ? a : '';
+            if (other && byName[other] !== undefined && layerOf(other) === layer && layerOf(src) === layer) { const A = pos(byName[src]), B = pos(byName[other]); ctx.beginPath(); ctx.moveTo(A[0] * ZOOM, A[1] * ZOOM); ctx.lineTo(B[0] * ZOOM, B[1] * ZOOM); ctx.strokeStyle = 'rgba(200,120,42,0.6)'; ctx.stroke(); }
+        }
+        ctx.lineWidth = 1;
     }
     const goals = tgts.filter((t) => t !== src);
     let pathText = '';
@@ -199,7 +205,7 @@ function drawLink() {
     p.linkInfo.innerHTML = (picked ? `<div>${picked}</div>` : '') + (!has ? '<span class="muted">Pick a source and one or more targets (shift-click adds or removes a target) to set the weight of their links.</span>' :
         tgts.filter((t) => t !== src).map((t) => {
             const v = verdict(src, t), ak = autoKind(src, t), auto = ak ? NAMES[ak] : 'no direct link';
-            return `<b>${esc(src)}</b> &harr; <b>${esc(t)}</b>: ${v ? `manual <b>${NAMES[v]}</b> (auto: ${auto})` : `auto <b>${auto}</b>`}`;
+            return `<b>${esc(src)}</b> &harr; <b>${esc(t)}</b>: ${v ? `manual <b>${NAMES[v]}</b> (auto: ${auto})` : `auto <b>${auto}</b>`}${roads[pairKey(src, t)] ? ' &middot; <b style="color:#c8782a">along the road</b>' : ''}`;
         }).join('<br>'));
     if (checking) {
         const bad = lost();
@@ -223,6 +229,17 @@ function setVerdict(v) {
         }
     }
     rebuild(); save(); draw();
+}
+
+// Mark (or unmark) the links of the source to the targets as running along the road (every scene sharing the two spots).
+function setRoad(on) {
+    if (!src || !tgts.some((t) => t !== src)) return;
+    const spot = (n) => isStage(n) ? stages.filter((m) => g.anchors[m] === g.anchors[n]) : [n];
+    for (const t of tgts) for (const a of spot(src)) for (const b of spot(t)) {
+        if (a === b) continue;
+        if (on) roads[pairKey(a, b)] = 'road'; else delete roads[pairKey(a, b)];
+    }
+    save(); draw();
 }
 
 async function post(url, body, what) {
@@ -327,6 +344,9 @@ export async function open(devTools) {
                 <button data-v="dest" style="background:${COLORS.dest}">Difficult</button>
                 <button data-v="far" style="background:${COLORS.far};color:#fff">Impossible</button>
                 <button data-v="">Auto</button></div>
+            <div data-id="roadRow" style="display:flex;gap:4px;align-items:center"><b>Road</b>
+                <button data-road="1" style="background:#c8782a;color:#fff" title="the link runs along the road: its filling scenes get the road floors and props">Along the road</button>
+                <button data-road="">Not road</button><span class="muted">orange = road link</span></div>
             <div style="display:flex;gap:4px;align-items:center"><b>Points</b>
                 <button data-id="align" title="move the target(s) onto the source, e.g. the two ends of a connector">Align to source</button>
 <span data-id="kinds" title="the type of the selected points (source and targets): pick one">
@@ -391,6 +411,7 @@ export async function open(devTools) {
         newPoint = { name, kind: p.newKind.value };
         placing = 'new'; p.tip.textContent = `Click the map (${layer}) to put ${name}.`; draw();
     };
+    p.roadRow.onclick = (e) => { if (e.target.dataset.road !== undefined) setRoad(e.target.dataset.road); };
     p.weights.onclick = (e) => { if (e.target.dataset.v !== undefined) setVerdict(e.target.dataset.v); };
     p.layers.onclick = (e) => e.target.dataset.l && setLayer(e.target.dataset.l);
     p.towerSel.onchange = () => p.towerSel.value && setLayer(p.towerSel.value);
@@ -415,7 +436,7 @@ export async function open(devTools) {
         for (const [name, d] of Object.entries(points)) {       // a moved point of ours is saved in its own entry
             if (positions[name]) { [d.x, d.y] = positions[name]; delete positions[name]; }
         }
-        const r = await post('travel/overrides', { base, verdicts: overrides, positions, points, kinds: stageKinds }, 'Save');
+        const r = await post('travel/overrides', { base, verdicts: overrides, roads, positions, points, kinds: stageKinds }, 'Save');
         if (r) { base = r.headers.get('X-Travel-Saved') || base; try { localStorage.removeItem(DRAFT); } catch (e) { /* none */ } }
     };
     p.capture.onclick = () => post('travel/capture', { png: p.canvas.toDataURL('image/png'), stage: src, layer, overrides, moved }, 'Capture');
@@ -423,6 +444,8 @@ export async function open(devTools) {
         const d = JSON.parse(localStorage.getItem(DRAFT) || '{}');
         if (d.base !== base) throw new Error('the draft is older than the data file: dropped');       // a draft of another version would bring back what was changed since
         Object.assign(overrides, d.verdicts || {});
+        for (const k of Object.keys(roads)) delete roads[k];
+        Object.assign(roads, d.roads || {});
         moved = d.positions || {};
         if (d.points) points = d.points;
         if (d.stageKinds) { for (const k of Object.keys(stageKinds)) delete stageKinds[k]; Object.assign(stageKinds, d.stageKinds); }

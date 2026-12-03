@@ -6,9 +6,9 @@ import { state } from './state.js';
 import { config } from './config.js';
 import { stats } from './stats.js';
 import { art } from './media.js';
-import { byName, dynamicScenes, legLength, pointSpot, routeIds } from './travelGraph.js';
+import { byName, dynamicScenes, legLength, pointSpot, roadNodes as roadLeg, routeIds } from './travelGraph.js';
 import { places } from './data/zones.js';
-import { floors as realFloors, noFilling, props, propsPerScene, roadNodes, WALK_BAND } from './data/filling.js';
+import { floors as realFloors, noFilling, props, propsPerScene, WALK_BAND } from './data/filling.js';
 
 const PREFIX = 'filling_';
 const W = 256, H = 96;
@@ -42,10 +42,11 @@ const legCount = (a, b) => dynamicScenes(legLength(a, b));
 
 // The scenes of one leg of the route, in the order he walks them. Named by the leg's two nodes (the same either way round) so a road is
 // recognisable, and numbered from its lower end so coming back he sees the same scenes in reverse.
+const legMeta = new Map();       // scene name -> { lo, hi, t }: its leg's two node names (lo sorts first) and how far along from lo to hi it sits (0..1)
 function legScenes(zone, a, b, count) {
-    const key = a < b ? `${a}_${b}` : `${b}_${a}`;
+    const lo = a < b ? a : b, hi = a < b ? b : a, key = `${lo}_${hi}`;
     const names = Array.from({ length: count }, (_, i) => `${PREFIX}${zone}_${key}_${i + 1}`.toLowerCase());
-    names.forEach((n) => meta.set(n, zone));
+    names.forEach((n, i) => { meta.set(n, zone); legMeta.set(n, { lo, hi, t: (i + 1) / (count + 1) }); });
     return a < b ? names : names.reverse();
 }
 
@@ -73,26 +74,25 @@ export function fillingLegs(origin, target) {
 }
 export const isFilling = (scene) => String(scene).toLowerCase().startsWith(PREFIX);
 
-// Where a filling scene sits on the map: { layer, x, y } (fractions), along its leg between the leg's two nodes, the n-th of `count` scenes
-// spread evenly (numbered from the lower node), so the wizard's marker walks the road instead of vanishing. undefined for any other scene.
+// Where a filling scene sits on the map: { layer, x, y } (fractions), along its leg between the leg's two nodes, the scenes
+// spread evenly (numbered from the first-sorting node), so the wizard's marker walks the road instead of vanishing. undefined for any other scene.
 export function fillingSpot(scene) {
-    const m = /^filling_.+_(\d+)_(\d+)_(\d+)$/.exec(String(scene).toLowerCase());
+    const m = legMeta.get(String(scene).toLowerCase());
     if (!m) return undefined;
-    const na = nodeNames[Number(m[1])], nb = nodeNames[Number(m[2])], a = pointSpot(na), b = pointSpot(nb);
+    const a = pointSpot(m.lo), b = pointSpot(m.hi);
     if (!a || !b) return a || b;
-    const t = Number(m[3]) / (legCount(na, nb) + 1);
-    return { layer: a.layer, x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
+    return { layer: a.layer, x: a.x + (b.x - a.x) * m.t, y: a.y + (b.y - a.y) * m.t };
 }
 
 // What a scene is made of, decided by the seed alone: { floor, mirror, props: [{art, x, y, front}] }.
-// Does the leg a filling scene belongs to run along the road (data/filling.js roadNodes: both its ends are road points)?
-function onRoad(name, zone) {
-    const m = /_(\d+)_(\d+)_\d+$/.exec(name), road = (roadNodes[zone] || []).map((n) => byName[n]);
-    return !!m && road.includes(Number(m[1])) && road.includes(Number(m[2]));
+// Does the leg a filling scene belongs to run along the road (marked in the travel tool: travelGraph.roadNodes)?
+function onRoad(name) {
+    const m = legMeta.get(name);
+    return !!m && roadLeg(byName[m.lo], byName[m.hi]);
 }
 
 function recipeOf(name) {
-    const zone = meta.get(name), rnd = seeded(name), road = onRoad(name, zone);
+    const zone = meta.get(name), rnd = seeded(name), road = onRoad(name);
     const floors = (road && realFloors[zone]) || Object.keys(places).filter((n) => places[n].zone === zone && /\d$/.test(n));      // a road leg gets the region's real floors, any other its own stages as placeholders
     const pool = (road ? props[zone] || [] : []).slice(), chosen = [];
     for (let i = 0; i < propsPerScene && pool.length; i++) {

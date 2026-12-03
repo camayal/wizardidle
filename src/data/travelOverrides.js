@@ -5,6 +5,7 @@
 //   positions  {name: [x, y]} in map pixels: a scene or waypoint moved by hand (wins over zones.js)
 //   points     {name: {kind: future|connector|border, layer, x, y, note}}: points added by hand
 //   kinds      {scene: future|connector|border}: a game scene marked as another type
+//   roads      "stageA|stageB": "road" for a link that runs along the road (its filling scenes get the road floors and props, src/fillingScenes.js)
 // tools/travel_graph.py reads the same file. See docs/TRAVEL.md.
 import data from './travel.json' with { type: 'json' };
 import { places } from './zones.js';
@@ -14,6 +15,7 @@ export const travelOverrides = data.verdicts || {};
 export const travelPositions = data.positions || {};
 export const travelPoints = data.points || {};
 export const travelKinds = data.kinds || {};
+export const travelRoads = data.roads || {};
 
 // A scene moved in the tool keeps its place here (zones.js has the fractions of the 250 px map).
 for (const [name, xy] of Object.entries(travelPositions)) {

@@ -177,7 +177,7 @@ class NoCacheHandler(http.server.SimpleHTTPRequestHandler):
                 return self.wfile.write(b'NOT saved: the data file changed since this page loaded (another save or an older page). Reload the travel page and redo the change.')
             stamp = time.strftime('%Y-%m-%d %H:%M:%S') + '.%06d' % int(time.time() * 1000000 % 1000000)
             new = {'saved': stamp}
-            for key in ('verdicts', 'positions', 'points', 'kinds'):
+            for key in ('verdicts', 'positions', 'points', 'kinds', 'roads'):
                 new[key] = dict(sorted(data.get(key, {}).items()))
             if old:
                 folder = os.path.join(REPO, 'docs', 'travel-backups')
@@ -192,7 +192,7 @@ class NoCacheHandler(http.server.SimpleHTTPRequestHandler):
                 f.write('\n')
             os.replace(tmp, path)
             done = subprocess.run([sys.executable, os.path.join(REPO, 'tools', 'travel_graph.py')], capture_output=True, text=True)
-            msg = f"saved {len(new['verdicts'])} verdicts, {len(new['positions'])} moved positions, {len(new['points'])} added points, {len(new['kinds'])} scene types; graph " +                 ('rebuilt: reload the page' if done.returncode == 0 else 'NOT rebuilt: ' + (done.stderr or done.stdout)[-300:])
+            msg = f"saved {len(new['verdicts'])} verdicts, {len(new['positions'])} moved positions, {len(new['points'])} added points, {len(new['kinds'])} scene types, {len(new['roads'])} road links; graph " +                 ('rebuilt: reload the page' if done.returncode == 0 else 'NOT rebuilt: ' + (done.stderr or done.stdout)[-300:])
             self.send_response(200)
             self.send_header('Content-Type', 'text/plain; charset=utf-8')
             self.send_header('X-Travel-Saved', stamp)

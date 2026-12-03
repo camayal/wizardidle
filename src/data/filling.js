@@ -2,12 +2,11 @@
 // Made on the fly for whatever region the leg is in (the region of the stage at its end), composed from parts picked by the wizard's seed.
 //
 // Floors: `floors[zone]` = art names of the full 256x96 floors (img/places/filling/<zone>/); a region without them uses its own scenes as placeholders.
-//         A floor may be mirrored; the four of a region share their edge columns so any two join. Only for road legs (roadNodes).
+//         A floor may be mirrored; the four of a region share their edge columns so any two join. Only for road legs.
 // Props: `props[zone]` = [{ art, y, h, w, front, x? }] pictures laid over the floor, the seed picks `propsPerScene` of them and, unless the prop has a
 //        fixed `x`, an x in 16..240-w; `front` ones also go in the front layer (over the wizard). A prop never covers the walk band (WALK_BAND) unless it is `front`.
 // Road floors and props only fit a leg that runs ALONG the road: the pictures are built on the road scenes (road at rows 68-92). Any other leg of the
-// region keeps the placeholder floors (its own scenes) and no props. `roadNodes` = the points a road leg joins (both ends of a leg must be in it).
-export const roadNodes = { la_Pradera: ['la_Pradera7', 'la_Pradera8', 'la_Pradera9', 'la_Pradera15'] };      // to confirm with the author: the stages whose scenes show the road
+// region keeps the placeholder floors (its own scenes) and no props. The author marks the road legs in Modes > Travel (travel.json `roads`).
 export const floors = { la_Pradera: [1, 2, 3, 4].map((n) => `pradera_floor_${n}`) };
 const P = (name, w, h, y, front = false) => ({ art: `pradera_prop_${name}`, w, h, y, front });
 export const props = {

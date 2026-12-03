@@ -14,15 +14,18 @@ import { towerStairFloor } from './data/connectors.js';
 import { places } from './data/zones.js';
 import { noFilling } from './data/filling.js';
 import { config } from './config.js';
-import { travelOverrides } from './data/travelOverrides.js';
+import { travelOverrides, travelRoads } from './data/travelOverrides.js';
 import { portalScene, towerLocked, TOWER_STAGE } from './data/towerFloors.js';
 import { state } from './state.js';
 import { SECRET_ROUTES } from './data/secretRoutes.js';
 
 // Manual verdicts of a pair of stages (see data/travel.json); the dev tools edit this object.
 const overrides = { ...travelOverrides };
+const roads = { ...travelRoads };      // the links that run along the road (the travel tool marks them)
 const pairKey = (a, b) => a < b ? `${a}|${b}` : `${b}|${a}`;
 const verdict = (a, b) => overrides[pairKey(a, b)] || '';
+// Does the link between two nodes (numbers) run along the road? Any pair of names sharing those nodes marks it (the Castle's five scenes are one spot).
+const roadNodes = (a, b) => Object.keys(roads).some((k) => { const [x, y] = k.split('|'); return (byName[x] === a && byName[y] === b) || (byName[x] === b && byName[y] === a); });
 
 // A secret route is active when he knows it and the story allows it (data/secretRoutes.js opensAt); the travel console shows every route (setSecretsShown).
 let showAll = false;
@@ -242,4 +245,4 @@ rebuild();
 // The direct links of a spot: [[node, cost], ...], after the manual verdicts (the dev tools draw them).
 const neighbors = (spot) => adj[nodeOf(spot)] || [];
 
-export { setSecretsShown, dynamicScenes, fillingsOnLeg, legLength, reachesPoint, connectorsBetween, spotX, pointSpot, neighbors, byName, rebuild, travelCost, route, routeIds, destinations, moves, overrides, pairKey, verdict, SIZE };
+export { setSecretsShown, dynamicScenes, fillingsOnLeg, legLength, reachesPoint, connectorsBetween, spotX, pointSpot, neighbors, byName, rebuild, travelCost, route, routeIds, destinations, moves, overrides, roads, roadNodes, pairKey, verdict, SIZE };
