@@ -174,6 +174,7 @@ function travelsSection() {
         (stats.get('travel.crossingFights') ? line('Stopped on the road (won/lost)', `(${n(stats.get('travel.crossingWon'))}/${n(stats.get('travel.crossingLost'))})`) : '') +
         (stats.get('explore.towerMapFlips') ? line('Tower map pages turned', n(stats.get('explore.towerMapFlips'))) : '') +
         (towerRoomsSeen() ? line('Tower rooms seen', n(towerRoomsSeen())) : '') +
+        (stats.get('secret.route.walked.duenon_pentagram') ? line('Pentagram crossings (health paid)', `${n(stats.get('secret.route.walked.duenon_pentagram'))} (${n(stats.get('secret.route.hpPaid'))})`) : '') +
         (stats.get('secret.route.found') ? line('Secret routes learned', n(stats.get('secret.route.found'))) : '') +
         (stats.get('explore.towerPans') ? line('Came home to the Tower', n(stats.get('explore.towerPans'))) : '') +
         (stats.get('spectra.killed') ? line('Spectra fallen', `${n(stats.get('spectra.killed'))} of 7`) : '') +

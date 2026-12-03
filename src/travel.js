@@ -2,6 +2,7 @@
 // Code from v1 (hand-written by Carlos Alonso Maya Lastra), split into modules in phase 3.
 
 import { places, zones } from './data/zones.js';
+import { toll } from './secretRoutes.js';
 import { connectorsBetween, destinations, moves, reachesPoint, spotX } from './travelGraph.js';
 import { arrivalScene, borderScenes, bridgeLeftZone, connectorScenes, DOOR_STOP, gateDoors, mouthDoors, pierSteps, stairScenes } from './data/connectors.js';
 import { pickRandomItem, YesOrNot } from './utils.js';
@@ -250,6 +251,7 @@ function changeLocality() {
             const origin = state.zone.current + state.zone.stage;
             getZone();
             run.crossing = crossing(origin, state.zone.current + state.zone.stage);
+            toll(origin, state.zone.current + state.zone.stage);      // a secret route may cost health
         }
         // walks out of the scene to the right (to the left when a bridge is crossed west)
         walkWizardTo(run.crossing && run.crossing.dir < 0 ? OFF_SCENE_LEFT : OFF_SCENE_RIGHT);

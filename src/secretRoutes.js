@@ -4,7 +4,7 @@ import { config } from './config.js';
 import { state } from './state.js';
 import { stats } from './stats.js';
 import { rebuild } from './travelGraph.js';
-import { printIn } from './ui/render.js';
+import { printIn, updateHeading } from './ui/render.js';
 import { pickRandomItem, YesOrNot } from './utils.js';
 const print = printIn('quests');
 
@@ -26,4 +26,16 @@ export function learn(how, id) {
 // An opened chest rarely holds the word of a route.
 export function onChest() {
     if (YesOrNot(config.secretRoutes.pChest, 0) && learn('chest')) stats.count('loot.chestRoutes');
+}
+
+// He crosses from one stage to the next: if that step is a secret route with a price, his health pays it.
+export function toll(a, b) {
+    const id = (state.routes || []).find((k) => SECRET_ROUTES[k] && SECRET_ROUTES[k].hpCost && SECRET_ROUTES[k].links.some(([x, y]) => (x === a && y === b) || (x === b && y === a)));
+    if (!id) return;
+    const lost = Math.min(Math.floor(state.player.hp * SECRET_ROUTES[id].hpCost), Math.max(0, state.player.hp - 1));
+    state.player.hp -= lost;
+    stats.count(`secret.route.walked.${id}`);
+    stats.add('secret.route.hpPaid', lost);
+    print(`<i>The crossing tears at him: he loses ${lost} health.</i>`);
+    updateHeading();
 }
