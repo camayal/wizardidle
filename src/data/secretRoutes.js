@@ -1,7 +1,9 @@
 // Wizard Idle v2 - secret routes: ways between two places that only a wizard who learned the secret can walk (both ways).
 // A route is learned from a find (src/secretRoutes.js: chest, quest reward, stranger) and then its links join the travel graph
 // (src/travelGraph.js). A stage a route ends in is never shut by the Tower's story locks: the secret is the way round them.
+// opensAt: the wizard level (the story) before which the route can be neither found nor walked (default 0).
 // links: pairs of stages or connector points. ready: false while the art is missing (it cannot be found yet).
+import { TOWER_LOCKS } from './towerFloors.js';
 export const SECRET_ROUTES = {
     duenon_pentagram: {
         name: 'the back stair to the Pentagram study',
@@ -13,6 +15,7 @@ export const SECRET_ROUTES = {
         name: 'the sewer mouth to the Cistern',
         text: 'a sewer mouth in the swamp whose tunnel runs under the tundra to the Tower\'s Cistern',
         links: [],      // waits for the swamp scene with the sewer mouth (art): mouth_pantano_cisterna and its twin, then the swamp stages that reach it
+        opensAt: TOWER_LOCKS.midasDead,      // the Cistern is on B2, which the story opens when Midas dies
         ready: false,
     },
 };

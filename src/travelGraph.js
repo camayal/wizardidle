@@ -23,7 +23,7 @@ const pairKey = (a, b) => a < b ? `${a}|${b}` : `${b}|${a}`;
 const verdict = (a, b) => overrides[pairKey(a, b)] || '';
 
 // The links of the secret routes he knows (state.routes), as [a, b] pairs; both ways, like the manual links.
-const secretLinks = () => (state.routes || []).flatMap((id) => (SECRET_ROUTES[id] ? SECRET_ROUTES[id].links : []));
+const secretLinks = () => (state.routes || []).flatMap((id) => { const r = SECRET_ROUTES[id]; return r && state.player.lvl >= (r.opensAt || 0) ? r.links : []; });
 const secretEnds = () => new Set(secretLinks().flat());
 
 const SIZE = 250;
@@ -66,7 +66,7 @@ function nodeOf(spot) {
 
 let cacheLvl = -1, cacheRoutes = '';                  // the level the cache was made at: the story locks change with it
 function from(src) {
-    const known = (state.routes || []).join();
+    const known = JSON.stringify(secretLinks());
     if (known !== cacheRoutes) { cacheRoutes = known; rebuild(); }           // a new wizard or a route learned
     if (cacheLvl !== state.player.lvl) { cache.clear(); cacheLvl = state.player.lvl; }
     if (cache.has(src)) return cache.get(src);

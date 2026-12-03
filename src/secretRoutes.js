@@ -11,7 +11,7 @@ const print = printIn('quests');
 export const knows = (id) => (state.routes || []).includes(id);
 // He learns a route (a chosen one, or a random one he does not know yet). `how`: where the word came from. Returns the id or ''.
 export function learn(how, id) {
-    const open = Object.keys(SECRET_ROUTES).filter((k) => SECRET_ROUTES[k].ready && !knows(k));
+    const open = Object.keys(SECRET_ROUTES).filter((k) => SECRET_ROUTES[k].ready && !knows(k) && state.player.lvl >= (SECRET_ROUTES[k].opensAt || 0));
     id = id || (open.length ? pickRandomItem(open.join(',')) : '');
     if (!id || knows(id)) return '';
     (state.routes = state.routes || []).push(id);
