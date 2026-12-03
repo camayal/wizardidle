@@ -705,6 +705,69 @@
    "x": 120,
    "y": 222,
    "note": "the Tower gate, inside (G floor, door at the bottom); joins gate_la_torre"
+  },
+  "la_torre_escalera_g": {
+   "kind": "future",
+   "layer": "fg",
+   "x": 125,
+   "y": 125,
+   "note": "the spiral stair of this floor (art: la_torre_escalera; B2 needs its own, the stair does not go below)"
+  },
+  "la_torre_escalera_1": {
+   "kind": "future",
+   "layer": "f1",
+   "x": 125,
+   "y": 125,
+   "note": "the spiral stair of this floor (art: la_torre_escalera; B2 needs its own, the stair does not go below)"
+  },
+  "la_torre_escalera_2": {
+   "kind": "future",
+   "layer": "f2",
+   "x": 125,
+   "y": 125,
+   "note": "the spiral stair of this floor (art: la_torre_escalera; B2 needs its own, the stair does not go below)"
+  },
+  "la_torre_escalera_3": {
+   "kind": "future",
+   "layer": "f3",
+   "x": 125,
+   "y": 125,
+   "note": "the spiral stair of this floor (art: la_torre_escalera; B2 needs its own, the stair does not go below)"
+  },
+  "la_torre_escalera_4": {
+   "kind": "future",
+   "layer": "f4",
+   "x": 125,
+   "y": 125,
+   "note": "the spiral stair of this floor (art: la_torre_escalera; B2 needs its own, the stair does not go below)"
+  },
+  "la_torre_escalera_5": {
+   "kind": "future",
+   "layer": "f5",
+   "x": 125,
+   "y": 125,
+   "note": "the spiral stair of this floor (art: la_torre_escalera; B2 needs its own, the stair does not go below)"
+  },
+  "la_torre_escalera_6": {
+   "kind": "future",
+   "layer": "f6",
+   "x": 125,
+   "y": 125,
+   "note": "the spiral stair of this floor (art: la_torre_escalera; B2 needs its own, the stair does not go below)"
+  },
+  "la_torre_escalera_b1": {
+   "kind": "future",
+   "layer": "fb1",
+   "x": 125,
+   "y": 125,
+   "note": "the spiral stair of this floor (art: la_torre_escalera; B2 needs its own, the stair does not go below)"
+  },
+  "la_torre_escalera_b2": {
+   "kind": "future",
+   "layer": "fb2",
+   "x": 125,
+   "y": 125,
+   "note": "the spiral stair of this floor (art: la_torre_escalera; B2 needs its own, the stair does not go below)"
   }
  },
  "kinds": {}

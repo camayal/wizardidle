@@ -103,6 +103,7 @@ function unknown(kind, name) {
 // Scenes whose stage id is a number (la_Torre1 in zones.js, travel links and hotspots) but whose picture is named by room
 // (la_Torre1 is the Tower's exterior): the sub-map will give them room ids, then this table goes.
 const FILE_OF = { la_torre1: 'la_torre_exterior', la_torre6: 'la_torre_mapa' };
+for (const f of ['g', '1', '2', '3', '4', '5', '6', 'b1', 'b2']) FILE_OF[`la_torre_escalera_${f}`] = 'la_torre_escalera';      // one stair picture for every floor (B2 gets its own later)
 
 // The path of an image by its plain name: art('el_golem1') -> 'img/enemies/el_golem/el_golem1.png'.
 export function art(name) {
