@@ -91,3 +91,4 @@ Quest X on the map: take a quest that names its place, open the map; the red X s
 - [ ] Filling scenes in every region (walk between places in Forest, Desert, Dunes, Swamp, Tundra, Town, City, Beach, Dueñon, Volcano, Cave, Grotto, Mine, Heidan): floors join, props show, front props pass over the wizard, no missing-art warnings in the console.
 - [ ] Scrolls: the lower roll hangs from the paper's bottom edge on every page, in portrait, desktop and phone landscape, also after rotating with a scroll open.
 - [ ] Map zoomed: the picture's edges fade softly; at zoom 1 nothing changes; markers, quest cross and Tower pages still line up on the map while zoomed and panned.
+- Map quest route: dotted line should curve smoothly through each node, passing exactly over them (dev option on).

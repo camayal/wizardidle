@@ -143,6 +143,27 @@ function mapPageFor(zone){
 const LAYER_PAGE = { ground: "ground", under: "underground", above: "above" };
 // The wizard is out of the map (a secret altar, a statue, the healer's hideout): the map shows no marker and no quest route either.
 const offTheMap = () => { const bg = String(ui.currentBackGround); return bg.startsWith("curanderobg") || /_altar|_estatua/.test(bg); };
+// Centripetal Catmull-Rom (alpha 0.5) through the route's nodes, sampled into points: passes through every node,
+// no loops or overshoot on uneven spacing, so the dotted way curves smoothly from node to node.
+function smoothRoute(pts, steps = 10){
+    if (pts.length < 3) return pts;
+    const d = (a, b) => Math.max(Math.hypot(b.x - a.x, b.y - a.y) ** 0.5, 1e-6);
+    const out = [pts[0]];
+    for (let i = 0; i < pts.length - 1; i++) {
+        const p1 = pts[i], p2 = pts[i + 1];
+        const p0 = pts[i - 1] || { x: 2 * p1.x - p2.x, y: 2 * p1.y - p2.y };
+        const p3 = pts[i + 2] || { x: 2 * p2.x - p1.x, y: 2 * p2.y - p1.y };
+        const t1 = d(p0, p1), t2 = t1 + d(p1, p2), t3 = t2 + d(p2, p3);
+        const lerp = (a, b, ta, tb, t) => ({ x: (a.x * (tb - t) + b.x * (t - ta)) / (tb - ta), y: (a.y * (tb - t) + b.y * (t - ta)) / (tb - ta) });
+        for (let s = 1; s <= steps; s++) {
+            const t = t1 + (t2 - t1) * s / steps;
+            const a1 = lerp(p0, p1, 0, t1, t), a2 = lerp(p1, p2, t1, t2, t), a3 = lerp(p2, p3, t2, t3, t);
+            const b1 = lerp(a1, a2, 0, t2, t), b2 = lerp(a2, a3, t1, t3, t);
+            out.push(lerp(b1, b2, t1, t2, t));
+        }
+    }
+    return out;
+}
 function drawQuestPath(page){
     let svg = el("questPath");
     if (!svg) {
@@ -159,7 +180,7 @@ function drawQuestPath(page){
     const on = path.filter((p) => LAYER_PAGE[p.layer] == page);
     let html = "";
     // the dotted way is a developer option
-    if (DEV && on.length > 1) html += `<polyline points="${on.map((p) => `${p.x},${p.y}`).join(" ")}" fill="none" stroke="#c0392b" stroke-width="0.008" stroke-dasharray="0.012 0.014" stroke-linecap="round" stroke-linejoin="round"/>`;
+    if (DEV && on.length > 1) html += `<polyline points="${smoothRoute(on).map((p) => `${p.x.toFixed(4)},${p.y.toFixed(4)}`).join(" ")}" fill="none" stroke="#c0392b" stroke-width="0.008" stroke-dasharray="0.012 0.014" stroke-linecap="round" stroke-linejoin="round"/>`;
     const goal = path[path.length - 1];
     if (LAYER_PAGE[goal.layer] == page && questNamesPlace()) html += `<image href="${art("map_quest_x")}" x="${goal.x - 0.018}" y="${goal.y - 0.018}" width="0.036" height="0.036" style="image-rendering:pixelated"/>`;      // the red-ink X (9 px of the 250 px map), centred on the goal
     svg.innerHTML = html;

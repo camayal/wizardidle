@@ -3102,3 +3102,7 @@ Author's note: for @dev, filling scenes (dynamic scenes, see docs/plans/SCENES.m
 Date: 2026-12-03 (artist, author's order while away)
 Wire filling art for el_Bosque, el_Desierto, las_Dunas, el_Pantano, la_Tundra, el_Poblado, la_Ciudad, la_playa, el_Duenon, el_Volcan, la_Cueva, la_Gruta, la_Mina, el_Heidan from the review drop (filling/<folder>/, prefix per region). Each one has 4 road floors, 4 off floors, back props and front props. The w/h/y/pool table and the key -> folder -> prefix list are in review filling/NOTES.md, so they map straight onto P(...) lines. Skip _sheet.png, it is a preview only. Layout: Mina road floors carry the rail track in rows 74-85. The City off floor is a paved square with a curb at rows 88-92. Not yet approved by the author: he reviews in Art mode first (floor_1 + _sheet per region).
 ```
+```
+Date: 2026-11-29 20:52
+Author's note: looking the game in dev, it is nice to see the route wizard is taking to arrive to the place where is the quest, we need to improve, if it is known location we can mark with a X, like pirate map, and the dotted line from node to not but smooth, (Catmull–Rom spline algoritm or similar)
+```

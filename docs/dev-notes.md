@@ -300,10 +300,6 @@ Sleep already implemented but make more elaborated, for example, amke healing af
 Rest or hobby (fishing, gather ingredients, gambling, studying checking for tarot houses, etc)
 ```
 
-```
-Date: 2026-11-29 20:52
-Author's note: looking the game in dev, it is nice to see the route wizard is taking to arrive to the place where is the quest, we need to improve, if it is known location we can mark with a X, like pirate map, and the dotted line from node to not but smooth, (Catmull–Rom spline algoritm or similar)
-```
 
 ```
 Date: 2026-11-29 20:55

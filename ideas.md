@@ -529,3 +529,4 @@ All scenes are tall now: short art archived in wizardidle-old-ideas/short-scenes
 - 2026-12-03 (dev): map zoom edges: #mapZoomBox is the picture's frame with a gradient mask (14 px at most, grows with the zoom); inner block offset by -L,-T.
 - 2026-12-03 (dev): scroll HUD bar simplified: shown while any scroll is open, gone on close (sync() on layout events, mutations and a 300 ms safety net); no event detection, no timer.
 - 2026-12-03 (dev): Swamp bridge on the map redrawn east-west (artist's mapa_swamp_bridge_ew, author chose option A); copied to mapa.png and mapaboveground.png (pixel-identical before). Centre about (183,50), within 3 px of the bridge spot.
+- 2026-12-03 (dev): quest route dotted line smoothed with centripetal Catmull-Rom (smoothRoute in ui/scrolls.js, 10 samples per segment); X was already done. Untested in browser.
