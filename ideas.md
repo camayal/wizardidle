@@ -488,3 +488,4 @@ All scenes are tall now: short art archived in wizardidle-old-ideas/short-scenes
 - 2026-12-02 (dev): B2 stair picture (la_torre_escalera_b2) approved and wired.
 - 2026-12-02 (dev): 18 stair links in travel.json (stair room <-> stair point, stair point <-> next floor's). Closing floors 6-7 at 149 is runtime, not done.
 - 2026-12-02 (dev): sealed portal room linked like the open one; portalScene(chapter, openFrom) in towerFloors.js picks the look. Not called by any stage yet; opens at chapter 10 (PORTALS_OPEN_CHAPTER).
+- 2026-12-02 (dev): portalScene wired into travelGraph.js linked() via setPortalsOpen(flag); the story flag that calls it at the chapter-10 Tower takeover is still to do. Untested (no node here): check in browser once rooms are stages.

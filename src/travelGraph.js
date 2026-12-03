@@ -13,6 +13,7 @@ import { travelGraph as g } from './data/travelGraph.js';
 import { places } from './data/zones.js';
 import { config } from './config.js';
 import { travelOverrides } from './data/travelOverrides.js';
+import { portalScene, PORTALS_OPEN_CHAPTER } from './data/towerFloors.js';
 
 // Manual verdicts of a pair of stages (see data/travel.json); the dev tools edit this object.
 const overrides = { ...travelOverrides };
@@ -105,6 +106,13 @@ function linkMap() {
     return nb;
 }
 
+// The Tower's portal room is one place with two looks (towerFloors.js portalScene): only the look the story has reached is ever offered.
+// A story flag calls setPortalsOpen(true) when the wizard takes the Tower (not wired yet: it starts sealed).
+let portalsOpen = false;
+const setPortalsOpen = (open) => { portalsOpen = !!open; };
+const PORTAL_LOOKS = ['la_torre_portales', 'la_torre_portales_sellado'];
+const wrongLook = (n) => PORTAL_LOOKS.includes(n) && n !== portalScene(portalsOpen ? PORTALS_OPEN_CHAPTER : 0);
+
 function linked(stage) {
     const nb = linkMap();
     const found = {}, seen = new Set([stage]), todo = [stage];
@@ -112,6 +120,7 @@ function linked(stage) {
         for (const n of nb[todo.pop()] || []) {
             if (seen.has(n)) continue;
             seen.add(n);
+            if (wrongLook(n)) continue;
             if (places[n]) found[n] = true; else todo.push(n);     // a stage ends the walk, a connector passes it on
         }
     }
@@ -185,4 +194,4 @@ rebuild();
 // The direct links of a spot: [[node, cost], ...], after the manual verdicts (the dev tools draw them).
 const neighbors = (spot) => adj[nodeOf(spot)] || [];
 
-export { dynamicScenes, reachesPoint, connectorsBetween, spotX, pointSpot, neighbors, byName, rebuild, travelCost, route, routeIds, destinations, moves, overrides, pairKey, verdict, SIZE };
+export { dynamicScenes, reachesPoint, connectorsBetween, spotX, pointSpot, neighbors, byName, rebuild, travelCost, route, routeIds, destinations, moves, overrides, pairKey, verdict, setPortalsOpen, SIZE };
