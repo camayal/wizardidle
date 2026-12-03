@@ -22,7 +22,7 @@ import { settleAway, watchHidden } from './away.js';
 import { faithChange } from './faith.js';
 import { silenceTick } from './milestones.js';
 
-const version = "2.20.1115"; // 2.<big changes>.<commits>, kept by tools/version.py (docs/VERSIONS.md); v1: "02nov2020_10pm"
+const version = "2.20.1116"; // 2.<big changes>.<commits>, kept by tools/version.py (docs/VERSIONS.md); v1: "02nov2020_10pm"
 let uniqueID;
 ui.objectSize = defineObjectSize();
 ui.headLevel = ui.objectSize * headLevelShare(ui.currentBackGround);      // row 28 of 256; row 24 in the connector scenes
@@ -82,6 +82,15 @@ function start() {
     };
     const away = settleAway();      // the time the god was not watching (src/away.js)
     watchHidden();
+    if (state.meta.bossLock) {      // the game was closed in the middle of a boss fight: the fight is lost, he falls, then gets up weakened by the weak-revive below
+        state.meta.bossLock = false;
+        if (away != "dead" && away != "soft" && state.player.hp > 0) {
+            state.player.hp = 0;
+            stats.count("combat.bossFled");
+            stats.count("death.falls", 1, { world: true });
+            print(fx('Bad', `${wizardName()} left a boss fight unfinished and was struck down while the god looked away`));
+        }
+    }
     if (away != "soft" && state.player.hp <= 0){//perfom a weak revive if the player does not revive after reload, loss faith
         state.player.hp = state.player.hpBase * 0.1;
             const feperdida = state.player.hpBase * 0.25;

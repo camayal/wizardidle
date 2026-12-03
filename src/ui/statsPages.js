@@ -83,6 +83,7 @@ function battlesSection() {
         (stats.get('kill.midasEscaped') ? line('Midas slipped away', n(stats.get('kill.midasEscaped'))) : '') +
         (state.hydraMysteryResolved ? line('Hydras defeated', `${n(stats.get('kill.hydras'))} (${n(stats.get('kill.hydraHeads'))} heads chopped off)`) : '') +
         line('Falls', n(stats.get('death.falls'))) +
+        (stats.get('combat.bossFled') ? line('Boss fights run away from', n(stats.get('combat.bossFled'))) : '') +
         line('Longest flawless streak', combo ? `${n(combo.value)} fights (level ${combo.lvl})` : 0) +
         line('Critical hits', `${attacks ? Math.round(100 * stats.get('combat.critics') / attacks) : 0}% of attacks`);
 }

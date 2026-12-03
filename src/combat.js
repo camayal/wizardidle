@@ -9,7 +9,7 @@ import { onKill, onFall, secret as questSecret } from './quests.js';
 import { isSpectrum, pickSpectrum, reachableBosses, spectrumKilled, spectrumSeen } from './spectra.js';
 import { capitalize, getRandomInt, pickRandomItem, roundNumbertoLetter, YesOrNot } from './utils.js';
 import { config, RAREMULTIPLIER, selfrevivetime } from './config.js';
-import { stat, state, world } from './state.js';
+import { saveGame, stat, state, world } from './state.js';
 import { stats } from './stats.js';
 import { fight, run, ui } from './runtime.js';
 import * as loop from './loop.js';
@@ -314,6 +314,7 @@ function updateLongestCombo() {
 // Forget the enemy once a fight is over (won or lost).
 function clearFight() {
     resetBossEffects();
+    if (state.meta) state.meta.bossLock = false;
     fight.healedFrom = 0;
     fight.godHelped = false;
     fight.handGraze = false;
@@ -390,6 +391,8 @@ function bossPool() {
 
 function setUpBoss() {
     resetBossEffects();
+    state.meta.bossLock = true;      // closing the game to dodge the boss is futile: he falls on the next load (src/game.js)
+    saveGame();
     playSound("boss");
     stats.count("combat.bosses");
     fight.bossCombat = true;

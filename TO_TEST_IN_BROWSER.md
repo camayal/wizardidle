@@ -94,3 +94,5 @@ Quest X on the map: take a quest that names its place, open the map; the red X s
 - Map quest route: dotted line should curve smoothly through each node, passing exactly over them (dev option on).
 - Faith meter: needle sits on the new semicircle's stone ring and the lit glass follows it. Map zoom edge blur a bit softer.
 - Red route during filling scenes: line stays whole from the last stage until he arrives at the next one.
+- Boss lock: start a boss fight, reload the page mid-fight: wizard falls, gets up weak, line in the Battles stats.
+- HUD heart: white edge visible in the top bar and the scroll bar.

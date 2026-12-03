@@ -1,5 +1,6 @@
 # Changelog
 
+- Faith/HUD heart gets a white edge so it shows when nearly empty. Closing the game in a boss fight is now futile: on the next load the wizard is struck down (falls, then gets up weak with the usual loss of belief).
 - The red quest route no longer loses its first leg while the wizard walks through filling or connector scenes: it updates only once he reaches the next stage.
 - Faith meter redrawn as a true semicircle (even glass band); map zoom edges a little softer.
 - Quest route on the map is now a smooth curve (centripetal Catmull-Rom) through the route nodes instead of straight segments.
