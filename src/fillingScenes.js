@@ -93,8 +93,8 @@ function onRoad(name) {
 
 function recipeOf(name) {
     const zone = meta.get(name), rnd = seeded(name), road = onRoad(name);
-    const floors = (road && realFloors[zone]) || Object.keys(places).filter((n) => places[n].zone === zone && /\d$/.test(n));      // a road leg gets the region's real floors, any other its own stages as placeholders
-    const pool = (road ? props[zone] || [] : []).slice(), chosen = [];
+    const kind = road ? 'road' : 'off', floors = (realFloors[zone] && realFloors[zone][kind]) || Object.keys(places).filter((n) => places[n].zone === zone && /\d$/.test(n));      // the region's real floors of that kind, else its own stages as placeholders
+    const pool = ((props[zone] || {})[kind] || []).slice(), chosen = [];
     for (let i = 0; i < propsPerScene && pool.length; i++) {
         const p = pool.splice(Math.floor(rnd() * pool.length), 1)[0];
         const free = p.front || p.y + (p.h || 0) <= WALK_BAND.top || p.y >= WALK_BAND.bottom;      // the path is never blocked
