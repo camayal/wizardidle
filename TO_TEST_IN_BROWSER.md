@@ -90,3 +90,4 @@ Quest X on the map: take a quest that names its place, open the map; the red X s
 - [ ] Map: pinch zoom, mouse wheel, drag to pan, only the picture zooms (title and region name stay), the Tower marker and quest cross zoom with it, tapping the Tower still opens its pages, zoom resets when the map is reopened, ribbons (ground, underground, above) still work zoomed.
 - [ ] Filling scenes in every region (walk between places in Forest, Desert, Dunes, Swamp, Tundra, Town, City, Beach, Dueñon, Volcano, Cave, Grotto, Mine, Heidan): floors join, props show, front props pass over the wizard, no missing-art warnings in the console.
 - [ ] Scrolls: the lower roll hangs from the paper's bottom edge on every page, in portrait, desktop and phone landscape, also after rotating with a scroll open.
+- [ ] Map zoomed: the picture's edges fade softly; at zoom 1 nothing changes; markers, quest cross and Tower pages still line up on the map while zoomed and panned.

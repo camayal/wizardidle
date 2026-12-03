@@ -24,8 +24,14 @@ function apply() {
     // the picture always covers its frame; a picture taller or wider than the scroll can still be brought into view
     tx = Math.min(L - L * zoom, Math.max(Math.min(R - R * zoom, view.clientWidth - R * zoom), tx));
     ty = Math.min(T - T * zoom, Math.max(Math.min(B - B * zoom, view.clientHeight - B * zoom), ty));
-    const box = el('mapZoomBox'), inner = el('mapZoomInner');
-    Object.assign(box.style, { width: `${R}px`, height: `${B}px`, clipPath: `inset(${T}px 0 0 ${L}px)` });
+    // the box is the picture's frame; the inner block keeps the block's own coordinates (its origin sits at -L, -T) and the box's edges are soft while zoomed
+    const box = el('mapZoomBox'), inner = el('mapZoomInner'), f = Math.min(14, (zoom - 1) * 40);
+    Object.assign(box.style, { left: `${L}px`, top: `${T}px`, width: `${R - L}px`, height: `${B - T}px` });
+    Object.assign(inner.style, { left: `${-L}px`, top: `${-T}px`, width: `${R}px`, height: `${B}px` });
+    const mask = f > 0.5 ? `linear-gradient(to right, transparent, #000 ${f}px, #000 calc(100% - ${f}px), transparent), linear-gradient(to bottom, transparent, #000 ${f}px, #000 calc(100% - ${f}px), transparent)` : 'none';
+    box.style.webkitMaskImage = box.style.maskImage = mask;
+    box.style.webkitMaskComposite = 'source-in';
+    box.style.maskComposite = 'intersect';
     inner.style.transform = zoom === 1 && !tx && !ty ? '' : `translate(${tx}px, ${ty}px) scale(${zoom})`;
 }
 

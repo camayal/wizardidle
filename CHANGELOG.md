@@ -8,6 +8,8 @@
 
 ## Unreleased
 
+- The zoomed map's edges are softly blurred instead of a straight cut.
+
 - The lower roll of the scrolls hangs from the paper's bottom edge: it sat a few pixels too high because the paper's own top offset was not counted.
 
 - Connectors (bridges, borders, stairs, mouths) now fade lightly into the filling scenes after them too, as the filling scenes already did into the connector.

@@ -319,7 +319,8 @@
             }
             /* the map is clipped (no sideways scrolling into empty space); src/ui/mapZoom.js zooms and pans it */
             #mapZoomBox, #mapZoomInner { position: absolute; left: 0; top: 0; }
-            #mapZoomInner { width: 100%; height: 100%; transform-origin: 0 0; }
+            #mapZoomInner { transform-origin: 0 0; }
+            #mapZoomBox { overflow: hidden; }
             #scrollText[data-page="map"] { overflow: hidden; touch-action: none; }
 
             /* console text effects (candidates, shown by Dev > Console > Text effects); each lasts under 2.5 s and ends as plain text */
