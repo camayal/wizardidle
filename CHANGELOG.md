@@ -8,6 +8,8 @@
 
 ## Unreleased
 
+- Filling scenes now have the default light fade when the scene changes (they used to cut from one to the next).
+
 - The translucent bar over a scroll stays up its three seconds when the scroll is closed (it follows the scene to its new place), and its heart now changes with the HP like the normal one.
 
 - Filling scenes get the artist's art for every region but the Tower and the Castle (Forest, Desert, Dunes, Swamp, Tundra, Town, City, Beach, Dueñon, Volcano, Cave, Grotto, Mine, Heidan): 4 road floors, 4 off-road floors and 10-16 props each (285 files in img/places/filling/<region>). Regions with no road legs marked yet keep their road sets ready.

@@ -74,7 +74,7 @@ export function fillingLegs(origin, target) {
         if (!stage(a) && !stage(b)) { passed = true; target2 = after; continue; }
         const zone = zoneOfLeg(a, b);
         if (noFilling.has(zone)) { if (!stage(a) || !stage(b)) { passed = true; target2 = after; } continue; }
-        const scenes = legScenes(zone, a, b, legCount(a, b)).map((scene) => ({ scene, filling: true }));
+        const scenes = legScenes(zone, a, b, legCount(a, b)).map((scene) => ({ scene, filling: true, fade: 'soft' }))      // each filling scene dips lightly into the next, like every plain scene change;
         if (!stage(a)) { passed = true; target2 = after; }      // leaving a point: this leg is after the connector
         target2.push(...scenes);
         if (!stage(b) && !passed) { passed = true; target2 = after; }      // arriving at a point: the legs after it come after the connector

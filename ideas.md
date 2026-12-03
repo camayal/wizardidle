@@ -523,3 +523,4 @@ All scenes are tall now: short art archived in wizardidle-old-ideas/short-scenes
 - 2026-12-03 (dev): scroll HUD bar now on every device (over the scene's top, or over the scroll in phone landscape); map zoom limited to the picture (#mapZoomBox clips, #mapZoomInner scales; title and region name stay).
 - 2026-12-03 (dev): filling art for the 14 other regions wired (data/filling.js region(), media.js FILLING_FOLDER); zoneOfLeg: a leg touching the Prairie stays Prairie. Author: more road legs to be marked later in Modes > Travel.
 - 2026-12-03 (dev): scroll HUD bar: place()/refresh() split, follows the scene when the scroll closes, heart follows hpIcon src while the bar is up.
+- 2026-12-03 (dev): filling steps carry fade 'soft' (fillingScenes legScenes) so walkAcross dips between filling scenes and into the real one.
