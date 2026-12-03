@@ -1,16 +1,14 @@
 // Wizard Idle - the translucent HP / gold / faith bar while a scroll is open, on any device.
-// The scroll hides the heading, so when HP, gold or faith change meanwhile (a fight, a find, a gift, a toll) the same
-// translucent bar as the phone landscape HUD shows for a moment: along the top of the scene where the scene is in
-// view, or over the scroll in phone landscape, where the scroll covers the whole screen.
+// The scroll hides the heading, so while it is open the same translucent bar as the phone landscape HUD shows, kept up to date:
+// along the top of the scene where the scene is in view, or over the scroll in phone landscape, where the scroll covers the whole screen.
 
 import { ui } from '../runtime.js';
 import { art } from '../media.js';
 import { el } from './dom.js';
 import { isLandscapeMobile } from './layout.js';
 
-const SHOW_MS = 3000;
 const last = {};
-let bar, timer;
+let bar;
 
 function build() {
     bar = document.createElement('div');
@@ -49,33 +47,26 @@ function refresh() {
     }
 }
 
-function show() {
+// The bar is up exactly while a scroll is open, and gone when it closes.
+function sync() {
     if (!bar) build();
-    bar.style.display = 'flex';
+    const open = Boolean(ui.scrollCurrentContent);
+    if (!open) { if (bar.style.display !== 'none') bar.style.display = 'none'; return; }
+    if (bar.style.display === 'none') { bar.style.display = 'flex'; bar.style.opacity = 1; }
     place();
     refresh();
-    bar.style.opacity = 1;
-    clearTimeout(timer);
-    timer = setTimeout(() => { bar.style.opacity = 0; timer = setTimeout(() => { bar.style.display = 'none'; }, 350); }, SHOW_MS);
 }
 
-const visible = () => bar && bar.style.display !== 'none';
-
 function check() {
-    let changed = false;
-    for (const id of ['hp', 'gold', 'fe']) {
-        const text = el(id).textContent;
-        if (last[id] !== undefined && last[id] !== text) changed = true;
-        last[id] = text;
-    }
-    if (changed && ui.scrollCurrentContent) show();
-    else if (visible()) refresh();        // still up (the scroll may have closed meanwhile): keep it current until its time is out
+    for (const id of ['hp', 'gold', 'fe']) last[id] = el(id).textContent;
+    sync();
 }
 
 export function watchScrollHud() {
     const observer = new MutationObserver(check);
     for (const id of ['hp', 'gold', 'fe']) observer.observe(el(id), { childList: true, characterData: true, subtree: true });
     observer.observe(el('hpIcon'), { attributes: true, attributeFilter: ['src'] });      // the heart changes with the HP share
-    document.addEventListener('wizardidle:layout', () => { if (visible()) place(); });      // the scroll closed or the window turned: follow the scene
+    document.addEventListener('wizardidle:layout', sync);      // a scroll opened or closed, or the window turned
+    setInterval(sync, 300);      // a safety net: never depend on catching the exact moment
     check();
 }
