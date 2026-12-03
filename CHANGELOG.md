@@ -485,3 +485,4 @@ n- Toolbar buttons could stay dead after the game opened, with only the ? workin
 ## 1.0.0 — 2018–2020
 
 - Original version, written by hand while learning JavaScript. Frozen as tag `v1.0.0`.
+- Tower: jailer's post redrawn with personality (helmet on the desk, mug, dice, rat), new Cells scene (row of five cells), floor 7 map redrawn with real room divisions and new labels.

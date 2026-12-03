@@ -4,7 +4,7 @@
 // Labels: [text, x, y]. ROOM_AT: the scene's place on a floor (the wizard's marker), until the Tower graph (dev tool, floor layers
 // f7 ... fb2) gives every room its own point: then pointSpot() takes over and this table can go.
 export const FLOORS = [
-    { id: '7', name: 'Floor 7', y: 82, labels: [["Midas's room", 121, 56], ['Study', 157, 98], ['Map room', 50, 138], ['Top landing', 117, 160], ['Bedchamber', 170, 172], ['Observatory', 89, 203], ['Gallery', 117, 234]] },
+    { id: '7', name: 'Floor 7', y: 82, labels: [['Bedchamber', 79, 75], ['Observatory', 155, 75], ['Trophy hall', 178, 144], ['Study', 56, 144], ['Top landing', 117, 168], ['Map room', 117, 187]] },
     { id: '6', name: 'Floor 6', y: 93, labels: [['Throne room', 118, 72], ['Portal room', 120, 186]] },
     { id: '5', name: 'Floor 5', y: 104, labels: [['Council chamber', 119, 69], ['Greenhouse', 55, 130], ["Seers' chamber", 186, 130], ['Grand library', 118, 192]] },
     { id: '4', name: 'Floor 4', y: 115, labels: [['Treasury', 89, 78], ['Hall of a Hundred Gods', 183, 131], ['Altar room', 87, 184], ['Turret', 211, 173]] },
@@ -30,8 +30,8 @@ export const ROOM_AT = {
     la_torre_tesoro: R('4', 89, 78), la_torre_panteon: R('4', 183, 131), la_torre_altar: R('4', 87, 184),
     la_torre_consejo: R('5', 119, 69), la_torre_herbolario: R('5', 55, 130), la_torre_videntes: R('5', 186, 130), la_torre_biblioteca: R('5', 118, 192),
     la_torre_trono: R('6', 118, 72), la_torre_portales: R('6', 120, 186), la_torre_portales_sellado: R('6', 120, 186),
-    la_torre_escalera_cima: R('7', 117, 160), la_torre_estudio: R('7', 157, 98), la_torre_mapa: R('7', 50, 138), la_torre_dormitorio: R('7', 170, 172),
-    la_torre_telescopio: R('7', 89, 203), la_torre_trofeos: R('7', 117, 234),
+    la_torre_escalera_cima: R('7', 117, 168), la_torre_estudio: R('7', 56, 144), la_torre_mapa: R('7', 117, 187), la_torre_dormitorio: R('7', 79, 75),
+    la_torre_telescopio: R('7', 155, 75), la_torre_trofeos: R('7', 178, 144),
     la_torre_carcelero: R('B1', 180, 148), la_torre_calabozos: R('B1', 113, 212), la_torre_celdas: R('B1', 59, 171), la_torre_tortura: R('B1', 137, 54),
     la_torre_cripta: R('B2', 184, 130), la_torre_boveda: R('B2', 87, 184), la_torre_cisterna: R('B2', 88, 77),
 };
