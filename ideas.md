@@ -486,3 +486,4 @@ All scenes are tall now: short art archived in wizardidle-old-ideas/short-scenes
 2026-12-02 | dev | gate walk wired: travel.js gateSteps (in = mouth-like, out = one right-to-left step), same-zone gate chains count as a crossing, connectors.js arrivalScene (la_Torre1 -> gate_la_torre after the pan), empty-moves guard in pickRandomBackgroundForCurrentZone; untested in browser
 - 2026-12-02 (dev): a stair scene point on every Tower floor (la_torre_escalera_g, 1-6, b1, b2 at the map centre, same picture; f7 keeps its landing); B2 needs its own art (art-notes.md). Not yet walked by any stage move.
 - 2026-12-02 (dev): B2 stair picture (la_torre_escalera_b2) approved and wired.
+- 2026-12-02 (dev): 18 stair links in travel.json (stair room <-> stair point, stair point <-> next floor's). Closing floors 6-7 at 149 is runtime, not done.

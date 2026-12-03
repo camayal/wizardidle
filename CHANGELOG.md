@@ -495,3 +495,4 @@ n- Toolbar buttons could stay dead after the game opened, with only the ? workin
 - Travel dev tool: Tower floors in a dropdown (Tower...) beside the map buttons
 - Tower: a travel point per room (37) pre-placed on its floor map at the label spot, kind future, so the tower graph can be traced with the travel tool; special cell scene texture glitches fixed.
 - Tower: a stair scene point on every floor (G, 1 to 6, B1, B2) placed at the centre of its map, all showing the shared stair picture (floor 7 keeps its landing); B2 has its own stair picture because the stair does not go below it.
+- Tower: the stair points are linked: each floor's stair room joins its stair point, and the stair points join floor to floor (B2 up to 6, then the top landing). The other room links are still for the author to trace in the travel tool.
