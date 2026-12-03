@@ -488,3 +488,4 @@ n- Toolbar buttons could stay dead after the game opened, with only the ? workin
 - Tower: jailer's post redrawn with personality (helmet on the desk, mug, dice, rat), new Cells scene (row of five cells), floor 7 map redrawn with real room divisions and new labels.
 - Tower: Basement 1 map redrawn (walled prison ring with one gate, jailer's post wall to the torture room); cells scene is wall to wall without the door.
 - Tower: Basement 1 redesigned (small hub, jailer's post, torture room, special cell, ring gate, two cell rows ending in a wall); new scene Cells 2.
+- Tower map: swipe up or down on the pile to go one floor up or down; label tidy (no Top landing, Turret or Ring gate; Hall of a Hundred Gods on three lines; Scribes' study; Ring of cells).

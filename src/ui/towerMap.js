@@ -34,6 +34,7 @@ function style() {
 
 // A name of two words or more on two lines, cut at the space nearest the middle.
 function lines(t) {
+    if (t.includes('\n')) return t;        // lines chosen by hand in the data
     const spaces = [...t].map((c, i) => c === ' ' ? i : -1).filter((i) => i >= 0);
     if (!spaces.length) return t;
     const cut = spaces.reduce((a, b) => Math.abs(b - t.length / 2) < Math.abs(a - t.length / 2) ? b : a);
@@ -112,6 +113,23 @@ function goTo(id) {
     stats.count('explore.towerMapFlips');
 }
 
+// Swipe up or down on the pile: one floor up or down (for small screens, where the column squares are tiny).
+function swipes(box) {
+    let from = null, swiped = false;
+    box.style.touchAction = 'none';
+    box.addEventListener('pointerdown', (e) => { from = { x: e.clientX, y: e.clientY }; swiped = false; });
+    box.addEventListener('pointerup', (e) => {
+        if (!from) return;
+        const dx = e.clientX - from.x, dy = e.clientY - from.y;
+        from = null;
+        if (Math.abs(dy) < 30 || Math.abs(dy) < Math.abs(dx) * 1.2) return;
+        swiped = true;
+        const next = FLOORS[indexOf(top()) + (dy < 0 ? -1 : 1)];       // FLOORS runs from the top floor down
+        if (next) goTo(next.id);
+    });
+    box.addEventListener('click', (e) => { if (swiped) { e.stopPropagation(); e.preventDefault(); swiped = false; } }, true);
+}
+
 function remove() {
     const old = document.getElementById('towerPile');
     if (old) old.remove();
@@ -144,6 +162,7 @@ export function showTowerPile(room, floorOnly, viewed) {
         box.appendChild(page);
     });
     if (room) mark(pages[room.floor], room);
+    swipes(box);
     el('mapa').appendChild(box);
     sync();
     shown = { room, floorOnly };

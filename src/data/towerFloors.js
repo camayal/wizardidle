@@ -4,15 +4,15 @@
 // Labels: [text, x, y]. ROOM_AT: the scene's place on a floor (the wizard's marker), until the Tower graph (dev tool, floor layers
 // f7 ... fb2) gives every room its own point: then pointSpot() takes over and this table can go.
 export const FLOORS = [
-    { id: '7', name: 'Floor 7', y: 82, labels: [['Bedchamber', 79, 75], ['Observatory', 155, 75], ['Trophy hall', 178, 144], ['Study', 56, 144], ['Top landing', 117, 168], ['Map room', 117, 187]] },
+    { id: '7', name: 'Floor 7', y: 82, labels: [['Bedchamber', 79, 75], ['Observatory', 155, 75], ['Trophy hall', 178, 144], ['Study', 56, 144], ['Map room', 117, 187]] },
     { id: '6', name: 'Floor 6', y: 93, labels: [['Throne room', 118, 72], ['Portal room', 120, 186]] },
     { id: '5', name: 'Floor 5', y: 104, labels: [['Council chamber', 119, 69], ['Greenhouse', 55, 130], ["Seers' chamber", 186, 130], ['Grand library', 118, 192]] },
-    { id: '4', name: 'Floor 4', y: 115, labels: [['Treasury', 89, 78], ['Hall of a Hundred Gods', 183, 131], ['Altar room', 87, 184], ['Turret', 211, 173]] },
-    { id: '3', name: 'Floor 3', y: 126, labels: [['Lecture hall', 120, 70], ['Pentagram study', 59, 131], ['Scriptorium', 182, 130], ['Library', 119, 192]] },
+    { id: '4', name: 'Floor 4', y: 115, labels: [['Treasury', 89, 78], ['Hall of a\nHundred\nGods', 183, 131], ['Altar room', 87, 184]] },
+    { id: '3', name: 'Floor 3', y: 126, labels: [['Lecture hall', 120, 70], ['Pentagram study', 59, 131], ["Scribes' study", 182, 130], ['Library', 119, 192]] },
     { id: '2', name: 'Floor 2', y: 137, labels: [['Infirmary', 88, 78], ['Duelling hall', 184, 131], ['Barracks', 89, 184]] },
     { id: '1', name: 'Floor 1', y: 148, labels: [["Petitioners' hall", 117, 69], ['Statue hall', 58, 131], ['Dining hall', 183, 131], ['Kitchen', 119, 192]] },
     { id: 'G', name: 'Ground floor', y: 159, labels: [['Entrance hall', 119, 81], ['Main door', 118, 187]] },
-    { id: 'B1', name: 'Basement 1', y: 171, labels: [['Torture room', 156, 72], ["Jailer's post", 185, 128], ['Special cell', 160, 181], ['Ring gate', 138, 192], ['Cells 1', 78, 186], ['Cells 2', 70, 76]] },
+    { id: 'B1', name: 'Basement 1', y: 171, labels: [['Torture room', 156, 72], ["Jailer's post", 185, 128], ['Special cell', 160, 181], ['Ring of cells', 78, 186], ['Ring of cells', 70, 76]] },
     { id: 'B2', name: 'Basement 2', y: 184, labels: [['Cistern', 88, 77], ['Crypt', 184, 130], ['Vault', 87, 184]] },
 ];
 

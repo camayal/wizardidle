@@ -98,7 +98,7 @@ function draw() {
     const floor = floorOfLayer(layer);
     if (floor) {            // a Tower floor: the room names are text, so they are drawn here too (grey, to find where a room goes)
         ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 3; ctx.strokeStyle = '#fff'; ctx.fillStyle = '#555';
-        for (const [t, x, y] of floor.labels) { ctx.strokeText(t, x * ZOOM, y * ZOOM); ctx.fillText(t, x * ZOOM, y * ZOOM); }
+        for (const [name, x, y] of floor.labels) { const t = name.replace(/\n/g, ' '); ctx.strokeText(t, x * ZOOM, y * ZOOM); ctx.fillText(t, x * ZOOM, y * ZOOM); }
         ctx.textAlign = 'start';
     }
     const kinds = {};               // node -> colour of its direct link with the source
