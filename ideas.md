@@ -507,3 +507,4 @@ All scenes are tall now: short art archived in wizardidle-old-ideas/short-scenes
 2026-12-03 dev: Tower multi-floor: a hop ends inside the arrival stair scene; the next stair hop only fades again (travel.js leaveStair, fromStair); right-to-left plan put in dev-notes.
 2026-12-03 dev: default soft fade on scene changes (fadeScene kinds soft/slow in render.js); tune FADES if too slow.
 2026-12-03 dev: the touch on the wizard is disabled while a rescuer or self-revive is running (combat.js scheduleSelfRevive, run.disablePjBtn).
+- 2026-12-03 (dev): Tower marked as big change 20 in versions (2.20.x).
