@@ -317,6 +317,8 @@
                 margin: 0;
                 
             }
+            /* the map is clipped (no sideways scrolling into empty space); src/ui/mapZoom.js zooms and pans it */
+            #scrollText[data-page="map"] { overflow: hidden; touch-action: none; }
 
             /* console text effects (candidates, shown by Dev > Console > Text effects); each lasts under 2.5 s and ends as plain text */
             .fx { display: inline-block; width: 100%; }

@@ -9,6 +9,8 @@ import { repaintTrophyWall } from './ui/trophyWall.js';
 import { archBtn, faithBtn, statsBtn, killBtn, mapBtn, helpBtn, btnCloseEvent } from './ui/menu.js';
 import { pjBtn, centerBtn, npcBtn } from './divine.js';
 import { el } from './ui/dom.js';
+import { watchScrollHud } from './ui/scrollHud.js';
+import { setupMapZoom } from './ui/mapZoom.js';
 import { DEV } from './config.js';
 import { claimWorld, startParadox, watchDimensions } from './dimension.js';
 import { allowSaving } from './state.js';
@@ -37,6 +39,8 @@ for (const [id, handler] of Object.entries(clickHandlers)) {
     };
 }
 
+watchScrollHud();
+setupMapZoom();
 window.addEventListener('resize', () => { responsiveLayout(); repaintDiceTable(); repaintTrophyWall(); });
 window.addEventListener('load', () => responsiveLayout());
 

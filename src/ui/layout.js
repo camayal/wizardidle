@@ -407,6 +407,7 @@ function layoutLandscapeMobile(showConsole = false){
     const u = s / 256, border = 8 * u;
     const marcoW = s * 1.0625, marcoH = (rows + 16) * u;
     const marcoTop = 0;
+    const mainTop = showConsole ? 0 : Math.max(0, Math.round((H - marcoH) / 2));      // no console below the scene: centre it vertically (the console modes fill the height)
     const sceneLeft = border, esceneTop = marcoTop + border;
     const extra = (SCENE_ROWS - 64) * u;
     const sceneH = s * 0.25;
@@ -422,7 +423,7 @@ function layoutLandscapeMobile(showConsole = false){
     setEach(["xpPlate", "XPprogressBar", "statusText", ...TOOLBAR], { display: "none" });
 
     // scene framed and centred
-    setStyles("main", { width: marcoW, height: H, left: (W - marcoW) / 2, top: 0 });
+    setStyles("main", { width: marcoW, height: H - mainTop, left: (W - marcoW) / 2, top: mainTop });
     setStyles("marco", { left: 0, top: marcoTop, width: marcoW, height: marcoH, backgroundImage: `url('${art("frame")}')` });
     setEach(CANVASES, { width: s, height: sceneH, left: sceneLeft, top: esceneTop + extra });
     setStyles("esceneCanvas", { height: sceneH + extra, top: esceneTop });

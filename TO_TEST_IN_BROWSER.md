@@ -82,3 +82,9 @@ Quest X on the map: take a quest that names its place, open the map; the red X s
 - Prairie filling scenes: trip along the road (Poblado to the Castle, Pradera7 to 15) shows the new road floors and 2 props (some in front of the wizard); a trip on any other Prairie leg still shows the old placeholder scene with no props; seams between scenes look continuous, mirrored floors too.
 - Modes > Travel > Road row: pick a source and a target, press 'Along the road' (orange band, link info says 'along the road'), Save verdict, reload; a trip over that link shows the road floors and props, other Prairie legs still the old scenes; 'Not road' removes it. Also re-check the map marker in a filling scene (it moves along the leg).
 - Prairie off-road legs: any trip over an unmarked Prairie leg (e.g. Pradera1 to Pradera6, Pradera4 to Pradera13) shows meadow floors with no road and 2 props (no signpost or fence); a trip over a leg marked as road shows the road floors; look at the seams between scenes, mirrored too.
+
+## Landscape, map zoom (2026-12-03)
+- [ ] Phone landscape without a console: scene centred top and bottom. With a console: unchanged.
+- [ ] Phone landscape: open the map or stats during a fight: the translucent HP/gold/faith bar shows over the scroll for 3 s when a value changes.
+- [ ] Phone: the map cannot be scrolled sideways any more (and every other scroll page still scrolls up and down).
+- [ ] Map: pinch zoom, mouse wheel, drag to pan, tapping the Tower still opens its pages, zoom resets when the map is reopened, ribbons (ground, underground, above) still work zoomed.

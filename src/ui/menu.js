@@ -9,6 +9,7 @@ import { chapterRead } from '../story.js';
 import { masterTime } from '../config.js';
 import { localizarBocadillo, mapPageFor, scrollClose, scrollOpen, updateAchievements, updateFaith, updateHelp, updateKill, updateStats } from './scrolls.js';
 import { forgetTowerPile } from './towerMap.js';
+import { resetMapZoom } from './mapZoom.js';
 import { el } from './dom.js';
 import { stats } from '../stats.js';
 import { clearNPC, playWizardAnim } from './render.js';
@@ -76,6 +77,7 @@ function mapBtn(){
     forgetTowerPile();                                      // the Tower's floor pages start on his own floor
     el("pjMapa").src = art("map_wizard_b");      // the red-ink wizard, feet on the spot (the bubble marker is retired)
     el("mapa").style.display = "block";
+    resetMapZoom();
     localizarBocadillo()
     
     
