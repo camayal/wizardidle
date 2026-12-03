@@ -281,6 +281,7 @@ function scheduleSelfRevive() {
         run.previousEvent = "autorevive";
         fight.autorevive = "";
         run.fallBy = rescuer ? "rescuer" : "alone";
+        run.disablePjBtn = true;      // somebody else is reviving him: the god's touch on the wizard waits until it is over (finish)
         beliefMoment(isDoubting() ? "roseAloneDoubting" : "roseAlone");      // he got up without the god
         const faithLost = isDoubting() ? 0 : state.player.hpBase * 1.2454654 * config.milestone.driftOnShrineSkipShare * (rescuer ? rescuer.share : 1);       // softer drain
         const taken = -faithChange(-faithLost, "gotUpAlone");       // what it really cost: faith can't go below 0
@@ -293,6 +294,7 @@ function scheduleSelfRevive() {
             drawWizard();
         };
         const finish = () => {
+            run.disablePjBtn = false;
             stats.count("death.selfRevive");
             stats.count(rescuer ? `revive.by.${rescuer.who}` : "revive.alone");
             playSound("heal");

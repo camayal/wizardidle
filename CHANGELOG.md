@@ -7,6 +7,7 @@
 - Faith playtests (tools/faith_sim.py, sim `set=faith.reviveFe:5` style dotted keys, history line has `pray`): see docs/playtests/2026-11-26-faith-*.
 
 ## Unreleased
+- 2026-12-03 (dev): the god's touch on the wizard is disabled while a rescuer (or his getting up alone) is reviving him, so it can no longer clash with the rescue scene.
 - 2026-12-03 (dev): every plain scene change now has a light, short fade (the default; walking out and into the next scene, the way back, a dead end, entering a zone); doors, mouths and the Tower keep the full fade. Climbing several floors at once uses a longer, gentler fade between stair scenes (no flash). render.fadeScene(change, done, ready, kind: soft or slow).
 - 2026-12-03 (dev): Tower, climbing several floors at once: the rooms in between are not shown, only the stair scenes: he fades out in the middle of each one, appears in the middle of the next stair scene and fades again, and in the last one he walks right out into the room.
 - 2026-12-03 (dev): Tower stairs: the stair scene fades out in its middle (also the top one); he comes out of the new floor's stair door and walks straight out of that room into the next one (no walk to his usual place); the dead-end dungeon room (calabozos2) is walked like the pier: in to its end, a stop, and back right to left into the next room.
