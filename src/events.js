@@ -29,7 +29,8 @@ import { pickDream } from './dream.js';
 import { markup } from './ui/text.js';
 import * as quests from './quests.js';
 import * as secretRoutes from './secretRoutes.js';
-import { destinations, moves } from './travelGraph.js';
+import { connectorsBetween, destinations, moves } from './travelGraph.js';
+import { gateDoors, towerStairFloor } from './data/connectors.js';
 import { beliefMoment, isAtheist, isDoubting, shrineChance } from './belief.js';
 import { faithChange } from './faith.js';
 import { ownPrayer } from './milestones.js';
@@ -534,7 +535,8 @@ function newStage() {
         // a stage he can walk to from here along the author's links (a quest steers it), so the route is not lost;
         // none linked: any other of the zone's stages 1..5 that exist (the Beach has no 5), skipping his
         const own = state.zone.current, origin = own + state.zone.stage;
-        const next = places[origin] ? moves(origin).filter((n) => places[n] && places[n].zone === own && n !== origin) : [];
+        const next = places[origin] ? moves(origin).filter((n) => places[n] && places[n].zone === own && n !== origin
+            && !connectorsBetween(origin, n).some((c) => towerStairFloor(c) >= 0 || gateDoors[c] !== undefined)) : [];      // not through the Tower's stairs or gate: this change of scene has no walk, so it would jump floors
         const pick = quests.steer(origin, next) || next[Math.floor(looksRandom() * next.length)];
         if (pick) state.zone.stage = Number(pick.match(/\d+$/));
         else {

@@ -510,3 +510,4 @@ All scenes are tall now: short art archived in wizardidle-old-ideas/short-scenes
 - 2026-12-03 (dev): Tower marked as big change 20 in versions (2.20.x).
 - 2026-12-03 (dev): filling scenes engine v1 (fillingScenes.js): every route leg gets composed scenes of its own region; todo: finds/events inside them, props from the artist, city to Prairie.
 - 2026-12-03 (dev): map follows the wizard until touched (ui.mapTouched, towerMap turned); no quest route in altars/healer hideout.
+- 2026-12-03 (dev): events.newStage skipped the crossing: it picked any same-zone stage from moves(), including rooms of other floors via the stair, and just showed it. Now it skips targets whose route passes a Tower stair or gate.
