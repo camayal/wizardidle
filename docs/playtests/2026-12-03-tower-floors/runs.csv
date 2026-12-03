@@ -1,0 +1,7 @@
+setting,seed,error,reason,level,hours,freezes,kills,bossKills,falls,selfRevives,godTouches,godHeals,zoneChanges,faith,gold,h25,h50,h100,h150,h200,beliefEnd,levelEnd,firstDoubter,firstAtheist,backToBeliever,h_devout,h_believer,h_doubter,h_atheist
+active,1,,play-time cap,10,2000,0,25,0,4,0,4,35,31,4076,269,,,,,,20,believer,,,1,1.21,1998.79,0.0,0.0
+active,2,,reached level,160,5.86,0,425,6,10,0,10,221,376,350476,42571,0.92,1.86,3.64,5.56,,100,devout,,,0,5.64,0.22,0.0,0.0
+active,3,,play-time cap,130,2000,0,333,3,11,0,11,237,384,278910,14079,0.94,2.01,3.79,,,20,believer,,,1,5.71,1994.29,0.0,0.0
+active,4,,play-time cap,10,2000,0,28,0,3,0,3,43,24,3418,224,,,,,,20,believer,,,1,0.95,1999.05,0.0,0.0
+active,5,,play-time cap,10,2000,0,23,0,2,0,2,57,36,2043,878,,,,,,20,believer,,,1,1.04,1998.96,0.0,0.0
+active,6,,play-time cap,130,2000,0,341,3,23,0,23,107,339,278910,6273,0.93,1.8,3.68,,,20,believer,,,1,5.21,1994.79,0.0,0.0

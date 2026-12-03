@@ -539,6 +539,7 @@ function newStage() {
             && !connectorsBetween(origin, n).some((c) => towerStairFloor(c) >= 0 || gateDoors[c] !== undefined)) : [];      // not through the Tower's stairs or gate: this change of scene has no walk, so it would jump floors
         const pick = quests.steer(origin, next) || next[Math.floor(looksRandom() * next.length)];
         if (pick) state.zone.stage = Number(pick.match(/\d+$/));
+        else if (own === "la_Torre" && places[origin] && moves(origin).length) { /* only gate or stair links lead on (the Tower's exterior): he stays in the scene */ }
         else {
             const all = [1, 2, 3, 4, 5].filter((n) => places[own + n] && n != state.zone.stage);
             state.zone.stage = all[Math.floor(looksRandom() * all.length)] ?? state.zone.stage;
