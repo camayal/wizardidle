@@ -7,6 +7,7 @@
 - Faith playtests (tools/faith_sim.py, sim `set=faith.reviveFe:5` style dotted keys, history line has `pray`): see docs/playtests/2026-11-26-faith-*.
 
 ## Unreleased
+- 2026-12-03 (dev): the aboveground map is the new ink line map (artist's mapa_ink_above2, transparent outside the torn edge). Check the Heidan points in Modes > Travel. Untested.
 - 2026-12-03 (dev): the Tower pile's close button is the artist's red wax seal (img/ui/tower_map_close.png) instead of the CSS circle. Untested.
 - 2026-12-03 (dev): ground map updated to mapa_ink7 (smaller city, transparent outside the torn edge). Check the city point in Modes > Travel. Untested.
 - 2026-12-03 (dev): the ground map is now the new ink line map (artist's mapa_ink6, same 250 px frame so the points stay). The Tower's floor pages on the map scroll have a close button (x on the pile's corner); closed, the world map shows bare with the wizard's marker on the Tower gate, and tapping the Tower on the map opens the pages again (on the ground floor when he is outside). Opening the map scroll resets it. Stats: Tower maps closed, Tower maps opened by tapping. Untested.
