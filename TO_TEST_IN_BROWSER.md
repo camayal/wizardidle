@@ -59,3 +59,6 @@ Everything dev built without a browser (no node on the dev machine) and has not 
 - Tower: at lvl 1, travelCost/route to a floor 4+ room must be Infinity/empty; at lvl 139 they open (src/travelGraph.js from()).
 - Secret routes (2026-12-02): dev 'Learn secret route: duenon_pentagram' (Quests group); then from el_Duenon5 the Tower's Pentagram study (la_Torre13) is a destination, and back, even at level 1; Stats shows 'Secret routes learned' and Secrets found counts it; chests (config.secretRoutes.pChest .01) can teach it. swamp_cistern is not ready (waits for art).
 - Swamp sewer route (2026-12-02): dev level 140+, 'Learn secret route: swamp_cistern'; from el_Pantano1-3 the Cistern (la_Torre36) is a destination: he walks into the open-gate mouth, fades, steps into the Cistern. Check the twin's start x (128), water rows 87-95 under the wizard, closed grate shown below level 140 (scene viewer), swamp_cistern not learnable below 140.
+
+Tower map pile: open the map inside the Tower, tap the x on the pile corner (closes, marker on the Tower gate of the world map), tap the Tower on the world map (pile opens again, on the ground floor if outside). Check the tap target position on the new ground map, and a window resize with the pile closed.
+New ink ground map (mapa_ink6): check the city, town, Tower, bridges and grotto points still line up in Modes > Travel.

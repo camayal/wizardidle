@@ -11,6 +11,8 @@ import { stats } from '../stats.js';
 const WIDTH = 0.7;              // a page is this share of the world map's width
 const FLIP_MS = 550;
 let shown = null;               // { room, floor } of the open pile, or null
+let tapped = false;             // he opened the pile by tapping the Tower on the world map (starts on the ground floor when he is not inside)
+let closed = false;             // he closed the pile: the world map shows bare until he taps the Tower on it (or opens the map again)
 let stack = [], pages = {}, zTop = 0, pw = 0, flipping = false;
 
 // How crooked a page lies: the same for the same floor, so the pile does not shuffle every time it opens.
@@ -137,14 +139,22 @@ function remove() {
 }
 
 // The map scroll opens: the pile starts again on the wizard's own floor.
-export function forgetTowerPile() { remove(); }
+export function forgetTowerPile() { remove(); closed = false; tapped = false; }
+
+// Close the pile (the x on its corner): the world map shows bare; the map scroll draws itself again.
+export function closeTowerPile() { closed = true; tapped = false; remove(); document.dispatchEvent(new Event('wizardidle:maprefresh')); stats.count('explore.towerMapClosed'); }
+
+// Tap the Tower on the world map: the pile opens again.
+export function openTowerPile() { closed = false; tapped = true; document.dispatchEvent(new Event('wizardidle:maprefresh')); stats.count('explore.towerMapOpened'); }
+export const towerPileClosed = () => closed;
 
 // Open the pile on the map scroll for a room ({floor, x, y}) or a floor only (dev: ?tower=3), or close it when there is none.
 // Returns true when the pile is shown.
 export function showTowerPile(room, floorOnly, viewed) {
+    if (closed) { remove(); return false; }
     const keep = shown && el('mapa').style.display === 'block' ? top() : null;     // the map is open and he turned pages: stay on that floor when the scene changes
     remove();
-    const id = viewed || keep || (room ? room.floor : floorOnly);        // viewed: the floor on top (kept when the window is resized)
+    const id = viewed || keep || (room ? room.floor : floorOnly || (tapped ? 'G' : null));        // viewed: the floor on top (kept when the window is resized)
     if (!id || !floorOf(id)) return false;
     style();
     const world = el('backMapa'), width = world.offsetWidth || parseFloat(world.style.width);
@@ -163,6 +173,14 @@ export function showTowerPile(room, floorOnly, viewed) {
     });
     if (room) mark(pages[room.floor], room);
     swipes(box);
+    const x = document.createElement('div');       // the close button, on the corner of the pile
+    x.textContent = '×';
+    x.title = 'Close';
+    x.style.cssText = `position:absolute;z-index:${FLOORS.length + 50};left:${-pw * 0.02}px;top:${-pw * 0.02}px;width:${pw * 0.08}px;height:${pw * 0.08}px;line-height:${pw * 0.08}px;` +
+        `text-align:center;font-size:${pw * 0.07}px;cursor:pointer;color:#e7d3a6;background:#3a2412;border-radius:50%;box-shadow:0 1px 3px rgba(0,0,0,.6)`;
+    x.onclick = (e) => { e.stopPropagation(); closeTowerPile(); };
+    x.addEventListener('pointerup', (e) => e.stopPropagation());
+    box.appendChild(x);
     el('mapa').appendChild(box);
     sync();
     shown = { room, floorOnly };

@@ -173,6 +173,8 @@ function travelsSection() {
         (stats.get('explore.pier') ? line('Walks out on the pier', n(stats.get('explore.pier'))) : '') +
         (stats.get('travel.crossingFights') ? line('Stopped on the road (won/lost)', `(${n(stats.get('travel.crossingWon'))}/${n(stats.get('travel.crossingLost'))})`) : '') +
         (stats.get('explore.towerMapFlips') ? line('Tower map pages turned', n(stats.get('explore.towerMapFlips'))) : '') +
+        (stats.get('explore.towerMapClosed') ? line('Tower maps closed', n(stats.get('explore.towerMapClosed'))) : '') +
+        (stats.get('explore.towerMapOpened') ? line('Tower maps opened by tapping the Tower', n(stats.get('explore.towerMapOpened'))) : '') +
         (towerRoomsSeen() ? line('Tower rooms seen', n(towerRoomsSeen())) : '') +
         (stats.get('secret.route.walked.duenon_pentagram') ? line('Pentagram crossings (health paid)', `${n(stats.get('secret.route.walked.duenon_pentagram'))} (${n(stats.get('secret.route.hpPaid'))})`) : '') +
         (stats.get('secret.route.found') ? line('Secret routes learned', n(stats.get('secret.route.found'))) : '') +

@@ -494,3 +494,5 @@ All scenes are tall now: short art archived in wizardidle-old-ideas/short-scenes
 - 2026-12-02: quest routes now skip Tower rooms the story keeps shut (from() in travelGraph.js, cache keyed by level). Open: level 139 drag-in event went to thinker; stair crossing scene later.
 - 2026-12-02 (dev): secret routes built (learned list + graph links, chest source). Next: quest-reward source, strangers selling a secret (price?), the swamp sewer art and its mouth connector pair (mouth_pantano_cisterna), more routes; maybe count walks through a route.
 - 2026-12-02 (dev): swamp sewer route wired (closed/open grate by level 140, twin = Cistern art). Next: quest-reward and stranger sources, quest routing through secret routes (no graph nodes yet), cleaning the review drop's old a/b/c index lines.
+
+- 2026-12-03 (dev): ink line ground map wired (mapa_ink6); Tower floor pile closable, Tower tappable on the world map. Next: the artist's aboveground and underground line maps; check the city, tower and other points in Modes > Travel against the new ground map; other minimaps (city, town) can reuse the close/tap pattern from towerMap.js.

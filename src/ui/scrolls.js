@@ -26,7 +26,7 @@ import { art } from '../media.js';
 import { connectorSceneInfo } from '../data/connectors.js';
 import { pointSpot } from '../travelGraph.js';
 import { ROOM_AT, floorOfLayer } from '../data/towerFloors.js';
-import { showTowerPile } from './towerMap.js';
+import { showTowerPile, openTowerPile, towerPileClosed } from './towerMap.js';
 
 let scrollIDContent;
 
@@ -171,6 +171,23 @@ function placeZoneName() {
 }
 document.addEventListener("DOMContentLoaded", () => el("backMapa").addEventListener("load", placeZoneName));
 
+// The Tower on the world map is a tap target: it opens the floor pages again (ui/towerMap.js) once he closed them.
+function placeTowerSpot(on){
+    let spot = el("towerSpot");
+    if (!spot) {
+        spot = document.createElement("div");
+        spot.id = "towerSpot";
+        spot.title = "The Tower";
+        spot.style.cssText = "position:absolute; z-index:2; cursor:pointer; transform:translate(-50%,-50%)";
+        spot.onclick = () => openTowerPile();
+        el("mapa").appendChild(spot);
+    }
+    const gate = pointSpot("gate_la_torre"), map = el("backMapa"), w = map.offsetWidth || parseFloat(map.style.width);
+    if (!on || !gate || !w) { spot.style.display = "none"; return; }
+    Object.assign(spot.style, { display: "block", left: `${map.offsetLeft + gate.x * w}px`, top: `${map.offsetTop + gate.y * w}px`, width: `${w * 0.1}px`, height: `${w * 0.1}px` });
+}
+document.addEventListener("wizardidle:maprefresh", () => { if (ui.scrollCurrentContent == "map") localizarBocadillo(); });
+
 function localizarBocadillo(){
     // a connector scene sits on the map at its connector's point, on that point's layer
     const info = connectorSceneInfo(ui.currentBackGround), spot = info && pointSpot(info.point);
@@ -188,11 +205,16 @@ function localizarBocadillo(){
     const devFloor = DEV ? new URLSearchParams(location.search).get("tower") : null;      // ?tower=3 shows the pile on floor 3 anywhere
     if (page == "ground" && showTowerPile(room, devFloor)) {
         el("zoneName").innerHTML = "The Tower";
+        placeTowerSpot(false);
         return hide();
     }
+    placeTowerSpot(page == "ground");
+    // the pile is closed while he is inside the Tower: his marker sits on the Tower's gate of the world map
+    const gate = page == "ground" && (room || floor) && pointSpot("gate_la_torre");
+    if (gate) el("zoneName").innerHTML = "The Tower";
     if (ui.currentBackGround.startsWith("curanderobg")) return hide();
     if (page != mine || ui.currentBackGround.match(/_altar/) || ui.currentBackGround.match(/_estatua/)) return hide();
-    const localidad = spot || places[ui.currentBackGround];
+    const localidad = gate || spot || places[ui.currentBackGround];
     if (!localidad) return hide();
     const mapWidth = el("backMapa").style.width;
     el("bocadilloMapa").style.display ="block";
@@ -336,6 +358,7 @@ function placeScrollTabs(set) {
 // The layout was redone (window resized or rotated): fit the ribbons again.
 document.addEventListener("wizardidle:layout", () => {
     if (tabPages(ui.scrollCurrentContent)) placeScrollTabs(ui.scrollCurrentContent);
+    if (ui.scrollCurrentContent == "map" && towerPileClosed()) localizarBocadillo();      // the Tower's tap target and marker follow the map
 });
 
 // Fill the stats scroll (ui/statsPages.js).
