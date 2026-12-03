@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-02 21:45:22.491594",
+ "saved": "2026-12-03 08:40:17.482306",
  "verdicts": {
   "border_cueva_mina_e|la_Cueva1": "move",
   "border_cueva_mina_e|la_Cueva3": "far",
@@ -358,7 +358,7 @@
   "la_Torre36|la_Torre37": "move",
   "la_Torre36|mouth_pantano_cisterna": "far",
   "la_Torre37|la_torre_escalera_b2": "move",
-  "la_Torre3|la_torre_escalera_g": "move",
+  "la_Torre3|la_torre_escalera_g": "far",
   "la_Torre4|la_Torre6": "move",
   "la_Torre4|la_Torre7": "move",
   "la_Torre5|la_Torre6": "move",
@@ -414,6 +414,10 @@
   "stairs|stairs_above": "move"
  },
  "positions": {
+  "la_Pradera9": [
+   89,
+   132
+  ],
   "mouth_gruta_cueva": [
    103,
    169
@@ -838,5 +842,37 @@
    "note": ""
   }
  },
- "kinds": {}
+ "kinds": {},
+ "roads": {
+  "border_pradera_pantano|la_Pradera6": "road",
+  "bridge_south|el_Poblado1": "road",
+  "bridge_south|el_Poblado2": "road",
+  "bridge_south|el_Poblado3": "road",
+  "bridge_south|el_Poblado4": "road",
+  "bridge_south|el_Poblado5": "road",
+  "bridge_south|pier": "road",
+  "bridge_spring|el_Poblado1": "road",
+  "bridge_spring|el_Poblado2": "road",
+  "bridge_spring|el_Poblado3": "road",
+  "bridge_spring|el_Poblado4": "road",
+  "bridge_spring|el_Poblado5": "road",
+  "bridge_spring|la_Pradera9": "road",
+  "el_Castillo1|la_Pradera15": "road",
+  "el_Castillo2|la_Pradera15": "road",
+  "el_Castillo3|la_Pradera15": "road",
+  "el_Castillo4|la_Pradera15": "road",
+  "el_Castillo5|la_Pradera15": "road",
+  "el_Poblado1|la_Pradera7": "road",
+  "el_Poblado2|la_Pradera7": "road",
+  "el_Poblado3|la_Pradera7": "road",
+  "el_Poblado4|la_Pradera7": "road",
+  "el_Poblado5|la_Pradera7": "road",
+  "la_Ciudad1|la_Pradera9": "road",
+  "la_Ciudad2|la_Pradera9": "road",
+  "la_Ciudad3|la_Pradera9": "road",
+  "la_Ciudad4|la_Pradera9": "road",
+  "la_Ciudad5|la_Pradera9": "road",
+  "la_Pradera15|la_Pradera7": "road",
+  "la_Pradera6|la_Pradera8": "road"
+ }
 }

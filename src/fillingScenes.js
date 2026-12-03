@@ -50,6 +50,14 @@ function legScenes(zone, a, b, count) {
     return a < b ? names : names.reverse();
 }
 
+// The region of a leg: the zone of its stage; a leg between stages of two zones is the same region walked either way: the one with real art
+// (data/filling.js floors), else the one that sorts first; a region without filling scenes (the Tower, the Castle) takes the whole leg out.
+function zoneOfLeg(a, b) {
+    const za = places[a] && places[a].zone, zb = places[b] && places[b].zone;
+    if (!za || !zb || za === zb) return za || zb;
+    if (noFilling.has(za) || noFilling.has(zb)) return noFilling.has(za) ? za : zb;
+    return realFloors[za] ? za : realFloors[zb] ? zb : za < zb ? za : zb;
+}
 // The filling scenes of a trip between two stages, from the graph's cheapest route node by node: each leg inside a region gets its own,
 // a leg between a stage and a connector or border point gets the region of its stage, and a leg between two points (the connector is itself the scenes) none.
 // Returns { before, after }: before = the legs up to the first connector or border point, after = the legs from the last one on. A trip with
@@ -63,7 +71,7 @@ export function fillingLegs(origin, target) {
     for (let k = 1; k < ids.length; k++) {
         const a = names[k - 1], b = names[k];
         if (!stage(a) && !stage(b)) { passed = true; target2 = after; continue; }
-        const zone = places[stage(a) ? a : b].zone;
+        const zone = zoneOfLeg(a, b);
         if (noFilling.has(zone)) { if (!stage(a) || !stage(b)) { passed = true; target2 = after; } continue; }
         const scenes = legScenes(zone, a, b, legCount(a, b)).map((scene) => ({ scene, filling: true }));
         if (!stage(a)) { passed = true; target2 = after; }      // leaving a point: this leg is after the connector
