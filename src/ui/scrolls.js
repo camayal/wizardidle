@@ -25,6 +25,7 @@ import { alertScroll } from './scrollCards.js';
 import { art } from '../media.js';
 import { connectorSceneInfo } from '../data/connectors.js';
 import { pointSpot } from '../travelGraph.js';
+import { fillingSpot } from '../fillingScenes.js';
 import { ROOM_AT, floorOfLayer } from '../data/towerFloors.js';
 import { showTowerPile, openTowerPile, towerPileClosed } from './towerMap.js';
 
@@ -192,7 +193,7 @@ document.addEventListener("wizardidle:maprefresh", () => { if (ui.scrollCurrentC
 
 function localizarBocadillo(){
     // a connector scene sits on the map at its connector's point, on that point's layer
-    const info = connectorSceneInfo(ui.currentBackGround), spot = info && pointSpot(info.point);
+    const info = connectorSceneInfo(ui.currentBackGround), spot = (info && pointSpot(info.point)) || fillingSpot(ui.currentBackGround);      // a filling scene: along its leg
     const mine = spot ? ({ ground: "ground", under: "underground", above: "above" })[spot.layer] || "ground" : mapPageFor(state.zone.current);
     // the map follows the wizard (his layer, his floor) until the player touches it (a ribbon, a Tower page): then it stays where he looks
     const page = ui.mapTouched && MAP_PAGES[ui.scrollViews.map] ? ui.scrollViews.map : mine;

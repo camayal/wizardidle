@@ -8,6 +8,7 @@
 
 ## Unreleased
 
+2026-12-03 (dev): map: the wizard's marker no longer disappears in the filling scenes; it sits on the road, spread evenly along the leg between its two nodes (fillingScenes.fillingSpot, read by the map scroll like a connector's point).
 2026-12-03 (dev): fixed a freeze for good: when a guild report levelled him up and a chapter scroll opened, closing the scroll started a second event over the guild one (both share one step counter) and the game stopped forever (the wizard stuck in the Poblado). Closing a chapter now only restarts the event picker when no event is still running. Playtest: 16 of 16 runs reach level 200 (before, 4 of 6 stuck at level 10 or 130).
 2026-12-03 (dev): Tower: a scene change inside a room (the "look elsewhere" step of the events) no longer picks a room that is reached through the stairs or the gate, so the wizard no longer jumps from one floor to another (f3 to f4) without showing the stairs. The Tower's exterior (only linked through the gate) stays in its scene instead of dropping into a room.
 2026-12-03 (dev): map: the quest route is no longer drawn while the wizard is in a secret altar, a statue scene or the healer's hideout; an open map follows the wizard (layer page, Tower floor) until the player touches it (a ribbon or a Tower page), then it stays put.

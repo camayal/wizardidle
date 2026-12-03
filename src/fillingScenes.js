@@ -6,7 +6,7 @@ import { state } from './state.js';
 import { config } from './config.js';
 import { stats } from './stats.js';
 import { art } from './media.js';
-import { byName, dynamicScenes, legLength, routeIds } from './travelGraph.js';
+import { byName, dynamicScenes, legLength, pointSpot, routeIds } from './travelGraph.js';
 import { places } from './data/zones.js';
 import { noFilling, props, propsPerScene, WALK_BAND } from './data/filling.js';
 
@@ -72,6 +72,17 @@ export function fillingLegs(origin, target) {
     return { before, after };
 }
 export const isFilling = (scene) => String(scene).toLowerCase().startsWith(PREFIX);
+
+// Where a filling scene sits on the map: { layer, x, y } (fractions), along its leg between the leg's two nodes, the n-th of `count` scenes
+// spread evenly (numbered from the lower node), so the wizard's marker walks the road instead of vanishing. undefined for any other scene.
+export function fillingSpot(scene) {
+    const m = /^filling_.+_(\d+)_(\d+)_(\d+)$/.exec(String(scene).toLowerCase());
+    if (!m) return undefined;
+    const na = nodeNames[Number(m[1])], nb = nodeNames[Number(m[2])], a = pointSpot(na), b = pointSpot(nb);
+    if (!a || !b) return a || b;
+    const t = Number(m[3]) / (legCount(na, nb) + 1);
+    return { layer: a.layer, x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
+}
 
 // What a scene is made of, decided by the seed alone: { floor, mirror, props: [{art, x, y, front}] }.
 function recipeOf(name) {
