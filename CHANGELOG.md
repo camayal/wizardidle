@@ -7,6 +7,7 @@
 - Faith playtests (tools/faith_sim.py, sim `set=faith.reviveFe:5` style dotted keys, history line has `pray`): see docs/playtests/2026-11-26-faith-*.
 
 ## Unreleased
+- 2026-12-03 (dev): the Tower stair walk stops at the door the author marked in each stair room (hotspot exit to "stairs"); a door on the left half (the jailer's post) is walked to leftward. Untested.
 - 2026-12-03 (dev): changing floor in the Tower is now a walk: he goes to the door of the floor's stair room (provisional x 200, `stairDoors` in data/connectors.js), the scene fades, he crosses the floor's stair scene (up left to right, down right to left) and fades into the other floor's stair room. On floor 7 any room can lead to the stair: he just walks out to the right. No fights on it. Untested.
 - 2026-12-03 (dev): fixed: a wizard on a Tower floor (an unlinked room) could walk straight out to the Tundra, because rooms borrowed the exterior's old exit. Tower rooms no longer borrow it, and a stage with no way out of its zone just keeps exploring. He leaves the zone from the exterior only. Untested.
 - 2026-12-03 (dev): after the Tower's first-visit pan the climbing picture now fades out into the gate scene (he walks in from the left), instead of cutting back to the old scene and then to the exterior. Untested.

@@ -245,7 +245,7 @@ export const hotspots = {
             "label": "the city"
         }
     ],
-    "la_torre12": [      // the gallery (la_torre_galeria)
+    "la_torre12": [
         {
             "x": 14,
             "y": 3,
@@ -272,6 +272,105 @@ export const hotspots = {
             "kind": "dream",
             "to": "nightmare",
             "label": "the palantir"
+        }
+    ],
+    "la_torre14": [
+        {
+            "x": 215,
+            "y": 22,
+            "w": 30,
+            "h": 21,
+            "kind": "exit",
+            "to": "stairs",
+            "label": ""
+        }
+    ],
+    "la_torre16": [
+        {
+            "x": 215,
+            "y": 22,
+            "w": 28,
+            "h": 22,
+            "kind": "exit",
+            "to": "stairs",
+            "label": ""
+        }
+    ],
+    "la_torre2": [
+        {
+            "x": 209,
+            "y": 23,
+            "w": 27,
+            "h": 21,
+            "kind": "exit",
+            "to": "stairs",
+            "label": ""
+        }
+    ],
+    "la_torre21": [
+        {
+            "x": 208,
+            "y": 23,
+            "w": 30,
+            "h": 21,
+            "kind": "exit",
+            "to": "stairs",
+            "label": ""
+        }
+    ],
+    "la_torre24": [
+        {
+            "x": 209,
+            "y": 22,
+            "w": 32,
+            "h": 23,
+            "kind": "exit",
+            "to": "stairs",
+            "label": ""
+        }
+    ],
+    "la_torre32": [
+        {
+            "x": 11,
+            "y": 23,
+            "w": 33,
+            "h": 19,
+            "kind": "exit",
+            "to": "stairs",
+            "label": ""
+        }
+    ],
+    "la_torre37": [
+        {
+            "x": 212,
+            "y": 23,
+            "w": 33,
+            "h": 21,
+            "kind": "exit",
+            "to": "stairs",
+            "label": ""
+        }
+    ],
+    "la_torre6": [
+        {
+            "x": 203,
+            "y": 25,
+            "w": 28,
+            "h": 19,
+            "kind": "exit",
+            "to": "stairs",
+            "label": ""
+        }
+    ],
+    "la_torre9": [
+        {
+            "x": 206,
+            "y": 24,
+            "w": 32,
+            "h": 20,
+            "kind": "exit",
+            "to": "stairs",
+            "label": ""
         }
     ],
     "ladder_cueva4_mina2_cave": [

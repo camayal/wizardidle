@@ -133,3 +133,8 @@ The scene needs to be modified: the firepit sits on the walkable line, so the wi
 
 - **Straight isometric furniture everywhere (author via dev, 2026-12-02, FUTURE, after the tower rooms)**: most furniture in the old scenes is drawn diagonal (corner towards the viewer). The author likes the STRAIGHT view used in the new Tower rooms (front face parallel to the viewer, top visible, thick outlines, floor shadow to the right; look at tall_la_torre_mapa, estudio, dormitorio) more, and finds it nicer and easier to fill with statues and props. Later task: redraw the furniture of the other scenes (taverns, inns, huts, castle and city interiors, tables, beds, chests, benches...) to this straight style, scene by scene, options first on one scene, keeping the walk line (row 92) clear. Not before the Tower rooms are approved.
 
+
+```
+Date: 2026-12-03
+Author's note (via dev): remove the drawn stair door from la_torre_pentagrama (la_Torre13, floor 3) and la_torre_antesala (la_Torre4, floor 1). They do not lead to the actual stairs, so they must not show a door. Tall and short files.
+```

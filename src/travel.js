@@ -16,6 +16,7 @@ import * as loop from './loop.js';
 import { config } from './config.js';
 import { addXP } from './wizard.js';
 import { steer, onStep } from './quests.js';
+import { hotspots } from './data/hotspots.js';
 import { playTowerPan, towerFirstArrival } from './ui/towerPan.js';
 import { drawWizard, fadeScene, loadBackground, printIn, setFacing, showStage, walkAcross, walkThroughScene, walkWizardTo, wizardName } from './ui/render.js';
 const print = printIn('journey');      // the console category (Settings: Text in the console)
@@ -46,7 +47,10 @@ const towerStairSteps = (origin, chain) => {
     if (stair[0] === "la_torre_escalera_cima") return [{ ...last, exit: OFF_SCENE_RIGHT }];
     // the first step is the room he stands in: he stays where he is and walks to the door (no walk out of the scene and back in)
     const here = ui.wizardOffset || 0;
-    return [{ scene: origin, dir: 1, start: here, exit: here, end: Math.max((stairDoors[origin] ?? STAIR_DOOR) - DOOR_STOP, here), fade: true }, last];
+    const spot = (hotspots[origin.toLowerCase()] || []).find((h) => h.kind === "exit" && h.to === "stairs");      // the door the author marked (Modes > Hotspots, exit to "stairs")
+    const door = spot ? spot.x + spot.w / 2 : stairDoors[origin] ?? STAIR_DOOR, dir = door < 128 ? -1 : 1;      // a door on the left half of the scene is walked to leftward
+    const stop = door - DOOR_STOP;
+    return [{ scene: origin, dir, start: here, exit: here, end: dir > 0 ? Math.max(stop, here) : Math.min(stop, here), fade: true }, last];
 };
 const LADDER = "ladder_cueva4_mina2", LADDER_CAVE = "ladder_cueva4_mina2_cave", LADDER_MINE = "ladder_cueva4_mina2_mine";
 
