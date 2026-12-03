@@ -1,5 +1,6 @@
 # Changelog
 
+- The red quest route no longer loses its first leg while the wizard walks through filling or connector scenes: it updates only once he reaches the next stage.
 - Faith meter redrawn as a true semicircle (even glass band); map zoom edges a little softer.
 - Quest route on the map is now a smooth curve (centripetal Catmull-Rom) through the route nodes instead of straight segments.
 - Tall art for the 27 connector scenes (9 mouth pairs, ladder, border, both stairs) and the five healer cabin backgrounds (tall_curanderobg*) wired in img/places/tall and tallScenes.

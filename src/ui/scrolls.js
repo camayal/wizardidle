@@ -164,6 +164,7 @@ function smoothRoute(pts, steps = 10){
     }
     return out;
 }
+let keptRoute = null;
 function drawQuestPath(page){
     let svg = el("questPath");
     if (!svg) {
@@ -172,7 +173,15 @@ function drawQuestPath(page){
         svg.style.cssText = "position:absolute; pointer-events:none; z-index:2";
         el("mapZoomInner").appendChild(svg);
     }
-    const path = offTheMap() ? null : questPath();
+    // Walking through filling or connector scenes the state already names the next stage, so a fresh route would lose its first leg
+    // while the marker is still on it: keep the line drawn from the last stage he arrived at (same goal) until the next stage is reached.
+    let path = offTheMap() ? null : questPath();
+    const bg = ui.currentBackGround, walking = !!(fillingSpot(bg) || connectorSceneInfo(bg));
+    if (path && walking && keptRoute && keptRoute.length > 1) {
+        const a = keptRoute[keptRoute.length - 1], b = path[path.length - 1];
+        if (a.layer == b.layer && a.x == b.x && a.y == b.y) path = keptRoute;
+    }
+    if (path && !walking) keptRoute = path;
     const img = el("backMapa"), w = img.offsetWidth || parseFloat(img.style.width), h = img.offsetHeight || w;
     if (!path || !w) { svg.innerHTML = ""; return; }
     Object.assign(svg.style, { left: `${img.offsetLeft}px`, top: `${img.offsetTop}px`, width: `${w}px`, height: `${h}px` });

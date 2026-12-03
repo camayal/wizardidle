@@ -531,3 +531,4 @@ All scenes are tall now: short art archived in wizardidle-old-ideas/short-scenes
 - 2026-12-03 (dev): Swamp bridge on the map redrawn east-west (artist's mapa_swamp_bridge_ew, author chose option A); copied to mapa.png and mapaboveground.png (pixel-identical before). Centre about (183,50), within 3 px of the bridge spot.
 - 2026-12-03 (dev): quest route dotted line smoothed with centripetal Catmull-Rom (smoothRoute in ui/scrolls.js, 10 samples per segment); X was already done. Untested in browser.
 - 2026-12-03 (dev): semicircle faith meter wired (centre now 48,54; needle r 44 on the outer ring); zoom edge blur 14->22 px max. Pushed dev-repo to main for phone testing.
+- 2026-12-03 (dev): quest route kept (keptRoute in ui/scrolls.js) while a filling/connector scene plays, refreshed on arrival at the next stage; same goal only, so a new quest redraws at once. Untested in browser.
