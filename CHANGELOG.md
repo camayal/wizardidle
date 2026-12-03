@@ -7,6 +7,7 @@
 - Faith playtests (tools/faith_sim.py, sim `set=faith.reviveFe:5` style dotted keys, history line has `pray`): see docs/playtests/2026-11-26-faith-*.
 
 ## Unreleased
+- 2026-12-03 (dev): after the Tower's first-visit pan the climbing picture now fades out into the gate scene (he walks in from the left), instead of cutting back to the old scene and then to the exterior. Untested.
 - 2026-12-03 (dev): the red-ink wizard's feet now stand where the old speech bubble's tip pointed (the stored map points were made for the bubble tip, 0.074 of the map below), on the world maps and the Tower pile. Untested.
 - 2026-12-03 (dev): the quest destination on the map is the artist's red-ink X (img/ui/map_quest_x.png) instead of the red circle. Untested.
 - 2026-12-03 (dev): the map's 'you are here' is the artist's red-ink wizard (img/ui/map_wizard_b.png, feet on the spot) instead of the speech bubble plus tier pose, on the world maps and the Tower pile. Untested.

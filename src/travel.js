@@ -17,7 +17,7 @@ import { config } from './config.js';
 import { addXP } from './wizard.js';
 import { steer, onStep } from './quests.js';
 import { playTowerPan, towerFirstArrival } from './ui/towerPan.js';
-import { drawWizard, loadBackground, printIn, setFacing, showStage, walkAcross, walkThroughScene, walkWizardTo, wizardName } from './ui/render.js';
+import { drawWizard, fadeScene, loadBackground, printIn, setFacing, showStage, walkAcross, walkThroughScene, walkWizardTo, wizardName } from './ui/render.js';
 const print = printIn('journey');      // the console category (Settings: Text in the console)
 
 const OFF_SCENE_RIGHT = 240, OFF_SCENE_LEFT = -72;     // just past the scene's edges (ui/render.js)
@@ -270,14 +270,15 @@ function changeLocality() {
         //change background
         {
             const first = towerFirstArrival();      // the pan marks the Tower as seen, so ask before it plays
-            const enter = () => {
-                const gate = !first && state.towerSeen && arrivalScene[state.zone.current + state.zone.stage];      // after the first visit he arrives at the Tower's gate
+            const show = () => {
+                const gate = state.towerSeen && arrivalScene[state.zone.current + state.zone.stage];      // he arrives at the Tower's gate (also after the first pan)
                 if (gate) loadBackground(gate); else showStage();
                 print(`${wizardName()} is entering to the ${zones[state.zone.current].name}, ${pickRandomItem(zones[state.zone.current].legend)}`);
                 ui.wizardOffset = OFF_SCENE_LEFT;    // and into the new zone from the left
-                walkWizardTo(0);
             };
-            if (first) playTowerPan({ onDone: enter });     // the camera climbs the Tower the first time (src/ui/towerPan.js)
+            const enter = () => { show(); walkWizardTo(0); };
+            // the camera climbs the Tower the first time (src/ui/towerPan.js); then the picture fades out into the gate scene where he stands
+            if (first) playTowerPan({ onDone: (restore) => fadeScene(() => { restore(); show(); }, () => walkWizardTo(0)) });
             else enter();
         }
         break;

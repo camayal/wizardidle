@@ -65,3 +65,4 @@ New ink ground map (mapa_ink6): check the city, town, Tower, bridges and grotto 
 Map wizard marker: the red-ink wizard stands with his feet on his point on all three maps and on the Tower page; check size on a phone, and on busy areas (mountains, forest).
 Quest X on the map: take a quest that names its place, open the map; the red X sits centred on the goal, on the right layer page.
 - Map wizard: his feet should sit on the old bubble-tip spots (world maps and Tower pile).
+- Tower first visit: after the pan the picture fades into the gate scene, no flash of the old scene.

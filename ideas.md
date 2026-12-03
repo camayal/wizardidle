@@ -497,3 +497,4 @@ All scenes are tall now: short art archived in wizardidle-old-ideas/short-scenes
 
 - 2026-12-03 (dev): ink line ground map wired (mapa_ink6); Tower floor pile closable, Tower tappable on the world map. Next: the artist's aboveground and underground line maps; check the city, tower and other points in Modes > Travel against the new ground map; other minimaps (city, town) can reuse the close/tap pattern from towerMap.js.
 2026-12-03 dev: map wizard follows the old bubble tip (+0.074 map width down), not the raw point.
+2026-12-03 dev: Tower first-visit pan fades into the gate. Floors are plain moves (stair crossing from TOWER.md decision 4 not built); asked author.

@@ -1,7 +1,7 @@
 // Wizard Idle - the tower pan: the camera starts on the foot of the Tower and climbs the whole
 // picture (img/places/la_torre/la_torre_full.png, 256 x 352), while the console tells what the
 // place means to him. Used the first time a wizard comes to the Tower (once per wizard, `state.towerSeen`);
-// meant to be reused when he goes back for Midas: call playTowerPan({ lines, onDone }) with other lines.
+// meant to be reused when he goes back for Midas: call playTowerPan({ lines, onDone }) with other lines. onDone(restore) must call restore() once the pan picture can go (e.g. at the dark of a fade).
 import { art } from '../media.js';
 import { el } from './dom.js';
 import { run } from '../runtime.js';
@@ -36,13 +36,16 @@ export function playTowerPan({ lines = ARRIVAL_LINES, onDone } = {}) {
     loop.freezeGame();
     for (const id of HIDDEN) if (el(id)) el(id).style.visibility = "hidden";
     const img = new Image();
-    const done = () => {
+    const restore = () => {
         scene.style.transition = "";
         scene.style.background = saved.bg;
         scene.style.transform = saved.transform;
         for (const id of HIDDEN) if (el(id)) el(id).style.visibility = "";
+    };
+    const done = () => {
         loop.thawGame();
-        if (onDone) onDone();
+        if (onDone) onDone(restore);      // onDone calls restore() when it changes the scene (so a fade can hide the swap); without onDone it restores here
+        else restore();
     };
     img.onerror = done;                  // no picture: skip the pan, the story goes on
     img.onload = () => {
