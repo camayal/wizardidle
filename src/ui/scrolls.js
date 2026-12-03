@@ -195,7 +195,7 @@ function localizarBocadillo(){
     const page = MAP_PAGES[ui.scrollViews.map] ? ui.scrollViews.map : mine;
     el("backMapa").src = art(MAP_PAGES[page]);
     drawQuestPath(page);
-    const hide = () => { el("bocadilloMapa").style.display ="none"; el("pjMapa").style.display ="none"; };
+    const hide = () => { el("pjMapa").style.display ="none"; };
     el("zoneMap").innerHTML = "Map";      // the scroll's title; the region's name hangs under the map
     el("zoneName").innerHTML = page == mine && !ui.currentBackGround.startsWith("curanderobg") ? (info ? info.label[0].toUpperCase() + info.label.slice(1) : `The ${zones[state.zone.current].name}`) : "";
     placeZoneName();
@@ -217,12 +217,10 @@ function localizarBocadillo(){
     const localidad = gate || spot || places[ui.currentBackGround];
     if (!localidad) return hide();
     const mapWidth = el("backMapa").style.width;
-    el("bocadilloMapa").style.display ="block";
     el("pjMapa").style.display ="block";
-    el("bocadilloMapa").style.left = `${parseInt(mapWidth) * localidad.x}px`;
-    el("bocadilloMapa").style.top = `${parseInt(mapWidth) * localidad.y}px`;
-    el("pjMapa").style.left = `${parseInt(mapWidth) * localidad.x * 1.01}px`;
-    el("pjMapa").style.top = `${parseInt(mapWidth) * localidad.y * 0.98}px`;
+    el("pjMapa").style.left = `${parseInt(mapWidth) * localidad.x}px`;
+    el("pjMapa").style.top = `${parseInt(mapWidth) * localidad.y}px`;
+    el("pjMapa").style.transform = "translate(-50%, -89%)";      // his feet (pixel 5,12 of the 11x14 sprite) on the spot
 }
 
 

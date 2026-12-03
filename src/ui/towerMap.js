@@ -80,12 +80,9 @@ function pageFor(floor, i) {
 }
 
 function mark(page, room) {
-    const bubble = document.createElement('img'), pj = document.createElement('img');
-    bubble.src = el('bocadilloMapa').src;
+    const pj = document.createElement('img');
     pj.src = el('pjMapa').src;
-    bubble.style.cssText = `position:absolute;left:${room.x / 2.5}%;top:${room.y / 2.5}%;width:${pw * 0.075}px;image-rendering:pixelated;pointer-events:none`;
-    pj.style.cssText = `position:absolute;left:${room.x * 1.01 / 2.5}%;top:${room.y * 0.98 / 2.5}%;width:${pw * 0.065}px;image-rendering:pixelated;pointer-events:none`;
-    page.appendChild(bubble);
+    pj.style.cssText = `position:absolute;left:${room.x / 2.5}%;top:${room.y / 2.5}%;width:${pw * 0.044}px;transform:translate(-50%,-89%);image-rendering:pixelated;pointer-events:none`;       // feet on the spot
     page.appendChild(pj);
 }
 
