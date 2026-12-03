@@ -5,8 +5,7 @@ import { places, zones } from './data/zones.js';
 import { toll } from './secretRoutes.js';
 import { connectorsBetween, destinations, moves, reachesPoint, spotX } from './travelGraph.js';
 import { arrivalScene, borderScenes, bridgeLeftZone, connectorScenes, deadEnds, DOOR_STOP, gateDoors, mouthDoors, pierSteps, STAIR_DOOR, STAIR_MID, stairDoors, stairScenes, towerStairFloor } from './data/connectors.js';
-import { fillingCount, fillingNames } from './fillingScenes.js';
-import { terrains } from './data/filling.js';
+import { fillingLegs } from './fillingScenes.js';
 import { pickRandomItem, YesOrNot } from './utils.js';
 import { state } from './state.js';
 import { stats } from './stats.js';
@@ -95,8 +94,13 @@ const LADDER = "ladder_cueva4_mina2", LADDER_CAVE = "ladder_cueva4_mina2_cave", 
 // going up or down; a mouth always left to right, stopping at its opening and fading into its twin.
 function crossing(origin, target, fromStair = false) {
     const walk = crossingSteps(origin, target, fromStair);
-    if (walk) planFight(walk.steps);
-    return walk;
+    if (walk && walk.steps.some((s) => s.exit != null || s.stay || s.land != null)) { planFight(walk.steps); return walk; }      // the Tower's stairs and doors: no filling scenes
+    const fill = origin === target ? { before: [], after: [] } : fillingLegs(origin, target);
+    if (!fill.before.length && !fill.after.length) { if (walk) planFight(walk.steps); return walk; }
+    if (!walk) return { steps: fill.before.concat(fill.after).map((s) => ({ ...s, dir: 1 })), dir: 1, passOn: false, fillingOnly: true };      // a plain move: only filling scenes (no fights: they would wake a travelling event)
+    const steps = [...fill.before.map((s) => ({ ...s, dir: walk.steps[0].dir })), ...walk.steps, ...fill.after.map((s) => ({ ...s, dir: walk.steps[walk.steps.length - 1].dir }))];
+    planFight(steps);
+    return { ...walk, steps, dir: steps[0].dir };
 }
 
 // Which way a bridge is walked from a stage: 1 left to right (the stage is west of it), -1 right to left.
@@ -133,20 +137,7 @@ function crossingSteps(origin, target, fromStair = false) {
             steps.push(...doorSteps(c, chain[++i]));
         }
     }
-    if (steps.length) addFilling(origin, target, chain, steps);
     return steps.length ? { steps, dir: steps[0].dir, passOn: steps.some((s) => s.stay) } : null;
-}
-
-// Filling scenes (docs/plans/SCENES.md): between a stage of a zone that has them and the first connector point of the trip (or the last
-// connector point and the stage he arrives at) he walks through composed scenes, so the trip has length. They follow the walking
-// direction of the neighbouring connector step, and keep the same names for the same segment so a wizard's road is recognisable.
-function addFilling(origin, target, chain, steps) {
-    if (steps.some((s) => s.fade || s.exit != null || s.border)) return;      // not before doors, the Tower's stairs or a border: only plain walks (bridges, stairs of the ground)
-    const mk = (zone, segment, a, b, dir) => fillingNames(zone, segment, fillingCount(a, b)).map((scene) => ({ scene, dir, filling: true }));
-    const first = chain[0], last = chain[chain.length - 1];
-    const oz = places[origin].zone, tz = places[target].zone;
-    if (terrains[oz]) steps.unshift(...mk(oz, first, origin, first, steps[0].dir));
-    if (terrains[tz]) steps.push(...mk(tz, last, last, target, steps[steps.length - 1].dir));
 }
 
 // Dev tools: a pair of stages {from, to} whose real trip walks exactly these steps (same scenes, same directions),
@@ -379,7 +370,7 @@ function pickRandomBackgroundForCurrentZone(onArrive, onScene, fromStair = false
     };
     const cross = crossing(origin, randomLocality, fromStair);
     const go = () => {
-        if (cross) walkAcross(cross.steps, change, cross.passOn ? () => pickRandomBackgroundForCurrentZone(onArrive, onScene, true) : onArrive);
+        if (cross && !(cross.fillingOnly && deadEnds[origin])) walkAcross(cross.steps, change, cross.passOn ? () => pickRandomBackgroundForCurrentZone(onArrive, onScene, true) : onArrive);
         else if (deadEnds[origin]) walkDeadEnd(deadEnds[origin].stop, deadEnds[origin].stay, change, onArrive);      // a dead end: out to its end, a stop, and back the way he came
         else walkThroughScene(change, onArrive);
     };

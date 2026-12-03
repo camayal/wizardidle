@@ -6,8 +6,9 @@ import { state } from './state.js';
 import { config } from './config.js';
 import { stats } from './stats.js';
 import { art } from './media.js';
-import { byName, dynamicScenes, travelCost } from './travelGraph.js';
-import { terrains, WALK_BAND } from './data/filling.js';
+import { byName, dynamicScenes, routeIds, travelCost } from './travelGraph.js';
+import { places } from './data/zones.js';
+import { noFilling, props, propsPerScene, WALK_BAND } from './data/filling.js';
 
 const PREFIX = 'filling_';
 const W = 256, H = 96;
@@ -32,28 +33,57 @@ function seeded(key) {
     };
 }
 
-// How many filling scenes a leg between two places needs: one per config.travel.pxPerScene of cost, at least one, at most config.travel.fillingMax.
-export function fillingCount(from, to) {
-    const cost = byName[from] !== undefined && byName[to] !== undefined ? travelCost(from, to) : NaN;      // a name the graph does not know: one scene
-    return Math.min(config.travel.fillingMax, Number.isFinite(cost) ? dynamicScenes(cost) : 1);
+const nodeNames = [];            // node number -> its name (a stage, or a connector or border point)
+for (const [name, i] of Object.entries(byName)) if (nodeNames[i] === undefined) nodeNames[i] = name;
+const meta = new Map();          // scene name -> its region (zone id)
+
+// How many filling scenes a leg between two nodes needs: dynamicScenes(cost) (one per config.travel.pxPerScene of cost, at least one), at most config.travel.fillingMax.
+function legCount(cost) { return Math.min(config.travel.fillingMax, Number.isFinite(cost) ? dynamicScenes(cost) : 1); }
+
+// The scenes of one leg of the route, in the order he walks them. Named by the leg's two nodes (the same either way round) so a road is
+// recognisable, and numbered from its lower end so coming back he sees the same scenes in reverse.
+function legScenes(zone, a, b, count) {
+    const key = a < b ? `${a}_${b}` : `${b}_${a}`;
+    const names = Array.from({ length: count }, (_, i) => `${PREFIX}${zone}_${key}_${i + 1}`.toLowerCase());
+    names.forEach((n) => meta.set(n, zone));
+    return a < b ? names : names.reverse();
 }
 
-// The scene names of a leg, in the order he walks them: the terrain's zone, the fixed place (the segment) and the number.
-export const fillingNames = (zone, segment, count) => Array.from({ length: count }, (_, i) => `${PREFIX}${zone}_${segment}_${i + 1}`.toLowerCase());
+// The filling scenes of a trip between two stages, from the graph's cheapest route node by node: each leg inside a region gets its own,
+// a leg between a stage and a connector or border point gets the region of its stage, and a leg between two points (the connector is itself the scenes) none.
+// Returns { before, after }: before = the legs up to the first connector or border point, after = the legs from the last one on. A trip with
+// no such point is all `before`. Each scene is { scene, filling: true }, without a direction (the caller gives it).
+export function fillingLegs(origin, target) {
+    const ids = routeIds(origin, target);
+    if (ids.length < 2) return { before: [], after: [] };
+    const names = ids.map((n) => nodeNames[n]), stage = (n) => !!places[n];
+    const before = [], after = [];
+    let target2 = before, passed = false;
+    for (let k = 1; k < ids.length; k++) {
+        const a = names[k - 1], b = names[k];
+        if (!stage(a) && !stage(b)) { passed = true; target2 = after; continue; }
+        const zone = places[stage(a) ? a : b].zone;
+        if (noFilling.has(zone)) { if (!stage(a) || !stage(b)) { passed = true; target2 = after; } continue; }
+        const scenes = legScenes(zone, a, b, legCount(travelCost(a, b))).map((scene) => ({ scene, filling: true }));
+        if (!stage(a)) { passed = true; target2 = after; }      // leaving a point: this leg is after the connector
+        target2.push(...scenes);
+        if (!stage(b) && !passed) { passed = true; target2 = after; }      // arriving at a point: the legs after it come after the connector
+    }
+    return { before, after };
+}
 export const isFilling = (scene) => String(scene).toLowerCase().startsWith(PREFIX);
 
 // What a scene is made of, decided by the seed alone: { floor, mirror, props: [{art, x, y, front}] }.
 function recipeOf(name) {
-    const zone = Object.keys(terrains).find((z) => name.startsWith(`${PREFIX}${z.toLowerCase()}_`));
-    const terrain = terrains[zone], rnd = seeded(name);
-    const props = [];
-    const pool = terrain.props.slice();
-    for (let i = 0; i < terrain.propsPerScene && pool.length; i++) {
+    const zone = meta.get(name), rnd = seeded(name);
+    const floors = Object.keys(places).filter((n) => places[n].zone === zone && /\d$/.test(n));      // the region's own stages, as placeholder floors
+    const pool = (props[zone] || []).slice(), chosen = [];
+    for (let i = 0; i < propsPerScene && pool.length; i++) {
         const p = pool.splice(Math.floor(rnd() * pool.length), 1)[0];
         const free = p.front || p.y + (p.h || 0) <= WALK_BAND.top || p.y >= WALK_BAND.bottom;      // the path is never blocked
-        if (free) props.push(p);
+        if (free) chosen.push(p);
     }
-    return { floor: terrain.floors[Math.floor(rnd() * terrain.floors.length)], mirror: rnd() < 0.5, props };
+    return { floor: floors[Math.floor(rnd() * floors.length)], mirror: rnd() < 0.5, props: chosen };
 }
 
 const composed = new Map();       // scene name -> { url, front } once made (blob urls)
