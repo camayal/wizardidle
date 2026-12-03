@@ -35,6 +35,13 @@ export const ROOM_AT = {
     la_torre_carcelero: R('B1', 185, 128), la_torre_calabozos: R('B1', 78, 186), la_torre_calabozos2: R('B1', 70, 76), la_torre_celdas: R('B1', 160, 181), la_torre_tortura: R('B1', 156, 72),
     la_torre_cripta: R('B2', 184, 130), la_torre_boveda: R('B2', 87, 184), la_torre_cisterna: R('B2', 88, 77),
 };
+// The portal room is one place with two looks: sealed at first, open once the story opens it. Both scenes are linked the same way in the
+// travel graph (la_torre_portales and la_torre_portales_sellado, both to the throne room), so the game only picks which one to show.
+// `chapter` is the story chapter the player has reached; `openFrom` is the chapter that opens the portals (placeholder until the story fixes it).
+export const PORTALS_OPEN_CHAPTER = 99;
+export function portalScene(chapter, openFrom = PORTALS_OPEN_CHAPTER) {
+    return chapter >= openFrom ? 'la_torre_portales' : 'la_torre_portales_sellado';
+}
 // The stair scene of every floor: the same picture (la_torre_escalera, media.js FILE_OF) in the centre of each map; f7 has its own landing
 // (escalera_cima); B2 has its own picture because the stair does not go below it.
 for (const f of ['G', '1', '2', '3', '4', '5', '6', 'B1', 'B2']) ROOM_AT[`la_torre_escalera_${f.toLowerCase()}`] = R(f, 125, 125);

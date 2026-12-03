@@ -1,5 +1,5 @@
 {
- "saved": "2026-11-26 09:47:00.564124",
+ "saved": "2026-12-02 20:32:59.122367",
  "verdicts": {
   "border_cueva_mina_e|la_Cueva1": "move",
   "border_cueva_mina_e|la_Cueva3": "far",
@@ -197,8 +197,12 @@
   "el_Volcan4|mouth_tundra_volcan_under": "move",
   "el_Volcan4|mouth_volcan_mina": "move",
   "el_Volcan5|mouth_tundra_volcan_under": "move",
+  "gate_la_torre_in|la_torre_vestibulo": "move",
   "gate_la_torre|gate_la_torre_in": "move",
   "gate_la_torre|la_Torre1": "move",
+  "gate_la_torre|la_torre_entrada": "far",
+  "gate_la_torre|la_torre_escalera_g": "far",
+  "gate_la_torre|la_torre_vestibulo": "far",
   "la_Ciudad1|la_Pradera1": "move",
   "la_Ciudad1|la_Pradera10": "move",
   "la_Ciudad1|la_Pradera4": "dest",
@@ -325,11 +329,37 @@
   "la_playa2|mouth_playa-pradera_mina": "move",
   "la_playa3|la_playa4": "move",
   "la_playa4|la_playa5": "move",
+  "la_torre_altar|la_torre_panteon": "move",
+  "la_torre_altar|la_torre_tesoro": "move",
+  "la_torre_antesala|la_torre_comedor": "move",
+  "la_torre_antesala|la_torre_estatua": "move",
+  "la_torre_aula|la_torre_pentagrama": "move",
+  "la_torre_aula|la_torre_scriptorium": "move",
+  "la_torre_barracas|la_torre_duelo": "move",
+  "la_torre_barracas|la_torre_enfermeria": "move",
+  "la_torre_biblioteca|la_torre_herbolario": "move",
+  "la_torre_biblioteca|la_torre_videntes": "move",
+  "la_torre_boveda|la_torre_cisterna": "move",
+  "la_torre_boveda|la_torre_cripta": "move",
+  "la_torre_calabozos|la_torre_calabozos2": "move",
+  "la_torre_calabozos|la_torre_celdas": "move",
+  "la_torre_carcelero|la_torre_celdas": "move",
   "la_torre_carcelero|la_torre_escalera_b1": "move",
+  "la_torre_carcelero|la_torre_tortura": "move",
+  "la_torre_cisterna|la_torre_cripta": "move",
+  "la_torre_cocina|la_torre_comedor": "move",
+  "la_torre_cocina|la_torre_estatua": "move",
   "la_torre_comedor|la_torre_escalera_1": "move",
+  "la_torre_consejo|la_torre_herbolario": "move",
+  "la_torre_consejo|la_torre_videntes": "move",
   "la_torre_cripta|la_torre_escalera_b2": "move",
+  "la_torre_dormitorio|la_torre_escalera_cima": "move",
+  "la_torre_dormitorio|la_torre_estudio": "move",
+  "la_torre_dormitorio|la_torre_telescopio": "move",
+  "la_torre_duelo|la_torre_enfermeria": "move",
   "la_torre_duelo|la_torre_escalera_2": "move",
   "la_torre_entrada|la_torre_escalera_g": "move",
+  "la_torre_entrada|la_torre_vestibulo": "move",
   "la_torre_escalera_1|la_torre_escalera_2": "move",
   "la_torre_escalera_1|la_torre_escalera_g": "move",
   "la_torre_escalera_2|la_torre_escalera_3": "move",
@@ -343,6 +373,19 @@
   "la_torre_escalera_6|la_torre_trono": "move",
   "la_torre_escalera_b1|la_torre_escalera_b2": "move",
   "la_torre_escalera_b1|la_torre_escalera_g": "move",
+  "la_torre_escalera_cima|la_torre_estudio": "move",
+  "la_torre_escalera_cima|la_torre_mapa": "move",
+  "la_torre_escalera_cima|la_torre_telescopio": "move",
+  "la_torre_escalera_cima|la_torre_trofeos": "move",
+  "la_torre_escalera_g|la_torre_vestibulo": "move",
+  "la_torre_estudio|la_torre_mapa": "move",
+  "la_torre_galeria|la_torre_pentagrama": "move",
+  "la_torre_galeria|la_torre_scriptorium": "move",
+  "la_torre_mapa|la_torre_trofeos": "move",
+  "la_torre_panteon|la_torre_tesoro": "move",
+  "la_torre_portales|la_torre_trono": "move",
+  "la_torre_portales_sellado|la_torre_trono": "move",
+  "la_torre_telescopio|la_torre_trofeos": "move",
   "las_Dunas1|las_Dunas3": "move",
   "las_Dunas1|las_Dunas4": "move",
   "las_Dunas1|mouth_dunas_mina": "far",
@@ -374,53 +417,25 @@
   ]
  },
  "points": {
+  "border_cueva_mina_e": {
+   "kind": "border",
+   "layer": "under",
+   "x": 187,
+   "y": 47,
+   "note": ""
+  },
+  "border_cueva_mina_w": {
+   "kind": "border",
+   "layer": "under",
+   "x": 27,
+   "y": 138,
+   "note": ""
+  },
   "border_gruta_duenon": {
    "kind": "border",
    "layer": "ground",
    "x": 89,
    "y": 179,
-   "note": ""
-  },
-  "ladder_cueva4_mina2": {
-   "kind": "connector",
-   "layer": "under",
-   "x": 112,
-   "y": 162,
-   "note": ""
-  },
-  "stairs_N": {
-   "kind": "connector",
-   "layer": "above",
-   "x": 79,
-   "y": 43,
-   "note": ""
-  },
-  "stairs_n_ground": {
-   "kind": "connector",
-   "layer": "ground",
-   "x": 79,
-   "y": 43,
-   "note": ""
-  },
-  "mouth_volcan_mina": {
-   "kind": "connector",
-   "layer": "under",
-   "x": 138,
-   "y": 133,
-   "note": "lava chamber side (el_Volcan4) of the volcano to mine door"
-  },
-  "mouth_volcan_mina_under": {
-   "kind": "connector",
-   "layer": "under",
-   "x": 114,
-   "y": 150,
-   "note": "mine side (la_Mina2) of the volcano to mine door"
-  },
-  "border_pradera_pantano": {
-   "kind": "border",
-   "layer": "ground",
-   "x": 86,
-   "y": 61,
    "note": ""
   },
   "border_pantano_pradera": {
@@ -437,277 +452,11 @@
    "y": 118,
    "note": ""
   },
-  "border_cueva_mina_w": {
+  "border_pradera_pantano": {
    "kind": "border",
-   "layer": "under",
-   "x": 27,
-   "y": 138,
-   "note": ""
-  },
-  "border_cueva_mina_e": {
-   "kind": "border",
-   "layer": "under",
-   "x": 187,
-   "y": 47,
-   "note": ""
-  },
-  "la_torre_entrada": {
-   "kind": "future",
-   "layer": "fg",
-   "x": 119,
-   "y": 81,
-   "note": ""
-  },
-  "la_torre_vestibulo": {
-   "kind": "future",
-   "layer": "fg",
-   "x": 118,
-   "y": 187,
-   "note": ""
-  },
-  "la_torre_antesala": {
-   "kind": "future",
-   "layer": "f1",
-   "x": 117,
-   "y": 69,
-   "note": ""
-  },
-  "la_torre_estatua": {
-   "kind": "future",
-   "layer": "f1",
-   "x": 58,
-   "y": 131,
-   "note": ""
-  },
-  "la_torre_comedor": {
-   "kind": "future",
-   "layer": "f1",
-   "x": 183,
-   "y": 131,
-   "note": ""
-  },
-  "la_torre_cocina": {
-   "kind": "future",
-   "layer": "f1",
-   "x": 119,
-   "y": 192,
-   "note": ""
-  },
-  "la_torre_enfermeria": {
-   "kind": "future",
-   "layer": "f2",
-   "x": 88,
-   "y": 78,
-   "note": ""
-  },
-  "la_torre_duelo": {
-   "kind": "future",
-   "layer": "f2",
-   "x": 184,
-   "y": 131,
-   "note": ""
-  },
-  "la_torre_barracas": {
-   "kind": "future",
-   "layer": "f2",
-   "x": 89,
-   "y": 184,
-   "note": ""
-  },
-  "la_torre_aula": {
-   "kind": "future",
-   "layer": "f3",
-   "x": 120,
-   "y": 70,
-   "note": ""
-  },
-  "la_torre_pentagrama": {
-   "kind": "future",
-   "layer": "f3",
-   "x": 59,
-   "y": 131,
-   "note": ""
-  },
-  "la_torre_scriptorium": {
-   "kind": "future",
-   "layer": "f3",
-   "x": 182,
-   "y": 130,
-   "note": ""
-  },
-  "la_torre_galeria": {
-   "kind": "future",
-   "layer": "f3",
-   "x": 119,
-   "y": 192,
-   "note": ""
-  },
-  "la_torre_tesoro": {
-   "kind": "future",
-   "layer": "f4",
-   "x": 89,
-   "y": 78,
-   "note": ""
-  },
-  "la_torre_panteon": {
-   "kind": "future",
-   "layer": "f4",
-   "x": 183,
-   "y": 131,
-   "note": ""
-  },
-  "la_torre_altar": {
-   "kind": "future",
-   "layer": "f4",
-   "x": 87,
-   "y": 184,
-   "note": ""
-  },
-  "la_torre_consejo": {
-   "kind": "future",
-   "layer": "f5",
-   "x": 119,
-   "y": 69,
-   "note": ""
-  },
-  "la_torre_herbolario": {
-   "kind": "future",
-   "layer": "f5",
-   "x": 55,
-   "y": 130,
-   "note": ""
-  },
-  "la_torre_videntes": {
-   "kind": "future",
-   "layer": "f5",
-   "x": 186,
-   "y": 130,
-   "note": ""
-  },
-  "la_torre_biblioteca": {
-   "kind": "future",
-   "layer": "f5",
-   "x": 118,
-   "y": 192,
-   "note": ""
-  },
-  "la_torre_trono": {
-   "kind": "future",
-   "layer": "f6",
-   "x": 118,
-   "y": 72,
-   "note": ""
-  },
-  "la_torre_portales": {
-   "kind": "future",
-   "layer": "f6",
-   "x": 120,
-   "y": 186,
-   "note": ""
-  },
-  "la_torre_portales_sellado": {
-   "kind": "future",
-   "layer": "f6",
-   "x": 120,
-   "y": 186,
-   "note": ""
-  },
-  "la_torre_escalera_cima": {
-   "kind": "future",
-   "layer": "f7",
-   "x": 117,
-   "y": 168,
-   "note": ""
-  },
-  "la_torre_estudio": {
-   "kind": "future",
-   "layer": "f7",
-   "x": 56,
-   "y": 144,
-   "note": ""
-  },
-  "la_torre_mapa": {
-   "kind": "future",
-   "layer": "f7",
-   "x": 117,
-   "y": 187,
-   "note": ""
-  },
-  "la_torre_dormitorio": {
-   "kind": "future",
-   "layer": "f7",
-   "x": 79,
-   "y": 75,
-   "note": ""
-  },
-  "la_torre_telescopio": {
-   "kind": "future",
-   "layer": "f7",
-   "x": 155,
-   "y": 75,
-   "note": ""
-  },
-  "la_torre_trofeos": {
-   "kind": "future",
-   "layer": "f7",
-   "x": 178,
-   "y": 144,
-   "note": ""
-  },
-  "la_torre_carcelero": {
-   "kind": "future",
-   "layer": "fb1",
-   "x": 185,
-   "y": 128,
-   "note": ""
-  },
-  "la_torre_calabozos": {
-   "kind": "future",
-   "layer": "fb1",
-   "x": 78,
-   "y": 186,
-   "note": ""
-  },
-  "la_torre_calabozos2": {
-   "kind": "future",
-   "layer": "fb1",
-   "x": 70,
-   "y": 76,
-   "note": ""
-  },
-  "la_torre_celdas": {
-   "kind": "future",
-   "layer": "fb1",
-   "x": 160,
-   "y": 181,
-   "note": ""
-  },
-  "la_torre_tortura": {
-   "kind": "future",
-   "layer": "fb1",
-   "x": 156,
-   "y": 72,
-   "note": ""
-  },
-  "la_torre_cripta": {
-   "kind": "future",
-   "layer": "fb2",
-   "x": 184,
-   "y": 130,
-   "note": ""
-  },
-  "la_torre_boveda": {
-   "kind": "future",
-   "layer": "fb2",
-   "x": 87,
-   "y": 184,
-   "note": ""
-  },
-  "la_torre_cisterna": {
-   "kind": "future",
-   "layer": "fb2",
-   "x": 88,
-   "y": 77,
+   "layer": "ground",
+   "x": 86,
+   "y": 61,
    "note": ""
   },
   "gate_la_torre": {
@@ -724,12 +473,138 @@
    "y": 222,
    "note": "the Tower gate, inside (G floor, door at the bottom); joins gate_la_torre"
   },
-  "la_torre_escalera_g": {
+  "la_torre_altar": {
+   "kind": "future",
+   "layer": "f4",
+   "x": 87,
+   "y": 184,
+   "note": ""
+  },
+  "la_torre_antesala": {
+   "kind": "future",
+   "layer": "f1",
+   "x": 117,
+   "y": 69,
+   "note": ""
+  },
+  "la_torre_aula": {
+   "kind": "future",
+   "layer": "f3",
+   "x": 120,
+   "y": 70,
+   "note": ""
+  },
+  "la_torre_barracas": {
+   "kind": "future",
+   "layer": "f2",
+   "x": 89,
+   "y": 184,
+   "note": ""
+  },
+  "la_torre_biblioteca": {
+   "kind": "future",
+   "layer": "f5",
+   "x": 118,
+   "y": 192,
+   "note": ""
+  },
+  "la_torre_boveda": {
+   "kind": "future",
+   "layer": "fb2",
+   "x": 87,
+   "y": 184,
+   "note": ""
+  },
+  "la_torre_calabozos": {
+   "kind": "future",
+   "layer": "fb1",
+   "x": 78,
+   "y": 186,
+   "note": ""
+  },
+  "la_torre_calabozos2": {
+   "kind": "future",
+   "layer": "fb1",
+   "x": 70,
+   "y": 76,
+   "note": ""
+  },
+  "la_torre_carcelero": {
+   "kind": "future",
+   "layer": "fb1",
+   "x": 185,
+   "y": 128,
+   "note": ""
+  },
+  "la_torre_celdas": {
+   "kind": "future",
+   "layer": "fb1",
+   "x": 160,
+   "y": 181,
+   "note": ""
+  },
+  "la_torre_cisterna": {
+   "kind": "future",
+   "layer": "fb2",
+   "x": 88,
+   "y": 77,
+   "note": ""
+  },
+  "la_torre_cocina": {
+   "kind": "future",
+   "layer": "f1",
+   "x": 119,
+   "y": 192,
+   "note": ""
+  },
+  "la_torre_comedor": {
+   "kind": "future",
+   "layer": "f1",
+   "x": 183,
+   "y": 131,
+   "note": ""
+  },
+  "la_torre_consejo": {
+   "kind": "future",
+   "layer": "f5",
+   "x": 119,
+   "y": 69,
+   "note": ""
+  },
+  "la_torre_cripta": {
+   "kind": "future",
+   "layer": "fb2",
+   "x": 184,
+   "y": 130,
+   "note": ""
+  },
+  "la_torre_dormitorio": {
+   "kind": "future",
+   "layer": "f7",
+   "x": 79,
+   "y": 75,
+   "note": ""
+  },
+  "la_torre_duelo": {
+   "kind": "future",
+   "layer": "f2",
+   "x": 184,
+   "y": 131,
+   "note": ""
+  },
+  "la_torre_enfermeria": {
+   "kind": "future",
+   "layer": "f2",
+   "x": 88,
+   "y": 78,
+   "note": ""
+  },
+  "la_torre_entrada": {
    "kind": "future",
    "layer": "fg",
-   "x": 125,
-   "y": 125,
-   "note": "the spiral stair of this floor (art: la_torre_escalera; B2 needs its own, the stair does not go below)"
+   "x": 119,
+   "y": 81,
+   "note": ""
   },
   "la_torre_escalera_1": {
    "kind": "future",
@@ -786,6 +661,174 @@
    "x": 125,
    "y": 125,
    "note": "the spiral stair of this floor (art: la_torre_escalera; B2 needs its own, the stair does not go below)"
+  },
+  "la_torre_escalera_cima": {
+   "kind": "future",
+   "layer": "f7",
+   "x": 120,
+   "y": 127,
+   "note": ""
+  },
+  "la_torre_escalera_g": {
+   "kind": "future",
+   "layer": "fg",
+   "x": 125,
+   "y": 125,
+   "note": "the spiral stair of this floor (art: la_torre_escalera; B2 needs its own, the stair does not go below)"
+  },
+  "la_torre_estatua": {
+   "kind": "future",
+   "layer": "f1",
+   "x": 58,
+   "y": 131,
+   "note": ""
+  },
+  "la_torre_estudio": {
+   "kind": "future",
+   "layer": "f7",
+   "x": 56,
+   "y": 144,
+   "note": ""
+  },
+  "la_torre_galeria": {
+   "kind": "future",
+   "layer": "f3",
+   "x": 119,
+   "y": 192,
+   "note": ""
+  },
+  "la_torre_herbolario": {
+   "kind": "future",
+   "layer": "f5",
+   "x": 55,
+   "y": 130,
+   "note": ""
+  },
+  "la_torre_mapa": {
+   "kind": "future",
+   "layer": "f7",
+   "x": 117,
+   "y": 187,
+   "note": ""
+  },
+  "la_torre_panteon": {
+   "kind": "future",
+   "layer": "f4",
+   "x": 183,
+   "y": 131,
+   "note": ""
+  },
+  "la_torre_pentagrama": {
+   "kind": "future",
+   "layer": "f3",
+   "x": 59,
+   "y": 131,
+   "note": ""
+  },
+  "la_torre_portales": {
+   "kind": "future",
+   "layer": "f6",
+   "x": 120,
+   "y": 186,
+   "note": ""
+  },
+  "la_torre_portales_sellado": {
+   "kind": "future",
+   "layer": "f6",
+   "x": 120,
+   "y": 186,
+   "note": ""
+  },
+  "la_torre_scriptorium": {
+   "kind": "future",
+   "layer": "f3",
+   "x": 182,
+   "y": 130,
+   "note": ""
+  },
+  "la_torre_telescopio": {
+   "kind": "future",
+   "layer": "f7",
+   "x": 155,
+   "y": 75,
+   "note": ""
+  },
+  "la_torre_tesoro": {
+   "kind": "future",
+   "layer": "f4",
+   "x": 89,
+   "y": 78,
+   "note": ""
+  },
+  "la_torre_tortura": {
+   "kind": "future",
+   "layer": "fb1",
+   "x": 156,
+   "y": 72,
+   "note": ""
+  },
+  "la_torre_trofeos": {
+   "kind": "future",
+   "layer": "f7",
+   "x": 178,
+   "y": 144,
+   "note": ""
+  },
+  "la_torre_trono": {
+   "kind": "future",
+   "layer": "f6",
+   "x": 118,
+   "y": 72,
+   "note": ""
+  },
+  "la_torre_vestibulo": {
+   "kind": "future",
+   "layer": "fg",
+   "x": 118,
+   "y": 187,
+   "note": ""
+  },
+  "la_torre_videntes": {
+   "kind": "future",
+   "layer": "f5",
+   "x": 186,
+   "y": 130,
+   "note": ""
+  },
+  "ladder_cueva4_mina2": {
+   "kind": "connector",
+   "layer": "under",
+   "x": 112,
+   "y": 162,
+   "note": ""
+  },
+  "mouth_volcan_mina": {
+   "kind": "connector",
+   "layer": "under",
+   "x": 138,
+   "y": 133,
+   "note": "lava chamber side (el_Volcan4) of the volcano to mine door"
+  },
+  "mouth_volcan_mina_under": {
+   "kind": "connector",
+   "layer": "under",
+   "x": 114,
+   "y": 150,
+   "note": "mine side (la_Mina2) of the volcano to mine door"
+  },
+  "stairs_N": {
+   "kind": "connector",
+   "layer": "above",
+   "x": 79,
+   "y": 43,
+   "note": ""
+  },
+  "stairs_n_ground": {
+   "kind": "connector",
+   "layer": "ground",
+   "x": 79,
+   "y": 43,
+   "note": ""
   }
  },
  "kinds": {}
