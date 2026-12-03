@@ -100,9 +100,9 @@ function unknown(kind, name) {
     }
 }
 
-// Scenes whose stage id is a number (stages are la_Torre1..5 in zones.js, travel links and hotspots)
-// but whose picture is named by room: the sub-map will give them room ids, then this table goes.
-const FILE_OF = { la_torre1: 'la_torre_galeria', la_torre2: 'la_torre_pentagrama', la_torre3: 'la_torre_comedor', la_torre4: 'la_torre_tortura', la_torre5: 'la_torre_celdas', la_torre6: 'la_torre_mapa' };
+// Scenes whose stage id is a number (la_Torre1 in zones.js, travel links and hotspots) but whose picture is named by room
+// (la_Torre1 is the Tower's exterior): the sub-map will give them room ids, then this table goes.
+const FILE_OF = { la_torre1: 'la_torre_exterior', la_torre6: 'la_torre_mapa' };
 
 // The path of an image by its plain name: art('el_golem1') -> 'img/enemies/el_golem/el_golem1.png'.
 export function art(name) {

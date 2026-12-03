@@ -309,10 +309,6 @@
   "la_Pradera7|la_playa5": "dest",
   "la_Pradera9|la_Tundra1": "move",
   "la_Torre1|la_Tundra1": "move",
-  "la_Torre2|la_Tundra1": "move",
-  "la_Torre3|la_Tundra1": "move",
-  "la_Torre4|la_Tundra1": "move",
-  "la_Torre5|la_Tundra1": "move",
   "la_Tundra1|la_Tundra2": "move",
   "la_Tundra2|la_Tundra4": "move",
   "la_Tundra2|la_Tundra5": "move",
@@ -349,7 +345,9 @@
   "mouth_tundra_volcan|mouth_tundra_volcan_under": "move",
   "mouth_volcan_mina|mouth_volcan_mina_under": "move",
   "stairs_N|stairs_n_ground": "move",
-  "stairs|stairs_above": "move"
+  "stairs|stairs_above": "move",
+  "gate_la_torre|gate_la_torre_in": "move",
+  "gate_la_torre|la_Torre1": "move"
  },
  "positions": {
   "mouth_gruta_cueva": [
@@ -693,6 +691,20 @@
    "x": 88,
    "y": 77,
    "note": ""
+  },
+  "gate_la_torre": {
+   "kind": "connector",
+   "layer": "ground",
+   "x": 103,
+   "y": 92,
+   "note": "the Tower gate, outside (foot of the exterior); joins gate_la_torre_in"
+  },
+  "gate_la_torre_in": {
+   "kind": "connector",
+   "layer": "fg",
+   "x": 120,
+   "y": 222,
+   "note": "the Tower gate, inside (G floor, door at the bottom); joins gate_la_torre"
   }
  },
  "kinds": {}

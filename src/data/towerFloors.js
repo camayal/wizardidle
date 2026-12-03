@@ -36,5 +36,4 @@ export const ROOM_AT = {
     la_torre_cripta: R('B2', 184, 130), la_torre_boveda: R('B2', 87, 184), la_torre_cisterna: R('B2', 88, 77),
 };
 // The five numbered stages of the Tower are these rooms (their pictures: media.js FILE_OF).
-ROOM_AT.la_torre1 = ROOM_AT.la_torre_galeria; ROOM_AT.la_torre2 = ROOM_AT.la_torre_pentagrama; ROOM_AT.la_torre3 = ROOM_AT.la_torre_comedor;
-ROOM_AT.la_torre4 = ROOM_AT.la_torre_tortura; ROOM_AT.la_torre5 = ROOM_AT.la_torre_celdas; ROOM_AT.la_torre6 = ROOM_AT.la_torre_mapa;
+ROOM_AT.la_torre6 = ROOM_AT.la_torre_mapa;

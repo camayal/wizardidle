@@ -245,7 +245,7 @@ export const hotspots = {
             "label": "the city"
         }
     ],
-    "la_torre1": [
+    "la_torre_galeria": [
         {
             "x": 14,
             "y": 3,

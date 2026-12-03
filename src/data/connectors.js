@@ -61,7 +61,7 @@ export const mouthDoors = {
 };
 // The castle gate: a connector pair, outside (road, moat and drawbridge) and inside (steps and braziers); the gate arch is centred in both (art px of the lower 64 rows).
 // Art and registry only: not on the travel graph yet (which castle stages are outside and inside is the author's call).
-export const gateDoors = { gate_castillo: 128, gate_castillo_in: 128 };
+export const gateDoors = { gate_castillo: 128, gate_castillo_in: 128, gate_la_torre: 128, gate_la_torre_in: 128 };      // the Tower's gate pair (art in place, arch near the middle: check the x)
 export const DOOR_STOP = 48;     // the wizard's offset is the door minus this to stand in front of it
 
 // Every connector scene as a scene of its own (the registry the map, the console and the tools read):
@@ -74,6 +74,8 @@ for (const [c, scenes] of Object.entries(connectorScenes)) addScenes(c, `the ${c
 for (const [c, s] of Object.entries(stairScenes)) addScenes(c, "the Heidan stairs", s.scenes);
 addScenes("gate_castillo", "the castle gate, outside", ["gate_castillo"]);
 addScenes("gate_castillo_in", "the castle gate, inside", ["gate_castillo_in"]);
+addScenes("gate_la_torre", "the Tower gate, outside", ["gate_la_torre"]);
+addScenes("gate_la_torre_in", "the Tower gate, inside", ["gate_la_torre_in"]);
 addScenes("pier", "the pier", ["pier_land", "pier_end"]);
 addScenes("ladder_cueva4_mina2", "the ladder between the cave and the mine", ["ladder_cueva4_mina2_cave", "ladder_cueva4_mina2_mine"]);
 // A mouth's name is mouth_<outside zone(s)>_<inside zone> in the Spanish short names (pantano, cueva...): the label says them in English.
