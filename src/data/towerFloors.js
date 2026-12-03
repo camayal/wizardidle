@@ -37,8 +37,8 @@ export const ROOM_AT = {
 };
 // The portal room is one place with two looks: sealed at first, open once the story opens it. Both scenes are linked the same way in the
 // travel graph (la_torre_portales and la_torre_portales_sellado, both to the throne room), so the game only picks which one to show.
-// `chapter` is the story chapter the player has reached; `openFrom` is the chapter that opens the portals (placeholder until the story fixes it).
-export const PORTALS_OPEN_CHAPTER = 99;
+// `chapter` is the story chapter the player has reached; `openFrom` is the chapter that opens the portals (chapter 10, when the wizard takes control of the Tower).
+export const PORTALS_OPEN_CHAPTER = 10;
 export function portalScene(chapter, openFrom = PORTALS_OPEN_CHAPTER) {
     return chapter >= openFrom ? 'la_torre_portales' : 'la_torre_portales_sellado';
 }
