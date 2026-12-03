@@ -22,7 +22,7 @@ import { settleAway, watchHidden } from './away.js';
 import { faithChange } from './faith.js';
 import { silenceTick } from './milestones.js';
 
-const version = "2.20.1093"; // 2.<big changes>.<commits>, kept by tools/version.py (docs/VERSIONS.md); v1: "02nov2020_10pm"
+const version = "2.20.1094"; // 2.<big changes>.<commits>, kept by tools/version.py (docs/VERSIONS.md); v1: "02nov2020_10pm"
 let uniqueID;
 ui.objectSize = defineObjectSize();
 ui.headLevel = ui.objectSize * headLevelShare(ui.currentBackGround);      // row 28 of 256; row 24 in the connector scenes
@@ -103,7 +103,9 @@ function start() {
 function pauseToggle(){
     if (run.pause){
         run.pause = false;
-        nextEvent();
+        // an event still running (a guild report that levelled him up and opened a chapter) ends by itself and picks the next one:
+        // a second event started over it shared its step counter and froze the game for good
+        if (!loop.isRunning("event")) nextEvent();
     }else{
         run.pause = true;
     }
