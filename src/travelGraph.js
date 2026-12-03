@@ -13,7 +13,7 @@ import { travelGraph as g } from './data/travelGraph.js';
 import { places } from './data/zones.js';
 import { config } from './config.js';
 import { travelOverrides } from './data/travelOverrides.js';
-import { portalScene, PORTALS_OPEN_CHAPTER } from './data/towerFloors.js';
+import { portalScene, PORTALS_OPEN_CHAPTER, TOWER_STAGE } from './data/towerFloors.js';
 
 // Manual verdicts of a pair of stages (see data/travel.json); the dev tools edit this object.
 const overrides = { ...travelOverrides };
@@ -110,7 +110,7 @@ function linkMap() {
 // A story flag calls setPortalsOpen(true) when the wizard takes the Tower (not wired yet: it starts sealed).
 let portalsOpen = false;
 const setPortalsOpen = (open) => { portalsOpen = !!open; };
-const PORTAL_LOOKS = ['la_torre_portales', 'la_torre_portales_sellado'];
+const PORTAL_LOOKS = [TOWER_STAGE.la_torre_portales, TOWER_STAGE.la_torre_portales_sellado];
 const wrongLook = (n) => PORTAL_LOOKS.includes(n) && n !== portalScene(portalsOpen ? PORTALS_OPEN_CHAPTER : 0);
 
 function linked(stage) {

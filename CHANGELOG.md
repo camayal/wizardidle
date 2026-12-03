@@ -7,6 +7,7 @@
 - Faith playtests (tools/faith_sim.py, sim `set=faith.reviveFe:5` style dotted keys, history line has `pray`): see docs/playtests/2026-11-26-faith-*.
 
 ## Unreleased
+- 2026-12-02 (dev): the 36 Tower rooms are stages la_Torre2 to la_Torre37 (zones.js; room names in towerFloors.js TOWER_ROOMS, pictures by room name through media.js). The graph builder anchors a scene that has a travel.json point on that point (its floor map); the points are kind scene, so the travel console draws them grey; the stair points are connectors. Portal looks are la_Torre22 (open) and la_Torre23 (sealed). Stats page: "Tower rooms seen". Everything is open from level 1 until the story locks exist.
 - 2026-12-02 (dev): travelGraph.js linked() offers only the portal room look the story has reached (sealed until setPortalsOpen(true), which a story flag will call later). Dormant until the Tower rooms are stages.
 - 2026-12-02 (dev): the Tower portal room is one place with two looks: la_torre_portales_sellado is linked to the throne room like la_torre_portales (they share one graph node), and towerFloors.js has portalScene(chapter, openFrom) to pick sealed or open by chapter (openFrom is chapter 10, when the wizard takes control of the Tower).
 - The travel graph builder no longer reads the map pictures while links are manual (no sea check): the look of a map, colour or line art, does not matter to travel.

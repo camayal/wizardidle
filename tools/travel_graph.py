@@ -164,7 +164,12 @@ def build():
         return index[key]
 
     anchors = {}
+    pts = read_points()
     for name, p in places.items():
+        pt = pts.get(name)
+        if pt and pt.get('layer') in LAYERS and manual:     # a scene with its own point (the Tower's rooms, on their floor map): it stands where the point is
+            anchors[name] = node(pt['layer'], int(pt['x']), int(pt['y']))
+            continue
         layer = layer_of(p['zone'])
         x, y = p['x'], p['y']
         sx, sy = (x, y) if manual else snap(terr[layer], x, y)
@@ -173,8 +178,8 @@ def build():
         anchors[name] = node(layer, sx, sy)
     for name, kind, x, y in waypoints:
         node('ground', x, y, kind, name)
-    for name, d in read_points().items():
-        if d.get('layer') in LAYERS:
+    for name, d in pts.items():
+        if d.get('layer') in LAYERS and name not in places:
             old = [n for n in nodes if n['name'] == name]
             if old:                         # a bridge, the pier or the stairs switched to another type in the dev tools
                 old[0]['kind'] = d.get('kind', 'connector')

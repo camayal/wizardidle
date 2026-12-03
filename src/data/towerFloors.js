@@ -22,6 +22,11 @@ export const floorOfLayer = (layer) => FLOORS.find((f) => layerOfFloor(f.id) ===
 export const mapFile = (id) => `tower_map_${String(id).toLowerCase()}`;
 
 const R = (floor, x, y) => ({ floor, x, y });
+// The Tower's rooms as stages: stage ids are zone + number everywhere in the code, so the rooms are la_Torre2, la_Torre3... (la_Torre1 is the
+// exterior), in this order; the picture of each is named by its room (media.js reads TOWER_STAGE). The names are for humans (the dev tools, this
+// file); the graph, zones.js and the code use the numbers. Add new rooms at the END so no number moves.
+export const TOWER_ROOMS = ['la_torre_entrada', 'la_torre_vestibulo', 'la_torre_antesala', 'la_torre_cocina', 'la_torre_comedor', 'la_torre_estatua', 'la_torre_barracas', 'la_torre_duelo', 'la_torre_enfermeria', 'la_torre_aula', 'la_torre_galeria', 'la_torre_pentagrama', 'la_torre_scriptorium', 'la_torre_altar', 'la_torre_panteon', 'la_torre_tesoro', 'la_torre_biblioteca', 'la_torre_consejo', 'la_torre_herbolario', 'la_torre_videntes', 'la_torre_portales', 'la_torre_portales_sellado', 'la_torre_trono', 'la_torre_dormitorio', 'la_torre_estudio', 'la_torre_mapa', 'la_torre_telescopio', 'la_torre_trofeos', 'la_torre_calabozos', 'la_torre_calabozos2', 'la_torre_carcelero', 'la_torre_celdas', 'la_torre_tortura', 'la_torre_boveda', 'la_torre_cisterna', 'la_torre_cripta'];
+export const TOWER_STAGE = Object.fromEntries(TOWER_ROOMS.map((room, i) => [room, `la_Torre${2 + i}`]));
 export const ROOM_AT = {
     la_torre_entrada: R('G', 119, 81), la_torre_vestibulo: R('G', 118, 187),
     la_torre_antesala: R('1', 117, 69), la_torre_estatua: R('1', 58, 131), la_torre_comedor: R('1', 183, 131), la_torre_cocina: R('1', 119, 192),
@@ -36,12 +41,14 @@ export const ROOM_AT = {
     la_torre_cripta: R('B2', 184, 130), la_torre_boveda: R('B2', 87, 184), la_torre_cisterna: R('B2', 88, 77),
 };
 // The portal room is one place with two looks: sealed at first, open once the story opens it. Both scenes are linked the same way in the
-// travel graph (la_torre_portales and la_torre_portales_sellado, both to the throne room), so the game only picks which one to show.
+// travel graph (stages for la_torre_portales and la_torre_portales_sellado, both to the throne room), so the game only picks which one to show.
 // `chapter` is the story chapter the player has reached; `openFrom` is the chapter that opens the portals (chapter 10, when the wizard takes control of the Tower).
 export const PORTALS_OPEN_CHAPTER = 10;
 export function portalScene(chapter, openFrom = PORTALS_OPEN_CHAPTER) {
-    return chapter >= openFrom ? 'la_torre_portales' : 'la_torre_portales_sellado';
+    return TOWER_STAGE[chapter >= openFrom ? 'la_torre_portales' : 'la_torre_portales_sellado'];
 }
+// The scene and the map marker are looked up by stage id (lowercase), so every room is also listed under its number.
+for (const [room, stage] of Object.entries(TOWER_STAGE)) if (ROOM_AT[room]) ROOM_AT[stage.toLowerCase()] = ROOM_AT[room];
 // The stair scene of every floor: the same picture (la_torre_escalera, media.js FILE_OF) in the centre of each map; f7 has its own landing
 // (escalera_cima); B2 has its own picture because the stair does not go below it.
 for (const f of ['G', '1', '2', '3', '4', '5', '6', 'B1', 'B2']) ROOM_AT[`la_torre_escalera_${f.toLowerCase()}`] = R(f, 125, 125);

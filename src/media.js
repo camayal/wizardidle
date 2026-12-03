@@ -24,6 +24,7 @@
 import { DEV } from './config.js';
 import { enemySprites } from './data/enemies.js';
 import { bossesOf, zones } from './data/zones.js';
+import { TOWER_STAGE } from './data/towerFloors.js';
 import { bossAttacks } from './data/bossAttacks.js';
 
 const BOSSES = new Set([...Object.keys(bossAttacks), ...Object.values(zones).flatMap(bossesOf)]);
@@ -102,7 +103,8 @@ function unknown(kind, name) {
 
 // Scenes whose stage id is a number (la_Torre1 in zones.js, travel links and hotspots) but whose picture is named by room
 // (la_Torre1 is the Tower's exterior): the sub-map will give them room ids, then this table goes.
-const FILE_OF = { la_torre1: 'la_torre_exterior', la_torre6: 'la_torre_mapa' };
+const FILE_OF = { la_torre1: 'la_torre_exterior' };
+for (const [room, stage] of Object.entries(TOWER_STAGE)) FILE_OF[stage.toLowerCase()] = room;      // the Tower's rooms are numbered stages (la_Torre2...), the picture has the room's name
 for (const f of ['g', '1', '2', '3', '4', '5', '6', 'b1']) FILE_OF[`la_torre_escalera_${f}`] = 'la_torre_escalera';      // one stair picture for every floor (B2 has its own: the stair ends there)
 
 // The path of an image by its plain name: art('el_golem1') -> 'img/enemies/el_golem/el_golem1.png'.

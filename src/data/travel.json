@@ -197,12 +197,12 @@
   "el_Volcan4|mouth_tundra_volcan_under": "move",
   "el_Volcan4|mouth_volcan_mina": "move",
   "el_Volcan5|mouth_tundra_volcan_under": "move",
-  "gate_la_torre_in|la_torre_vestibulo": "move",
+  "gate_la_torre_in|la_Torre3": "move",
   "gate_la_torre|gate_la_torre_in": "move",
   "gate_la_torre|la_Torre1": "move",
-  "gate_la_torre|la_torre_entrada": "far",
+  "gate_la_torre|la_Torre2": "far",
+  "gate_la_torre|la_Torre3": "far",
   "gate_la_torre|la_torre_escalera_g": "far",
-  "gate_la_torre|la_torre_vestibulo": "far",
   "la_Ciudad1|la_Pradera1": "move",
   "la_Ciudad1|la_Pradera10": "move",
   "la_Ciudad1|la_Pradera4": "dest",
@@ -314,7 +314,55 @@
   "la_Pradera6|la_Pradera8": "move",
   "la_Pradera7|la_playa5": "dest",
   "la_Pradera9|la_Tundra1": "move",
+  "la_Torre10|la_Torre8": "move",
+  "la_Torre10|la_Torre9": "move",
+  "la_Torre11|la_Torre13": "move",
+  "la_Torre11|la_Torre14": "move",
+  "la_Torre12|la_Torre13": "move",
+  "la_Torre12|la_Torre14": "move",
+  "la_Torre14|la_torre_escalera_3": "move",
+  "la_Torre15|la_Torre16": "move",
+  "la_Torre15|la_Torre17": "move",
+  "la_Torre16|la_Torre17": "move",
+  "la_Torre16|la_torre_escalera_4": "move",
+  "la_Torre18|la_Torre20": "move",
+  "la_Torre18|la_Torre21": "move",
+  "la_Torre19|la_Torre20": "move",
+  "la_Torre19|la_Torre21": "move",
   "la_Torre1|la_Tundra1": "move",
+  "la_Torre21|la_torre_escalera_5": "move",
+  "la_Torre22|la_Torre24": "move",
+  "la_Torre23|la_Torre24": "move",
+  "la_Torre24|la_torre_escalera_6": "move",
+  "la_Torre25|la_Torre26": "move",
+  "la_Torre25|la_Torre28": "move",
+  "la_Torre25|la_torre_escalera_cima": "move",
+  "la_Torre26|la_Torre27": "move",
+  "la_Torre26|la_torre_escalera_cima": "move",
+  "la_Torre27|la_Torre29": "move",
+  "la_Torre27|la_torre_escalera_cima": "move",
+  "la_Torre28|la_Torre29": "move",
+  "la_Torre28|la_torre_escalera_cima": "move",
+  "la_Torre29|la_torre_escalera_cima": "move",
+  "la_Torre2|la_Torre3": "move",
+  "la_Torre2|la_torre_escalera_g": "move",
+  "la_Torre30|la_Torre31": "move",
+  "la_Torre30|la_Torre33": "move",
+  "la_Torre32|la_Torre33": "move",
+  "la_Torre32|la_Torre34": "move",
+  "la_Torre32|la_torre_escalera_b1": "move",
+  "la_Torre35|la_Torre36": "move",
+  "la_Torre35|la_Torre37": "move",
+  "la_Torre36|la_Torre37": "move",
+  "la_Torre37|la_torre_escalera_b2": "move",
+  "la_Torre3|la_torre_escalera_g": "move",
+  "la_Torre4|la_Torre6": "move",
+  "la_Torre4|la_Torre7": "move",
+  "la_Torre5|la_Torre6": "move",
+  "la_Torre5|la_Torre7": "move",
+  "la_Torre6|la_torre_escalera_1": "move",
+  "la_Torre8|la_Torre9": "move",
+  "la_Torre9|la_torre_escalera_2": "move",
   "la_Tundra1|la_Tundra2": "move",
   "la_Tundra2|la_Tundra4": "move",
   "la_Tundra2|la_Tundra5": "move",
@@ -329,63 +377,15 @@
   "la_playa2|mouth_playa-pradera_mina": "move",
   "la_playa3|la_playa4": "move",
   "la_playa4|la_playa5": "move",
-  "la_torre_altar|la_torre_panteon": "move",
-  "la_torre_altar|la_torre_tesoro": "move",
-  "la_torre_antesala|la_torre_comedor": "move",
-  "la_torre_antesala|la_torre_estatua": "move",
-  "la_torre_aula|la_torre_pentagrama": "move",
-  "la_torre_aula|la_torre_scriptorium": "move",
-  "la_torre_barracas|la_torre_duelo": "move",
-  "la_torre_barracas|la_torre_enfermeria": "move",
-  "la_torre_biblioteca|la_torre_herbolario": "move",
-  "la_torre_biblioteca|la_torre_videntes": "move",
-  "la_torre_boveda|la_torre_cisterna": "move",
-  "la_torre_boveda|la_torre_cripta": "move",
-  "la_torre_calabozos|la_torre_calabozos2": "move",
-  "la_torre_calabozos|la_torre_celdas": "move",
-  "la_torre_carcelero|la_torre_celdas": "move",
-  "la_torre_carcelero|la_torre_escalera_b1": "move",
-  "la_torre_carcelero|la_torre_tortura": "move",
-  "la_torre_cisterna|la_torre_cripta": "move",
-  "la_torre_cocina|la_torre_comedor": "move",
-  "la_torre_cocina|la_torre_estatua": "move",
-  "la_torre_comedor|la_torre_escalera_1": "move",
-  "la_torre_consejo|la_torre_herbolario": "move",
-  "la_torre_consejo|la_torre_videntes": "move",
-  "la_torre_cripta|la_torre_escalera_b2": "move",
-  "la_torre_dormitorio|la_torre_escalera_cima": "move",
-  "la_torre_dormitorio|la_torre_estudio": "move",
-  "la_torre_dormitorio|la_torre_telescopio": "move",
-  "la_torre_duelo|la_torre_enfermeria": "move",
-  "la_torre_duelo|la_torre_escalera_2": "move",
-  "la_torre_entrada|la_torre_escalera_g": "move",
-  "la_torre_entrada|la_torre_vestibulo": "move",
   "la_torre_escalera_1|la_torre_escalera_2": "move",
   "la_torre_escalera_1|la_torre_escalera_g": "move",
   "la_torre_escalera_2|la_torre_escalera_3": "move",
   "la_torre_escalera_3|la_torre_escalera_4": "move",
-  "la_torre_escalera_3|la_torre_scriptorium": "move",
   "la_torre_escalera_4|la_torre_escalera_5": "move",
-  "la_torre_escalera_4|la_torre_panteon": "move",
   "la_torre_escalera_5|la_torre_escalera_6": "move",
-  "la_torre_escalera_5|la_torre_videntes": "move",
   "la_torre_escalera_6|la_torre_escalera_cima": "move",
-  "la_torre_escalera_6|la_torre_trono": "move",
   "la_torre_escalera_b1|la_torre_escalera_b2": "move",
   "la_torre_escalera_b1|la_torre_escalera_g": "move",
-  "la_torre_escalera_cima|la_torre_estudio": "move",
-  "la_torre_escalera_cima|la_torre_mapa": "move",
-  "la_torre_escalera_cima|la_torre_telescopio": "move",
-  "la_torre_escalera_cima|la_torre_trofeos": "move",
-  "la_torre_escalera_g|la_torre_vestibulo": "move",
-  "la_torre_estudio|la_torre_mapa": "move",
-  "la_torre_galeria|la_torre_pentagrama": "move",
-  "la_torre_galeria|la_torre_scriptorium": "move",
-  "la_torre_mapa|la_torre_trofeos": "move",
-  "la_torre_panteon|la_torre_tesoro": "move",
-  "la_torre_portales|la_torre_trono": "move",
-  "la_torre_portales_sellado|la_torre_trono": "move",
-  "la_torre_telescopio|la_torre_trofeos": "move",
   "las_Dunas1|las_Dunas3": "move",
   "las_Dunas1|las_Dunas4": "move",
   "las_Dunas1|mouth_dunas_mina": "far",
@@ -473,327 +473,327 @@
    "y": 222,
    "note": "the Tower gate, inside (G floor, door at the bottom); joins gate_la_torre"
   },
-  "la_torre_altar": {
-   "kind": "future",
-   "layer": "f4",
-   "x": 87,
-   "y": 184,
-   "note": ""
-  },
-  "la_torre_antesala": {
-   "kind": "future",
-   "layer": "f1",
-   "x": 117,
-   "y": 69,
-   "note": ""
-  },
-  "la_torre_aula": {
-   "kind": "future",
-   "layer": "f3",
-   "x": 120,
-   "y": 70,
-   "note": ""
-  },
-  "la_torre_barracas": {
-   "kind": "future",
-   "layer": "f2",
-   "x": 89,
-   "y": 184,
-   "note": ""
-  },
-  "la_torre_biblioteca": {
-   "kind": "future",
-   "layer": "f5",
-   "x": 118,
-   "y": 192,
-   "note": ""
-  },
-  "la_torre_boveda": {
-   "kind": "future",
-   "layer": "fb2",
-   "x": 87,
-   "y": 184,
-   "note": ""
-  },
-  "la_torre_calabozos": {
-   "kind": "future",
-   "layer": "fb1",
-   "x": 78,
-   "y": 186,
-   "note": ""
-  },
-  "la_torre_calabozos2": {
-   "kind": "future",
-   "layer": "fb1",
-   "x": 70,
-   "y": 76,
-   "note": ""
-  },
-  "la_torre_carcelero": {
-   "kind": "future",
-   "layer": "fb1",
-   "x": 185,
-   "y": 128,
-   "note": ""
-  },
-  "la_torre_celdas": {
-   "kind": "future",
-   "layer": "fb1",
-   "x": 160,
-   "y": 181,
-   "note": ""
-  },
-  "la_torre_cisterna": {
-   "kind": "future",
-   "layer": "fb2",
-   "x": 88,
-   "y": 77,
-   "note": ""
-  },
-  "la_torre_cocina": {
-   "kind": "future",
-   "layer": "f1",
-   "x": 119,
-   "y": 192,
-   "note": ""
-  },
-  "la_torre_comedor": {
-   "kind": "future",
-   "layer": "f1",
-   "x": 183,
-   "y": 131,
-   "note": ""
-  },
-  "la_torre_consejo": {
-   "kind": "future",
-   "layer": "f5",
-   "x": 119,
-   "y": 69,
-   "note": ""
-  },
-  "la_torre_cripta": {
-   "kind": "future",
-   "layer": "fb2",
-   "x": 184,
-   "y": 130,
-   "note": ""
-  },
-  "la_torre_dormitorio": {
-   "kind": "future",
-   "layer": "f7",
-   "x": 79,
-   "y": 75,
-   "note": ""
-  },
-  "la_torre_duelo": {
-   "kind": "future",
-   "layer": "f2",
-   "x": 184,
-   "y": 131,
-   "note": ""
-  },
-  "la_torre_enfermeria": {
-   "kind": "future",
+  "la_Torre10": {
+   "kind": "scene",
    "layer": "f2",
    "x": 88,
    "y": 78,
    "note": ""
   },
-  "la_torre_entrada": {
-   "kind": "future",
+  "la_Torre11": {
+   "kind": "scene",
+   "layer": "f3",
+   "x": 120,
+   "y": 70,
+   "note": ""
+  },
+  "la_Torre12": {
+   "kind": "scene",
+   "layer": "f3",
+   "x": 119,
+   "y": 192,
+   "note": ""
+  },
+  "la_Torre13": {
+   "kind": "scene",
+   "layer": "f3",
+   "x": 59,
+   "y": 131,
+   "note": ""
+  },
+  "la_Torre14": {
+   "kind": "scene",
+   "layer": "f3",
+   "x": 182,
+   "y": 130,
+   "note": ""
+  },
+  "la_Torre15": {
+   "kind": "scene",
+   "layer": "f4",
+   "x": 87,
+   "y": 184,
+   "note": ""
+  },
+  "la_Torre16": {
+   "kind": "scene",
+   "layer": "f4",
+   "x": 183,
+   "y": 131,
+   "note": ""
+  },
+  "la_Torre17": {
+   "kind": "scene",
+   "layer": "f4",
+   "x": 89,
+   "y": 78,
+   "note": ""
+  },
+  "la_Torre18": {
+   "kind": "scene",
+   "layer": "f5",
+   "x": 118,
+   "y": 192,
+   "note": ""
+  },
+  "la_Torre19": {
+   "kind": "scene",
+   "layer": "f5",
+   "x": 119,
+   "y": 69,
+   "note": ""
+  },
+  "la_Torre2": {
+   "kind": "scene",
    "layer": "fg",
    "x": 119,
    "y": 81,
    "note": ""
   },
+  "la_Torre20": {
+   "kind": "scene",
+   "layer": "f5",
+   "x": 55,
+   "y": 130,
+   "note": ""
+  },
+  "la_Torre21": {
+   "kind": "scene",
+   "layer": "f5",
+   "x": 186,
+   "y": 130,
+   "note": ""
+  },
+  "la_Torre22": {
+   "kind": "scene",
+   "layer": "f6",
+   "x": 120,
+   "y": 186,
+   "note": ""
+  },
+  "la_Torre23": {
+   "kind": "scene",
+   "layer": "f6",
+   "x": 120,
+   "y": 186,
+   "note": ""
+  },
+  "la_Torre24": {
+   "kind": "scene",
+   "layer": "f6",
+   "x": 118,
+   "y": 72,
+   "note": ""
+  },
+  "la_Torre25": {
+   "kind": "scene",
+   "layer": "f7",
+   "x": 79,
+   "y": 75,
+   "note": ""
+  },
+  "la_Torre26": {
+   "kind": "scene",
+   "layer": "f7",
+   "x": 56,
+   "y": 144,
+   "note": ""
+  },
+  "la_Torre27": {
+   "kind": "scene",
+   "layer": "f7",
+   "x": 117,
+   "y": 187,
+   "note": ""
+  },
+  "la_Torre28": {
+   "kind": "scene",
+   "layer": "f7",
+   "x": 155,
+   "y": 75,
+   "note": ""
+  },
+  "la_Torre29": {
+   "kind": "scene",
+   "layer": "f7",
+   "x": 178,
+   "y": 144,
+   "note": ""
+  },
+  "la_Torre3": {
+   "kind": "scene",
+   "layer": "fg",
+   "x": 118,
+   "y": 187,
+   "note": ""
+  },
+  "la_Torre30": {
+   "kind": "scene",
+   "layer": "fb1",
+   "x": 78,
+   "y": 186,
+   "note": ""
+  },
+  "la_Torre31": {
+   "kind": "scene",
+   "layer": "fb1",
+   "x": 70,
+   "y": 76,
+   "note": ""
+  },
+  "la_Torre32": {
+   "kind": "scene",
+   "layer": "fb1",
+   "x": 185,
+   "y": 128,
+   "note": ""
+  },
+  "la_Torre33": {
+   "kind": "scene",
+   "layer": "fb1",
+   "x": 160,
+   "y": 181,
+   "note": ""
+  },
+  "la_Torre34": {
+   "kind": "scene",
+   "layer": "fb1",
+   "x": 156,
+   "y": 72,
+   "note": ""
+  },
+  "la_Torre35": {
+   "kind": "scene",
+   "layer": "fb2",
+   "x": 87,
+   "y": 184,
+   "note": ""
+  },
+  "la_Torre36": {
+   "kind": "scene",
+   "layer": "fb2",
+   "x": 88,
+   "y": 77,
+   "note": ""
+  },
+  "la_Torre37": {
+   "kind": "scene",
+   "layer": "fb2",
+   "x": 184,
+   "y": 130,
+   "note": ""
+  },
+  "la_Torre4": {
+   "kind": "scene",
+   "layer": "f1",
+   "x": 117,
+   "y": 69,
+   "note": ""
+  },
+  "la_Torre5": {
+   "kind": "scene",
+   "layer": "f1",
+   "x": 119,
+   "y": 192,
+   "note": ""
+  },
+  "la_Torre6": {
+   "kind": "scene",
+   "layer": "f1",
+   "x": 183,
+   "y": 131,
+   "note": ""
+  },
+  "la_Torre7": {
+   "kind": "scene",
+   "layer": "f1",
+   "x": 58,
+   "y": 131,
+   "note": ""
+  },
+  "la_Torre8": {
+   "kind": "scene",
+   "layer": "f2",
+   "x": 89,
+   "y": 184,
+   "note": ""
+  },
+  "la_Torre9": {
+   "kind": "scene",
+   "layer": "f2",
+   "x": 184,
+   "y": 131,
+   "note": ""
+  },
   "la_torre_escalera_1": {
-   "kind": "future",
+   "kind": "connector",
    "layer": "f1",
    "x": 125,
    "y": 125,
    "note": "the spiral stair of this floor (art: la_torre_escalera; B2 needs its own, the stair does not go below)"
   },
   "la_torre_escalera_2": {
-   "kind": "future",
+   "kind": "connector",
    "layer": "f2",
    "x": 125,
    "y": 125,
    "note": "the spiral stair of this floor (art: la_torre_escalera; B2 needs its own, the stair does not go below)"
   },
   "la_torre_escalera_3": {
-   "kind": "future",
+   "kind": "connector",
    "layer": "f3",
    "x": 125,
    "y": 125,
    "note": "the spiral stair of this floor (art: la_torre_escalera; B2 needs its own, the stair does not go below)"
   },
   "la_torre_escalera_4": {
-   "kind": "future",
+   "kind": "connector",
    "layer": "f4",
    "x": 125,
    "y": 125,
    "note": "the spiral stair of this floor (art: la_torre_escalera; B2 needs its own, the stair does not go below)"
   },
   "la_torre_escalera_5": {
-   "kind": "future",
+   "kind": "connector",
    "layer": "f5",
    "x": 125,
    "y": 125,
    "note": "the spiral stair of this floor (art: la_torre_escalera; B2 needs its own, the stair does not go below)"
   },
   "la_torre_escalera_6": {
-   "kind": "future",
+   "kind": "connector",
    "layer": "f6",
    "x": 125,
    "y": 125,
    "note": "the spiral stair of this floor (art: la_torre_escalera; B2 needs its own, the stair does not go below)"
   },
   "la_torre_escalera_b1": {
-   "kind": "future",
+   "kind": "connector",
    "layer": "fb1",
    "x": 125,
    "y": 125,
    "note": "the spiral stair of this floor (art: la_torre_escalera; B2 needs its own, the stair does not go below)"
   },
   "la_torre_escalera_b2": {
-   "kind": "future",
+   "kind": "connector",
    "layer": "fb2",
    "x": 125,
    "y": 125,
    "note": "the spiral stair of this floor (art: la_torre_escalera; B2 needs its own, the stair does not go below)"
   },
   "la_torre_escalera_cima": {
-   "kind": "future",
+   "kind": "connector",
    "layer": "f7",
    "x": 120,
    "y": 127,
    "note": ""
   },
   "la_torre_escalera_g": {
-   "kind": "future",
+   "kind": "connector",
    "layer": "fg",
    "x": 125,
    "y": 125,
    "note": "the spiral stair of this floor (art: la_torre_escalera; B2 needs its own, the stair does not go below)"
-  },
-  "la_torre_estatua": {
-   "kind": "future",
-   "layer": "f1",
-   "x": 58,
-   "y": 131,
-   "note": ""
-  },
-  "la_torre_estudio": {
-   "kind": "future",
-   "layer": "f7",
-   "x": 56,
-   "y": 144,
-   "note": ""
-  },
-  "la_torre_galeria": {
-   "kind": "future",
-   "layer": "f3",
-   "x": 119,
-   "y": 192,
-   "note": ""
-  },
-  "la_torre_herbolario": {
-   "kind": "future",
-   "layer": "f5",
-   "x": 55,
-   "y": 130,
-   "note": ""
-  },
-  "la_torre_mapa": {
-   "kind": "future",
-   "layer": "f7",
-   "x": 117,
-   "y": 187,
-   "note": ""
-  },
-  "la_torre_panteon": {
-   "kind": "future",
-   "layer": "f4",
-   "x": 183,
-   "y": 131,
-   "note": ""
-  },
-  "la_torre_pentagrama": {
-   "kind": "future",
-   "layer": "f3",
-   "x": 59,
-   "y": 131,
-   "note": ""
-  },
-  "la_torre_portales": {
-   "kind": "future",
-   "layer": "f6",
-   "x": 120,
-   "y": 186,
-   "note": ""
-  },
-  "la_torre_portales_sellado": {
-   "kind": "future",
-   "layer": "f6",
-   "x": 120,
-   "y": 186,
-   "note": ""
-  },
-  "la_torre_scriptorium": {
-   "kind": "future",
-   "layer": "f3",
-   "x": 182,
-   "y": 130,
-   "note": ""
-  },
-  "la_torre_telescopio": {
-   "kind": "future",
-   "layer": "f7",
-   "x": 155,
-   "y": 75,
-   "note": ""
-  },
-  "la_torre_tesoro": {
-   "kind": "future",
-   "layer": "f4",
-   "x": 89,
-   "y": 78,
-   "note": ""
-  },
-  "la_torre_tortura": {
-   "kind": "future",
-   "layer": "fb1",
-   "x": 156,
-   "y": 72,
-   "note": ""
-  },
-  "la_torre_trofeos": {
-   "kind": "future",
-   "layer": "f7",
-   "x": 178,
-   "y": 144,
-   "note": ""
-  },
-  "la_torre_trono": {
-   "kind": "future",
-   "layer": "f6",
-   "x": 118,
-   "y": 72,
-   "note": ""
-  },
-  "la_torre_vestibulo": {
-   "kind": "future",
-   "layer": "fg",
-   "x": 118,
-   "y": 187,
-   "note": ""
-  },
-  "la_torre_videntes": {
-   "kind": "future",
-   "layer": "f5",
-   "x": 186,
-   "y": 130,
-   "note": ""
   },
   "ladder_cueva4_mina2": {
    "kind": "connector",
