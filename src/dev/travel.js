@@ -287,6 +287,7 @@ function viewers() {
 function setLayer(l) {
     layer = l;
     p.layers.querySelectorAll('button').forEach((b) => { b.style.fontWeight = b.dataset.l == l ? 'bold' : ''; });
+    if (p.towerSel) { p.towerSel.value = floorOfLayer(l) ? l : ''; p.towerSel.style.fontWeight = floorOfLayer(l) ? 'bold' : ''; }
     if (!imgs[l]) { imgs[l] = new Image(); imgs[l].onload = draw; imgs[l].src = MAPS[l]; }
     draw();
 }
@@ -319,7 +320,7 @@ export async function open(devTools) {
         <div data-id="summary" class="muted"></div>
         <canvas data-id="canvas" width="${SIZE * ZOOM}" height="${SIZE * ZOOM}" style="width:100%;min-width:0;image-rendering:pixelated;cursor:crosshair;display:block"></canvas>
         <div style="display:flex;flex-wrap:wrap;gap:6px 18px;align-items:flex-start;margin:6px 0">
-            <div data-id="layers" style="display:flex;gap:4px;align-items:center"><b>Map</b>${Object.keys(MAPS).map((l) => `<button data-l="${l}">${l}</button>`).join('')}</div>
+            <div data-id="layers" style="display:flex;gap:4px;align-items:center"><b>Map</b>${['above', 'ground', 'under'].map((l) => `<button data-l="${l}">${l}</button>`).join('')}<select data-id="towerSel" title="the Tower's floors"><option value="">Tower...</option>${FLOORS.map((f) => `<option value="${layerOfFloor(f.id)}">${f.name}</option>`).join('')}</select></div>
             <div data-id="weights" style="display:flex;gap:4px;align-items:center"><b>Weight</b>
                 <button data-v="move" style="background:${COLORS.move}">Accessible</button>
                 <button data-v="dest" style="background:${COLORS.dest}">Difficult</button>
@@ -391,6 +392,7 @@ export async function open(devTools) {
     };
     p.weights.onclick = (e) => { if (e.target.dataset.v !== undefined) setVerdict(e.target.dataset.v); };
     p.layers.onclick = (e) => e.target.dataset.l && setLayer(e.target.dataset.l);
+    p.towerSel.onchange = () => p.towerSel.value && setLayer(p.towerSel.value);
     p.canvas.onclick = (e) => {
         const h = nearest(e);
         if (placing === 'new') {
