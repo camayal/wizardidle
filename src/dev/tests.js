@@ -41,6 +41,7 @@ import { scrollOpen } from '../ui/scrolls.js';
 import { sidePanel } from './panel.js';
 import { EFFECTS, playAll, playEffect } from './textfx.js';
 import { buildNotesBox, setNoteSource } from './notes.js';
+import { startTowerWalk } from './towerWalk.js';
 
 const PENDING_KEY = 'wizardidle2:devScenario';   // scenario to prepare after the reload
 const SPEED_KEY = 'wizardidle2:devSpeed';
@@ -118,7 +119,27 @@ function walkForXP() {
 // setup() runs after the reload, before the game starts. It edits the wizard and returns
 // the first event to force ({ event, enemy }). `check` is what to look at.
 
+// The Tower walks (src/dev/towerWalk.js): he stands in the Tundra at a stage that leads to the Tower, level 200 (every floor open), and only walks.
+function towerWalk(mode, seen) {
+    setLevel(200);
+    state.zone.current = 'la_Tundra';
+    state.zone.stage = [1, 2, 3, 4, 5].find((n) => travelGraph.destinations(`la_Tundra${n}`).includes('la_Torre1')) || 1;
+    state.towerSeen = seen;
+    startTowerWalk(mode);
+    return {};
+}
+
 const scenarios = [
+    {
+        name: 'Tower walk: first visit, every room (down, then up)',
+        check: 'Only walking. The pan plays and fades into the gate, then he visits the basements, then the ground floor up to floor 7 through the doors and stairs. The console says [tour] done and lists any room he could not reach.',
+        setup() { return towerWalk('tour', false); },
+    },
+    {
+        name: 'Tower walk: back again, random rooms (no pan)',
+        check: 'Only walking. No pan: he arrives at the gate scene and goes to a random room on a random floor, again and again ([random] lines in the console).',
+        setup() { return towerWalk('random', true); },
+    },
     {
         name: 'Chapter: level 9 to 10',
         check: 'Walks on, levels up, and the level 10 chapter scroll opens once. Closing it resumes the game.',

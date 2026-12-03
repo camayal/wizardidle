@@ -17,7 +17,7 @@ import { spells } from '../data/spells.js';
 import { art } from '../media.js';
 import { overlays } from '../data/overlays.js';
 import { SCENE_ROWS } from '../data/sceneRows.js';
-import { connectorSceneInfo, headLevelShare } from '../data/connectors.js';
+import { arrivalScene, connectorSceneInfo, headLevelShare } from '../data/connectors.js';
 import { markup } from './text.js';
 import { showTrophyWall } from './trophyWall.js';
 import { CAMP_OVERLAY, campShowing } from './camp.js';
@@ -884,7 +884,8 @@ function clearNPC() {
 
 // Show the background of the stage the wizard is on.
 function showStage() {
-    loadBackground(state.zone.current + state.zone.stage);
+    const stage = state.zone.current + state.zone.stage;
+    loadBackground(state.towerSeen && arrivalScene[stage] || stage);      // once he has seen the Tower the exterior stage always shows as the gate (the picture itself is only the first-visit look)
 }
 
 // The wizard's name in bold, as most console messages start.

@@ -129,7 +129,7 @@ export function stagesFor(steps) {
 const FIGHT_SPOT_LEFT = 0, FIGHT_SPOT_RIGHT = 160;
 // force: the dev tools ask for the fight (and the walk is not a changeLocality event).
 function planFight(steps, force = false) {
-    if (!force && !YesOrNot(config.balance.pFightInCrossing, 0)) return;
+    if (!force && (run.towerWalk || !YesOrNot(config.balance.pFightInCrossing, 0))) return;      // (the dev Tower walks have no fights)
     const ok = steps.filter((s) => {
         if (/^(stairs|ladder|pier|la_torre_escalera)/.test(s.scene) || s.exit != null) return false;     // no fights on stairs, ladders, the pier or a Tower floor change
         const spot = s.dir > 0 ? FIGHT_SPOT_LEFT : FIGHT_SPOT_RIGHT;
@@ -319,7 +319,7 @@ function pickRandomBackgroundForCurrentZone(onArrive, onScene) {   // onScene: t
     const origin = state.zone.current + state.zone.stage;
     const options = moves(origin);
     if (!options.length) { walkThroughScene(() => { if (onScene) onScene(); }, onArrive); return; }      // a stage with no way on (the Tower's exterior until the rooms are linked): he stays and walks through the same scene
-    const randomLocality = steer(origin, options) || pickRandomItem(options.join(","));     // a quest steers (src/quests.js)
+    const randomLocality = (run.walkPick && run.walkPick(origin, options)) || steer(origin, options) || pickRandomItem(options.join(","));     // a quest steers (src/quests.js)
     const change = () => {
         state.zone.stage = Number(randomLocality.match(/\d+$/));
         loadBackground(state.towerSeen && arrivalScene[randomLocality] || randomLocality);      // coming back to the exterior through the gate he stands at the gate
@@ -338,7 +338,7 @@ function getZone() {
     if (state.zone.current !== undefined) {
         stats.count("explore.zoneChanges");
         const origin = state.zone.current + state.zone.stage;
-        const randomLocality = steer(origin, destinations(origin)) || pickRandomItem(destinations(origin).join(","))
+        const randomLocality = (run.walkPick && run.walkPick(origin, destinations(origin))) || steer(origin, destinations(origin)) || pickRandomItem(destinations(origin).join(","))
         state.zone.current = randomLocality.match(/\D+/).toString();//extract no digits
         state.zone.stage = Number(randomLocality.match(/\d+/));//extract digits
         stats.count(`explore.zone.${state.zone.current}`);

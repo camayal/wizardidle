@@ -157,7 +157,8 @@ function event() {
     }
 
     let masterOption;
-    if(run.forceOnce){//dev tools: one forced event (src/dev/tests.js)
+    if(run.towerWalk){masterOption = 2}      // dev Tower walks (src/dev/towerWalk.js): only exploring
+    else if(run.forceOnce){//dev tools: one forced event (src/dev/tests.js)
         masterOption = run.forceOnce;
         run.forceOnce = undefined;
     }else if(state.forceEvent){//force some event for debugging and history
@@ -329,8 +330,9 @@ function readBoard() {
 // Explore: now and then change zone, otherwise walk on to another stage of this one (from where he stands).
 function exploreOn() {
     const questMode = quests.mode();         // on a quest the route decides: leave toward the target, or stay and roam (src/quests.js)
-    const canLeave = destinations(state.zone.current + state.zone.stage).length > 0;      // a Tower room has no way out of the zone: he leaves from the exterior only
-    if (canLeave && (questMode === 'leave' || (!questMode && YesOrNot(changeZoneChance(), 0)))) {
+    const walkIn = run.towerWalk && state.zone.current !== 'la_Torre';      // a dev Tower walk first enters the Tower, then never leaves it
+    const canLeave = !(run.towerWalk && !walkIn) && destinations(state.zone.current + state.zone.stage).length > 0;      // a Tower room has no way out of the zone: he leaves from the exterior only
+    if (canLeave && (walkIn || questMode === 'leave' || (!questMode && YesOrNot(changeZoneChance(), 0)))) {
         print(`${wizardName()} is exploring...`);
         startEvent(changeLocality);
     } else {

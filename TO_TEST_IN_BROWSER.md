@@ -70,3 +70,4 @@ Quest X on the map: take a quest that names its place, open the map; the red X s
 - Tower floor change: walks to the stair room's door (x 200 provisional), fades, crosses la_torre_escalera, fades into the other floor; floor 7 walks out right. Check up and down, and that the origin scene does not flash.
 - Tower stair walk stops at each room's marked door (jailer's room: door on the left).
 - Hotspots mode: la_Torre31 (calabozos2) thumbnail and scene load.
+- Dev scenarios 'Tower walk: first visit...' and 'back again, random rooms': check the console lines, that no room is missed, doors and stairs each way, and the gate scene (never the plain exterior) after the first pan.

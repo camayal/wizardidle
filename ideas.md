@@ -500,3 +500,4 @@ All scenes are tall now: short art archived in wizardidle-old-ideas/short-scenes
 2026-12-03 dev: Tower first-visit pan fades into the gate. Floors are plain moves (stair crossing from TOWER.md decision 4 not built); asked author.
 2026-12-03 dev: Tower rooms no longer borrow la_Torre1's Tundra exit (oldList fallback); exploreOn won't change zone with no destinations.
 2026-12-03 dev: Tower stair walk built (travel.js towerStairSteps; walkAcross step.exit). Door x provisional.
+2026-12-03 dev: Tower walk dev scenarios (tour, random) + showStage shows the gate once the Tower is seen.

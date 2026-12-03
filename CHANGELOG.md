@@ -7,6 +7,7 @@
 - Faith playtests (tools/faith_sim.py, sim `set=faith.reviveFe:5` style dotted keys, history line has `pray`): see docs/playtests/2026-11-26-faith-*.
 
 ## Unreleased
+- 2026-12-03 (dev): two dev scenarios to watch the Tower (Scenarios menu, src/dev/towerWalk.js): the first visit with the pan and then every reachable room, basements first and then up to floor 7; and a return visit (no pan) that walks to random rooms on random floors. Only walking: no enemies, no events, no fights on the way. Also: once he has seen the Tower, the exterior stage always shows as the gate scene (it showed the exterior picture whenever the scene was redrawn); the exterior picture is now only the first-visit look. Untested.
 - 2026-12-03 (dev): fixed the broken picture of the second B1 cells scene (la_torre_calabozos2) in the hotspot picker and anywhere the game asked for it: the media folder rule did not accept a digit at the end of a Tower room name. Untested.
 - 2026-12-03 (dev): the Tower stair walk stops at the door the author marked in each stair room (hotspot exit to "stairs"); a door on the left half (the jailer's post) is walked to leftward. Untested.
 - 2026-12-03 (dev): changing floor in the Tower is now a walk: he goes to the door of the floor's stair room (provisional x 200, `stairDoors` in data/connectors.js), the scene fades, he crosses the floor's stair scene (up left to right, down right to left) and fades into the other floor's stair room. On floor 7 any room can lead to the stair: he just walks out to the right. No fights on it. Untested.
