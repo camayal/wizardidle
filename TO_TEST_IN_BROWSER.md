@@ -53,3 +53,4 @@ Everything dev built without a browser (no node on the dev machine) and has not 
 - Floor 7 map labels line up with the dotted slices; calabozos/carcelero scenes look right
 - Tower map: swipe up/down on the pile changes floor (phone); label tidy on floors 7, 4, 3, B1
 - Tower exterior point (2026-12-02): travel Tundra to the Tower arrives on the exterior picture (stage la_Torre1); Travel tool, ground map: the exterior sits at 103,84 with gate_la_torre below it; Tower G map shows gate_la_torre_in at the door
+- Tower gate walk (2026-12-02): first arrival = exterior + pan; later arrivals show gate_la_torre; once gate_la_torre_in is linked to a room, exterior to room fades through the gate and back; exploring on the exterior with no rooms linked just walks through the scene

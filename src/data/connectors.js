@@ -62,6 +62,9 @@ export const mouthDoors = {
 // The castle gate: a connector pair, outside (road, moat and drawbridge) and inside (steps and braziers); the gate arch is centred in both (art px of the lower 64 rows).
 // Art and registry only: not on the travel graph yet (which castle stages are outside and inside is the author's call).
 export const gateDoors = { gate_castillo: 128, gate_castillo_in: 128, gate_la_torre: 128, gate_la_torre_in: 128 };      // the Tower's gate pair (art in place, arch near the middle: check the x)
+// A stage that is shown as a connector scene when he arrives from another zone (once he has seen it the first time): the Tower's exterior stage
+// opens on the gate, outside. The exterior picture itself shows on the first visit (with the pan) and when he loads a game standing there.
+export const arrivalScene = { la_Torre1: "gate_la_torre" };
 export const DOOR_STOP = 48;     // the wizard's offset is the door minus this to stand in front of it
 
 // Every connector scene as a scene of its own (the registry the map, the console and the tools read):

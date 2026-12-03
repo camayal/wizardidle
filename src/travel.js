@@ -3,7 +3,7 @@
 
 import { places, zones } from './data/zones.js';
 import { connectorsBetween, destinations, moves, reachesPoint, spotX } from './travelGraph.js';
-import { borderScenes, bridgeLeftZone, connectorScenes, DOOR_STOP, mouthDoors, pierSteps, stairScenes } from './data/connectors.js';
+import { arrivalScene, borderScenes, bridgeLeftZone, connectorScenes, DOOR_STOP, gateDoors, mouthDoors, pierSteps, stairScenes } from './data/connectors.js';
 import { pickRandomItem, YesOrNot } from './utils.js';
 import { state } from './state.js';
 import { stats } from './stats.js';
@@ -30,6 +30,11 @@ const doorSteps = (a, b) => [
     { scene: a, dir: 1, end: mouthDoors[a] - DOOR_STOP, fade: true },
     { scene: b, dir: 1, start: mouthDoors[b] - DOOR_STOP },
 ];
+// A gate (the Tower's): the same walk as a mouth, left to right going in; going out he walks right to left up to the door, the scene fades and
+// the real stage (the exterior, shown as the gate, outside) takes over. The inside scene has a name ending in _in.
+const gateSteps = (a, b) => b.endsWith("_in")
+    ? [{ scene: a, dir: 1, end: gateDoors[a] - DOOR_STOP, fade: true }, { scene: b, dir: 1, start: gateDoors[b] - DOOR_STOP }]
+    : [{ scene: a, dir: -1, end: gateDoors[a] - DOOR_STOP, fade: true }];
 const LADDER = "ladder_cueva4_mina2", LADDER_CAVE = "ladder_cueva4_mina2_cave", LADDER_MINE = "ladder_cueva4_mina2_mine";
 
 // The connector scenes between two stages as walking steps, or null when the trip has none.
@@ -50,9 +55,9 @@ function bridgeDir(c, origin) {
 }
 
 function crossingSteps(origin, target) {
-    // within one zone a connector only passes the trip on (all the Town's stages link to the same bridge): no crossing
-    if (places[origin].zone === places[target].zone) return null;
+    // within one zone a connector only passes the trip on (all the Town's stages link to the same bridge): no crossing, except a gate
     const chain = connectorsBetween(origin, target), steps = [];
+    if (places[origin].zone === places[target].zone && !chain.some(c => gateDoors[c] !== undefined)) return null;
     for (let i = 0; i < chain.length; i++) {
         const c = chain[i];
         if (borderScenes[c]) {
@@ -67,6 +72,8 @@ function crossingSteps(origin, target) {
         } else if (c === LADDER) {
             const fromCave = places[origin].zone === "la_Cueva";
             steps.push(...(fromCave ? doorSteps(LADDER_CAVE, LADDER_MINE) : doorSteps(LADDER_MINE, LADDER_CAVE)));
+        } else if (gateDoors[c] !== undefined && chain[i + 1] && gateDoors[chain[i + 1]] !== undefined) {
+            steps.push(...gateSteps(c, chain[++i]));
         } else if (mouthDoors[c] !== undefined && chain[i + 1] && mouthDoors[chain[i + 1]] !== undefined) {
             steps.push(...doorSteps(c, chain[++i]));
         }
@@ -260,13 +267,15 @@ function changeLocality() {
         }
         //change background
         {
+            const first = towerFirstArrival();      // the pan marks the Tower as seen, so ask before it plays
             const enter = () => {
-                showStage();
+                const gate = !first && state.towerSeen && arrivalScene[state.zone.current + state.zone.stage];      // after the first visit he arrives at the Tower's gate
+                if (gate) loadBackground(gate); else showStage();
                 print(`${wizardName()} is entering to the ${zones[state.zone.current].name}, ${pickRandomItem(zones[state.zone.current].legend)}`);
                 ui.wizardOffset = OFF_SCENE_LEFT;    // and into the new zone from the left
                 walkWizardTo(0);
             };
-            if (towerFirstArrival()) playTowerPan({ onDone: enter });     // the camera climbs the Tower the first time (src/ui/towerPan.js)
+            if (first) playTowerPan({ onDone: enter });     // the camera climbs the Tower the first time (src/ui/towerPan.js)
             else enter();
         }
         break;
@@ -287,10 +296,12 @@ function changeLocality() {
 // move could pick the scene he was already in (the author: he walked to the same scene).
 function pickRandomBackgroundForCurrentZone(onArrive, onScene) {   // onScene: the new scene is shown (before he walks in)
     const origin = state.zone.current + state.zone.stage;
-    const randomLocality = steer(origin, moves(origin)) || pickRandomItem(moves(origin).join(","));     // a quest steers (src/quests.js)
+    const options = moves(origin);
+    if (!options.length) { walkThroughScene(() => { if (onScene) onScene(); }, onArrive); return; }      // a stage with no way on (the Tower's exterior until the rooms are linked): he stays and walks through the same scene
+    const randomLocality = steer(origin, options) || pickRandomItem(options.join(","));     // a quest steers (src/quests.js)
     const change = () => {
         state.zone.stage = Number(randomLocality.match(/\d+$/));
-        loadBackground(randomLocality);
+        loadBackground(state.towerSeen && arrivalScene[randomLocality] || randomLocality);      // coming back to the exterior through the gate he stands at the gate
         stats.count(`explore.scene.${randomLocality}`);
         onStep();
         if (onScene) onScene();
