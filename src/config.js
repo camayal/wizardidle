@@ -145,6 +145,7 @@ export const config = {
         difficultMin: 100,
         difficultLimit: 150,       // a direct link dearer than this (a river crossing and more) is shown red in the dev tools
         sceneLength: 14,           // filling scenes: map pixels of straight distance per scene (the real length of the link, not its cost): Prairie4 to Prairie13 (20) = 1, Prairie4 to the pier (68, the longest) = 5
+        fillingCost: 5,            // the route finder counts every filling scene of a leg as a fake node of this cost (like an accessible link), so legs with many scenes cost more
         fillingMax: 5,             // filling scenes: the most one leg gets
         searchDistance: 60,        // two spots this close (map pixels) get a direct edge
         destinationLimit: 45,      // a place this cheap away is a destination (the adapter)

@@ -12,6 +12,7 @@
 import { travelGraph as g } from './data/travelGraph.js';
 import { towerStairFloor } from './data/connectors.js';
 import { places } from './data/zones.js';
+import { noFilling } from './data/filling.js';
 import { config } from './config.js';
 import { travelOverrides } from './data/travelOverrides.js';
 import { portalScene, towerLocked, TOWER_STAGE } from './data/towerFloors.js';
@@ -41,6 +42,8 @@ const byName = { ...g.anchors };     // stage names and the waypoints' names (br
 g.nodes.forEach((n, i) => { if (n[4]) byName[n[4]] = i; });
 const cache = new Map();            // source node -> {dist, prev}; cleared when the graph changes
 let adj = [];
+const nameOf = [];                  // node -> its name (a stage, or a connector or border point)
+for (const [name, i] of Object.entries(byName)) if (nameOf[i] === undefined) nameOf[i] = name;
 
 // The adjacency lists: the manual verdicts only (a pair set Accessible gets a cheap edge, Difficult a dear one,
 // Impossible none), so a quest route never uses a step that moves() and destinations() would not take. The dev tools call this after changing the verdicts.
@@ -61,7 +64,10 @@ function rebuild() {
         if (a !== undefined && b !== undefined && a !== b) edges.set(a < b ? `${a},${b}` : `${b},${a}`, t.accessibleCost);
     }
     adj = g.nodes.map(() => []);
-    for (const [key, c] of edges) { const [a, b] = key.split(',').map(Number); adj[a].push([b, c]); adj[b].push([a, c]); }
+    for (const [key, base] of edges) {      // a leg costs its link plus a fake node for each filling scene on it
+        const [a, b] = key.split(',').map(Number), c = base + fillingsOnLeg(nameOf[a], nameOf[b]) * t.fillingCost;
+        adj[a].push([b, c]); adj[b].push([a, c]);
+    }
     cache.clear();
 }
 
@@ -117,6 +123,13 @@ function legLength(a, b) {
 // How many dynamic (filling) scenes a leg of this length needs: one per config.travel.sceneLength, rounded, at least one, at most config.travel.fillingMax.
 function dynamicScenes(length) {
     return Math.min(config.travel.fillingMax, Math.max(1, Math.round(length / config.travel.sceneLength)));
+}
+
+// How many filling scenes the leg between two named nodes gets: by its real length, none between two points (a connector is its own scenes)
+// or in a region without them (data/filling.js noFilling). The region is the one of the stage at its end.
+function fillingsOnLeg(a, b) {
+    const stage = places[a] || places[b];
+    return !stage || noFilling.has(stage.zone) ? 0 : dynamicScenes(legLength(a, b));
 }
 
 function route(a, b) {
@@ -229,4 +242,4 @@ rebuild();
 // The direct links of a spot: [[node, cost], ...], after the manual verdicts (the dev tools draw them).
 const neighbors = (spot) => adj[nodeOf(spot)] || [];
 
-export { setSecretsShown, dynamicScenes, legLength, reachesPoint, connectorsBetween, spotX, pointSpot, neighbors, byName, rebuild, travelCost, route, routeIds, destinations, moves, overrides, pairKey, verdict, SIZE };
+export { setSecretsShown, dynamicScenes, fillingsOnLeg, legLength, reachesPoint, connectorsBetween, spotX, pointSpot, neighbors, byName, rebuild, travelCost, route, routeIds, destinations, moves, overrides, pairKey, verdict, SIZE };

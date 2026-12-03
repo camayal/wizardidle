@@ -7,8 +7,8 @@
 export const props = {};
 export const propsPerScene = 2;
 
-// Regions that never get filling scenes (the Tower has its own walks, doors and stairs).
-export const noFilling = new Set(['la_Torre']);
+// Regions that never get filling scenes for now (the Tower has its own walks, doors and stairs; the Castle waits).
+export const noFilling = new Set(['la_Torre', 'el_Castillo']);
 
 // The strip of the scene the wizard walks along (art px, top and bottom of the scene's 96 rows): no ordinary prop may cover it.
 export const WALK_BAND = { top: 20, bottom: 64 };
