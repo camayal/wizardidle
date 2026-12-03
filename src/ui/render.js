@@ -381,9 +381,7 @@ function walkThroughScene(changeScene, onArrive, stopAt = 0, cancellable = false
     if (cancellable) ui.walkOut = true;
     walkWizardTo(OFF_RIGHT, () => {
         ui.walkOut = false;
-        changeScene();
-        ui.wizardOffset = OFF_LEFT;
-        walkWizardTo(stopAt, onArrive);
+        fadeScene(() => { changeScene(); ui.wizardOffset = OFF_LEFT; }, () => walkWizardTo(stopAt, onArrive), undefined, "soft");      // the default scene change dips lightly
     });
 }
 
@@ -391,9 +389,7 @@ function walkThroughScene(changeScene, onArrive, stopAt = 0, cancellable = false
 function walkLeftThroughScene(changeScene, onArrive) {
     if (!run.simulation) clearBubble();
     walkWizardTo(OFF_LEFT, () => {
-        changeScene();
-        ui.wizardOffset = OFF_RIGHT;
-        walkWizardTo(0, onArrive);
+        fadeScene(() => { changeScene(); ui.wizardOffset = OFF_RIGHT; }, () => walkWizardTo(0, onArrive), undefined, "soft");
     });
 }
 
@@ -420,9 +416,7 @@ function behindWizard(x) {
 function walkBackThroughScene(changeScene, onArrive) {
     if (!run.simulation) clearBubble();
     walkWizardTo(OFF_LEFT, () => {
-        changeScene();
-        ui.wizardOffset = OFF_LEFT;
-        walkWizardTo(0, onArrive);
+        fadeScene(() => { changeScene(); ui.wizardOffset = OFF_LEFT; }, () => walkWizardTo(0, onArrive), undefined, "soft");
     });
 }
 
@@ -453,7 +447,7 @@ function walkAcross(steps, changeScene, onArrive) {
                 if (!run.simulation) drawWizard();
             };
             const next = () => more ? play(i + 1) : s.stay ? (onArrive && onArrive()) : walkWizardTo(0, onArrive);      // and always walks in to his place (stay: he keeps the spot he landed at, a door he walks on from)
-            const go = () => { if (s.fade) fadeScene(show, next); else { show(); next(); } };
+            const go = () => { if (s.fade) fadeScene(show, next, undefined, s.fade === true ? "" : s.fade); else { show(); next(); } };
             if (s.pause && !run.simulation && document.hasFocus()) {     // a stop at `end` (the pier's end), then on
                 loop.freezeGame();
                 loop.every("crossPause", () => { loop.stop("crossPause"); loop.thawGame(); go(); }, s.pause);
@@ -471,7 +465,7 @@ function walkAcross(steps, changeScene, onArrive) {
 // A dead-end room: out to `stop` (left to right), a pause of `stay` ms like the pier's end, then back right to left out of the scene and into the next one from its right edge.
 function walkDeadEnd(stop, stay, changeScene, onArrive) {
     if (!run.simulation) clearBubble();
-    const back = () => walkWizardTo(OFF_LEFT, () => { changeScene(); ui.wizardOffset = OFF_RIGHT; walkWizardTo(0, onArrive); });
+    const back = () => walkWizardTo(OFF_LEFT, () => fadeScene(() => { changeScene(); ui.wizardOffset = OFF_RIGHT; }, () => walkWizardTo(0, onArrive), undefined, "soft"));
     walkWizardTo(stop, () => {
         if (stay && !run.simulation && document.hasFocus()) { loop.freezeGame(); loop.every("crossPause", () => { loop.stop("crossPause"); loop.thawGame(); back(); }, stay); }
         else back();
@@ -606,7 +600,14 @@ const FADE_STEP_MS = 80;            // the fade has 9 steps: about 0.7 s
 
 // Fade the scene to dark, change it, fade back in (about 0.7 s), then done(). With
 // ready, it stays dark until ready() says the new scene can show (its image has loaded).
-function fadeScene(change, done, ready) {
+// kind: "" the full fade (doors, mouths); "soft" a light dip every plain scene change gets (about 0.4 s, never fully dark); "slow" a gentle long one
+// for stair after stair in the Tower (about 1.2 s, no flash).
+const FADES = {
+    "": { steps: [0.3, 0.6, 0.85, 1, 1, 0.75, 0.45, 0.2, 0], ms: FADE_STEP_MS },
+    soft: { steps: [0.12, 0.25, 0.4, 0.5, 0.35, 0.2, 0.08, 0], ms: 55 },
+    slow: { steps: [0.06, 0.14, 0.24, 0.36, 0.5, 0.64, 0.64, 0.5, 0.36, 0.24, 0.14, 0.06, 0], ms: 100 },
+};
+function fadeScene(change, done, ready, kind = "") {
     if (run.simulation || !document.hasFocus()) {
         change();
         if (done) done();
@@ -614,11 +615,11 @@ function fadeScene(change, done, ready) {
     }
     loop.freezeGame();
     const layer = fadeLayer(), ctx = layer.getContext("2d");
-    const steps = [0.3, 0.6, 0.85, 1, 1, 0.75, 0.45, 0.2, 0];
+    const { steps, ms } = FADES[kind] || FADES[""], peak = steps.indexOf(Math.max(...steps)) + (steps[steps.indexOf(Math.max(...steps)) + 1] === Math.max(...steps) ? 1 : 0);
     let k = 0, waited = 0;
     loop.every("fade", () => {
-        if (k == 4) change();                       // at full dark
-        if (k == 5 && ready && !ready() && waited++ < 62) return;     // hold the dark while it loads (5 s at most)
+        if (k == peak) change();                       // at the darkest
+        if (k == peak + 1 && ready && !ready() && waited++ < 62) return;     // hold the dark while it loads (5 s at most)
         ctx.clearRect(0, 0, layer.width, layer.height);
         ctx.fillStyle = `rgba(12, 8, 6, ${steps[k]})`;
         ctx.fillRect(0, 0, layer.width, layer.height);
@@ -628,7 +629,7 @@ function fadeScene(change, done, ready) {
             loop.thawGame();
             if (done) done();
         }
-    }, FADE_STEP_MS);
+    }, ms);
 }
 
 // Sleep (docs/plans/SLEEP.md): the scene fades to dark and stays dark a moment; a dream's lines

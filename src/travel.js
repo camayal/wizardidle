@@ -69,7 +69,7 @@ const gateSteps = (a, b, origin, target) => {
 const towerStairSteps = (origin, chain, target, fromStair) => {
     const stair = chain.filter((c) => towerStairFloor(c) >= 0);
     const up = towerStairFloor(stair[stair.length - 1]) > towerStairFloor(stair[0]);
-    const dir = up ? 1 : -1, mid = { dir, start: STAIR_MID, end: STAIR_MID, fade: true };
+    const dir = up ? 1 : -1, mid = { dir, start: STAIR_MID, end: STAIR_MID, fade: "slow" };      // stair after stair: a long gentle fade, no flash
     const first = { scene: stair[0], dir, end: STAIR_MID, fade: true };
     const steps = [];
     if (fromStair) steps.push({ ...mid, scene: stair[0], exit: STAIR_MID });      // already standing in the middle of this stair scene
@@ -328,7 +328,7 @@ function changeLocality() {
                 print(`${wizardName()} is entering to the ${zones[state.zone.current].name}, ${pickRandomItem(zones[state.zone.current].legend)}`);
                 ui.wizardOffset = OFF_SCENE_LEFT;    // and into the new zone from the left
             };
-            const enter = () => { show(); walkWizardTo(0); };
+            const enter = () => fadeScene(() => { show(); }, () => walkWizardTo(0), undefined, "soft");
             // the camera climbs the Tower the first time (src/ui/towerPan.js); then the picture fades out into the gate scene where he stands
             if (first) playTowerPan({ onDone: (restore) => fadeScene(() => { restore(); show(); }, () => walkWizardTo(0)) });
             else enter();
