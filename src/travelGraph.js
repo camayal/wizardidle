@@ -55,7 +55,9 @@ function nodeOf(spot) {
     return best;
 }
 
+let cacheLvl = -1;                  // the level the cache was made at: the story locks change with it
 function from(src) {
+    if (cacheLvl !== state.player.lvl) { cache.clear(); cacheLvl = state.player.lvl; }
     if (cache.has(src)) return cache.get(src);
     const dist = g.nodes.map(() => Infinity), prev = g.nodes.map(() => -1), done = g.nodes.map(() => false);
     dist[src] = 0;
@@ -64,7 +66,7 @@ function from(src) {
         for (let i = 0; i < dist.length; i++) if (!done[i] && (u < 0 || dist[i] < dist[u])) u = i;
         if (u < 0 || dist[u] === Infinity) break;
         done[u] = true;
-        for (const [v, c] of adj[u]) if (dist[u] + c < dist[v]) { dist[v] = dist[u] + c; prev[v] = u; }
+        for (const [v, c] of adj[u]) if (dist[u] + c < dist[v] && !(g.nodes[v][4] && shut(g.nodes[v][4]))) { dist[v] = dist[u] + c; prev[v] = u; }
     }
     const r = { dist, prev };
     cache.set(src, r);
