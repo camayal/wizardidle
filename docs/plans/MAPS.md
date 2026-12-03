@@ -2,6 +2,8 @@
 
 Redraw the world maps and add the places they are missing: a better ground map, the Heidan as its own aboveground map, a new east coast (a river delta and a beach, home of the nagas), a creek in the Prairie, a bridge scene per zone and border scenes between zones. It also fixes the Dunes bug where the wizard walks through the sea. Asked by the author on 2026-11-19. It builds on [SCENES.md](SCENES.md) (composed scenes, three tiers, one map per tier) and the "Map revamp" idea in `docs/ideas/world.md`. Nothing is built yet.
 
+> **Line maps (2026-12-02):** [MAPS_LINE.md](MAPS_LINE.md) proposes redrawing all three maps as ink line maps. If adopted, it supersedes the colour-art rows here ("Ground map: repaint the current layout" as colour art, and the style step in "Order of work"). The approved layouts (`mapa_b4` with the C4 Prairie bridge, `mapaboveground_b`) stay as the shape the line maps trace.
+
 ---
 
 ## Decisions

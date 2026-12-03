@@ -23,6 +23,7 @@ New idea: one line here, its text in the matching file. Nothing here is a commit
 
 **With a plan**
 - Map revamp: ground and aboveground maps, delta and beach with nagas, bridges, border scenes → [docs/plans/MAPS.md](docs/plans/MAPS.md)
+- Line maps: redraw the three world maps as ink line maps like the Tower pages → [docs/plans/MAPS_LINE.md](docs/plans/MAPS_LINE.md)
 - Faith rebalance, belief levels, rescuers → [docs/plans/for_implementation_faith.md](docs/plans/for_implementation_faith.md)
 - Hotspots (nudging by clicking the scene): design waits for approval → [docs/plans/HOTSPOTS.md](docs/plans/HOTSPOTS.md)
 - Professions: reagents, items, vendors → [docs/plans/PROFESSIONS.md](docs/plans/PROFESSIONS.md)
