@@ -34,7 +34,7 @@ The old lists are typed by hand: they disagree with each other (one-way doors by
 - `travelCost(a, b)`: cheapest cost between two map points (in map pixels of walking).
 - `route(a, b)`: the cheapest path as a list of map points.
 - Today's adapter: `destinations(stage)` = the anchor scenes whose cost is under one limit (`config.js`). The old `destinations` and `moves` strings go away.
-- Later (dynamic scenes): number of scenes of a trip = `ceil(cost / sceneLength)`, `sceneLength` one constant in `config.js` (placeholder now, calibrated then). The scenes in between are positions along `route(a, b)`, one scene length apart, with the anchors at the ends; the terrain at each position tells the heuristic which kind of scene to compose (a bridge scene on a bridge, a beach scene on the beach).
+- Later (dynamic scenes): number of filling scenes of a leg = `round(length / sceneLength)` (at least 1, at most `fillingMax`), where length is the straight map distance between the leg's two nodes (`legLength` in travelGraph.js) and `sceneLength` is `config.travel.sceneLength` (14 map px: Prairie4 to Prairie13 = 1, Prairie4 to the pier, the longest ground link, = 5). The scenes in between are positions along `route(a, b)`, one scene length apart, with the anchors at the ends; the terrain at each position tells the heuristic which kind of scene to compose (a bridge scene on a bridge, a beach scene on the beach).
 
 ## Build order
 

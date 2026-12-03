@@ -108,9 +108,15 @@ function routeIds(a, b) {
     return ids;
 }
 
-// How many dynamic scenes a leg of this cost needs: one for anything short, one more per config.travel.pxPerScene of cost.
-function dynamicScenes(cost) {
-    return Math.max(1, Math.ceil(cost / config.travel.pxPerScene));
+// The real length of a leg, in map pixels (straight line between its two nodes; 0 between layers: a mouth or the stairs are not distance).
+function legLength(a, b) {
+    const A = g.nodes[nodeOf(a)], B = g.nodes[nodeOf(b)];
+    return A && B && A[0] === B[0] ? Math.hypot(A[1] - B[1], A[2] - B[2]) : 0;
+}
+
+// How many dynamic (filling) scenes a leg of this length needs: one per config.travel.sceneLength, rounded, at least one, at most config.travel.fillingMax.
+function dynamicScenes(length) {
+    return Math.min(config.travel.fillingMax, Math.max(1, Math.round(length / config.travel.sceneLength)));
 }
 
 function route(a, b) {
@@ -223,4 +229,4 @@ rebuild();
 // The direct links of a spot: [[node, cost], ...], after the manual verdicts (the dev tools draw them).
 const neighbors = (spot) => adj[nodeOf(spot)] || [];
 
-export { setSecretsShown, dynamicScenes, reachesPoint, connectorsBetween, spotX, pointSpot, neighbors, byName, rebuild, travelCost, route, routeIds, destinations, moves, overrides, pairKey, verdict, SIZE };
+export { setSecretsShown, dynamicScenes, legLength, reachesPoint, connectorsBetween, spotX, pointSpot, neighbors, byName, rebuild, travelCost, route, routeIds, destinations, moves, overrides, pairKey, verdict, SIZE };

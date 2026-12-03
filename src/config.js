@@ -144,8 +144,8 @@ export const config = {
         difficultFactor: 3,        // a link set Difficult: its cost times this, at least difficultMin
         difficultMin: 100,
         difficultLimit: 150,       // a direct link dearer than this (a river crossing and more) is shown red in the dev tools
-        pxPerScene: 40,            // dynamic scenes: a leg needs one scene per this much cost, at least one (a first guess, to tune)
-        fillingMax: 4,             // filling scenes: the most one leg gets (the author: city to the bridge 1-2, to far Prairie spots about 4)
+        sceneLength: 14,           // filling scenes: map pixels of straight distance per scene (the real length of the link, not its cost): Prairie4 to Prairie13 (20) = 1, Prairie4 to the pier (68, the longest) = 5
+        fillingMax: 5,             // filling scenes: the most one leg gets
         searchDistance: 60,        // two spots this close (map pixels) get a direct edge
         destinationLimit: 45,      // a place this cheap away is a destination (the adapter)
         moveLimit: 45,             // a stage of the same zone this cheap away is a move

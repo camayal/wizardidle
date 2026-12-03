@@ -6,7 +6,7 @@ import { state } from './state.js';
 import { config } from './config.js';
 import { stats } from './stats.js';
 import { art } from './media.js';
-import { byName, dynamicScenes, routeIds, travelCost } from './travelGraph.js';
+import { byName, dynamicScenes, legLength, routeIds } from './travelGraph.js';
 import { places } from './data/zones.js';
 import { noFilling, props, propsPerScene, WALK_BAND } from './data/filling.js';
 
@@ -37,8 +37,8 @@ const nodeNames = [];            // node number -> its name (a stage, or a conne
 for (const [name, i] of Object.entries(byName)) if (nodeNames[i] === undefined) nodeNames[i] = name;
 const meta = new Map();          // scene name -> its region (zone id)
 
-// How many filling scenes a leg between two nodes needs: dynamicScenes(cost) (one per config.travel.pxPerScene of cost, at least one), at most config.travel.fillingMax.
-function legCount(cost) { return Math.min(config.travel.fillingMax, Number.isFinite(cost) ? dynamicScenes(cost) : 1); }
+// How many filling scenes a leg between two nodes needs: from the real length of the leg on the map (dynamicScenes, config.travel.sceneLength).
+const legCount = (a, b) => dynamicScenes(legLength(a, b));
 
 // The scenes of one leg of the route, in the order he walks them. Named by the leg's two nodes (the same either way round) so a road is
 // recognisable, and numbered from its lower end so coming back he sees the same scenes in reverse.
@@ -64,7 +64,7 @@ export function fillingLegs(origin, target) {
         if (!stage(a) && !stage(b)) { passed = true; target2 = after; continue; }
         const zone = places[stage(a) ? a : b].zone;
         if (noFilling.has(zone)) { if (!stage(a) || !stage(b)) { passed = true; target2 = after; } continue; }
-        const scenes = legScenes(zone, a, b, legCount(travelCost(a, b))).map((scene) => ({ scene, filling: true }));
+        const scenes = legScenes(zone, a, b, legCount(a, b)).map((scene) => ({ scene, filling: true }));
         if (!stage(a)) { passed = true; target2 = after; }      // leaving a point: this leg is after the connector
         target2.push(...scenes);
         if (!stage(b) && !passed) { passed = true; target2 = after; }      // arriving at a point: the legs after it come after the connector
