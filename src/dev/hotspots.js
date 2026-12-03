@@ -43,8 +43,9 @@ function draw() {
         const d = document.createElement('div');
         d.className = 'o';
         d.textContent = i + 1;
+        const obst = s.kind == 'walk_obstacle';      // obstacle marks are red, the other spots magenta
         d.style.cssText = `position:absolute;left:${s.x / W * 100}%;top:${s.y / H * 100}%;width:${s.w / W * 100}%;height:${s.h / H * 100}%;` +
-            'border:2px solid #f0f;background:rgba(255,0,255,0.15);color:#fff;font:bold 12px sans-serif;pointer-events:none;box-sizing:border-box';
+            (obst ? 'border:2px solid #f22;background:rgba(255,34,34,0.18);' : 'border:2px solid #f0f;background:rgba(255,0,255,0.15);') + 'color:#fff;font:bold 12px sans-serif;pointer-events:none;box-sizing:border-box';
         overlay.appendChild(d);
     });
     list();
