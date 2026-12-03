@@ -149,7 +149,7 @@ function drawQuestPath(page){
         svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
         svg.id = "questPath";
         svg.style.cssText = "position:absolute; pointer-events:none; z-index:2";
-        el("mapa").appendChild(svg);
+        el("mapZoomInner").appendChild(svg);
     }
     const path = offTheMap() ? null : questPath();
     const img = el("backMapa"), w = img.offsetWidth || parseFloat(img.style.width), h = img.offsetHeight || w;
@@ -183,7 +183,7 @@ function placeTowerSpot(on){
         spot.title = "The Tower";
         spot.style.cssText = "position:absolute; z-index:2; cursor:pointer; transform:translate(-50%,-50%)";
         spot.onclick = () => openTowerPile();
-        el("mapa").appendChild(spot);
+        el("mapZoomInner").appendChild(spot);
     }
     const gate = pointSpot("gate_la_torre"), map = el("backMapa"), w = map.offsetWidth || parseFloat(map.style.width);
     if (!on || !gate || !w) { spot.style.display = "none"; return; }

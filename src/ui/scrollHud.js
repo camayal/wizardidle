@@ -1,6 +1,7 @@
-// Wizard Idle - the translucent HP / gold / faith bar over an open scroll (phone landscape only).
-// In that view the scroll covers the whole screen, so the HUD strip of the scene is hidden; when HP, gold or faith
-// change meanwhile (a fight goes on, a gift, a toll) the same translucent bar shows over the scroll for a moment.
+// Wizard Idle - the translucent HP / gold / faith bar while a scroll is open, on any device.
+// The scroll hides the heading, so when HP, gold or faith change meanwhile (a fight, a find, a gift, a toll) the same
+// translucent bar as the phone landscape HUD shows for a moment: along the top of the scene where the scene is in
+// view, or over the scroll in phone landscape, where the scroll covers the whole screen.
 
 import { ui } from '../runtime.js';
 import { art } from '../media.js';
@@ -24,8 +25,14 @@ function show() {
     if (!bar) build();
     const W = window.innerWidth, H = window.innerHeight, s = ui.objectSize;
     const u = s / 256, hudH = Math.max(20, Math.round(15 * u)), fontPx = Math.max(9, Math.round(9.375 * u));
-    const width = Math.min(W * 0.9, H * 1.35);
-    Object.assign(bar.style, { display: 'flex', left: `${(W - width) / 2}px`, top: `${H * 0.02}px`, width: `${width}px`, height: `${hudH}px`, fontSize: `${fontPx}px`, lineHeight: `${hudH}px` });
+    let left, top, width;
+    if (isLandscapeMobile()) {
+        width = Math.min(W * 0.9, H * 1.35); left = (W - width) / 2; top = H * 0.02;
+    } else {
+        const r = el('esceneCanvas').getBoundingClientRect();       // the scene sits below the scroll
+        width = r.width; left = r.left + window.scrollX; top = r.top + window.scrollY;
+    }
+    Object.assign(bar.style, { display: 'flex', left: `${left}px`, top: `${top}px`, width: `${width}px`, height: `${hudH}px`, fontSize: `${fontPx}px`, lineHeight: `${hudH}px` });
     const icons = { hp: el('hpIcon').src, gold: art('gold'), fe: art('spirit') };
     for (const id of Object.keys(icons)) {
         const img = bar.querySelector(`[data-for="${id}"]`);
@@ -45,7 +52,7 @@ function check() {
         if (last[id] !== undefined && last[id] !== text) changed = true;
         last[id] = text;
     }
-    if (changed && ui.scrollCurrentContent && isLandscapeMobile()) show();
+    if (changed && ui.scrollCurrentContent) show();
 }
 
 export function watchScrollHud() {

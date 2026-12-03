@@ -9,9 +9,9 @@
 ## Unreleased
 
 - Phone landscape: the scene is centred vertically as well as horizontally when there is no console under it (it used to hug the top of the screen).
-- Phone landscape: while a scroll (map, stats...) covers the screen, a change of HP, gold or faith shows the translucent HP/gold/faith bar over it for three seconds.
+- On any device, while a scroll (map, stats...) is open, a change of HP, gold or faith shows the translucent HP/gold/faith bar for three seconds (along the top of the scene, or over the scroll in phone landscape), so the scroll need not be closed.
 - The map no longer scrolls sideways into empty space on phones: the map page is clipped to the scroll.
-- The map zooms and pans: pinch with two fingers, mouse wheel, or drag (up to five times; zoom resets each time the map opens).
+- The map picture zooms and pans (pinch, mouse wheel, drag; up to five times, resets when the map opens); the title and the region's name stay put.
 
 2026-12-03 (dev): the Prairie's road legs are marked (30 links in travel.json, saved from Modes > Travel: the road between Poblado, the spring bridge, City, Prairie 6/7/8/9/15, the Castle). A leg between two zones is now one region walked either way (before, the region was the stage he started from, so City to Prairie 9 and back looked different); the one with real art wins, a leg touching the Castle or the Tower gets no filling scenes at all.
 2026-12-03 (dev): Prairie off-road filling scenes: 4 meadow floors with no road (img/places/filling/la_pradera/pradera_floor_off_N) and 4 extra meadow props (rocks, shrub, sapling, tall flowers) now serve every Prairie leg not marked as road; road legs keep the road floors, plus the signpost, fence and puddle that only suit a road. data/filling.js floors and props are now split into road and off. The placeholder floors are no longer used in the Prairie.

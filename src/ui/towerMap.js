@@ -179,7 +179,7 @@ export function showTowerPile(room, floorOnly, viewed) {
     x.onclick = (e) => { e.stopPropagation(); closeTowerPile(); };
     x.addEventListener('pointerup', (e) => e.stopPropagation());
     box.appendChild(x);
-    el('mapa').appendChild(box);
+    el('mapZoomInner').appendChild(box);
     sync();
     shown = { room, floorOnly };
     return true;

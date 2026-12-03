@@ -13,22 +13,26 @@ let gesture = null;
 
 const isMap = () => ui.scrollCurrentContent === 'map';
 
-// The size of what there is to see at zoom 1: the map picture and the region's name under it (not the empty rest of the block).
-function contentSize() {
-    const map = el('backMapa'), name = el('zoneName');
-    const w = map.offsetLeft + map.offsetWidth;
-    const h = Math.max(map.offsetTop + map.offsetHeight, name.offsetTop + name.offsetHeight);
-    return { w, h };
+// The map picture's frame in the block's own pixels (what zooms; the title and the region's name stay put).
+function frame() {
+    const map = el('backMapa');
+    return { L: map.offsetLeft, T: map.offsetTop, R: map.offsetLeft + map.offsetWidth, B: map.offsetTop + map.offsetHeight };
 }
 
 function apply() {
-    const view = el('scrollText'), { w, h } = contentSize();
-    const loX = Math.min(0, view.clientWidth - w * zoom), loY = Math.min(0, view.clientHeight - h * zoom);
-    tx = Math.min(0, Math.max(loX, tx));
-    ty = Math.min(0, Math.max(loY, ty));
-    const mapa = el('mapa');
-    mapa.style.transformOrigin = '0 0';
-    mapa.style.transform = zoom === 1 && !tx && !ty ? '' : `translate(${tx}px, ${ty}px) scale(${zoom})`;
+    const view = el('scrollText'), { L, T, R, B } = frame();
+    // the picture always covers its frame; a picture taller or wider than the scroll can still be brought into view
+    tx = Math.min(L - L * zoom, Math.max(Math.min(R - R * zoom, view.clientWidth - R * zoom), tx));
+    ty = Math.min(T - T * zoom, Math.max(Math.min(B - B * zoom, view.clientHeight - B * zoom), ty));
+    const box = el('mapZoomBox'), inner = el('mapZoomInner');
+    Object.assign(box.style, { width: `${R}px`, height: `${B}px`, clipPath: `inset(${T}px 0 0 ${L}px)` });
+    inner.style.transform = zoom === 1 && !tx && !ty ? '' : `translate(${tx}px, ${ty}px) scale(${zoom})`;
+}
+
+// Is the point (scroll pixels) on the map picture?
+function onPicture(p) {
+    const { L, T, R, B } = frame();
+    return p.x >= L && p.x <= R && p.y >= T && p.y <= B;
 }
 
 export function resetMapZoom() {
@@ -62,14 +66,17 @@ export function setupMapZoom() {
     const view = el('scrollText');
     view.addEventListener('wheel', (e) => {
         if (!isMap()) return;
-        e.preventDefault();
         const p = local(e);
+        if (!onPicture(p)) return;
+        e.preventDefault();
         zoomAt(zoom * Math.exp(-e.deltaY * 0.0015), p.x, p.y);
     }, { passive: false });
 
     view.addEventListener('pointerdown', (e) => {
         if (!isMap() || (e.pointerType === 'mouse' && e.button !== 0)) return;
-        pointers.set(e.pointerId, local(e));
+        const p = local(e);
+        if (!onPicture(p)) return;
+        pointers.set(e.pointerId, p);
         startGesture();
     });
     view.addEventListener('pointermove', (e) => {

@@ -85,6 +85,6 @@ Quest X on the map: take a quest that names its place, open the map; the red X s
 
 ## Landscape, map zoom (2026-12-03)
 - [ ] Phone landscape without a console: scene centred top and bottom. With a console: unchanged.
-- [ ] Phone landscape: open the map or stats during a fight: the translucent HP/gold/faith bar shows over the scroll for 3 s when a value changes.
+- [ ] Any device: open the map or stats during a fight or a find: the translucent HP/gold/faith bar shows over the scene (over the scroll in phone landscape) for 3 s when a value changes.
 - [ ] Phone: the map cannot be scrolled sideways any more (and every other scroll page still scrolls up and down).
-- [ ] Map: pinch zoom, mouse wheel, drag to pan, tapping the Tower still opens its pages, zoom resets when the map is reopened, ribbons (ground, underground, above) still work zoomed.
+- [ ] Map: pinch zoom, mouse wheel, drag to pan, only the picture zooms (title and region name stay), the Tower marker and quest cross zoom with it, tapping the Tower still opens its pages, zoom resets when the map is reopened, ribbons (ground, underground, above) still work zoomed.
