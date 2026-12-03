@@ -63,22 +63,36 @@ const gateSteps = (a, b, origin, target) => {
 // (up left to right, down right to left) and the scene fades into the stair room of the other floor.
 // The stair scene fades out in its middle (also the top one). The room he comes out in, when it marks its stair door, is entered through that door
 // and he walks on out of it (`stay`: no walk to his usual place), so the next room follows at once (pickRandomBackgroundForCurrentZone).
-const towerStairSteps = (origin, chain, target) => {
+// A hop ends in the stair scene of the floor he arrives at (he stands in its middle, `stay`): the next move decides what follows. If it climbs on, the room is
+// never shown: that stair scene just fades again (fromStair: it is already on screen) and the next floor's stair scene follows; otherwise leaveStair walks him
+// right out of it and into the room (pickRandomBackgroundForCurrentZone).
+const towerStairSteps = (origin, chain, target, fromStair) => {
     const stair = chain.filter((c) => towerStairFloor(c) >= 0);
     const up = towerStairFloor(stair[stair.length - 1]) > towerStairFloor(stair[0]);
-    const arrive = doorOf(target, null, "stairs");
-    const last = { scene: stair[0], dir: up ? 1 : -1, end: STAIR_MID, fade: true, ...(arrive != null ? { land: arrive - DOOR_STOP, stay: true } : {}) };
+    const dir = up ? 1 : -1, mid = { dir, start: STAIR_MID, end: STAIR_MID, fade: true };
+    const first = { scene: stair[0], dir, end: STAIR_MID, fade: true };
+    const steps = [];
+    if (fromStair) steps.push({ ...mid, scene: stair[0], exit: STAIR_MID });      // already standing in the middle of this stair scene
     // floor 7 has no stair room: any of its rooms can lead to the stair, so he just walks out of the scene to the right and the stair scene follows
-    if (stair[0] === "la_torre_escalera_cima") return [{ ...last, exit: OFF_SCENE_RIGHT }];
-    return [walkToDoor(origin, doorOf(origin, stairDoors[origin] ?? STAIR_DOOR, "stairs")), last];      // the door the author marked (exit to "stairs")
+    else if (stair[0] === "la_torre_escalera_cima") steps.push({ ...first, exit: OFF_SCENE_RIGHT });
+    else steps.push(walkToDoor(origin, doorOf(origin, stairDoors[origin] ?? STAIR_DOOR, "stairs")), first);      // the door the author marked (exit to "stairs")
+    for (const s of stair.slice(1, -1)) steps.push({ ...mid, scene: s });
+    if (stair.length > 1) steps.push({ ...mid, scene: stair[stair.length - 1], fade: false, land: STAIR_MID, stay: true });
+    return steps;
+};
+// He leaves the stair scene he stands in (the middle) to the right, the scene fades and he is in `room`, at its stair door when it marks one.
+const leaveStair = (room, then) => {
+    const door = doorOf(room, null, "stairs");
+    walkWizardTo(OFF_SCENE_RIGHT, () => fadeScene(() => { loadBackground(room); ui.wizardOffset = door != null ? door - DOOR_STOP : OFF_SCENE_LEFT; },
+        () => door != null ? then() : walkWizardTo(0, then)));
 };
 const LADDER = "ladder_cueva4_mina2", LADDER_CAVE = "ladder_cueva4_mina2_cave", LADDER_MINE = "ladder_cueva4_mina2_mine";
 
 // The connector scenes between two stages as walking steps, or null when the trip has none.
 // A bridge is entered from the side he stands on (origin east of the bridge: he walks west); stairs by
 // going up or down; a mouth always left to right, stopping at its opening and fading into its twin.
-function crossing(origin, target) {
-    const walk = crossingSteps(origin, target);
+function crossing(origin, target, fromStair = false) {
+    const walk = crossingSteps(origin, target, fromStair);
     if (walk) planFight(walk.steps);
     return walk;
 }
@@ -91,7 +105,7 @@ function bridgeDir(c, origin) {
     return east ? 1 : -1;
 }
 
-function crossingSteps(origin, target) {
+function crossingSteps(origin, target, fromStair = false) {
     // within one zone a connector only passes the trip on (all the Town's stages link to the same bridge): no crossing, except a gate
     const chain = connectorsBetween(origin, target), steps = [];
     if (places[origin].zone === places[target].zone && !chain.some(c => gateDoors[c] !== undefined || towerStairFloor(c) >= 0)) return null;
@@ -107,7 +121,7 @@ function crossingSteps(origin, target) {
             if (c !== ground || !chain.includes(stairScenes[c].top)) continue;   // the top point is handled with its ground point
             steps.push(...stairSteps(c, chain.indexOf(c) < chain.indexOf(stairScenes[c].top)));
         } else if (towerStairFloor(c) >= 0) {
-            if (!steps.length) steps.push(...towerStairSteps(origin, chain, target));      // the whole run of stair points is one crossing
+            if (!steps.length) steps.push(...towerStairSteps(origin, chain, target, fromStair));      // the whole run of stair points is one crossing
         } else if (c === LADDER) {
             const fromCave = places[origin].zone === "la_Cueva";
             steps.push(...(fromCave ? doorSteps(LADDER_CAVE, LADDER_MINE) : doorSteps(LADDER_MINE, LADDER_CAVE)));
@@ -343,15 +357,18 @@ function pickRandomBackgroundForCurrentZone(onArrive, onScene, fromStair = false
     const randomLocality = (run.walkPick && run.walkPick(origin, options)) || steer(origin, options) || pickRandomItem((fromStair && noBack.length ? noBack : options).join(","));     // a quest steers (src/quests.js)
     const change = () => {
         state.zone.stage = Number(randomLocality.match(/\d+$/));
-        loadBackground(state.towerSeen && arrivalScene[randomLocality] || randomLocality);      // coming back to the exterior through the gate he stands at the gate
+        if (!(cross && cross.passOn)) loadBackground(state.towerSeen && arrivalScene[randomLocality] || randomLocality);      // (a stair hop stays in the stair scene) coming back to the exterior through the gate he stands at the gate
         stats.count(`explore.scene.${randomLocality}`);
         onStep();
         if (onScene) onScene();
     };
-    const cross = crossing(origin, randomLocality);
-    if (cross) walkAcross(cross.steps, change, cross.passOn ? () => pickRandomBackgroundForCurrentZone(onArrive, onScene, true) : onArrive);
-    else if (deadEnds[origin]) walkDeadEnd(deadEnds[origin].stop, deadEnds[origin].stay, change, onArrive);      // a dead end: out to its end, a stop, and back the way he came
-    else walkThroughScene(change, onArrive);
+    const cross = crossing(origin, randomLocality, fromStair);
+    const go = () => {
+        if (cross) walkAcross(cross.steps, change, cross.passOn ? () => pickRandomBackgroundForCurrentZone(onArrive, onScene, true) : onArrive);
+        else if (deadEnds[origin]) walkDeadEnd(deadEnds[origin].stop, deadEnds[origin].stay, change, onArrive);      // a dead end: out to its end, a stop, and back the way he came
+        else walkThroughScene(change, onArrive);
+    };
+    if (fromStair && !(cross && cross.passOn)) leaveStair(origin, go); else go();      // he stands in a stair scene: climbing on stays there, anything else first walks out into the room
 };
 
 
