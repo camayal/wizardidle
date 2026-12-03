@@ -66,3 +66,4 @@ Map wizard marker: the red-ink wizard stands with his feet on his point on all t
 Quest X on the map: take a quest that names its place, open the map; the red X sits centred on the goal, on the right layer page.
 - Map wizard: his feet should sit on the old bubble-tip spots (world maps and Tower pile).
 - Tower first visit: after the pan the picture fades into the gate scene, no flash of the old scene.
+- Tower rooms: never leave straight to the Tundra (only from the exterior, via the gate).

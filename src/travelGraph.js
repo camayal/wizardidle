@@ -210,7 +210,7 @@ function moves(stage) {
 // The typed strings of zones.js (kept for stages not linked yet); a new stage with none borrows its zone's first stage.
 function oldList(stage, key) {
     const own = places[stage][key], first = places[`${places[stage].zone}1`][key];
-    return (own || first).split(',').filter(Boolean);
+    return (own || (places[stage].zone === 'la_Torre' && stage !== 'la_Torre1' ? '' : first)).split(',').filter(Boolean);      // a Tower room never borrows the exterior's way out to the Tundra: only the exterior leaves the zone
 }
 
 rebuild();

@@ -29,7 +29,7 @@ import { pickDream } from './dream.js';
 import { markup } from './ui/text.js';
 import * as quests from './quests.js';
 import * as secretRoutes from './secretRoutes.js';
-import { moves } from './travelGraph.js';
+import { destinations, moves } from './travelGraph.js';
 import { beliefMoment, isAtheist, isDoubting, shrineChance } from './belief.js';
 import { faithChange } from './faith.js';
 import { ownPrayer } from './milestones.js';
@@ -329,7 +329,8 @@ function readBoard() {
 // Explore: now and then change zone, otherwise walk on to another stage of this one (from where he stands).
 function exploreOn() {
     const questMode = quests.mode();         // on a quest the route decides: leave toward the target, or stay and roam (src/quests.js)
-    if (questMode === 'leave' || (!questMode && YesOrNot(changeZoneChance(), 0))) {
+    const canLeave = destinations(state.zone.current + state.zone.stage).length > 0;      // a Tower room has no way out of the zone: he leaves from the exterior only
+    if (canLeave && (questMode === 'leave' || (!questMode && YesOrNot(changeZoneChance(), 0)))) {
         print(`${wizardName()} is exploring...`);
         startEvent(changeLocality);
     } else {

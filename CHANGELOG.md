@@ -7,6 +7,7 @@
 - Faith playtests (tools/faith_sim.py, sim `set=faith.reviveFe:5` style dotted keys, history line has `pray`): see docs/playtests/2026-11-26-faith-*.
 
 ## Unreleased
+- 2026-12-03 (dev): fixed: a wizard on a Tower floor (an unlinked room) could walk straight out to the Tundra, because rooms borrowed the exterior's old exit. Tower rooms no longer borrow it, and a stage with no way out of its zone just keeps exploring. He leaves the zone from the exterior only. Untested.
 - 2026-12-03 (dev): after the Tower's first-visit pan the climbing picture now fades out into the gate scene (he walks in from the left), instead of cutting back to the old scene and then to the exterior. Untested.
 - 2026-12-03 (dev): the red-ink wizard's feet now stand where the old speech bubble's tip pointed (the stored map points were made for the bubble tip, 0.074 of the map below), on the world maps and the Tower pile. Untested.
 - 2026-12-03 (dev): the quest destination on the map is the artist's red-ink X (img/ui/map_quest_x.png) instead of the red circle. Untested.
