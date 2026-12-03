@@ -14,7 +14,7 @@ function build() {
     bar = document.createElement('div');
     bar.id = 'scrollHud';
     bar.style.cssText = 'position:absolute;display:none;z-index:160;pointer-events:none;box-sizing:border-box;background:rgba(12,8,6,0.55);' +
-        'color:#f5ebd6;text-shadow:1px 1px 0 #000;font-family:munroregular;align-items:center;justify-content:space-around;transition:opacity .3s ease;opacity:0';
+        'color:#f5ebd6;text-shadow:1px 1px 0 #000;font-family:munroregular;align-items:center;justify-content:space-around';
     bar.innerHTML = ['hp', 'gold', 'fe'].map((id) => `<span><img data-for="${id}" style="vertical-align:middle;margin-right:.3em"> <span data-v="${id}"></span></span>`).join('');
     document.body.appendChild(bar);
 }
@@ -24,7 +24,7 @@ function place() {
     const W = window.innerWidth, H = window.innerHeight, u = ui.objectSize / 256;
     const hudH = Math.max(20, Math.round(15 * u)), fontPx = Math.max(9, Math.round(9.375 * u));
     let left, top, width;
-    if (ui.scrollCurrentContent && isLandscapeMobile()) {
+    if (isLandscapeMobile()) {
         width = Math.min(W * 0.9, H * 1.35); left = (W - width) / 2; top = H * 0.02;
     } else {
         const r = el('esceneCanvas').getBoundingClientRect();
@@ -52,7 +52,7 @@ function sync() {
     if (!bar) build();
     const open = Boolean(ui.scrollCurrentContent);
     if (!open) { if (bar.style.display !== 'none') bar.style.display = 'none'; return; }
-    if (bar.style.display === 'none') { bar.style.display = 'flex'; bar.style.opacity = 1; }
+    if (bar.style.display === 'none') bar.style.display = 'flex';
     place();
     refresh();
 }
