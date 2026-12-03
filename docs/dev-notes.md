@@ -339,3 +339,9 @@ Author's note: when Midas is defeated we need to add the event when enters in th
 ```
 
 
+
+```
+Date: 2026-12-02 21:32
+Author's note: deset quests bubble text is not next to the innkeeper,
+also there are some moments in which the bubble do not disapear, stay there
+```

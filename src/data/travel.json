@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-02 21:38:51.240213",
+ "saved": "2026-12-02 21:45:22.491594",
  "verdicts": {
   "border_cueva_mina_e|la_Cueva1": "move",
   "border_cueva_mina_e|la_Cueva3": "far",
@@ -166,6 +166,7 @@
   "el_Pantano3|el_Pantano5": "far",
   "el_Pantano3|mouth_pantano_cueva": "move",
   "el_Pantano4|el_Pantano5": "move",
+  "el_Pantano5|el_Pantano6": "move",
   "el_Pantano5|la_Tundra2": "dest",
   "el_Pantano5|mouth_pantano_cisterna": "move",
   "el_Pantano6|el_Pantano7": "move",

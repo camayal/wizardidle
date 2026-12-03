@@ -329,6 +329,17 @@ export const hotspots = {
             "label": ""
         }
     ],
+    "la_torre3": [
+        {
+            "x": 119,
+            "y": 9,
+            "w": 58,
+            "h": 35,
+            "kind": "exit",
+            "to": "exittower",
+            "label": ""
+        }
+    ],
     "la_torre32": [
         {
             "x": 11,
