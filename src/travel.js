@@ -4,7 +4,7 @@
 import { places, zones } from './data/zones.js';
 import { toll } from './secretRoutes.js';
 import { connectorsBetween, destinations, moves, reachesPoint, spotX } from './travelGraph.js';
-import { arrivalScene, borderScenes, bridgeLeftZone, connectorScenes, DOOR_STOP, gateDoors, mouthDoors, pierSteps, stairScenes } from './data/connectors.js';
+import { arrivalScene, borderScenes, bridgeLeftZone, connectorScenes, DOOR_STOP, gateDoors, mouthDoors, pierSteps, STAIR_DOOR, stairDoors, stairScenes, towerStairFloor } from './data/connectors.js';
 import { pickRandomItem, YesOrNot } from './utils.js';
 import { state } from './state.js';
 import { stats } from './stats.js';
@@ -36,6 +36,18 @@ const doorSteps = (a, b) => [
 const gateSteps = (a, b) => b.endsWith("_in")
     ? [{ scene: a, dir: 1, end: gateDoors[a] - DOOR_STOP, fade: true }, { scene: b, dir: 1, start: gateDoors[b] - DOOR_STOP }]
     : [{ scene: a, dir: -1, end: gateDoors[a] - DOOR_STOP, fade: true }];
+// A change of floor in the Tower: he walks to the door of the stair room he is in (and the scene fades), crosses that floor's stair scene
+// (up left to right, down right to left) and the scene fades into the stair room of the other floor.
+const towerStairSteps = (origin, chain) => {
+    const stair = chain.filter((c) => towerStairFloor(c) >= 0);
+    const up = towerStairFloor(stair[stair.length - 1]) > towerStairFloor(stair[0]);
+    const last = { scene: stair[0], dir: up ? 1 : -1, fade: true };
+    // floor 7 has no stair room: any of its rooms can lead to the stair, so he just walks out of the scene to the right and the stair scene follows
+    if (stair[0] === "la_torre_escalera_cima") return [{ ...last, exit: OFF_SCENE_RIGHT }];
+    // the first step is the room he stands in: he stays where he is and walks to the door (no walk out of the scene and back in)
+    const here = ui.wizardOffset || 0;
+    return [{ scene: origin, dir: 1, start: here, exit: here, end: Math.max((stairDoors[origin] ?? STAIR_DOOR) - DOOR_STOP, here), fade: true }, last];
+};
 const LADDER = "ladder_cueva4_mina2", LADDER_CAVE = "ladder_cueva4_mina2_cave", LADDER_MINE = "ladder_cueva4_mina2_mine";
 
 // The connector scenes between two stages as walking steps, or null when the trip has none.
@@ -58,7 +70,7 @@ function bridgeDir(c, origin) {
 function crossingSteps(origin, target) {
     // within one zone a connector only passes the trip on (all the Town's stages link to the same bridge): no crossing, except a gate
     const chain = connectorsBetween(origin, target), steps = [];
-    if (places[origin].zone === places[target].zone && !chain.some(c => gateDoors[c] !== undefined)) return null;
+    if (places[origin].zone === places[target].zone && !chain.some(c => gateDoors[c] !== undefined || towerStairFloor(c) >= 0)) return null;
     for (let i = 0; i < chain.length; i++) {
         const c = chain[i];
         if (borderScenes[c]) {
@@ -70,6 +82,8 @@ function crossingSteps(origin, target) {
             const ground = stairScenes[c] ? c : Object.keys(stairScenes).find(k => stairScenes[k].top === c);
             if (c !== ground || !chain.includes(stairScenes[c].top)) continue;   // the top point is handled with its ground point
             steps.push(...stairSteps(c, chain.indexOf(c) < chain.indexOf(stairScenes[c].top)));
+        } else if (towerStairFloor(c) >= 0) {
+            if (!steps.length) steps.push(...towerStairSteps(origin, chain));      // the whole run of stair points is one crossing
         } else if (c === LADDER) {
             const fromCave = places[origin].zone === "la_Cueva";
             steps.push(...(fromCave ? doorSteps(LADDER_CAVE, LADDER_MINE) : doorSteps(LADDER_MINE, LADDER_CAVE)));
@@ -113,7 +127,7 @@ const FIGHT_SPOT_LEFT = 0, FIGHT_SPOT_RIGHT = 160;
 function planFight(steps, force = false) {
     if (!force && !YesOrNot(config.balance.pFightInCrossing, 0)) return;
     const ok = steps.filter((s) => {
-        if (/^(stairs|ladder|pier)_/.test(s.scene)) return false;     // no fights on stairs, ladders or the pier
+        if (/^(stairs|ladder|pier|la_torre_escalera)/.test(s.scene) || s.exit != null) return false;     // no fights on stairs, ladders, the pier or a Tower floor change
         const spot = s.dir > 0 ? FIGHT_SPOT_LEFT : FIGHT_SPOT_RIGHT;
         const from = s.start != null ? s.start : s.dir > 0 ? OFF_SCENE_LEFT : OFF_SCENE_RIGHT;
         const to = s.end != null ? s.end : s.dir > 0 ? OFF_SCENE_RIGHT : OFF_SCENE_LEFT;

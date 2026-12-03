@@ -460,7 +460,7 @@ function walkAcross(steps, changeScene, onArrive) {
             } else go();
         });
     };
-    walkWizardTo(side(steps[0].dir), () => {
+    walkWizardTo(steps[0].exit != null ? steps[0].exit : side(steps[0].dir), () => {      // exit: the edge he leaves the scene by, when it is not the one he walks toward
         loadBackground(steps[0].scene, steps[0].mirror);
         const info = connectorSceneInfo(steps[0].scene);
         if (info && !run.simulation) print(`${wizardName()} comes to ${info.label}`);

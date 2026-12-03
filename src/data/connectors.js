@@ -66,6 +66,13 @@ export const gateDoors = { gate_castillo: 128, gate_castillo_in: 128, gate_la_to
 // A stage that is shown as a connector scene when he arrives from another zone (once he has seen it the first time): the Tower's exterior stage
 // opens on the gate, outside. The exterior picture itself shows on the first visit (with the pan) and when he loads a game standing there.
 export const arrivalScene = { la_Torre1: "gate_la_torre" };
+// The Tower's floors are joined by the stair: when he decides to change floor he walks to the door of the floor's stair room (not through the whole
+// room to the right edge), the scene fades, he crosses the floor's stair scene (la_torre_escalera_<floor>) and fades into the other floor's stair room.
+// Floors from lowest to highest (the suffix of the stair points of the travel graph).
+const STAIR_FLOORS = ['b2', 'b1', 'g', '1', '2', '3', '4', '5', '6', 'cima'];
+export const towerStairFloor = (point) => { const m = /^la_torre_escalera_(.+)$/.exec(point); return m ? STAIR_FLOORS.indexOf(m[1]) : -1; };
+export const STAIR_DOOR = 200;      // provisional: the door of every stair room (art px, near its right side) until each room's door is drawn
+export const stairDoors = {};       // stage -> door x of that stair room, when it differs from STAIR_DOOR
 export const DOOR_STOP = 48;     // the wizard's offset is the door minus this to stand in front of it
 
 // Every connector scene as a scene of its own (the registry the map, the console and the tools read):

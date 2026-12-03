@@ -67,3 +67,4 @@ Quest X on the map: take a quest that names its place, open the map; the red X s
 - Map wizard: his feet should sit on the old bubble-tip spots (world maps and Tower pile).
 - Tower first visit: after the pan the picture fades into the gate scene, no flash of the old scene.
 - Tower rooms: never leave straight to the Tundra (only from the exterior, via the gate).
+- Tower floor change: walks to the stair room's door (x 200 provisional), fades, crosses la_torre_escalera, fades into the other floor; floor 7 walks out right. Check up and down, and that the origin scene does not flash.
