@@ -36,7 +36,7 @@ export const ROOM_AT = {
     la_torre_cripta: R('B2', 184, 130), la_torre_boveda: R('B2', 87, 184), la_torre_cisterna: R('B2', 88, 77),
 };
 // The stair scene of every floor: the same picture (la_torre_escalera, media.js FILE_OF) in the centre of each map; f7 has its own landing
-// (escalera_cima); B2 needs new art because the stair does not go below it (art-notes.md), until then it shows the shared picture.
+// (escalera_cima); B2 has its own picture because the stair does not go below it.
 for (const f of ['G', '1', '2', '3', '4', '5', '6', 'B1', 'B2']) ROOM_AT[`la_torre_escalera_${f.toLowerCase()}`] = R(f, 125, 125);
 // The five numbered stages of the Tower are these rooms (their pictures: media.js FILE_OF).
 ROOM_AT.la_torre6 = ROOM_AT.la_torre_mapa;
