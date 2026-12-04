@@ -4,8 +4,9 @@
 // dungeon). When he has full access to the Tower, a quest per portal switches it ON (src/secretRoutes.js activatePortal): the top then
 // links to the Tower's portal room, so a portal always takes him to the Tower and from there he walks to another one. They join the
 // travel graph as secret routes (data/secretRoutes.js), so route() and the quests count them as a short way.
-// base and top: stage names, provisional until the art is in and the author places the stages in the travel console (a name that is not
-// a stage yet is ignored by the graph). ready: false while the art is missing.
+// base and top: the stages (data/zones.js, art in img/places/<zone>/, the top's front merlons in overlays), placed provisionally: the author moves
+// them and links them in the travel console (Modes > Travel). The top shows the empty arch (<zone>_portal_off) until the portal wakes (media.js).
+// ready: false keeps them out of the random finds (only a quest wakes a portal).
 import { TOWER_STAGE, TOWER_LOCKS } from './towerFloors.js';
 export const PORTAL_ROOM = TOWER_STAGE.la_torre_portales;      // the Tower's portal room (floor 6): where every portal leads
 export const PORTAL_OPENS_AT = TOWER_LOCKS.midasDead;      // provisional: "full Tower access" is still to be decided with the author

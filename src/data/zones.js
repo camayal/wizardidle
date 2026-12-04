@@ -60,6 +60,8 @@ export const places = {
     el_Bosque3: {zone:"el_Bosque",x:0.428,y:0.524,moves:"el_Bosque1,el_Bosque4",destinations:"la_Ciudad1,la_Ciudad2,la_Ciudad3,la_Ciudad4,la_Ciudad5,la_Gruta4,la_Gruta5,la_Pradera4,la_Tundra1,la_Tundra2,la_Tundra5"},
     el_Bosque4: {zone:"el_Bosque",x:0.628,y:0.548,moves:"el_Bosque3,el_Bosque5",destinations:"el_Desierto2,el_Poblado1,el_Poblado2,el_Poblado3,el_Poblado4,el_Poblado5,la_Pradera2,la_Tundra3,la_Tundra4,la_Tundra5"},
     el_Bosque5: {zone:"el_Bosque",x:0.652,y:0.452,moves:"el_Bosque4",destinations:"el_Castillo1,el_Castillo2,el_Castillo3,el_Castillo4,el_Castillo5,el_Poblado1,el_Poblado2,el_Poblado3,el_Poblado4,el_Poblado5,la_Tundra3,la_Tundra4,la_Tundra5"},
+    el_Bosque6: {zone:"el_Bosque",x:0.49,y:0.59,moves:"el_Bosque7",destinations:""},      // portal tower base (data/portals.js)
+    el_Bosque7: {zone:"el_Bosque",x:0.5,y:0.59,moves:"el_Bosque6",destinations:""},      // portal tower top
     el_Castillo1: {zone:"el_Castillo",x:0.732,y:0.364,moves:"el_Castillo2,el_Castillo3,el_Castillo4,el_Castillo5",destinations:"el_Bosque5,la_Pradera5,la_Tundra3"},
     el_Castillo2: {zone:"el_Castillo",x:0.732,y:0.364,moves:"el_Castillo1,el_Castillo3,el_Castillo4,el_Castillo5",destinations:"el_Bosque5,la_Pradera5,la_Tundra3"},
     el_Castillo3: {zone:"el_Castillo",x:0.732,y:0.364,moves:"el_Castillo1,el_Castillo2,el_Castillo4,el_Castillo5",destinations:"el_Bosque5,la_Pradera5,la_Tundra3"},
@@ -70,6 +72,8 @@ export const places = {
     el_Desierto3: {zone:"el_Desierto",x:0.852,y:0.632,moves:"el_Desierto1,el_Desierto2,el_Desierto4",destinations:"la_Pradera2"},
     el_Desierto4: {zone:"el_Desierto",x:0.848,y:0.764,moves:"el_Desierto1,el_Desierto2,el_Desierto3,el_Desierto5",destinations:"la_Mina3,la_Pradera2"},
     el_Desierto5: {zone:"el_Desierto",x:0.86,y:0.808,moves:"el_Desierto1,el_Desierto4",destinations:"la_Mina3,el_Heidan4,el_Heidan5"},
+    el_Desierto6: {zone:"el_Desierto",x:0.8,y:0.74,moves:"el_Desierto7",destinations:""},      // portal tower base (data/portals.js)
+    el_Desierto7: {zone:"el_Desierto",x:0.81,y:0.74,moves:"el_Desierto6",destinations:""},      // portal tower top
     el_Duenon1: {zone:"el_Duenon",x:0.332,y:0.776,moves:"el_Duenon2,el_Duenon3,el_Duenon4,el_Duenon5",destinations:"la_Cueva5,la_Gruta1,la_Gruta2,la_Gruta3,la_Gruta4,la_Gruta5,la_Pradera4,las_Dunas2,las_Dunas5"},
     el_Duenon2: {zone:"el_Duenon",x:0.416,y:0.728,moves:"el_Duenon1,el_Duenon3,el_Duenon5",destinations:"la_Gruta1,la_Gruta2,la_Gruta3,la_Gruta4,la_Gruta5,la_Pradera4"},
     el_Duenon3: {zone:"el_Duenon",x:0.404,y:0.832,moves:"el_Duenon1,el_Duenon2,el_Duenon4,el_Duenon5",destinations:"la_Cueva5,la_Gruta1,la_Gruta3,la_Gruta4,la_Gruta5"},
@@ -87,6 +91,8 @@ export const places = {
     el_Heidan9: {zone:"el_Heidan",x:0.868,y:0.928,moves:"",destinations:""},
     el_Heidan10: {zone:"el_Heidan",x:0.652,y:0.696,moves:"",destinations:""},
     el_Heidan11: {zone:"el_Heidan",x:0.484,y:0.852,moves:"",destinations:""},
+    el_Heidan12: {zone:"el_Heidan",x:0.44,y:0.82,moves:"el_Heidan13",destinations:""},      // portal tower base (data/portals.js)
+    el_Heidan13: {zone:"el_Heidan",x:0.45,y:0.82,moves:"el_Heidan12",destinations:""},      // portal tower top
     el_Pantano1: {zone:"el_Pantano",x:0.692,y:0.168,moves:"el_Pantano2",destinations:"la_Cueva1,la_Pradera3"},
     el_Pantano2: {zone:"el_Pantano",x:0.6,y:0.236,moves:"el_Pantano1,el_Pantano3,el_Pantano4,el_Pantano5",destinations:"la_Cueva1"},
     el_Pantano3: {zone:"el_Pantano",x:0.5,y:0.172,moves:"el_Pantano2,el_Pantano4,el_Pantano5",destinations:"la_Cueva1"},
@@ -94,6 +100,8 @@ export const places = {
     el_Pantano5: {zone:"el_Pantano",x:0.488,y:0.296,moves:"el_Pantano2,el_Pantano3,el_Pantano4",destinations:"el_Bosque2,la_Tundra2"},
     el_Pantano6: {zone:"el_Pantano",x:0.656,y:0.348,moves:"",destinations:""},
     el_Pantano7: {zone:"el_Pantano",x:0.668,y:0.276,moves:"",destinations:""},
+    el_Pantano8: {zone:"el_Pantano",x:0.7,y:0.215,moves:"el_Pantano9",destinations:""},      // portal tower base (data/portals.js)
+    el_Pantano9: {zone:"el_Pantano",x:0.71,y:0.215,moves:"el_Pantano8",destinations:""},      // portal tower top
     el_Poblado1: {zone:"el_Poblado",x:0.68,y:0.592,moves:"el_Poblado2,el_Poblado3,el_Poblado4,el_Poblado5",destinations:"el_Bosque4,el_Bosque5,el_Desierto1,el_Desierto2,la_Pradera2,la_Tundra4,la_Tundra5"},
     el_Poblado2: {zone:"el_Poblado",x:0.68,y:0.592,moves:"el_Poblado1,el_Poblado3,el_Poblado4,el_Poblado5",destinations:"el_Bosque4,el_Bosque5,el_Desierto1,el_Desierto2,la_Pradera2,la_Tundra4,la_Tundra5"},
     el_Poblado3: {zone:"el_Poblado",x:0.68,y:0.592,moves:"el_Poblado1,el_Poblado2,el_Poblado4,el_Poblado5",destinations:"el_Bosque4,el_Bosque5,el_Desierto1,el_Desierto2,la_Pradera2,la_Tundra4,la_Tundra5"},
@@ -110,6 +118,8 @@ export const places = {
     la_Ciudad3: {zone:"la_Ciudad",x:0.292,y:0.492,moves:"la_Ciudad1,la_Ciudad2,la_Ciudad4,la_Ciudad5",destinations:"el_Bosque1,el_Bosque3,la_Pradera1,la_Pradera4,la_Tundra1"},
     la_Ciudad4: {zone:"la_Ciudad",x:0.292,y:0.492,moves:"la_Ciudad1,la_Ciudad2,la_Ciudad3,la_Ciudad5",destinations:"el_Bosque1,el_Bosque3,la_Pradera1,la_Pradera4,la_Tundra1"},
     la_Ciudad5: {zone:"la_Ciudad",x:0.292,y:0.492,moves:"la_Ciudad1,la_Ciudad2,la_Ciudad3,la_Ciudad4",destinations:"el_Bosque1,el_Bosque3,la_Pradera1,la_Pradera4,la_Tundra1"},
+    la_Ciudad6: {zone:"la_Ciudad",x:0.27,y:0.47,moves:"la_Ciudad7",destinations:""},      // portal tower base (data/portals.js)
+    la_Ciudad7: {zone:"la_Ciudad",x:0.28,y:0.47,moves:"la_Ciudad6",destinations:""},      // portal tower top
     la_Cueva1: {zone:"la_Cueva",x:0.6,y:0.144,moves:"la_Cueva2",destinations:"el_Pantano1,el_Pantano2,el_Pantano3,el_Pantano4"},
     la_Cueva2: {zone:"la_Cueva",x:0.428,y:0.744,moves:"la_Cueva1,la_Cueva3",destinations:"el_Pantano1,el_Pantano2,el_Pantano3"},
     la_Cueva3: {zone:"la_Cueva",x:0.112,y:0.428,moves:"la_Cueva4,la_Cueva2",destinations:"la_Pradera1"},

@@ -1,5 +1,6 @@
 # Changelog
 
+- Portal towers are scenes now: ten stages (a base and a top per tower) with their art, the empty-arch tops for a sleeping portal and the front merlon overlays, all in the travel graph at provisional spots for the author to move and link in the travel console.
 - Map: portal towers he has seen are marked on his map as a tiny tower (new per-wizard `marks`, drawn like the quest X), with a twinkling spark in the portal's colour once awake. Stats: portal towers found.
 - Tower portals, skeleton (off until the art is in): five portals (City, Swamp bridge, Forest, Desert, Heidan) that a quest will wake. A sleeping portal's top is a dead end (he walks up, looks, pauses and returns); an awake one links to the Tower's portal room, enters the travel graph and the quest routes, and never adds filling scenes. Stats: portals awake, trips through a portal, visits to a sleeping one.
 - Stats: the Faith page now shows what was already counted but hidden: times he lost faith, doubted, believed or became devout, touches he refused, signs that tried to win him back, ticks of silence, offers he could not refuse, dreams and nightmares (yours and his own), carried away, caravans thanked, shamans paid, and highest and lowest faith (lowest is new).

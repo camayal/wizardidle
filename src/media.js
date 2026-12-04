@@ -25,6 +25,7 @@ import { DEV } from './config.js';
 import { enemySprites } from './data/enemies.js';
 import { bossesOf, zones } from './data/zones.js';
 import { TOWER_STAGE, TOWER_LOCKS } from './data/towerFloors.js';
+import { PORTALS } from './data/portals.js';
 import { state } from './state.js';
 import { bossAttacks } from './data/bossAttacks.js';
 
@@ -107,6 +108,8 @@ function unknown(kind, name) {
 
 // Scenes whose stage id is a number (la_Torre1 in zones.js, travel links and hotspots) but whose picture is named by room
 // (la_Torre1 is the Tower's exterior): the sub-map will give them room ids, then this table goes.
+// The tower portals' tops: stage -> the route that wakes it and the picture while it sleeps (img/places/<zone>/<zone>_portal_off.png).
+const PORTAL_TOPS = Object.fromEntries(Object.entries(PORTALS).map(([id, p]) => [p.top.toLowerCase(), { key: `portal_${id}`, off: `${p.zone.toLowerCase()}_portal_off` }]));
 const FILE_OF = { la_torre1: 'la_torre_exterior' };
 for (const [room, stage] of Object.entries(TOWER_STAGE)) FILE_OF[stage.toLowerCase()] = room;      // the Tower's rooms are numbered stages (la_Torre2...), the picture has the room's name
 for (const f of ['g', '1', '2', '3', '4', '5', '6', 'b1']) FILE_OF[`la_torre_escalera_${f}`] = 'la_torre_escalera';      // one stair picture for every floor (B2 has its own: the stair ends there)
@@ -114,6 +117,8 @@ for (const f of ['g', '1', '2', '3', '4', '5', '6', 'b1']) FILE_OF[`la_torre_esc
 // The path of an image by its plain name: art('el_golem1') -> 'img/enemies/el_golem/el_golem1.png'.
 export function art(name) {
     if (String(name).toLowerCase() === 'mouth_pantano_cisterna') name = `mouth_pantano_cisterna_${state.player.lvl >= TOWER_LOCKS.midasDead ? 'open' : 'closed'}`;      // the secret sewer's grate opens when the story opens B2
+    const portal = PORTAL_TOPS[String(name).toLowerCase()];
+    if (portal && !(state.routes || []).includes(portal.key)) name = portal.off;      // a sleeping portal's top shows the empty arch (data/portals.js)
     name = FILE_OF[name] || name;
     const folder = artFolder(name);
     if (!folder) unknown('image', name);
