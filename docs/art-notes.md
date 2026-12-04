@@ -152,11 +152,3 @@ The wizard walks along the walk line, so furniture drawn in diagonal isometric p
 2. Redraw those pieces straight (front or side view, like the rest of the scene), keeping the scene's style and size (256 x 96). Drop the new versions in the review drop for the author to approve; never touch img/.
 3. KEEP as they are: the innkeeper's bar table and the tavern (taberna) bar table, wherever they appear. They fit well.
 4. Also check the props (img/objects and the scene props) and tell the author which ones are in diagonal isometric perspective. List only for props; redraw only if the author asks.
-
-## For artist: redraw la_pradera9, the crossroads, 3 alternatives (author + dev, 2026-12-03)
-
-la_pradera9 (img/places/la_pradera/la_pradera9.png) is the crossroads where the roads of the Tundra, the Tower and the Volcano meet the road to the City (left) and the Town (right). Going to the Tundra, Tower or Volcano the wizard now walks to the middle of the road and the scene fades, like a gate; coming from them he appears in the middle. The author wants NEW ART:
-- **Draw THREE alternatives** (256 x 96, walk line row 92) named la_pradera9_a.png, _b.png, _c.png in the review drop under places/la_pradera/. The author picks one; dev wires it.
-- **Landscape:** the background is not mountains and not green meadow: the far land beyond the crossroads is the frozen Tundra (flat snowfield, drifts, bare frosted trees, pale cold sky; see img/places/la_tundra/ for the style); the near road can stay the same pebbled road.
-- **The Tower has a very specific style** (img/places/la_torre/la_torre_exterior.png: dark stone, purple and gold lights, ivy), so each option mixes it in differently: (a) the Tower far in the background above the snow, with the road leading to it, (b) a signpost in the Tower's stone with a violet lantern at the fork, (c) a stone waymarker arch in the Tower's style over the road.
-- Keep the middle (x about 128 to 170) clear and open: he stops and fades there. Hotspot exits (tower, tundra, city) are in src/data/hotspots.js at x 149 (tower, tundra) and 103 (city); keep those things where they are or tell dev the new spots.
