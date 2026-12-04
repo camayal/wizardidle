@@ -2,9 +2,9 @@
 // Code from v1 (hand-written by Carlos Alonso Maya Lastra), split into modules in phase 3.
 
 import { places, zones } from './data/zones.js';
-import { toll } from './secretRoutes.js';
+import { deadEndAt, sleepingVisit, toll } from './secretRoutes.js';
 import { connectorsBetween, destinations, moves, reachesPoint, spotX } from './travelGraph.js';
-import { arrivalScene, crossroadsStages, borderScenes, bridgeLeftZone, connectorScenes, deadEnds, DOOR_STOP, gateDoors, mouthDoors, pierSteps, STAIR_DOOR, STAIR_MID, stairDoors, stairScenes, towerStairFloor } from './data/connectors.js';
+import { arrivalScene, crossroadsStages, borderScenes, bridgeLeftZone, connectorScenes, DOOR_STOP, gateDoors, mouthDoors, pierSteps, STAIR_DOOR, STAIR_MID, stairDoors, stairScenes, towerStairFloor } from './data/connectors.js';
 import { fillingLegs } from './fillingScenes.js';
 import { pickRandomItem, YesOrNot } from './utils.js';
 import { state } from './state.js';
@@ -384,8 +384,8 @@ function pickRandomBackgroundForCurrentZone(onArrive, onScene, fromStair = false
     };
     const cross = crossing(origin, randomLocality, fromStair);
     const go = () => {
-        if (cross && !(cross.fillingOnly && deadEnds[origin])) walkAcross(cross.steps, change, cross.passOn ? () => pickRandomBackgroundForCurrentZone(onArrive, onScene, true) : onArrive);
-        else if (deadEnds[origin]) walkDeadEnd(deadEnds[origin].stop, deadEnds[origin].stay, change, onArrive);      // a dead end: out to its end, a stop, and back the way he came
+        if (cross && !(cross.fillingOnly && deadEndAt(origin))) walkAcross(cross.steps, change, cross.passOn ? () => pickRandomBackgroundForCurrentZone(onArrive, onScene, true) : onArrive);
+        else if (deadEndAt(origin)) { sleepingVisit(origin); walkDeadEnd(deadEndAt(origin).stop, deadEndAt(origin).stay, change, onArrive); }      // a dead end: out to its end, a stop, and back the way he came
         else walkThroughScene(change, onArrive);
     };
     if (fromStair && !(cross && cross.passOn)) leaveStair(origin, go); else go();      // he stands in a stair scene: climbing on stays there, anything else first walks out into the room

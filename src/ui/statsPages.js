@@ -172,6 +172,9 @@ function travelsSection() {
         line('Books and runes understood', `${n(stats.get('study.success'))} of ${n(studies)}`) +
         line('Statues studied', n(stats.get('explore.statues'))) +
         line('Secrets found', `${SECRETS.filter((s) => s.found()).length} of ${SECRETS.length}`) +
+        line('Tower portals awake', `${count('portal.activated.')} of 5`) +
+        line('Trips through a portal', n(stats.get('portal.trips'))) +
+        line('Walked up a sleeping portal', n(stats.get('portal.asleepVisits'))) +
         (stats.get('explore.pier') ? line('Walks out on the pier', n(stats.get('explore.pier'))) : '') +
         (stats.get('travel.crossingFights') ? line('Stopped on the road (won/lost)', `(${n(stats.get('travel.crossingWon'))}/${n(stats.get('travel.crossingLost'))})`) : '') +
         (stats.get('explore.blinks') ? line('Blinks past obstacles', n(stats.get('explore.blinks'))) : '') +

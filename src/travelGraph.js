@@ -131,6 +131,7 @@ function dynamicScenes(length) {
 // How many filling scenes the leg between two named nodes gets: by its real length, none between two points (a connector is its own scenes)
 // or in a region without them (data/filling.js noFilling). The region is the one of the stage at its end.
 function fillingsOnLeg(a, b) {
+    if (Object.values(SECRET_ROUTES).some((r) => r.portal && r.links.some(([x, y]) => (x === a && y === b) || (x === b && y === a)))) return 0;      // a portal hop is not a walk
     const stage = places[a] || places[b];
     return !stage || noFilling.has(stage.zone) ? 0 : dynamicScenes(legLength(a, b));
 }

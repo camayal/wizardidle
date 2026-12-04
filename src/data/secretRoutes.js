@@ -6,6 +6,7 @@
 // points: connector points whose manual links (travel.json) only exist while the route is active. opens: stages the story locks do not shut then.
 // links: pairs of stages or connector points. ready: false while the art is missing (it cannot be found yet).
 import { TOWER_LOCKS } from './towerFloors.js';
+import { PORTALS, PORTAL_ROOM, PORTAL_OPENS_AT } from './portals.js';
 export const SECRET_ROUTES = {
     duenon_pentagram: {
         name: 'the back stair to the Pentagram study',
@@ -26,3 +27,12 @@ export const SECRET_ROUTES = {
         ready: true,
     },
 };
+
+// The tower portals (data/portals.js) are routes too: switched on by a quest (activatePortal), never found at random (ready stays false).
+// The link is the portal's top to the Tower's portal room, so the graph carries him there and a portal never leads to another portal.
+for (const [id, p] of Object.entries(PORTALS)) {
+    SECRET_ROUTES[`portal_${id}`] = {
+        name: p.name, text: `${p.name}, awake`, portal: true, top: p.top, base: p.base,
+        links: [[p.top, PORTAL_ROOM]], opens: [PORTAL_ROOM], opensAt: PORTAL_OPENS_AT, ready: false,
+    };
+}

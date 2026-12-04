@@ -1,5 +1,6 @@
 // Wizard Idle v2 - learning secret routes (src/data/secretRoutes.js). `state.routes` lists the ids he knows.
 import { SECRET_ROUTES } from './data/secretRoutes.js';
+import { deadEnds } from './data/connectors.js';
 import { config } from './config.js';
 import { state } from './state.js';
 import { stats } from './stats.js';
@@ -11,6 +12,7 @@ const print = printIn('quests');
 export const knows = (id) => (state.routes || []).includes(id);
 // He learns a route (a chosen one, or a random one he does not know yet). `how`: where the word came from. Returns the id or ''.
 export function learn(how, id) {
+    if (id && SECRET_ROUTES[id] && SECRET_ROUTES[id].portal) return activatePortal(id.replace('portal_', ''), how) ? id : '';      // the dev panel lists portals with the routes
     const open = Object.keys(SECRET_ROUTES).filter((k) => SECRET_ROUTES[k].ready && !knows(k) && state.player.lvl >= (SECRET_ROUTES[k].opensAt || 0));
     id = id || (open.length ? pickRandomItem(open.join(',')) : '');
     if (!id || knows(id)) return '';
@@ -30,6 +32,8 @@ export function onChest() {
 
 // He crosses from one stage to the next: if that step is a secret route with a price, his health pays it.
 export function toll(a, b) {
+    const portal = Object.entries(SECRET_ROUTES).find(([k, r]) => r.portal && knows(k) && r.links.some(([x, y]) => (x === a && y === b) || (x === b && y === a)));
+    if (portal) { stats.count('portal.trips'); stats.count(`portal.trips.${portal[0].replace('portal_', '')}`); }
     const id = (state.routes || []).find((k) => SECRET_ROUTES[k] && SECRET_ROUTES[k].hpCost && SECRET_ROUTES[k].links.some(([x, y]) => (x === a && y === b) || (x === b && y === a)));
     if (!id) return;
     const lost = Math.min(Math.floor(state.player.hp * SECRET_ROUTES[id].hpCost), Math.max(0, state.player.hp - 1));
@@ -38,4 +42,25 @@ export function toll(a, b) {
     stats.add('secret.route.hpPaid', lost);
     print(`<i>The crossing tears at him: he loses ${lost} health.</i>`);
     updateHeading();
+}
+
+// The tower portals (data/portals.js): off at the start, switched on by a quest. `id` is the portal's key ('ciudad'); true when it was off.
+export const portalOn = (id) => knows(`portal_${id}`);
+export function activatePortal(id, how = 'quest') {
+    const key = `portal_${id}`;
+    if (!SECRET_ROUTES[key] || knows(key)) return false;
+    (state.routes = state.routes || []).push(key);
+    rebuild();
+    stats.count('portal.activated');
+    stats.count(`portal.activated.${id}`);
+    stats.first('portal.first');
+    print(`<i>${SECRET_ROUTES[key].name} wakes: its portal now opens on the Tower.</i>`);
+    return true;
+}
+// A switched-off portal's top is a dead end (he walks up, watches, pauses and walks back): the Tower's dungeon pattern, until the portal wakes.
+const offTops = Object.fromEntries(Object.entries(SECRET_ROUTES).filter(([, r]) => r.portal).map(([k, r]) => [r.top, k]));
+export const deadEndAt = (stage) => deadEnds[stage] || (offTops[stage] && !knows(offTops[stage]) ? { stop: 100, stay: 3000 } : undefined);
+// He stands at a dead end: a sleeping portal's top counts as a visit.
+export function sleepingVisit(stage) {
+    if (offTops[stage] && !knows(offTops[stage])) { stats.count('portal.asleepVisits'); stats.first('portal.firstAsleepVisit'); }
 }
