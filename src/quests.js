@@ -855,6 +855,17 @@ function infoCard(q) {
     const k = cardKey(q), [title, line] = CARD[k] || ['A quest', q.text];
     return secondaryScrollHtml({ sprite: 'quest_scroll_' + PIC[k], title, text: `${q.text}.<br>${line}` });
 }
+// What he knew when he hung a trophy (state.trophyInfo[boss]), noted by events.js when the plaque goes up.
+export function noteTrophy(boss) {
+    const q = state.quest;
+    if (!boss || !q) return;
+    (state.trophyInfo = state.trophyInfo || {})[boss] = { lvl: state.player.lvl, age: state.player.age, text: q.text, giver: q.giver };
+}
+function trophyCard(b) {
+    const i = (state.trophyInfo || {})[b], name = enemyTypes[b] ? enemyTypes[b].name : b;
+    return secondaryScrollHtml({ sprite: `item_trophy_${b}`, title: `Trophy: ${name}`,
+        text: i ? `Hung at level ${i.lvl}, age ${i.age}.<br>${i.text}.<br>Given by ${i.giver}.` : 'Hung on the wall of the hunters.' });
+}
 export function scrollHtml() {
     const Q = qs(), q = state.quest;
     const all = q ? [q, ...Q.queue] : [...Q.queue];
@@ -876,9 +887,11 @@ export function scrollHtml() {
         h += `<br><span class='subtitles questLogToggle'>Past quests (${Q.log.length})</span><br>` +
             `<div class='a' style='max-height:${open ? 'none' : '0'}'>${Q.log.map((x) => `${x.text} <small>(${x.how})</small>`).join('<br>')}</div>`;
     }
-    const wall = state.trophies || [];       // a copy of the hunters' trophy wall (src/ui/trophyWall.js), in the order he hung them
+    const wall = state.trophies || [];       // a copy of the hunters' trophy wall (src/ui/trophyWall.js), in the order he hung them; a click opens its card
     if (wall.length) h += `<br><span class='subtitles'>Trophies (${wall.length})</span><br><div class='trophyShelf'>` + wall.map((b) =>
-        `<span class='trophyItem'><img class='parcel' src='${art(`item_trophy_${b}`)}'/><small>${enemyTypes[b] ? enemyTypes[b].name : b}</small></span>`).join(' ') + `</div>`;
+        `<span class='trophyItem' data-info='trophy:${b}'><img class='parcel' src='${art(`item_trophy_${b}`)}'/></span>`).join(' ') + `</div>`;
+    const tro = String(ui.questInfo || '').startsWith('trophy:') ? ui.questInfo.slice(7) : '';
+    if (tro && wall.includes(tro)) h += trophyCard(tro);
     return h;
 }
 export function questsPageHtml() {

@@ -468,7 +468,7 @@ function guildReport() {
             if (run.guildRoute == 'bench') { clearBubble(); walkWizardTo(BESIDE_HUNTER); break; }       // to the hunter's side, to lay Capricor's head down
             print(`The hunter leads the way to the trophy wall, ${wizardName()} follows`);
             walkToWall(TROPHY_ROOM, run.guildHunter, wizardStop()); break;       // hunter first, he turns at his spot, then the wizard to the plaque's place
-        case 5: quests.handIn(); hang(run.guildRoute == 'bench' ? quests.capricorTrophy() : quests.trophyBoss());       // shows now, and leaves the inventory
+        case 5: quests.noteTrophy(run.guildRoute == 'bench' ? quests.capricorTrophy() : quests.trophyBoss()); quests.handIn(); hang(run.guildRoute == 'bench' ? quests.capricorTrophy() : quests.trophyBoss());       // shows now, and leaves the inventory
                 print(`${wizardName()} hangs the trophy on the wall`); break;
         case 6: pay(); break;
         case 7: if (run.guildRoute == 'bench') walkWizardTo(0, leave); else leave();
