@@ -73,14 +73,16 @@ export function handHelpWizard() {
         lucky();
         return true;
     }
-    if (p.hp >= p.hpBase || !pay("handHerb")) return false;
-    const heal = Math.min(p.hpBase - p.hp, p.hpBase * config.hand.herbShare * getRandomInt(50, 150) / 100);
-    p.hp += heal;
-    updateHeading();
-    spell(pickRandomItem(HERBS.join(",")), true, 0, 0, null, true);       // the herb shows for a moment
-    print(`${wizardName()} ${pickRandomItem(lines("herb"))} (+${roundNumbertoLetter(heal)})`);
-    lucky();
-    return true;
+    // DISABLED for now (author: the herb/mushroom touch is not liked; rework later). Out of a fight the touch does nothing.
+    // if (p.hp >= p.hpBase || !pay("handHerb")) return false;
+    // const heal = Math.min(p.hpBase - p.hp, p.hpBase * config.hand.herbShare * getRandomInt(50, 150) / 100);
+    // p.hp += heal;
+    // updateHeading();
+    // spell(pickRandomItem(HERBS.join(",")), true, 0, 0, null, true);       // the herb shows for a moment
+    // print(`${wizardName()} ${pickRandomItem(lines("herb"))} (+${roundNumbertoLetter(heal)})`);
+    // lucky();
+    // return true;
+    return false;
 }
 
 // Called by enemyAttack with the hit about to land: an armed graze turns a killing hit into 1 HP left (and is used up).
