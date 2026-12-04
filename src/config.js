@@ -150,8 +150,8 @@ export const config = {
         worldDivisor: 108,         // 1 month away is about 6.7 world hours
         minSeconds: 300,           // shorter than this changes nothing (a reload, a quick look elsewhere)
         capDays: 90,               // elapsed time is capped (a clock set forward cannot farm): 20 world hours
-        faithLossPerHour: 0.02,    // share of his faith lost per world hour (compounds, never below 0)
-        goldDriftPerHour: 0.005,   // gold moves up or down by up to this share per world hour
+        faithLossPerHour: 0.0157,  // share of his faith lost per world hour (compounds, never below 0): about 10% after a month away (6.7 world hours)
+        goldLossPerHour: 0.005,    // gold only falls, by a random share up to this per world hour (up to about 3% in a month)
         levelsPerHour: 0.3,        // expected levels per world hour (his normal pace is 3 to 6)
         maxLevels: 3,              // most levels one absence can give, and never up to the next chapter level
         softDeadHours: 6.6,        // from here (a little under 1 month) he has fallen; the god can revive him
