@@ -46,6 +46,7 @@ const npcCanvas = el("npcCanvas");
 function updateHeading() {
     if (!run.simulation) showHeading();
     stats.max("faith.highest", Math.round(state.player.faith));
+    stats.min("faith.lowest", Math.round(state.player.faith));
     stats.max("gold.highest", Math.round(state.player.gold));
     //calcule % of xp bar
     ui.xpPercent = 1 - (state.player.xpNext - state.player.xp) / (state.player.xpNext - state.player.xpPast)

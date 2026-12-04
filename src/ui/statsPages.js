@@ -210,7 +210,9 @@ function goldSection() {
 function faithTotalsSection() {
     return section('Faith') +
         line('Faith now', n(state.player.faith)) +
-        line('Given to you', n(stats.get('gold.offered')));
+        line('Given to you', n(stats.get('gold.offered'))) +
+        line('Highest faith', n(stats.get('faith.highest'))) +
+        line('Lowest faith', n(stats.get('faith.lowest')));
 }
 
 // The belief meter: a bar from the lowest to the highest belief, filled up to his value, with a
@@ -263,6 +265,13 @@ function faithSection() {
         line('Time as a doubter', hoursText(stats.get('belief.time.doubter') || 0)) +
         line('Time as an atheist', hoursText(stats.get('belief.time.atheist') || 0)) +
         line('Boss hits that raised belief', n(stats.get('belief.moment.bossHit'))) +
+        line('Times he lost his faith in you', n(stats.get('belief.reached.atheist'))) +
+        line('Times he doubted', n(stats.get('belief.reached.doubter'))) +
+        line('Times he became a believer', n(stats.get('belief.reached.believer'))) +
+        line('Times he became devout', n(stats.get('belief.reached.devout'))) +
+        line('Touches he refused', n(stats.get('belief.touchesRefused'))) +
+        line('Signs that tried to win him back', n(stats.get('winback.acts'))) +
+        line('Quiet ticks of silence', n(stats.get('belief.silenceTicks'))) +
         section('Where faith came from') +
         line('From prayers', n(stats.get('faith.gain.prayer'))) +
         line('From offerings', n(stats.get('faith.gain.offering'))) +
@@ -279,6 +288,16 @@ function faithSection() {
         section('Shrines') +
         line('Visited', n(stats.get('faith.shrines'))) +
         line('Passed by', n(stats.get('faith.shrineSkipped'))) +
+        line('Offers he could not refuse', n(stats.get('faith.mandatoryOffers'))) +
+        section('Dreams') +
+        line('Sent by you', n(stats.get('dream.godSent'))) +
+        line('Nightmares sent by you', n(stats.get('nightmare.godSent'))) +
+        line('Dreams of his own', n(stats.get('dream.random'))) +
+        line('Nightmares of his own', n(stats.get('nightmare.random'))) +
+        section('Rescues') +
+        line('Carried away', n(stats.get('death.carried'))) +
+        line('Caravans thanked', n(stats.get('revive.caravanThanked'))) +
+        line('Shamans paid', n(stats.get('revive.shamanPaid'))) +
         section('Your touches') +
         line('Heals', n(stats.get('god.heals'))) +
         line('Revivals', n(stats.get('god.touches'))) +
