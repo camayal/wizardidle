@@ -24,7 +24,7 @@ New idea: one line here, its text in the matching file. Nothing here is a commit
 
 **With a plan**
 - Map revamp (mostly built): left are border scenes for the other zone pairs, the Heidan portals, the Dunes shore, names on the maps → [docs/plans/MAPS.md](docs/plans/MAPS.md)
-- Faith rebalance, belief levels, rescuers → [docs/plans/for_implementation_faith.md](docs/plans/for_implementation_faith.md)
+- Faith and belief (steps 1-8 built): left are relics, a few rescuers, orders, and the belief balance → [docs/plans/for_implementation_faith.md](docs/plans/for_implementation_faith.md)
 - Professions: reagents, items, vendors → [docs/plans/PROFESSIONS.md](docs/plans/PROFESSIONS.md)
 - Stats for almost everything, playtest tools → [docs/plans/STATS.md](docs/plans/STATS.md)
 - Souls of erased wizards in the final battle → [docs/plans/ERASURE.md](docs/plans/ERASURE.md)
