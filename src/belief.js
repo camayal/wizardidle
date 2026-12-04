@@ -44,11 +44,21 @@ export function beliefLevel() {
 let lastKind = "", repeats = 0;       // miracle tolerance (not saved)
 const SATURATING = ["touch", "critic", "superCritic", "bossHit", "finalBlow"];      // fix D: what plain help is made of; the big moments (saved, answered prayer, low-HP heal) keep their weight
 let plainRun = 0, lastPlainAt = -1e12;
+// The god's act (a sign in the sky, the touch on the sleeping bag, a pilgrim; src/winback.js): for a while an Atheist feels the shrines he
+// passes and the dreams that call him. Without it they move nothing (decided 2026-12-03: only the god's choices win him back).
+let actAt = -1e12;
+export function winbackAct() { actAt = playTime(); stats.count("winback.acts"); }
+export function godActedLately() { return playTime() - actAt <= b().actWindowMs; }
+
 export function beliefMoment(kind, floor) {
     if (state.player.beliefLost) return;
     const weight = b().weights[kind];
     if (!weight) return;
     const p = state.player;
+    if (b().fixAct && beliefLevel() == "atheist" && b().actGated.split(",").includes(kind) && !godActedLately()) {
+        stats.count(`belief.gated.${kind}`);      // an Atheist's way back that waited for the god
+        return;
+    }
     if (floor !== undefined && weight < 0 && p.belief <= floor) return;
     let gain = weight;
     if (weight > 0 && b().fixSaturation && SATURATING.includes(kind)) {      // fix D: plain touches in a row count less, down to nothing (src/fixes.js)

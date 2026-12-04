@@ -8,7 +8,7 @@ import { config } from './config.js';
 import { state } from './state.js';
 import { run, fight, ui } from './runtime.js';
 import { playTime, stats } from './stats.js';
-import { isDoubting, beliefLevel, beliefMoment } from './belief.js';
+import { isDoubting, beliefLevel, beliefMoment, winbackAct } from './belief.js';
 import { faithChange } from './faith.js';
 import { nudgeCost } from './nudge.js';
 import { handHelpWizard, handWeakenEnemy } from './hand.js';
@@ -42,6 +42,7 @@ export function signTouch() {
     if (ui.bagSpot != null) {                                     // asleep: a dream of a shrine
         if (!doubting || run.dreamShrine || !pay()) return false;
         run.dreamShrine = true;
+        winbackAct();
         stats.count("sign.dream");
         printDivine(`<i>${wizardName()} ${pickRandomItem(DREAM)}</i>`);
         return true;
@@ -58,6 +59,7 @@ export function signTouch() {
     if (doubting && TOWNS.includes(state.zone.current)) {         // in a town: a pilgrim
         if (!cooled("pilgrimAt", config.winback.pilgrimCooldownMs) || !pay()) return false;
         run.pilgrimAt = playTime();
+        winbackAct();
         stats.count("sign.pilgrim");
         beliefMoment(beliefLevel() == "atheist" ? "pilgrim" : "pilgrimDoubter");
         printDivine(`<i>${wizardName()} ${pickRandomItem(PILGRIM)}</i>`);
@@ -73,6 +75,7 @@ export function signTouch() {
     if (!doubting || !pay()) return false;                        // otherwise a sign in the sky
     run.signAt = playTime();
     const gets = YesOrNot(signChance(), 0);
+    winbackAct();                                                  // sent: the god acted, whether or not it got through
     stats.count("sign.sent");
     stats.count(gets ? "sign.gotThrough" : "sign.missed");
     if (gets) beliefMoment("sign");

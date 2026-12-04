@@ -25,6 +25,7 @@ import { calculateFe } from './wizard.js';
 import { signTouch } from './winback.js';
 import { faceLogro, faceWord, sanctuaryOnHeal, smiteFor } from './miracles_spells.js';
 import { godActed } from './milestones.js';
+import { taintHealFactor } from './taint.js';
 import { noteHelp, prayerAnswered } from './prayers.js';
 
 // Touch on the wizard: revive him if he has fallen, otherwise heal him, at a cost in faith.
@@ -85,7 +86,7 @@ function healByTouch() {
     if (isAtheist()) { if (!handHelpWizard()) refuseTouch(); return; }       // the invisible hand: he never knows
     const answered = prayerAnswered();      // a prayer was open: the heal works at full strength
     const healOperation = state.player.hpBase * stat("fHeal");
-    let healHit = getRandomInt(healOperation * 0.5, healOperation * 2) * (beliefLevel() == 'doubter' && !answered ? config.belief.doubterHealFactor : 1);
+    let healHit = getRandomInt(healOperation * 0.5, healOperation * 2) * (beliefLevel() == 'doubter' && !answered ? config.belief.doubterHealFactor : 1) * taintHealFactor();
     if (Math.round(state.player.hp) + Math.round(healHit) > Math.round(state.player.hpBase)) {
         healHit = Math.round(state.player.hpBase) - Math.round(state.player.hp);
     }

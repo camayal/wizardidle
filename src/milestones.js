@@ -32,7 +32,7 @@ export function milestone(kind) {
     updateHeading();
 }
 
-// Silence: the god has done nothing for a while. Belief drifts down (never below his start by silence alone).
+// Silence: the god has done nothing for a while. Belief drifts down, with no floor (a road into Atheist; only while the game is closed does it stop at his start).
 let lastAct = 0;
 export function godActed() { lastAct = playTime(); }
 
@@ -44,5 +44,5 @@ export function silenceTick() {
 
 // While the game was closed: the same drift per world hour.
 export function driftAway(hours) {
-    for (let n = Math.min(120, Math.floor(hours * config.milestone.driftPerWorldHour)); n > 0; n--) beliefMoment("silence", config.milestone.silenceFloor);
+    for (let n = Math.min(120, Math.floor(hours * config.milestone.driftPerWorldHour)); n > 0; n--) beliefMoment("silence", config.milestone.awayFloor);
 }

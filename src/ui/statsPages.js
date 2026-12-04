@@ -267,6 +267,15 @@ function faithSection() {
         line('From prayers', n(stats.get('faith.gain.prayer'))) +
         line('From offerings', n(stats.get('faith.gain.offering'))) +
         line('From cleansing corruption', n(stats.get('faith.gain.cleanse'))) +
+        section("The gravedigger's taint") +
+        line('Times tainted', n(stats.get('taint.raised'))) +
+        line('Cleansed at a shrine', n(stats.get('taint.cleansed.shrine'))) +
+        line('Cleansed by a boss', n(stats.get('taint.cleansed.boss'))) +
+        line('Worn off with time', n(stats.get('taint.cleansed.time'))) +
+        line('Weakened heals', n(stats.get('taint.healsWeakened'))) +
+        line('Corrupted foes met', n(stats.get('taint.corruptedMet'))) +
+        line('Corrupted foes killed (no faith)', n(stats.get('taint.corruptedKilled'))) +
+        line('Time tainted', hoursText(stats.get('taint.ms') || 0)) +
         section('Shrines') +
         line('Visited', n(stats.get('faith.shrines'))) +
         line('Passed by', n(stats.get('faith.shrineSkipped'))) +

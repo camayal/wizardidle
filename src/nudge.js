@@ -8,7 +8,7 @@ import { config } from './config.js';
 import { state } from './state.js';
 import { run } from './runtime.js';
 import { stats } from './stats.js';
-import { beliefLevel } from './belief.js';
+import { beliefLevel, winbackAct } from './belief.js';
 import { faithChange } from './faith.js';
 import { calculateFe } from './wizard.js';
 import { NUDGE_TEXTS, THEN } from './data/nudgeTexts.js';
@@ -41,7 +41,7 @@ export function touchSpot(spot) {
     const thens = THEN[spot.kind] || THEN.exit, then = thens[Math.floor(Math.random() * thens.length)];
     printDivine(`<i>${line.replace('{then}', follows ? then : '').replace('{where}', spot.label || 'there').replace('{name}', wizardName()).trim()}</i>`);
     const travels = spot.kind == 'exit' || spot.kind == 'mouth';
-    if (follows && spot.kind == 'dream') { run.godDream = spot.to || 'nightmare'; stats.count('nudge.used.dream'); }       // tonight's sleep (src/dream.js)
+    if (follows && spot.kind == 'dream') { run.godDream = spot.to || 'nightmare'; stats.count('nudge.used.dream'); if (run.godDream != 'nightmare') winbackAct(); }       // tonight's sleep (src/dream.js)
     else if (follows) run.nudge = { kind: spot.kind, to: spot.to, label: spot.label, fresh: true, life: travels ? config.faith.nudgeTravelLife : config.faith.nudgeLife };
     if (follows && spot.kind != 'find' && spot.kind != 'dream') interruptForNudge();       // what he is doing gives way (a walk out, a study), never a fight
     return 'done';

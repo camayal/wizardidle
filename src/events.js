@@ -34,6 +34,7 @@ import { gateDoors, towerStairFloor } from './data/connectors.js';
 import { beliefMoment, isAtheist, isDoubting, shrineChance } from './belief.js';
 import { faithChange } from './faith.js';
 import { ownPrayer } from './milestones.js';
+import { cleanseTaint } from './taint.js';
 import { endFind, nudgeEvent, studyFocus, tickNudge } from './nudge.js';
 import { showFindSpot } from './ui/hotspots.js';
 
@@ -396,6 +397,7 @@ function prayEV(){
     if (dreamed) stats.count("winback.dreamShrine");
     if (questShrine || dreamed || YesOrNot(shrineChance(stat("pFindCapel")),0)){      // by his belief level (an Atheist never enters)
         beliefMoment("prayer");
+        cleanseTaint("shrine");
         quests.onShrine();
         stats.count("faith.shrines");
         stats.count(`faith.shrineZone.${state.zone.current}`);

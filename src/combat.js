@@ -32,6 +32,7 @@ import { grazeHit } from './hand.js';
 import { clearMiracles, providenceHit, sanctuaryAbsorb } from './miracles_spells.js';
 import { fixesCloseCall, fixesFightEnd, fixesFightReset, fixesWatchHp } from './fixes.js';
 import { milestone } from './milestones.js';
+import { cleanseTaint, isTainted, taintedEnemy, taintWizard } from './taint.js';
 import { carryAway, pickRescuer, rescueScene } from './rescuers.js';
 import { clearPrayer, despairCheck, hardened } from './prayers.js';
 
@@ -122,6 +123,7 @@ function defeatEnemy() {
         stats.count(`kill.boss.${fight.enemy}`);
         stats.first("first.bossKill");
         milestone("boss");
+        cleanseTaint("boss");
         logro.set(logro.logro_primerbossderrotado);
     } else if (fight.hydraCombat) {
         stats.count("kill.hydras", 1, { world: true });
@@ -151,7 +153,10 @@ function defeatEnemy() {
     // faith: cleansing a corrupted enemy gains faith; while in sin every kill costs faith
     let faithText;
     if (!fight.bossCombat && !fight.hydraCombat) {
-        if (enemySprites[fight.enemyAndNumber].corrupted && !state.player.inSin) {
+        if (enemySprites[fight.enemyAndNumber].corrupted && isTainted()) {
+            stats.count("taint.corruptedKilled");       // no faith while tainted: the taint cannot be farmed
+            faithText = "";
+        } else if (enemySprites[fight.enemyAndNumber].corrupted && !state.player.inSin) {
             run.feGanada = calculateFe() * 5;
             run.feGanada = faithChange(run.feGanada * state.player.faithMultiplier, "cleanse");
             faithText = `, also gained ${ui.spiritIcon} ${roundNumbertoLetter(run.feGanada)} by corruption eradication`;
@@ -294,6 +299,7 @@ function scheduleSelfRevive() {
             fight.pjDead = false;
             if (rescuer) state.player.hp = Math.max(state.player.hp, state.player.hpBase * rescuer.hp);       // a rescuer heals him; getting up alone does not
             if (rescuer && rescuer.carry) carryAway();       // the caravan moves him on
+            if (rescuer && rescuer.who == "digger") taintWizard();       // the gravedigger raises him tainted (src/taint.js)
             drawWizard();
         };
         const finish = () => {
@@ -418,7 +424,7 @@ function setUpBoss() {
 
 // A normal enemy of the zone: one of its family's sprites, with the spell of its type.
 function setUpEnemy() {
-    const forced = run.forceEnemy;    // dev tools can ask for one sprite (src/dev/tests.js)
+    const forced = run.forceEnemy || taintedEnemy(state.zone.current);    // dev tools can ask for one sprite (src/dev/tests.js); a tainted wizard meets corruption more often (src/taint.js)
     run.forceEnemy = undefined;
     if (isSpectrum(forced)) return setUpSpectrum(forced);
     fight.enemy = forced ? forced.replace(/\d+$/, "") : pickRandomItem(zones[state.zone.current].enemies).toLowerCase();

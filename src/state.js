@@ -49,6 +49,7 @@ function newState() {
             enemyAttackRange: 0,
             xpPerEnemy: 0,
             lastBattleGold: 0,
+            taintedAt: 0,             // the gravedigger's taint (src/taint.js): play time (ms) it began, 0 = clean
             inSin: false,             // planned in v1 (lose faith after killing), never switched on
         },
         zone: {

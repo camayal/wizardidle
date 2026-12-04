@@ -44,23 +44,26 @@ export const config = {
             blessing: 3,                       // several lucky moments: he feels watched over (hidden blessings)
             pilgrim: 1,                        // a believer talks to an Atheist in a town
             pilgrimDoubter: 2,                 //   ... and to a Doubter
-            heldMissed: -6,                    // fix A, a hard fight ends with no touch while Devout (PLACEHOLDER, for the belief sims)
-            heldLate: -3,                      // fix A, the first touch of a hard fight came late while Devout (PLACEHOLDER)
-            prideCloseCall: -1,                // fix B, a close call won alone, in place of closeCall (PLACEHOLDER)
-            prideBoss: -2,                     // fix B, a boss killed with no touch (PLACEHOLDER)
+            heldMissed: -25,                   // fix A, a hard fight ends with no touch while Devout (PLACEHOLDER, the strong values of the belief sims)
+            heldLate: -12,                     // fix A, the first touch of a hard fight came late while Devout (PLACEHOLDER)
+            prideCloseCall: -5,                // fix B, a close call won alone, in place of closeCall (PLACEHOLDER)
+            prideBoss: -10,                    // fix B, a boss killed with no touch (PLACEHOLDER)
         },
         // The four belief fixes to simulate (docs/plans/for_implementation_faith.md, Decisions 2026-12-03; src/fixes.js).
-        // Every switch is 0 = off: the game is unchanged until the author picks. All the numbers under them are PLACEHOLDERS for the sims.
-        fixHeld: 0,                            // A "held Devout": at Devout he expects help in a hard fight; none, or late, costs belief
-        fixPride: 0,                           // B "pride": a close call won alone and a boss killed with no touch lower belief
-        fixUnseen: 0,                          // C "unseen hand": the invisible hand and its luck give no belief (no blessings, no close-call credit)
+        // Decided 2026-12-03: A, B (no floor) and C are on, D is off. All the numbers under them are PLACEHOLDERS until the author plays.
+        fixHeld: 1,                            // A "held Devout": at Devout he expects help in a hard fight; none, or late, costs belief
+        fixPride: 1,                           // B "pride": a close call won alone and a boss killed with no touch lower belief
+        fixUnseen: 1,                          // C "unseen hand": the invisible hand and its luck give no belief (no blessings, no close-call credit)
         fixSaturation: 0,                      // D "saturation": plain touches stop raising belief when they come one after another
         heldHpLine: 0.3,                       // A: a fight is hard if he goes below this share of his HP (a boss fight always is)
         heldLateMs: 6000,                      // A: a first touch later than this after he went low is late (play time)
-        prideFloor: -20,                       // B: pride never takes belief below this (the idle player is never pushed to Atheist by it)
+        prideFloor: -100,                      // B: pride never takes belief below this: -100 = no floor (a silent god's wizard falls into Atheist)
         saturationStep: 0.05,                  // D: each plain touch in a row counts this much less, down to nothing
         saturationRestMs: 300000,              // D: this long without a plain touch and the wonder is back (play time)
 
+        fixAct: 1,                             // E "only the god's act": an Atheist moves on passing a shrine or a calling dream only if the god acted lately (a sign, the dream touch, a pilgrim; src/winback.js winbackAct)
+        actWindowMs: 300000,                   // E: "lately" = this long after the god's act (play time; PLACEHOLDER)
+        actGated: 'passedShrine,dreamAtheist', // E: the moments an Atheist only feels after an act
         nightmareFloor: 0,                     // a nightmare never takes belief below this (the Believer line)
         closeCallLine: 0.1,
         superCriticChance: 0.1,                // 1 in 10 of the god's critics (the author)
@@ -72,6 +75,12 @@ export const config = {
         selfXp: 0.3, selfCrit: 0.1,            // self-reliance: at the lowest belief he earns this much more XP and crit chance on his own (placeholders)
         healCostFactor: 1.5,                   // a healing touch costs this share of the faith an attack of the same size would (a first number to tune)
         devoutShrine: 0.15, doubterShrine: -0.15,
+    },
+    // The gravedigger's taint (src/taint.js): placeholders.
+    taint: {
+        ms: 900000,                // how long it lasts if nothing clears it sooner (play time)
+        healFactor: 0.5,           // the god's heals on him work this share
+        corruptChance: 0.3,        // chance an enemy is a corrupted one of the zone's families
     },
     // The invisible hand (an Atheist's touches, src/hand.js): placeholders, tune with the playtests.
     rescuer: {
@@ -85,7 +94,8 @@ export const config = {
         prayerChance: { devout: 1, believer: 0.75, doubter: 0.4, atheist: 0 },      // per rest and level up
         boss: 3, chapter: 5, zone: 2, closeCall: 1,                                 // milestone faith, in prayers' worth
         silenceMs: 600000,         // the god silent this long: belief drifts down by 1 per tick (a tick a minute while it lasts)
-        silenceFloor: 20,          // ... but silence alone never takes him below his start
+        silenceFloor: -100,        // ... no floor now: a silent god's wizard keeps falling into Atheist (decided 2026-12-03; 20, his start, was the old floor)
+        awayFloor: 20,             // the drift while the game was closed keeps the old floor: one long absence must not make an Atheist
         driftPerWorldHour: 6,      // the same drift while the game is closed
         driftOnShrineSkipShare: 0.5,   // softer drains: skipping a shrine or getting up alone costs this share (nothing for a Doubter or Atheist)
     },

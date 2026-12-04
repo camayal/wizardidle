@@ -8,6 +8,7 @@
 //   hit=0.5      hits the enemy now and then (every hitEvery=10 steps) while faith is above this share of the maximum
 //   sign=1       touches the scene while he is a Doubter or Atheist (signs, pilgrims: winning him back), outside altars
 //   belief=-80   he starts with this belief (to play the hand and the way back)
+//   dream=1      lays a sleeping bag at every camp rest and touches it while he is a Doubter or Atheist (the dream touch; the sim draws no bag)
 //   nudge=1      touches a made-up spot of the scene now and then (a shrine, an inn, a study, a zone to walk to), src/nudge.js
 
 import { state } from '../state.js';
@@ -18,6 +19,7 @@ import { isDoubting } from '../belief.js';
 import { newScene, touchSpot } from '../nudge.js';
 import { config } from '../config.js';
 import { zones } from '../data/zones.js';
+import { stats } from '../stats.js';
 
 const BOTS = {
     idle: { heal: 0, revive: false, tithe: false },
@@ -34,6 +36,8 @@ export function makeBot(params) {
     rules.hit = params.has('hit') ? Number(params.get('hit')) : 0;
     rules.hitEvery = Number(params.get('hitEvery') || 10);
     rules.sign = params.get('sign') == '1';
+    rules.dream = params.get('dream') == '1';
+    let camps = 0;
     const belief0 = params.has('belief') ? Number(params.get('belief')) : null;
     let steps = 0;
     const spots = () => [{ kind: 'place', to: 'shrine', label: 'the shrine' }, { kind: 'place', to: 'inn', label: 'the inn' }, { kind: 'place', to: 'study', label: 'the old stones' },
@@ -50,6 +54,9 @@ export function makeBot(params) {
             const p = state.player;
             if (belief0 !== null && steps === 1) { p.belief = belief0; const c = config.belief; p.beliefLevel = belief0 >= c.devout ? 'devout' : belief0 >= c.doubter ? 'believer' : belief0 >= c.atheist ? 'doubter' : 'atheist'; }
             if (rules.hit > 0 && steps % rules.hitEvery === 0 && fight.enemy && p.faith > faithMax() * rules.hit) npcBtn();
+            const nowCamps = stats.get('sleep.camping');       // a camp rest began since the last step: touch the bag
+            if (rules.dream && nowCamps > camps && isDoubting()) { ui.bagSpot = 52; centerBtn(); ui.bagSpot = null; }
+            camps = nowCamps;
             if (rules.sign && steps % 15 === 0 && isDoubting() && !/altar/i.test(ui.currentBackGround || '')) centerBtn();
             if (rules.heal > 0 && p.hp < p.hpBase * rules.heal && p.faith > 0 && !run.disablePjBtn) pjBtn();
             if (rules.tithe && !run.disableCenterBtn && p.gold > 0 && /altar/i.test(ui.currentBackGround || '')) centerBtn();
