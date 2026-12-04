@@ -27,7 +27,8 @@ Read this before opening any code. Plain JavaScript modules, no build step; the 
 - spells.js: spell sprite animation on the spell canvas and which spell is cast.
 - wizard.js: levelling, XP, gold, faith from gold, trainable skills.
 - belief.js: belief meter (-100 to +100), its four levels, shrine and touch costs.
-- fixes.js: the four belief fixes behind switches (config.belief.fixHeld, fixPride, fixUnseen, fixSaturation, all off; saturation lives in belief.js beliefMoment). Placeholders for the sims; tools/belief_balance.py runs them.
+- fixes.js: the four belief fixes behind switches (config.belief.fixHeld, fixPride, fixUnseen on, fixSaturation off; saturation lives in belief.js beliefMoment). Placeholders until the author plays; tools/belief_balance.py runs the sims. Also in belief.js: `winbackAct()` (the god's act: sign, bag dream, pilgrim, followed dream nudge; called from winback.js and nudge.js) opens a window (config.belief.actWindowMs) in which an Atheist feels passedShrine and dreamAtheist; outside it they are gated (stat belief.gated.*).
+- taint.js: the gravedigger's taint (rescuers.js digger, combat.js `rise`): `taintWizard`, `isTainted`, `cleanseTaint(how)` (shrine in events.js prayEV, boss kill in combat.js, time; the Cleanse order is not built: call it with "order"), `taintHealFactor` (divine.js healByTouch), `taintedEnemy` (combat.js setUpEnemy). Numbers in config.taint; saved as state.player.taintedAt.
 - divine.js: the god's three touches (wizard, scene, enemy).
 - story.js: chapters unlocked by level, history scroll, story events.
 - travel.js: changing zone and stage, picking backgrounds; crossings between zones (walk across connector and border scenes, `planFight`: a plain fight can stop him mid-scene, mirrored when he walks right to left).

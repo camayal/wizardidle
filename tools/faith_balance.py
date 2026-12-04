@@ -126,7 +126,7 @@ EXPERIMENTS = {
     # 2026-12-03 belief setup: the game's own defaults (fixes A, B no floor, C on; D off; Atheist's ways back need the god's act), no overrides
     'beliefsetup': {**BELIEF_GODS, 'winback (atheist -80)': WINBACK},
     # the pace of the fall into Atheist: an idle wizard with the silence weight (belief per minute of silence) and the pride weights varied
-    'beliefpace': {f'idle / silence {s} / pride {p}': 'god=idle&' + S(belief__weights__silence=s, belief__weights__prideCloseCall=p[0], belief__weights__prideBoss=p[1]) for s in (-0.25, -0.5, -1, -2) for p in ((-2, -4), (-5, -10))},
+    'beliefpace': {f'idle / silence {s} / pride {p}': 'god=idle&' + S(belief__weights__silence=s, belief__weights__prideCloseCall=p[0], belief__weights__prideBoss=p[1]) for s in (-0.25, -0.5, -0.7, -0.85, -1, -2) for p in ((-2, -4), (-5, -10))},
     'beliefwindow': {f'winback / window {w // 60000} min': WINBACK + '&' + S(belief__actWindowMs=w) for w in (60000, 300000, 900000, 3600000)},
     'revive': {f'revive {v}': ACTIVE + '&' + S(faith__reviveFe=v) for v in (0, 1, 3, 6)},
 }

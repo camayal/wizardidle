@@ -19,7 +19,7 @@ export const config = {
             savedFromKillingBlow: 8,           // a heal touch that keeps him alive through the enemy's next hit
             lowHpHeal: 5,
             prayerAnswered: 10,                // the god heals him inside the prayer window (src/prayers.js)
-            silence: -1,                       // one tick of the god's silence (src/milestones.js)
+            silence: -0.6,                     // one tick of the god's silence, no floor: a silent god's wizard falls into Atheist about level 30-60 (PLACEHOLDER, docs/playtests/2026-12-03-belief-setup)
             expectedMissed: -4,                // extra, when the ignored prayer came after he had learnt to count on the god
             prayerIgnored: -8,                 // the window closes with no answer (he also gains Hardened Heart)
             finalBlow: 5,                      // the god's touch kills the enemy

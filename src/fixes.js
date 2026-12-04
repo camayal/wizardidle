@@ -1,5 +1,5 @@
 // Wizard Idle - the four belief fixes (docs/plans/for_implementation_faith.md, Decisions 2026-12-03). Each is behind its own
-// switch in config.belief (fixHeld, fixPride, fixUnseen, fixSaturation), all off: the game plays as before until the author picks.
+// switch in config.belief (fixHeld, fixPride, fixUnseen, fixSaturation). Decided 2026-12-03: A, B (no floor) and C are on, D is off; numbers are placeholders until the author plays.
 // Numbers are placeholders for the belief sims (tools/faith_balance.py, group beliefix).
 //   A held Devout: at Devout a hard fight that ends with no touch (or a first touch that comes late) costs belief.
 //   B pride:       a close call won alone, or a boss killed with no touch, lowers belief instead of raising it.

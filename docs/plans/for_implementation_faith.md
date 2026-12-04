@@ -21,7 +21,7 @@ Steps 1 to 8 (dev, 2026-12-03): the two meters, faith in and out, belief moments
    | Shard of the Divine crosier | Keepsake | One jump to Doubter, once per wizard; only after chapter II |
    | Letter from a fallen wizard | Scroll | From a cemetery wizard (by name) who died faithless and regretted it; a little belief and a story line |
 
-2. **Gravedigger's taint** (decided 2026-12-03, see Decisions): today a stub (half HP "with a warning", faith loss of getting up ×1.5). To build: he rises **tainted**; heals on him work weaker and corrupted enemies come for him more often, until a shrine visit, your Cleanse order, killing a boss, or enough time clears it. Killing corrupted enemies gives **no** faith.
+2. **Gravedigger's taint:** built 2026-12-04 (src/taint.js, config.taint). Missing: the Cleanse order (call `cleanseTaint("order")` when it exists).
 3. **Achievements:** reaching Devout, and *Repentance* (Atheist back to Believer). Not found in the code; each goes to the author for approval.
 4. **Whispers heard by belief** (not built, dev 2026-12-03): today the secret quests' whispers reach every wizard alike. Planned: a Believer or Devout always hears one, a Doubter sometimes, an Atheist rarely and then as his own thought (*"a thought he can't shake"*); whispers don't move belief. Plus a whispers heard/missed stat.
 5. **Chapter X hand** (not built): while *Lost*, the invisible hand works weaker, and his luck excuses turn bitter (*"luck, again. I need no one"*). Today Lost only counts as Atheist.
