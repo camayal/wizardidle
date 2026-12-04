@@ -30,6 +30,7 @@ import { art } from './media.js';
 import { faithChange } from './faith.js';
 import { grazeHit } from './hand.js';
 import { clearMiracles, providenceHit, sanctuaryAbsorb } from './miracles_spells.js';
+import { fixesCloseCall, fixesFightEnd, fixesFightReset, fixesWatchHp } from './fixes.js';
 import { milestone } from './milestones.js';
 import { carryAway, pickRescuer, rescueScene } from './rescuers.js';
 import { clearPrayer, despairCheck, hardened } from './prayers.js';
@@ -106,7 +107,8 @@ function defeatEnemy() {
     const rounds = run.multipleEventsCounter - 1;      // before endEvent starts the count again
     endEvent();
     // belief: a close call he came through on his own
-    if (!fight.godHelped && state.player.hp < state.player.hpBase * config.belief.closeCallLine) { beliefMoment("closeCall"); milestone("closeCall"); }
+    fixesFightEnd(true);        // the belief fixes (src/fixes.js), all off by default
+    if (!fight.godHelped && state.player.hp < state.player.hpBase * config.belief.closeCallLine) { fixesCloseCall(); milestone("closeCall"); }
     if (fight.enemy == "el_capricor") {
         // another wizard already killed "the last" one: it came back, and died again
         const again = world.cemetery.some((dead) => dead.achievements?.logro_ultimocapricor);
@@ -242,6 +244,7 @@ function wizardFalls() {
     }
     if (fight.bossCombat) logro.set(logro.logro_primeraderrotaporboss);
     recordFall();
+    fixesFightEnd(false);
     fight.polymorphed = false;
     updateLongestCombo();
     stats.reset("combat.combo");
@@ -318,6 +321,7 @@ function clearFight() {
     fight.healedFrom = 0;
     fight.godHelped = false;
     fight.handGraze = false;
+    fixesFightReset();
     clearMiracles();
     clearPrayer();
     fight.damageTaken = 0;
@@ -601,6 +605,7 @@ function normalAttack() {
 
 // The enemy hits the wizard (bosses harder, King Midas x2, divine spells x4).
 function enemyAttack() {
+    fixesWatchHp();
     let enemyHit = getRandomInt(state.player.enemyAttackRange * 0.5, state.player.enemyAttackRange * stat("fAttack")) * fight.bossMultiplier;
     if (fight.enemy == "midas") enemyHit *= 2;
     if (isDivineSpell(fight.spellEnemy)) enemyHit *= 4;

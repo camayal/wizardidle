@@ -42,6 +42,8 @@ export function beliefLevel() {
 // once the story has locked it ("lost").
 // `floor` (optional) stops a negative moment from taking belief below that value (nightmares).
 let lastKind = "", repeats = 0;       // miracle tolerance (not saved)
+const SATURATING = ["touch", "critic", "superCritic", "bossHit", "finalBlow"];      // fix D: what plain help is made of; the big moments (saved, answered prayer, low-HP heal) keep their weight
+let plainRun = 0, lastPlainAt = -1e12;
 export function beliefMoment(kind, floor) {
     if (state.player.beliefLost) return;
     const weight = b().weights[kind];
@@ -49,13 +51,20 @@ export function beliefMoment(kind, floor) {
     const p = state.player;
     if (floor !== undefined && weight < 0 && p.belief <= floor) return;
     let gain = weight;
-    if (weight > 0 && b().toleranceKinds.split(",").includes(kind)) {      // miracle tolerance: the same kind in a row counts less each time
+    if (weight > 0 && b().fixSaturation && SATURATING.includes(kind)) {      // fix D: plain touches in a row count less, down to nothing (src/fixes.js)
+        const now = playTime();
+        if (now - lastPlainAt > b().saturationRestMs) plainRun = 0;
+        lastPlainAt = now;
+        gain = weight * Math.max(0, 1 - b().saturationStep * plainRun++);
+    } else if (weight > 0 && b().toleranceKinds.split(",").includes(kind)) {      // miracle tolerance: the same kind in a row counts less each time
         repeats = kind == lastKind ? repeats + 1 : 0;
         lastKind = kind;
         gain = weight * Math.max(b().toleranceFloor, 1 - b().toleranceStep * repeats);
     }
+    const before = p.belief;
     p.belief = Math.max(b().min, Math.min(b().max, p.belief + gain));
     if (floor !== undefined && weight < 0) p.belief = Math.max(p.belief, floor);
+    stats.add(`belief.gain.${kind}`, p.belief - before);      // the real change per source (the belief playtests; not shown on the Stats page)
     stats.count(`belief.moment.${kind}`);
     stats.max("belief.highest", Math.round(p.belief));
     stats.min("belief.lowest", Math.round(p.belief));

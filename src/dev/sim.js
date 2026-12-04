@@ -49,9 +49,11 @@ function applySettings(text) {
     const applied = {}, unknown = [];
     for (const pair of (text || '').split(',').filter(Boolean)) {
         const [key, value] = pair.split(':');
-        if (key.includes('.')) {   // "faith.reviveFe:5": any config group and key
-            const [g, k] = key.split('.');
-            if (config[g] && k in config[g]) { config[g][k] = Number(value); applied[key] = Number(value); } else unknown.push(key);
+        if (key.includes('.')) {   // "faith.reviveFe:5" or "belief.weights.sign:3": any config path
+            const path = key.split('.'), k = path.pop();
+            let o = config;
+            for (const g of path) o = o && o[g];
+            if (o && typeof o == 'object' && k in o) { o[k] = Number(value); applied[key] = Number(value); } else unknown.push(key);
             continue;
         }
         const group = ['balance', 'baseStats'].find((g) => key in config[g]);

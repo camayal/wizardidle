@@ -20,6 +20,32 @@ import matplotlib.pyplot as plt
 ACTIVE = 'god=active'
 def S(**kw): return 'set=' + ','.join(f'{k.replace("__", ".")}:{v}' for k, v in kw.items())
 
+# The belief-fix sims (docs/playtests/2026-12-03-belief-fixes): who plays the god, and which fix switches are on (config.belief.fix*, src/fixes.js)
+BELIEF_GODS = {
+    'active 30%': 'god=active',
+    'heavy 60%': 'god=active&heal=0.6',
+    'idle': 'god=idle',
+    'hand 30% (atheist -80)': 'god=active&belief=-80&tithe=0',
+    'full god': 'god=active&hit=0.6&nudge=1&sign=1',
+}
+FIXES = {
+    'none': {},
+    'A held': {'belief__fixHeld': 1},
+    'B pride': {'belief__fixPride': 1},
+    'C unseen': {'belief__fixUnseen': 1},
+    'D saturation': {'belief__fixSaturation': 1},
+    'all four': {'belief__fixHeld': 1, 'belief__fixPride': 1, 'belief__fixUnseen': 1, 'belief__fixSaturation': 1},
+}
+
+# Two stronger sets of placeholders for fixes A, B and D (the first set, in config.belief, barely moved belief), and a diagnostic for the hand god
+STRONG = {
+    'medium': {'belief__weights__heldMissed': -12, 'belief__weights__heldLate': -6, 'belief__weights__prideCloseCall': -2, 'belief__weights__prideBoss': -4, 'belief__saturationStep': 0.1},
+    'strong': {'belief__weights__heldMissed': -25, 'belief__weights__heldLate': -12, 'belief__weights__prideCloseCall': -5, 'belief__weights__prideBoss': -10, 'belief__saturationStep': 0.25},
+}
+def strong_fix(level, fx):
+    on = {'belief__fixHeld': 1} if fx == 'A held' else {'belief__fixPride': 1} if fx == 'B pride' else {'belief__fixSaturation': 1} if fx == 'D saturation' else {k: 1 for k in ('belief__fixHeld', 'belief__fixPride', 'belief__fixUnseen', 'belief__fixSaturation')}
+    return {**STRONG[level], **on}
+
 EXPERIMENTS = {
     'gods': {
         'idle': 'god=idle',
@@ -87,6 +113,15 @@ EXPERIMENTS = {
     'devoutheavy': {f'devout touches x{v}, heavy heal only': 'god=active&heal=0.6&' + S(belief__devoutTouchCost=v) for v in (1, 1.5, 2, 3)},
     'healcost': {f'heal cost x{v}, {n}': f'god=active&heal={h}&' + S(belief__healCostFactor=v) for n, h in (('light 30%', 0.3), ('heavy 60%', 0.6)) for v in (1, 1.5, 2, 3)},
     'healdevout': {f'heal x{a}, devout x{b}, {n}': q + '&' + S(belief__healCostFactor=a, belief__devoutTouchCost=b) for n, q in (('heavy', 'god=active&heal=0.6'), ('full', 'god=active&hit=0.6&nudge=1&sign=1')) for a, b in ((1.5, 1.5), (2, 2))},
+    'beliefbase': dict(BELIEF_GODS),
+    'beliefix': {f'{n} / {fx}': q + ('&' + S(**FIXES[fx]) if FIXES[fx] else '') for n, q in BELIEF_GODS.items() for fx in FIXES},
+    'beliefstrong': {f'{n} / {fx} ({lv})': q + '&' + S(**strong_fix(lv, fx)) for lv in STRONG for n, q in BELIEF_GODS.items() for fx in ('A held', 'B pride', 'D saturation', 'all four')},
+    'beliefhand': {
+        'hand / C unseen': BELIEF_GODS['hand 30% (atheist -80)'] + '&' + S(belief__fixUnseen=1),
+        'hand / C + no easy way back': BELIEF_GODS['hand 30% (atheist -80)'] + '&' + S(belief__fixUnseen=1, belief__weights__passedShrine=0, belief__weights__reviveAtheist=0, belief__weights__dreamAtheist=0),
+        'hand / all four (medium) + no easy way back': BELIEF_GODS['hand 30% (atheist -80)'] + '&' + S(**strong_fix('medium', 'all four'), belief__weights__passedShrine=0, belief__weights__reviveAtheist=0, belief__weights__dreamAtheist=0),
+        'hand / all four (strong) + no easy way back': BELIEF_GODS['hand 30% (atheist -80)'] + '&' + S(**strong_fix('strong', 'all four'), belief__weights__passedShrine=0, belief__weights__reviveAtheist=0, belief__weights__dreamAtheist=0),
+    },
     'revive': {f'revive {v}': ACTIVE + '&' + S(faith__reviveFe=v) for v in (0, 1, 3, 6)},
 }
 LEVEL_STEP = 5

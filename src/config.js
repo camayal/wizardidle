@@ -44,7 +44,23 @@ export const config = {
             blessing: 3,                       // several lucky moments: he feels watched over (hidden blessings)
             pilgrim: 1,                        // a believer talks to an Atheist in a town
             pilgrimDoubter: 2,                 //   ... and to a Doubter
+            heldMissed: -6,                    // fix A, a hard fight ends with no touch while Devout (PLACEHOLDER, for the belief sims)
+            heldLate: -3,                      // fix A, the first touch of a hard fight came late while Devout (PLACEHOLDER)
+            prideCloseCall: -1,                // fix B, a close call won alone, in place of closeCall (PLACEHOLDER)
+            prideBoss: -2,                     // fix B, a boss killed with no touch (PLACEHOLDER)
         },
+        // The four belief fixes to simulate (docs/plans/for_implementation_faith.md, Decisions 2026-12-03; src/fixes.js).
+        // Every switch is 0 = off: the game is unchanged until the author picks. All the numbers under them are PLACEHOLDERS for the sims.
+        fixHeld: 0,                            // A "held Devout": at Devout he expects help in a hard fight; none, or late, costs belief
+        fixPride: 0,                           // B "pride": a close call won alone and a boss killed with no touch lower belief
+        fixUnseen: 0,                          // C "unseen hand": the invisible hand and its luck give no belief (no blessings, no close-call credit)
+        fixSaturation: 0,                      // D "saturation": plain touches stop raising belief when they come one after another
+        heldHpLine: 0.3,                       // A: a fight is hard if he goes below this share of his HP (a boss fight always is)
+        heldLateMs: 6000,                      // A: a first touch later than this after he went low is late (play time)
+        prideFloor: -20,                       // B: pride never takes belief below this (the idle player is never pushed to Atheist by it)
+        saturationStep: 0.05,                  // D: each plain touch in a row counts this much less, down to nothing
+        saturationRestMs: 300000,              // D: this long without a plain touch and the wonder is back (play time)
+
         nightmareFloor: 0,                     // a nightmare never takes belief below this (the Believer line)
         closeCallLine: 0.1,
         superCriticChance: 0.1,                // 1 in 10 of the god's critics (the author)

@@ -27,6 +27,7 @@ Read this before opening any code. Plain JavaScript modules, no build step; the 
 - spells.js: spell sprite animation on the spell canvas and which spell is cast.
 - wizard.js: levelling, XP, gold, faith from gold, trainable skills.
 - belief.js: belief meter (-100 to +100), its four levels, shrine and touch costs.
+- fixes.js: the four belief fixes behind switches (config.belief.fixHeld, fixPride, fixUnseen, fixSaturation, all off; saturation lives in belief.js beliefMoment). Placeholders for the sims; tools/belief_balance.py runs them.
 - divine.js: the god's three touches (wizard, scene, enemy).
 - story.js: chapters unlocked by level, history scroll, story events.
 - travel.js: changing zone and stage, picking backgrounds; crossings between zones (walk across connector and border scenes, `planFight`: a plain fight can stop him mid-scene, mirrored when he walks right to left).
@@ -79,7 +80,7 @@ Read this before opening any code. Plain JavaScript modules, no build step; the 
 
 ## tools/
 
-- travel_graph.py: builds src/data/travelGraph.js from the maps and zones.js and checks it (--compare with the old strings, --paths <stage> <png> to draw the cheapest paths). serve.py: local server without caching, note saving, and the review drop at review/. land.py: lands a work branch on dev-repo in the main folder by itself (run after every commit by hooks/post-commit, with `git config core.hooksPath tools/hooks`). odds.py: achievement odds in a second from a playtest's odds-data.json (players who quit at random, counters projected, suggested tier). playtest.py: runs many simulations headless and writes docs/playtests/<date>-<name>/ (summary.md, runs.csv). cut_sounds.py: cuts the approved sounds of sound_cuts.txt into snd/. to_ogg.py: turns whole mp3/wav/flac files (or a folder) into game .ogg files, same settings; never convert sounds by hand.
+- faith_balance.py: faith and belief sims (groups of bot gods and settings, plots) and belief_balance.py: the belief-fix sims (time share per level, belief by source). travel_graph.py: builds src/data/travelGraph.js from the maps and zones.js and checks it (--compare with the old strings, --paths <stage> <png> to draw the cheapest paths). serve.py: local server without caching, note saving, and the review drop at review/. land.py: lands a work branch on dev-repo in the main folder by itself (run after every commit by hooks/post-commit, with `git config core.hooksPath tools/hooks`). odds.py: achievement odds in a second from a playtest's odds-data.json (players who quit at random, counters projected, suggested tier). playtest.py: runs many simulations headless and writes docs/playtests/<date>-<name>/ (summary.md, runs.csv). cut_sounds.py: cuts the approved sounds of sound_cuts.txt into snd/. to_ogg.py: turns whole mp3/wav/flac files (or a folder) into game .ogg files, same settings; never convert sounds by hand.
 
 ## Vocabulary of places
 

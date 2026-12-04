@@ -16,6 +16,7 @@ import { interruptMidasHeal } from './bossEffects.js';
 import { config } from './config.js';
 import { cabinSpot } from './cabin.js';
 import { beliefLevel, beliefMoment, isAtheist, touchCost } from './belief.js';
+import { fixesTouch } from './fixes.js';
 import { suggest } from './quests.js';
 import { buzz } from './prefs.js';
 import { faithChange } from './faith.js';
@@ -95,6 +96,7 @@ function healByTouch() {
     }
     if ((Math.round(state.player.hp) < Math.round(state.player.hpBase)) && (Math.round(state.player.faith) > 0)) {
         stats.count("god.heals");
+        fixesTouch();
         touchedCheck();
         // belief: a heal at very low HP counts more; whether it saved him shows at the enemy's next hit
         beliefMoment(state.player.hp < state.player.hpBase * config.belief.lowHpLine ? "lowHpHeal" : "touch");
@@ -153,6 +155,7 @@ function npcBtn(){
                 txt = "feels a divine power strike the enemy - ";
             }
             fight.enemyHP = Math.max(0, Math.round(fight.enemyHP) - (Math.round(divineHit)));
+            fixesTouch();
             beliefMoment(moment);
             if (fight.bossCombat) beliefMoment("bossHit");     // hitting a boss directly raises belief more
             fight.godHelped = true;

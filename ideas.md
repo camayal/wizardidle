@@ -56,6 +56,8 @@ New idea: one line here, its text in the matching file. Nothing here is a commit
 
 Newest first; keep the last three, cut older ones to the archive.
 
+- 2026-12-03 (dev): belief fixes A (held Devout), B (pride), C (unseen hand), D (saturation) built behind config.belief.fix* switches, all off (src/fixes.js, belief.js, hand.js, combat.js, divine.js); sims in docs/playtests/2026-12-03-belief-fixes (read reading.md). Only A moves belief for a touching god (needs about 4x the first placeholders); B only nudges the idle player to Doubter; C changes nothing until the Atheist's free ways back (passedShrine, reviveAtheist, dreamAtheist) are made a choice, then a hand god keeps -80 with no punishment. Faith committed config (1.5/1.5) was already in. Untested in a browser.
+
 ### 2026-12-01: One kind of scene
 (Later the same day: spells and overlays redone at 96 rows by the artist and wired; sceneFxCanvas and overlayCanvas now cover all 96 rows, bubbles shifted by the extra rows in render.showBubble.)
 All scenes are tall now: short art archived in wizardidle-old-ideas/short-scenes, tall files moved into the zone folders under plain names, tallScenes.js and ui.tallScene gone (data/sceneRows.js holds SCENE_ROWS). Overlays (256x64, front layers) and the 64-row art coordinates of camp, hotspots and spells are untouched; check later whether overlays should be redrawn tall.

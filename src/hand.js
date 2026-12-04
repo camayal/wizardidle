@@ -12,6 +12,7 @@ import { faithChange } from './faith.js';
 import { calculateFe } from './wizard.js';
 import { beliefMoment, isAtheist, isDoubting } from './belief.js';
 import { spell } from './spells.js';
+import { fixesHandUsed } from './fixes.js';
 import { printIn, updateHeading, updateHeartNPC, wizardName } from './ui/render.js';
 const print = printIn('fight');      // the console category (Settings: Text in the console)
 
@@ -30,7 +31,8 @@ const lines = (k) => (isAtheist() ? EXCUSES[k] : GUIDED[k]);
 
 // A lucky moment he doesn't understand: every few of them he feels someone watches over him (hidden blessings).
 function lucky() {
-    if (!isDoubting()) return;
+    fixesHandUsed();
+    if (!isDoubting() || config.belief.fixUnseen) return;       // fix C: the hand stays unseen, no blessings
     stats.count("hand.lucky");
     if (stats.get("hand.lucky") % config.hand.blessingEvery) return;
     beliefMoment("blessing");
