@@ -2,7 +2,7 @@
 // Code from v1 (hand-written by Carlos Alonso Maya Lastra), split into modules in phase 3.
 
 import { places, zones } from './data/zones.js';
-import { deadEndAt, sleepingVisit, toll } from './secretRoutes.js';
+import { deadEndAt, discover, sleepingVisit, toll } from './secretRoutes.js';
 import { connectorsBetween, destinations, moves, reachesPoint, spotX } from './travelGraph.js';
 import { arrivalScene, crossroadsStages, borderScenes, bridgeLeftZone, connectorScenes, DOOR_STOP, gateDoors, mouthDoors, pierSteps, STAIR_DOOR, STAIR_MID, stairDoors, stairScenes, towerStairFloor } from './data/connectors.js';
 import { fillingLegs } from './fillingScenes.js';
@@ -379,6 +379,7 @@ function pickRandomBackgroundForCurrentZone(onArrive, onScene, fromStair = false
         state.zone.stage = Number(randomLocality.match(/\d+$/));
         if (!(cross && cross.passOn)) loadBackground(state.towerSeen && arrivalScene[randomLocality] || randomLocality);      // (a stair hop stays in the stair scene) coming back to the exterior through the gate he stands at the gate
         stats.count(`explore.scene.${randomLocality}`);
+        discover(randomLocality);      // a portal tower seen: a mark on his map
         onStep();
         if (onScene) onScene();
     };

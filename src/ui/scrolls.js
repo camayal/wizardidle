@@ -25,6 +25,9 @@ import { alertScroll } from './scrollCards.js';
 import { art } from '../media.js';
 import { connectorSceneInfo } from '../data/connectors.js';
 import { pointSpot } from '../travelGraph.js';
+import { SECRET_ROUTES } from '../data/secretRoutes.js';
+import { PORTAL_COLOR } from '../data/portals.js';
+import { portalOn } from '../secretRoutes.js';
 import { fillingSpot } from '../fillingScenes.js';
 import { ROOM_AT, floorOfLayer } from '../data/towerFloors.js';
 import { showTowerPile, openTowerPile, towerPileClosed } from './towerMap.js';
@@ -196,6 +199,33 @@ function drawQuestPath(page){
     svg.innerHTML = html;
 }
 
+// His discoveries on the map (state.marks): a tiny tower for each portal tower he has seen, drawn at its base's spot; once the portal is awake a
+// spark in its colour twinkles on top. Pixel art drawn here in rects until the artist's map_mark_tower picture replaces it.
+function drawMapMarks(page){
+    let svg = el("mapMarks");
+    if (!svg) {
+        svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.id = "mapMarks";
+        svg.style.cssText = "position:absolute; pointer-events:none; z-index:2";
+        el("mapZoomInner").appendChild(svg);
+    }
+    const img = el("backMapa"), w = img.offsetWidth || parseFloat(img.style.width), h = img.offsetHeight || w;
+    if (!w) { svg.innerHTML = ""; return; }
+    Object.assign(svg.style, { left: `${img.offsetLeft}px`, top: `${img.offsetTop}px`, width: `${w}px`, height: `${h}px` });
+    svg.setAttribute("viewBox", `0 0 1 ${h / w}`);
+    const px = 1 / 250;      // one pixel of the 250 px map
+    let html = "";
+    for (const key of state.marks || []) {
+        const id = key.replace("portal_", ""), spot = pointSpot(SECRET_ROUTES[key].base);
+        if (!spot || LAYER_PAGE[spot.layer] != page) continue;
+        const x = spot.x - 2 * px, y = spot.y - 5 * px;      // a 4 x 6 px tower standing on the spot
+        const r = (dx, dy, wd, ht, fill) => `<rect x="${x + dx * px}" y="${y + dy * px}" width="${wd * px}" height="${ht * px}" fill="${fill}"/>`;
+        html += r(0, 1, 4, 5, "#3b3b44") + r(0, 0, 1, 1, "#3b3b44") + r(3, 0, 1, 1, "#3b3b44") + r(1, 1, 2, 4, "#8d8d99") + r(1, 4, 1, 2, "#5a3a22");
+        if (portalOn(id)) html += `<rect x="${x + px}" y="${y - 2 * px}" width="${2 * px}" height="${2 * px}" fill="${PORTAL_COLOR[id]}"><animate attributeName="opacity" values="1;0.25;1" dur="1.6s" repeatCount="indefinite"/></rect>`;
+    }
+    svg.innerHTML = html;
+}
+
 // Draw the map page that is open (the wizard's own layer when the scroll opens, or the ribbon the
 // player tapped) and put the marker (speech bubble) on the wizard's current stage, only on his layer.
 // The region's name sits just under the map picture (whose height is known once it has loaded).
@@ -231,6 +261,7 @@ function localizarBocadillo(){
     if (!ui.mapTouched && ui.scrollViews.map != page) { ui.scrollViews.map = page; if (ui.scrollCurrentContent == "map") placeScrollTabs("map"); }
     el("backMapa").src = art(MAP_PAGES[page]);
     drawQuestPath(page);
+    drawMapMarks(page);
     const hide = () => { el("pjMapa").style.display ="none"; };
     el("zoneMap").innerHTML = "Map";      // the scroll's title; the region's name hangs under the map
     el("zoneName").innerHTML = page == mine && !ui.currentBackGround.startsWith("curanderobg") ? (info ? info.label[0].toUpperCase() + info.label.slice(1) : `The ${zones[state.zone.current].name}`) : "";

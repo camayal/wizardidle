@@ -16,3 +16,5 @@ export const PORTALS = {
     desierto:{ name: 'the Desert portal',       zone: 'el_Desierto',base: 'el_Desierto6',top: 'el_Desierto7',ready: false },
     heidan:  { name: 'the Heidan portal',       zone: 'el_Heidan',  base: 'el_Heidan12', top: 'el_Heidan13', ready: false },
 };
+// The colour of each portal (the Tower's portal room, same as the art): the spark on its map mark once it is awake.
+export const PORTAL_COLOR = { ciudad: '#4fc3f7', pantano: '#d946ef', bosque: '#4ade80', desierto: '#fb923c', heidan: '#facc15' };

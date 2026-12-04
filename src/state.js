@@ -69,6 +69,7 @@ function newState() {
         petrifyImmune: false,         // he found the artefact against her gaze
         spectra: { killed: [], met: 0, quest: false, prism: false, fused: false },   // the seven secret spectra of the Tundra (src/spectra.js)
         routes: [],                   // ids of the secret routes he knows (src/secretRoutes.js, data/secretRoutes.js)
+        marks: [],                    // discoveries drawn on his map (src/ui/mapMarks in scrolls.js): ids like 'portal_ciudad' once he has seen that portal tower
         quest: null,                  // the quest he is on: { kind, giver, text, target, phase, ... } (src/quests.js); the healer's cabin stays near his path (src/cabin.js)
         quests: { queue: [], log: [], persona: ['greedy', 'pious', 'curious'][Math.floor(Math.random() * 3)] },   // quests waiting, the last finished, his personality (src/quests.js)
         travelFavor: false,           // planned in v1 (map travel once god loves the wizard), never unlocked

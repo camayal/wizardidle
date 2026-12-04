@@ -104,3 +104,4 @@ Quest X on the map: take a quest that names its place, open the map; the red X s
 
 ## Tower portals skeleton (2026-12-04)
 - [ ] Nothing visible yet (stages and art missing): in the dev panel > Quests, 'Learn secret route: portal_ciudad' prints 'wakes' and the Stats page shows 'Tower portals awake'; the game still loads and the travel console shows no errors with the portal stage names not in the graph yet.
+- [ ] Map marks: with the portal stages placed in the travel console, walking into a portal tower base prints 'He marks ...' and the map shows a tiny tower (the spark twinkles after 'Learn secret route: portal_x' in the dev panel). Untested: the marks only draw on stages that are map nodes.
