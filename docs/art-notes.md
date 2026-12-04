@@ -152,3 +152,12 @@ The wizard walks along the walk line, so furniture drawn in diagonal isometric p
 2. Redraw those pieces straight (front or side view, like the rest of the scene), keeping the scene's style and size (256 x 96). Drop the new versions in the review drop for the author to approve; never touch img/.
 3. KEEP as they are: the innkeeper's bar table and the tavern (taberna) bar table, wherever they appear. They fit well.
 4. Also check the props (img/objects and the scene props) and tell the author which ones are in diagonal isometric perspective. List only for props; redraw only if the author asks.
+
+## For artist: the crossroads scene (author + dev, 2026-12-03), 3 alternatives please
+
+The old art (intersection_city_tower, deleted long ago) is gone, and the new one is a CONNECTOR scene: where the roads of the Tundra, the Volcano and the Tower meet and split to the City (left) and the Town/Poblado (right). The wizard comes in from the Tundra, Volcano or Tower and appears in the MIDDLE of the scene, then walks left to the City or right to the Town; going the other way he walks in from the City or Town edge and stops in the middle, like at a door or a gate (he never walks to the far edge there).
+- **Draw THREE alternatives** (256 x 96, walk line row 92, like every scene), named crossroads_a.png, crossroads_b.png, crossroads_c.png in the review drop under places/connectors/. The author picks one.
+- **Landscape:** the Tundra is NOT mountains: flat frozen snowfield, snow drifts, bare and frosted trees, thin ice, cold pale sky (see img/places/la_tundra/ for the palette and style). Keep that for the sides and background.
+- **The middle is the junction** (around x 128): one road arrives from the back or the middle, and splits into a left road (City, stone and walls far away) and a right road (Town, huts and smoke far away). Make the middle clear and open, since he stops and fades there.
+- **The Tower has a very specific style** (see img/places/la_torre/la_torre_exterior.png: dark stone, purple and gold lights, ivy), so the three options each mix it in a different way, for example: (a) a signpost with the Tower's stone and violet lantern at the fork, (b) the Tower far in the background above the snow with the roads leading to it, (c) a stone arch or waymarker in the Tower's style standing on the junction.
+- No front overlay needed unless an option has posts or an arch he should pass behind: then also overlay_crossroads_<x>.png (256 x 96, transparent, only the covering parts).
