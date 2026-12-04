@@ -25,7 +25,7 @@ Each dream is 1–3 short lines shown over the dark scene (one line per `/` belo
 
 ## Callings (Doubter and Atheist) — 12, all ★
 
-Quiet: the god never commands here. Different from the god's dream touch (plans/for_implementation_faith.md 3.6), which sends him into the next shrine.
+(2026-12-03: callings now move an Atheist only after the god acts: a sign, the dream touch, a pilgrim or a relic; see for_implementation_faith.md, Decisions.) Quiet: the god never commands here. Different from the god's dream touch (plans/for_implementation_faith.md 3.6), which sends him into the next shrine.
 
 | Id | ★ | Dream |
 |---|---|---|
