@@ -181,6 +181,17 @@ export const hotspots = {
             "label": ""
         }
     ],
+    "la_mina1": [
+        {
+            "x": 4,
+            "y": 50,
+            "w": 19,
+            "h": 11,
+            "kind": "walk_obstacle",
+            "to": "",
+            "label": ""
+        }
+    ],
     "la_mina2": [
         {
             "x": 71,
