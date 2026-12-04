@@ -1,5 +1,6 @@
 # Changelog
 
+- Blink strips fx_blink_out and fx_blink_in (arcane, 6 frames of 64x64) are in img/effects/fx/, approved by the author; not wired yet (the Blink itself waits for the walk_obstacle marks).
 - Hotspots tool: new kind "walk_obstacle" to mark what blocks the walk line (shaft, firepit, tables) for the future jump/Blink. Saved with the other spots; the game ignores it (no button).
 - Achievement pictures wired: Chicken run, Fragile, Hardened Heart, Tocayo and the three deity ones (eyes set).
 - Gold and faith icons in the HUD get the same white edge as the heart. Abandoning a boss fight (closing the game) now leaves the wizard fallen until the god's touch, with the loss of hope; new achievement "Chicken run" (icon pending from the artist).

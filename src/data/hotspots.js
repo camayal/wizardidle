@@ -125,6 +125,17 @@ export const hotspots = {
             "note": "get some gold"
         }
     ],
+    "el_pantano2": [
+        {
+            "x": 79,
+            "y": 48,
+            "w": 99,
+            "h": 13,
+            "kind": "walk_obstacle",
+            "to": "",
+            "label": ""
+        }
+    ],
     "el_pantano6": [
         {
             "x": 218,
@@ -146,6 +157,39 @@ export const hotspots = {
             "to": "",
             "label": "the dice house",
             "note": "go into the dice house (needs a dice-house event)"
+        }
+    ],
+    "la_cueva4": [
+        {
+            "x": 219,
+            "y": 39,
+            "w": 36,
+            "h": 19,
+            "kind": "walk_obstacle",
+            "to": "",
+            "label": ""
+        }
+    ],
+    "la_cueva5": [
+        {
+            "x": 88,
+            "y": 49,
+            "w": 67,
+            "h": 14,
+            "kind": "walk_obstacle",
+            "to": "",
+            "label": ""
+        }
+    ],
+    "la_mina2": [
+        {
+            "x": 71,
+            "y": 48,
+            "w": 54,
+            "h": 14,
+            "kind": "walk_obstacle",
+            "to": "",
+            "label": ""
         }
     ],
     "la_playa4": [
@@ -404,6 +448,15 @@ export const hotspots = {
             "kind": "exit",
             "to": "ladder_cueva4_mina2_cave",
             "label": "the ladder up"
+        },
+        {
+            "x": 99,
+            "y": 50,
+            "w": 46,
+            "h": 13,
+            "kind": "walk_obstacle",
+            "to": "",
+            "label": ""
         }
     ],
     "las_dunas2": [
@@ -427,6 +480,17 @@ export const hotspots = {
             "to": "",
             "label": "skeleton",
             "note": "find a rune"
+        }
+    ],
+    "mouth_volcan_mina_under": [
+        {
+            "x": 72,
+            "y": 42,
+            "w": 53,
+            "h": 18,
+            "kind": "walk_obstacle",
+            "to": "",
+            "label": ""
         }
     ]
 };
