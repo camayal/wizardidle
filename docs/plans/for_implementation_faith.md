@@ -40,6 +40,18 @@ Runs to level 150 with bot gods (tools/faith_balance.py; results in docs/playtes
 - **A Devout surcharge** and a higher heal cost only drain faith: belief still ends at 100 (kept at 1.5 anyway, see Decisions).
 - **Not simulated yet:** whispers, Sanctuary, Smite and Providence, the chapter X hand, time-away drain.
 
+### Belief-fix sims (dev, 2026-12-03; docs/playtests/2026-12-03-belief-fixes/, start with reading.md)
+
+Switches `config.belief.fixHeld`, `fixPride`, `fixUnseen`, `fixSaturation` (all off). New playtest stat `belief.gain.<kind>`.
+
+- **Where belief comes from:** shrine entries (about +100 a run), low-HP heals (+86), saves (+27), plain touches (+17); the one big loss is skipped shrines (about −172). A touching god sits on the +100 ceiling, so any loss refills in a level or two.
+- **The hand god leaves Atheist** not through the hand's luck (only about +6) but through the automatic ways back: passing shrines, the free revive, callings (dreams).
+- **A (held Devout) is the only fix that works,** and only at about 4× dev's first placeholder: active god 80% Devout (was 96%), heavy healer about half Believer. The idle player is untouched; falls and faith don't change.
+- **B (pride)** does nothing to gods who touch; it only pushes the idle wizard to Doubter (dev's floor stops it at −20).
+- **C (unseen)** alone changes nothing; with the three automatic ways back set to 0 a hand god keeps him at −80 all game (diagnostic only).
+- **D (saturation)** moves only the heavy healer, at strong values.
+- **All four, strong:** active 69% Devout, heavy 31% Devout. **Doubter and Atheist stay out of reach for any god who touches,** and **nothing leads into Atheist at all**: the idle wizard settles on the Believer/Doubter line.
+
 ## The open balance problem
 
 **Belief is not a choice today.** Any player who touches gets a Devout wizard who stays Devout; only a player who never touches gets a Doubter. Nobody reaches the Atheist game by playing, and an atheist started at −80 is pulled back by the hand itself. So the second "equally good way to play" never happens, and the belief meter stops moving after the first hours: a dead meter in an idle game is a lost reason to look.
