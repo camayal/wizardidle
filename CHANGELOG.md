@@ -1,5 +1,6 @@
 # Changelog
 
+- The six chests (wood, grey, silver, small and big) are back to the old isometric pictures (the straight redraw is undone); the author prefers the old style.
 - Quests: a book or a statue he studies successfully may hold a job (8%: a margin note or a carved line points him to a hunt, a place or a shrine), and deliveries fade out between levels 100 and 140 (placeholders). New stats: jobs found in books and on statues. Untested in a browser; no node here, so not even a syntax check.
 - Quests page: the Trophies row (small plaques, 2em) shows only the plaques; touching one opens its card (level and age when hung, the quest text, the giver). Untested in a browser.
 - The god's touch on the wizard outside a fight no longer makes a healing herb or mushroom appear (the author did not like it): the code is commented out in src/hand.js to be reworked later. The graze in a fight stays.
