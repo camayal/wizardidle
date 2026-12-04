@@ -1,5 +1,6 @@
 # Changelog
 
+- New border scene between the Forest and the Tundra (art with the forest on the left, frost creeping in): registered, to be placed and linked in the travel console. Coming from the Tundra he sees it mirrored, like every border.
 - The Tower's portal room is composed from layers (src/portalRoom.js): a base with everything off and one lit layer for each of the five tower portals and the palantir, so each wakes on its own in any order. It uses the plain picture until the layered art is in.
 - The palantir stands in the Tower's portal room (dormant, in the open and the sealed look; linked, in the open look), Midas's orb has its inventory icon and isometric prop, and src/midas.js keeps the orb's random hiding zone per wizard, finding it and linking the palantir. Dev panel > Quests: find the orb, link the palantir. Stats: orb found, palantir linked. The quest that leads there is still to be planned.
 - Portal towers are scenes now: ten stages (a base and a top per tower) with their art, the empty-arch tops for a sleeping portal and the front merlon overlays, all in the travel graph at provisional spots for the author to move and link in the travel console.

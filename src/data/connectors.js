@@ -24,6 +24,7 @@ export const borderScenes = {
     border_pradera_pantano: { left: "la_Pradera", scene: "border_pradera_pantano" },      // the Prairie's west edge
     border_pantano_pradera: { left: "el_Pantano", scene: "border_pantano_pradera" },      // the Prairie's east edge
     border_pradera_dunas: { left: "la_Pradera", scene: "border_pradera_dunas" },          // north and south on the map
+    border_bosque_tundra: { left: "el_Bosque", scene: "border_bosque_tundra" },      // Forest on the left, Tundra on the right (the other way he sees it mirrored)
     border_cueva_mina_w: { left: "la_Cueva", scene: "border_cueva_mina_w" },
     border_cueva_mina_e: { left: "la_Cueva", scene: "border_cueva_mina_e" },
 };
