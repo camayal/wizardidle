@@ -71,3 +71,4 @@ Directions (no numbers; each to be measured by the sims):
 
 Earlier decisions (2026-11-24 to 12-01) are in the archived text. New ones go here.
 - **2026-12-03, belief fix to simulate (author):** all four directions, **A, B, C and D**, go to dev's sims, each alone and then together, measured by time at each belief level, the end belief, falls, and whether an active god can keep an Atheist. Numbers come from the sims, not from this plan. Dev also reports belief gained by source (moment kind) for the active and hand gods, to confirm the reading above.
+- **2026-12-03, Devout and heal cost (author):** **keep both at 1.5** (devoutTouchCost 1.5, healCostFactor 1.5, dev's config) as extra pressure on faith for now. This replaces the old rule that the price does not change by level. Look at it again after the belief-fix sims.
