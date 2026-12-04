@@ -18,6 +18,7 @@ import { art } from '../media.js';
 import { overlays } from '../data/overlays.js';
 import { SCENE_ROWS } from '../data/sceneRows.js';
 import { composeFilling, fillingArt, isFilling, walkedFilling } from '../fillingScenes.js';
+import { composePortalRoom, isPortalRoom, portalRoomMade, roomArt } from '../portalRoom.js';
 import { arrivalScene, connectorSceneInfo, headLevelShare } from '../data/connectors.js';
 import { markup } from './text.js';
 import { showTrophyWall } from './trophyWall.js';
@@ -111,13 +112,14 @@ function loadBackground(back, mirror = false) {
     ui.headLevel = ui.objectSize * headLevelShare(back);     // the walk line: raised only in the connector scenes
     if (run.simulation) return;     // in a simulation only what's on the scene matters
     if (isFilling(back) && !fillingArt(back)) { composeFilling(back).then(() => loadBackground(back, mirror)); return; }      // a filling scene is made from its parts first
+    if (isPortalRoom(back) && !portalRoomMade(back)) { composePortalRoom(back).then(() => loadBackground(back, mirror)); return; }      // the portal room is made from its layers first (src/portalRoom.js)
     clearBubble();                  // a new scene never keeps the last one's bubble
     trace(`scene ${back} mirror=${mirror} zone=${state.zone.current}${state.zone.stage} offset=${ui.wizardOffset} facing=${ui.facing} overlay=${overlays.has(back.toLowerCase())}`);
     placeDivine();
     showHotspots(back);             // its clickable spots (a new scene visit)
     // the old background stays until the new image has loaded (no flash of the page behind)
     const file = back.toLowerCase(), made = fillingArt(file);
-    const picture = made ? made.url : art(file);
+    const picture = made ? made.url : roomArt(file) || art(file);
     withImage("background", picture, () => {
         // drawn from the bottom: an interior (96 rows) leaves black above
         esceneCanvas.style.background = `url('${picture}') no-repeat bottom / 100% auto #000`;
