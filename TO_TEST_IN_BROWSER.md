@@ -97,3 +97,4 @@ Quest X on the map: take a quest that names its place, open the map; the red X s
 - Boss lock: start a boss fight, reload the page mid-fight: wizard falls, gets up weak, line in the Battles stats.
 - HUD heart: white edge visible in the top bar and the scroll bar.
 - Crossroads (la_Pradera9): trips between it and the Tundra, Tower or Volcano: he walks to the middle (about x 155) and the scene fades; coming from them he appears in the middle and walks left to his place. Check the door x (fallback 155 in crossroadsStages) and that City or Town trips are unchanged.
+- Quests page Trophies list: open the Quests page after a boss hunt and check the plaques show.

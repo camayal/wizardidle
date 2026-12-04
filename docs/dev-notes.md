@@ -106,12 +106,6 @@ options can be simple lines of text, bold when the stat is shown
 Date: 2026-11-27 10:20
 Author's note: [[wa improve past wizard gost, the lower part is weird, a little longer can be good
 ```
-
-```
-Date: 2026-11-27 10:22
-Author's note: we need to have a copy of the trophy wall in the hunters wall in some scroll. perhaps in achivements? perhaps in bestiary. or perhaps in quests? i think quest can be better,
-```
-
 ```
 Date: 2026-11-27 10:36
 Author's note: for [[wt  when wizard got a top level when he is king again game play can change, small enemies can fly away, also he will be a little more in his tower, we need a dice house in the tower, the enemy is a magic entity that play games. his quest are only get rares and get bosses. but instead of he traverl to get the quest, hunters go to the tower to ask him it.

@@ -3132,3 +3132,8 @@ la_pradera9 (img/places/la_pradera/la_pradera9.png) is the crossroads where the 
 - Keep the middle (x about 128 to 170) clear and open: he stops and fades there. Hotspot exits (tower, tundra, city) are in src/data/hotspots.js at x 149 (tower, tundra) and 103 (city); keep those things where they are or tell dev the new spots.
 
 (done 2026-12-03: the author dropped the three options; dev composed la_pradera9 with mountains and the full Tower (la_torre_full scaled) far in the middle)
+
+```
+Date: 2026-11-27 10:22
+Author's note: we need to have a copy of the trophy wall in the hunters wall in some scroll. perhaps in achivements? perhaps in bestiary. or perhaps in quests? i think quest can be better,
+```

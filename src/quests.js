@@ -876,6 +876,9 @@ export function scrollHtml() {
         h += `<br><span class='subtitles questLogToggle'>Past quests (${Q.log.length})</span><br>` +
             `<div class='a' style='max-height:${open ? 'none' : '0'}'>${Q.log.map((x) => `${x.text} <small>(${x.how})</small>`).join('<br>')}</div>`;
     }
+    const wall = state.trophies || [];       // a copy of the hunters' trophy wall (src/ui/trophyWall.js), in the order he hung them
+    if (wall.length) h += `<br><span class='subtitles'>Trophies (${wall.length})</span><br><div class='trophyShelf'>` + wall.map((b) =>
+        `<span class='trophyItem'><img class='parcel' src='${art(`item_trophy_${b}`)}'/><small>${enemyTypes[b] ? enemyTypes[b].name : b}</small></span>`).join(' ') + `</div>`;
     return h;
 }
 export function questsPageHtml() {
