@@ -1,5 +1,6 @@
 # Changelog
 
+- Heidan gold chest prop back to the old picture (the author prefers it).
 - The six chests (wood, grey, silver, small and big) and the Heidan gold chest are redrawn straight (isometric, front face parallel to the walk line).
 - Straight isometric furniture (the Tower look) in the City tavern (round tables), the healer cabin and its wild twin (desk) and the Castle hall (feast tables).
 - Poblado tavern: the diagonal tables are replaced by the round table of the dice houses (isometric straight, as the Tower furniture).
