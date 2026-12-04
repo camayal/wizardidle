@@ -1,5 +1,6 @@
 # Changelog
 
+- The Blink: where a scene has a walk_obstacle mark (six scenes so far: Swamp 2, Cave 4 and 5, Mine 2, the ladder mine side, the Volcano mine mouth inside) the wizard no longer walks through it: an arcane burst takes him to just past it and he walks on (about 0.4 s). Placeholder level gate config.balance.blinkLevel = 1 (the notes say about 100). New stat "Blinks past obstacles" in the Travels page. Untested in a browser.
 - Blink strips fx_blink_out and fx_blink_in (arcane, 6 frames of 64x64) are in img/effects/fx/, approved by the author; not wired yet (the Blink itself waits for the walk_obstacle marks).
 - Hotspots tool: new kind "walk_obstacle" to mark what blocks the walk line (shaft, firepit, tables) for the future jump/Blink. Saved with the other spots; the game ignores it (no button).
 - Achievement pictures wired: Chicken run, Fragile, Hardened Heart, Tocayo and the three deity ones (eyes set).

@@ -144,3 +144,11 @@ Date: 2026-12-03
 Author's note: for @artist, filling scenes (docs/plans/SCENES.md "Kickoff decisions"): dev builds the engine first with placeholders. Then you cut floors, props and a front layer for city to the bridge (the wizard's path never blocked, props he can pass behind). Wait for dev's go before drawing.
 ```
 
+
+## Furniture: straight, not diagonal isometric (author, 2026-12-03, via dev)
+
+The wizard walks along the walk line, so furniture drawn in diagonal isometric perspective fits badly with a side-on scene. Please:
+1. Go through the interior scenes (inns, taverns, houses, shops, cabins, the Tower and Castle rooms, tents...) and LIST every scene whose furniture is diagonal isometric. Show the author the list in your report (scene, which pieces).
+2. Redraw those pieces straight (front or side view, like the rest of the scene), keeping the scene's style and size (256 x 96). Drop the new versions in the review drop for the author to approve; never touch img/.
+3. KEEP as they are: the innkeeper's bar table and the tavern (taberna) bar table, wherever they appear. They fit well.
+4. Also check the props (img/objects and the scene props) and tell the author which ones are in diagonal isometric perspective. List only for props; redraw only if the author asks.

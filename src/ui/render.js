@@ -23,6 +23,8 @@ import { markup } from './text.js';
 import { showTrophyWall } from './trophyWall.js';
 import { CAMP_OVERLAY, campShowing } from './camp.js';
 import { showHotspots } from './hotspots.js';
+import { hotspots } from '../data/hotspots.js';
+import { config } from '../config.js';
 import { prefs, CONSOLE_LINES } from '../prefs.js';
 import { WIZARD_AT_TABLE, hasDiceTable, showDiceTable } from './diceTable.js';
 
@@ -492,6 +494,25 @@ function setFacing(facing) {
     npc.style.transform = facing < 0 ? `translateX(${-d}px)` : "";
 }
 
+// The Blink (author, 2026-12-03): no jump, he is a wizard. A walk_obstacle spot (Modes > Hotspots) marks something on the walk line;
+// when his next step would take him into it he Blinks to just past it, the arcane burst playing at both ends (fx_blink_out / fx_blink_in,
+// 6 frames of 64x64, BLINK_MS each; he is hidden from out frame 1 until in frame 5), and walks on. Returns the offset he lands at, or null.
+const BLINK_MS = 70, BLINK_FRAMES = 6, BLINK_GAP = 8;      // BLINK_GAP: sprite px of clear ground at each side of the obstacle
+function blinkAhead(from, to, dir, target) {
+    if (!dir || (state.player.lvl || 1) < config.balance.blinkLevel || run.simulation) return null;
+    const obstacles = (hotspots[String(ui.currentBackGround).toLowerCase()] || []).filter((s) => s.kind == "walk_obstacle");
+    if (!obstacles.length) return null;
+    const flip = !!ui.mirrored != ((ui.facing || 1) < 0);      // the scene is mirrored (CSS) and so may be the wizard's canvas: only one of them flips the marks
+    const c0 = 48 + from, c1 = 48 + to;                       // his centre (offset 0 = x 32, 32 wide)
+    for (const s of obstacles.map((o) => flip ? [256 - o.x - o.w, 256 - o.x] : [o.x, o.x + o.w]).sort((a, b) => dir * (a[0] - b[0]))) {
+        const trigger = dir > 0 ? s[0] - BLINK_GAP : s[1] + BLINK_GAP, landing = dir > 0 ? s[1] + BLINK_GAP : s[0] - BLINK_GAP;
+        if (!((trigger - c0) * dir > 0 && (trigger - c1) * dir <= 0)) continue;      // not crossing its edge on this step
+        const off = landing - 48;
+        return (target - off) * dir >= 0 ? off : null;      // he is not walking beyond it: no Blink
+    }
+    return null;
+}
+
 // Walk to an offset (sprite px), playing the walk strip (mirrored when going back), then call
 // onArrive. Without drawing (simulation, page in the background) he is simply there.
 let walkToken = 0;
@@ -515,17 +536,29 @@ function walkWizardTo(target, onArrive, stepPx = WALK_STEP) {
     // (no wipe here: the canvas was blank until the first frame, the author's flicker when he
     // starts walking; the first frame is drawn at once, where he stands)
     if (pjCanvas.width != pjCanvas.offsetWidth) clearWizardCanvas();
+    let blink = null;       // a Blink in progress: { t0, fromOff, toOff } (see blinkAhead)
+    const blinkK = () => blink ? Math.floor((performance.now() - blink.t0) / BLINK_MS) : -1;
     const drawStep = () => {
-        const frame = step % 4;
+        const frame = step % 4, k = blinkK();
         withImage("pj", art(`anim_walk${tier}`), (img) => {
             const ctx = pixelContext(pjCanvas), x = wizardX();
             ctx.clearRect(0, 0, pjCanvas.width, pjCanvas.height);
-            ctx.save();
-            if (dir < 0) { ctx.translate(x + ui.charWidth, ui.headLevel); ctx.scale(-1, 1); } else ctx.translate(x, ui.headLevel);
-            drawFrame(ctx, img, frame * 32, 0, 32, 32, 0, 0, ui.charWidth, ui.charHeight);
-            ctx.restore();
+            if (!(k >= 1 && k < BLINK_FRAMES - 1)) {      // hidden by the burst from its frame 1 until he re-forms
+                ctx.save();
+                if (dir < 0) { ctx.translate(x + ui.charWidth, ui.headLevel); ctx.scale(-1, 1); } else ctx.translate(x, ui.headLevel);
+                drawFrame(ctx, img, frame * 32, 0, 32, 32, 0, 0, ui.charWidth, ui.charHeight);
+                ctx.restore();
+            }
+            if (k >= 0 && k < BLINK_FRAMES) {
+                const unit = ui.charWidth / 32, at = (off) => ui.squareSide + off * unit + ui.charWidth / 2 - 32 * unit, dy = ui.headLevel + ui.charHeight - 64 * unit;
+                for (const [name, off] of [["fx_blink_out", blink.fromOff], ["fx_blink_in", blink.toOff]]) {
+                    const fx = imageCache.get(art(name));
+                    if (fx && fx.complete && fx.naturalWidth > 0) drawFrame(ctx, fx, k * 64, 0, 64, 64, at(off), dy, 64 * unit, 64 * unit);
+                }
+            }
         });
     };
+    for (const name of ["fx_blink_out", "fx_blink_in"]) withImage("blinkLoad", art(name), () => {});      // loaded before the first Blink
     drawStep();
     // He moves every screen refresh (stepPx per 100 ms, the same speed as before, but smooth: it used to jump a
     // whole step every 100 ms); the walk strip still changes frame every 100 ms. If the page is not painting
@@ -536,7 +569,25 @@ function walkWizardTo(target, onArrive, stepPx = WALK_STEP) {
         if (me !== walkToken || !loop.isRunning("walkPJ")) return;     // the walk was cancelled or another one began
         const dt = Math.min(Math.max(t - last, 0), 100);
         last = t;
-        ui.wizardOffset = (ui.wizardOffset || 0) + dir * stepPx * dt / 100 * loop.getSpeed();
+        if (blink) {      // the Blink holds him: out burst where he was, in burst where he lands; he re-forms there and walks on
+            const k = blinkK();
+            if (k >= BLINK_FRAMES - 1 && ui.wizardOffset != blink.toOff) ui.wizardOffset = blink.toOff;
+            if (k >= BLINK_FRAMES) blink = null;
+            drawStep();
+            if (again) requestAnimationFrame((n) => move(n, true));
+            return;
+        }
+        const before = ui.wizardOffset || 0;
+        ui.wizardOffset = before + dir * stepPx * dt / 100 * loop.getSpeed();
+        const land = blinkAhead(before, ui.wizardOffset, dir, target);
+        if (land != null) {
+            ui.wizardOffset = before;
+            blink = { t0: performance.now(), fromOff: before, toOff: land };
+            stats.count("explore.blinks");
+            drawStep();
+            if (again) requestAnimationFrame((n) => move(n, true));
+            return;
+        }
         if ((target - ui.wizardOffset) * dir <= 0) return arrive();
         drawStep();
         if (again) requestAnimationFrame((n) => move(n, true));

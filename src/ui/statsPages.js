@@ -173,7 +173,8 @@ function travelsSection() {
         line('Secrets found', `${SECRETS.filter((s) => s.found()).length} of ${SECRETS.length}`) +
         (stats.get('explore.pier') ? line('Walks out on the pier', n(stats.get('explore.pier'))) : '') +
         (stats.get('travel.crossingFights') ? line('Stopped on the road (won/lost)', `(${n(stats.get('travel.crossingWon'))}/${n(stats.get('travel.crossingLost'))})`) : '') +
-        (stats.get('explore.filling') ? line('Filling scenes walked', n(stats.get('explore.filling'))) : '') +
+        (stats.get('explore.blinks') ? line('Blinks past obstacles', n(stats.get('explore.blinks'))) : '') +
+        (stats.get('explore.filling') ?line('Filling scenes walked', n(stats.get('explore.filling'))) : '') +
         (stats.get('explore.towerMapFlips') ? line('Tower map pages turned', n(stats.get('explore.towerMapFlips'))) : '') +
         (stats.get('explore.towerMapClosed') ? line('Tower maps closed', n(stats.get('explore.towerMapClosed'))) : '') +
         (stats.get('explore.towerMapOpened') ? line('Tower maps opened by tapping the Tower', n(stats.get('explore.towerMapOpened'))) : '') +
