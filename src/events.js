@@ -810,7 +810,7 @@ function goToBed(placesWithInn) {
 function sleep(placesWithInn) {
     const textSleeps = "sleeps,recovers his strength,rests";
     if (placesWithInn) {
-        const innCost = 1 + getRandomInt(state.player.lastBattleGold * 2, state.player.lastBattleGold * 3);
+        const innCost = 1 + getRandomInt(state.player.lastBattleGold * config.balance.innMin, state.player.lastBattleGold * config.balance.innMax);
         if ((state.player.gold - innCost) <= 0) {
             playSound("drink");
             print(`${wizardName()} cannot afford a bed, but gets a free drink`);
@@ -967,7 +967,7 @@ function openLoot() {
         spell("spellPush9", false);
     }
     clearNPC();
-    const goldBotin = 1 + getRandomInt(state.player.lastBattleGold, state.player.lastBattleGold * 10);
+    const goldBotin = Math.round((1 + getRandomInt(state.player.lastBattleGold, state.player.lastBattleGold * config.balance.lootMax)) * (run.objectToBreak == "chest" ? config.balance.chestMult : 1));
     print(fx('Loot', wizardName() + botinTexts + ui.goldIcon + roundNumbertoLetter(goldBotin)));
     stats.count("loot.containers");
     stats.add("gold.fromLoot", goldBotin);

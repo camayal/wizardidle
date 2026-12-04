@@ -124,11 +124,11 @@ function addGold(){
     }else if(fight.hydraCombat){
         possibleGold = state.player.hpBase * config.balance.rGold;
          state.player.lastBattleGold = getRandomInt(possibleGold,possibleGold * 2) + 1;
-         state.player.gold = state.player.gold + (state.player.lastBattleGold * 15);
-         stats.add("gold.fromBosses", (state.player.lastBattleGold * (15)));
+         state.player.gold = state.player.gold + (state.player.lastBattleGold * config.balance.hydraGold);
+         stats.add("gold.fromBosses", (state.player.lastBattleGold * config.balance.hydraGold));
     }else{
         if (enemyTypes[fight.enemy].hasgold) {
-         possibleGold = state.player.hpBase * config.balance.rGold;
+         possibleGold = state.player.hpBase * config.balance.rGold * config.balance.enemyGoldMult;
          const goldcurrentBattle = (getRandomInt(possibleGold,possibleGold * 2) + 1) * (enemySprites[fight.enemyAndNumber].rare ? RAREMULTIPLIER : 1)
          state.player.lastBattleGold = goldcurrentBattle;
          state.player.gold = state.player.gold + goldcurrentBattle;

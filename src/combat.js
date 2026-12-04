@@ -397,7 +397,7 @@ function setUpBoss() {
     stats.count("combat.bosses");
     fight.bossCombat = true;
     fight.bossMultiplier = 2.5;
-    fight.bossGoldMultiplier = 5;
+    fight.bossGoldMultiplier = config.balance.bossGold;
     const all = bossesOf(zones[state.zone.current]);       // a zone may have a couple of bosses
     const here = bossPool();
     const boss = all.includes(run.forceBoss) ? run.forceBoss : pickRandomItem((here.length ? here : all).join(","));
