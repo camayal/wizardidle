@@ -1,5 +1,6 @@
 # Changelog
 
+- New well prop (round stone well with a roof and a hanging bucket) in the Poblado and the City, and a redrawn sleeping bag (laid out, quilted, green pillow). The other straightened props (box, parcel, books, runes, wheat) were left as they were, the author prefers the old ones.
 - Heidan gold chest prop back to the old picture (the author prefers it).
 - The six chests (wood, grey, silver, small and big) and the Heidan gold chest are redrawn straight (isometric, front face parallel to the walk line).
 - Straight isometric furniture (the Tower look) in the City tavern (round tables), the healer cabin and its wild twin (desk) and the Castle hall (feast tables).
