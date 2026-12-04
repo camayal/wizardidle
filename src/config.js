@@ -218,11 +218,11 @@ export const config = {
         rHP: 1.6483,               // HP per XP of the next level
         rEnemyXP: 16,              // enemies needed per level (roughly)
         rGold: 0.15,               // gold per HP
-        enemyGoldMult: 1,          // gold of an ordinary kill = hpBase x rGold x this (tools/gold_balance.py; rGold itself also feeds faith and quests)
-        bossGold: 5,               // a zone boss's hoard = a kill's gold x this
+        enemyGoldMult: 1.5,         // gold of an ordinary kill = hpBase x rGold x this (tools/gold_balance.py; rGold itself also feeds faith and quests)
+        bossGold: 30,              // a zone boss's hoard = a kill's gold x this
         hydraGold: 15,             // a hydra's, the same
-        lootMax: 10,               // a container holds 1 to this many times the last kill's gold
-        chestMult: 1,              // ... a chest times this more (barrel, box, pot and bag are x1)
+        lootMax: 3,                // a container holds 1 to this many times the last kill's gold
+        chestMult: 4,              // ... a chest times this more (barrel, box, pot and bag are x1)
         innMin: 2, innMax: 3,      // a bed costs this many times the last kill's gold (a random amount between the two)
         sacredDamageMultiplier: 1,
         pFightInCrossing: 0.1,     // chance a walk across a border or connector (zone change) stops for a fight (0 = never)
