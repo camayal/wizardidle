@@ -1,5 +1,6 @@
 # Changelog
 
+- The palantir stands in the Tower's portal room (dormant, in the open and the sealed look; linked, in the open look), Midas's orb has its inventory icon and isometric prop, and src/midas.js keeps the orb's random hiding zone per wizard, finding it and linking the palantir. Dev panel > Quests: find the orb, link the palantir. Stats: orb found, palantir linked. The quest that leads there is still to be planned.
 - Portal towers are scenes now: ten stages (a base and a top per tower) with their art, the empty-arch tops for a sleeping portal and the front merlon overlays, all in the travel graph at provisional spots for the author to move and link in the travel console.
 - Map: portal towers he has seen are marked on his map as a tiny tower (new per-wizard `marks`, drawn like the quest X), with a twinkling spark in the portal's colour once awake. Stats: portal towers found.
 - Tower portals, skeleton (off until the art is in): five portals (City, Swamp bridge, Forest, Desert, Heidan) that a quest will wake. A sleeping portal's top is a dead end (he walks up, looks, pauses and returns); an awake one links to the Tower's portal room, enters the travel graph and the quest routes, and never adds filling scenes. Stats: portals awake, trips through a portal, visits to a sleeping one.
