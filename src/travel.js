@@ -4,7 +4,7 @@
 import { places, zones } from './data/zones.js';
 import { toll } from './secretRoutes.js';
 import { connectorsBetween, destinations, moves, reachesPoint, spotX } from './travelGraph.js';
-import { arrivalScene, borderScenes, bridgeLeftZone, connectorScenes, deadEnds, DOOR_STOP, gateDoors, mouthDoors, pierSteps, STAIR_DOOR, STAIR_MID, stairDoors, stairScenes, towerStairFloor } from './data/connectors.js';
+import { arrivalScene, crossroadsStages, borderScenes, bridgeLeftZone, connectorScenes, deadEnds, DOOR_STOP, gateDoors, mouthDoors, pierSteps, STAIR_DOOR, STAIR_MID, stairDoors, stairScenes, towerStairFloor } from './data/connectors.js';
 import { fillingLegs } from './fillingScenes.js';
 import { pickRandomItem, YesOrNot } from './utils.js';
 import { state } from './state.js';
@@ -112,7 +112,20 @@ function bridgeDir(c, origin) {
     return east ? 1 : -1;
 }
 
+// The Prairie crossroads as a gate: out to the middle and the scene fades; in from the middle, walking left to his place.
+function crossroadsSteps(origin, target) {
+    const out = crossroadsStages[origin], into = crossroadsStages[target], zo = places[origin].zone, zt = places[target].zone;
+    if (out && out.hub.includes(zt)) return { steps: [walkToDoor(origin, doorOf(origin, out.mid, zt), {})], dir: 1, passOn: false };
+    if (into && into.hub.includes(zo)) {
+        const door = doorOf(target, into.mid, zo) - DOOR_STOP;
+        return { steps: [{ scene: target, dir: -1, start: door, end: 0, land: 0 }], dir: -1, passOn: false };
+    }
+    return null;
+}
+
 function crossingSteps(origin, target, fromStair = false) {
+    const gate = crossroadsSteps(origin, target);
+    if (gate) return gate;
     // within one zone a connector only passes the trip on (all the Town's stages link to the same bridge): no crossing, except a gate
     const chain = connectorsBetween(origin, target), steps = [];
     if (places[origin].zone === places[target].zone && !chain.some(c => gateDoors[c] !== undefined || towerStairFloor(c) >= 0)) return null;
@@ -313,7 +326,7 @@ function changeLocality() {
             toll(origin, state.zone.current + state.zone.stage);      // a secret route may cost health
         }
         // walks out of the scene to the right (to the left when a bridge is crossed west)
-        walkWizardTo(run.crossing && run.crossing.dir < 0 ? OFF_SCENE_LEFT : OFF_SCENE_RIGHT);
+        if (!(run.crossing && run.crossing.steps[0].exit != null)) walkWizardTo(run.crossing && run.crossing.dir < 0 ? OFF_SCENE_LEFT : OFF_SCENE_RIGHT);      // (a walk to a door of this scene, the crossroads gate: he does not leave it first)
         break;
     case 2:
         if (run.crossing) {                  // over a bridge: its scenes first, then the new stage

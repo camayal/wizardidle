@@ -1,5 +1,6 @@
 # Changelog
 
+- The Prairie crossroads (la_Pradera9) works like a gate: going to the Tundra, the Tower or the Volcano the wizard walks to the middle of the road and the scene fades (not to the far edge); coming from them he appears in the middle and walks on to his place. New art asked of the artist (three options).
 - New well prop (round stone well with a roof and a hanging bucket) in the Poblado and the City, and a redrawn sleeping bag (laid out, quilted, green pillow). The other straightened props (box, parcel, books, runes, wheat) were left as they were, the author prefers the old ones.
 - Heidan gold chest prop back to the old picture (the author prefers it).
 - The six chests (wood, grey, silver, small and big) and the Heidan gold chest are redrawn straight (isometric, front face parallel to the walk line).

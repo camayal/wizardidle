@@ -3116,3 +3116,9 @@ What dev needs from artist (strips, one row of frames, transparent PNG, img/effe
 Suggested size: 64 wide x 64 tall frames (wizard is about 32 tall, feet at the bottom centre of the frame, so the burst has room around him), 6 to 8 frames each. The artist may pick another size: tell dev the frame size and dev reads it. Tier look (the wizard's tiers) is NOT needed: the effect hides him.
 Decided by the author (2026-12-03): no jump, he is a wizard, so every obstacle is hopped with the Blink. The colour is the arcane school's (the colour of the arcane spells in img/effects/spells/). No cast pose: he casts while walking, so the Blink must be quick (short strips, the lower end of 6 to 8 frames) and flow with the walk, with no stop before or after: the out burst plays as his steps carry him on, the in burst already at the landing spot.
 - Blink (no jump, author 2026-12-03; arcane colour, cast while walking, quick and continuous; art requested): about level 100 short teleports to hop obstacles and reach other scenes). Floor shaft of the ladder mine side may sit on the walk line.
+
+```
+Date: 2026-11-26 00:56
+Author's note: we need to convert the intersection into a conection. he appears in the middle when is comming from tundra vulcan or tower, and walk left to the city or right to the town
+```
+(done 2026-12-03: the crossroads is la_Pradera9, a gate-style fade in the middle toward Tundra, Tower and Volcano; new art asked of the artist)

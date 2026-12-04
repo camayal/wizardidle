@@ -77,6 +77,10 @@ export const STAIR_MID = 80;      // the stair scene fades out in its middle (hi
 // A dead-end room (a room with one way in): he walks in left to right to `stop`, stays `stay` ms like at the pier's end, and leaves the way he came, right to left,
 // into the next scene from its right edge. stage -> { stop: his offset, stay: ms }.
 export const deadEnds = { la_Torre31: { stop: 100, stay: 3000 } };      // la_torre_calabozos2
+// The Prairie crossroads (la_Pradera9, the road to the City and Town with the Tower far off): going to the Tundra, the Tower or the Volcano he walks to the
+// middle of the road and the scene fades, like a gate (never to the far edge); coming from them he appears at the middle and walks on to his place.
+// stage -> { hub: the zones on the far side, mid: his door x as a fallback when the scene marks no exit for that zone (Modes > Hotspots) }.
+export const crossroadsStages = { la_Pradera9: { hub: ["la_Tundra", "la_Torre", "el_Volcan"], mid: 155 } };
 export const DOOR_STOP = 48;     // the wizard's offset is the door minus this to stand in front of it
 
 // Every connector scene as a scene of its own (the registry the map, the console and the tools read):
