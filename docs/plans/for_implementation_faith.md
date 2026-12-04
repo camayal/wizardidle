@@ -8,7 +8,7 @@ Faith never punishes an idle player, and the believer and atheist games are **tw
 
 ## Built
 
-Steps 1 to 8 (dev, 2026-12-03): the two meters, faith in and out, belief moments, actions by level (self-reliance, the invisible hand, winning back), nudges, your face and its miracles (Sanctuary, Smite, Providence, Last luck), the candle, rescuers and story rescuers, the chapter X lock, time away, the first faith achievements and the divine order buttons. Where each lives in the code: docs/MAP.md.
+Steps 1 to 8 (dev, 2026-12-03): the two meters, faith in and out, belief moments, actions by level (self-reliance, the invisible hand, winning back), nudges, your face and its miracles (Sanctuary, Smite, Providence, Last luck), the candle, rescuers and story rescuers, the chapter X lock, time away, the first faith achievements and the divine order buttons. Where each lives in the code: docs/MAP.md. Built as: a new Sanctuary (a heal at full HP, Mercy face, not an Atheist, a few per fight by level) renews the hits but never stacks, with no faith cost beyond the heal; the spot of a followed nudge shows no glow (the clickable-spot rule: nothing may show where a spot is).
 
 ## Left to build
 
@@ -21,11 +21,12 @@ Steps 1 to 8 (dev, 2026-12-03): the two meters, faith in and out, belief moments
    | Shard of the Divine crosier | Keepsake | One jump to Doubter, once per wizard; only after chapter II |
    | Letter from a fallen wizard | Scroll | From a cemetery wizard (by name) who died faithless and regretted it; a little belief and a story line |
 
-2. **Gravedigger's push toward sin:** he raises the wizard "not quite alive" at half HP; what the push does is not designed yet (thinker, with the story).
+2. **Gravedigger's push toward sin:** today a stub: he raises him to half HP "with a warning" and the faith loss of getting up is ×1.5. What the push really does is not designed yet (thinker, with the story).
 3. **Achievements:** reaching Devout, and *Repentance* (Atheist back to Believer). Not found in the code; each goes to the author for approval.
-4. **To confirm with dev:** whispers heard by belief (Believer always, Doubter sometimes, Atheist rarely as "a thought he can't shake") and its stat; the weaker invisible hand in chapter X; the skull only while you can still act; the nudge glow.
-5. **Divine orders not built yet:** knowledge statue, climb to hear me, cleanse a cursed place, the donation and the gigantic donation (the donation needs a quest kind that ends on the spot). **Parked:** who receives a donation, which orders work in chapters VI–XI, what counts as an excess of gold.
-6. **Open bits of Sanctuary:** does a new heal renew it, and does the bonus cost faith.
+4. **Whispers heard by belief** (not built, dev 2026-12-03): today the secret quests' whispers reach every wizard alike. Planned: a Believer or Devout always hears one, a Doubter sometimes, an Atheist rarely and then as his own thought (*"a thought he can't shake"*); whispers don't move belief. Plus a whispers heard/missed stat.
+5. **Chapter X hand** (not built): while *Lost*, the invisible hand works weaker, and his luck excuses turn bitter (*"luck, again. I need no one"*). Today Lost only counts as Atheist.
+6. **The skull** (partly): shown on every fall and on the soft-dead return; add the rule that it shows only while you can still act, never over a true death or a story-protected fall.
+7. **Divine orders not built yet:** knowledge statue, climb to hear me, cleanse a cursed place, the donation and the gigantic donation (the donation needs a quest kind that ends on the spot). **Parked:** who receives a donation, which orders work in chapters VI–XI, what counts as an excess of gold.
 
 ## Balance: what the sims say (dev, 2026-12-03)
 
