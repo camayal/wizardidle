@@ -2,7 +2,7 @@
 
 Redraw the world maps and add the places they are missing: a better ground map, the Heidan as its own aboveground map, a new east coast (a river delta and a beach, home of the nagas), a creek in the Prairie, a bridge scene per zone and border scenes between zones. It also fixes the Dunes bug where the wizard walks through the sea. Asked by the author on 2026-11-19. It builds on [SCENES.md](SCENES.md) (composed scenes, three tiers, one map per tier) and the "Map revamp" idea in `docs/ideas/world.md`. Nothing is built yet.
 
-> **Line maps (2026-12-02):** [MAPS_LINE.md](MAPS_LINE.md) proposes redrawing all three maps as ink line maps. If adopted, it supersedes the colour-art rows here ("Ground map: repaint the current layout" as colour art, and the style step in "Order of work"). The approved layouts (`mapa_b4` with the C4 Prairie bridge, `mapaboveground_b`) stay as the shape the line maps trace.
+> **Line maps (built 2026-12-02/03):** all three maps are now ink line maps (the line-map plan is archived as completed_MAPS_LINE). They supersede the colour-art rows here ("Ground map: repaint the current layout" as colour art, and the style steps in "Order of work"). The approved layouts (`mapa_b4` with the C4 Prairie bridge, `mapaboveground_b`) were the shape they traced.
 
 ---
 
@@ -135,3 +135,15 @@ Each step is playable on its own.
 ## Open decisions
 
 None: all 11 are answered (see the Decisions table above). Plan sections that still say "question N" or list 17 bridges are superseded by the table.
+
+## Left to do (checked with dev, 2026-12-03)
+
+Built: the beach zone `la_playa` (nagas, the lamia and the greater naga), the Prairie and Swamp bridges, the aboveground layer for el_Heidan, the map ribbons (Above / Ground / Underground, opening on his layer), and the three ink line maps.
+
+- **Border scenes:** only 6 exist (Grotto/Dueñon, Prairie/Swamp both ways, Prairie/Dunes, Cave/Mine west and east). The decision was "every pair at once": list the missing pairs and decide which are worth art.
+- **Heidan:** confirm the two clouds and the portals joining them (dev could not tell from the code, step 9).
+- **Dunes sea strip** (step 1): check in the art console whether it is painted out on las_dunas1-5; the walkable shore is the later art.
+- **Names on the maps** (from the line-map plan; decided: lakes, gulfs and other places get names): the names come from the author or STORY.md, which has **no water names yet** (story gap). Dev then draws them as text over the maps, like the Tower floor labels (dev question D2 of the line-map plan: no label overlay exists yet).
+- **Where the line-art drafts came from** (line-map question 6, never answered): if they come from an outside source, check the licence and credit it.
+- **Fill the map in as he explores** (line-map question 5): a later idea, already in docs/ideas/world.md (fog).
+

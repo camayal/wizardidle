@@ -5,6 +5,7 @@ The index of Wizard Idle v2: where the project stands, one line per idea, and th
 - Release notes → [CHANGELOG.md](CHANGELOG.md) · the route ahead → [docs/ROADMAP.md](docs/ROADMAP.md) · file map and rules → [docs/MAP.md](docs/MAP.md)
 - Settled choices and why → [docs/plans/DECISIONS.md](docs/plans/DECISIONS.md) (add rows at the end; no need to read it)
 - Finished things go to [docs/ARCHIVE.md](docs/ARCHIVE.md) with `cat >>`; never read it.
+- Finished plans are appended to `wizardidle-old-ideas/completed_<NAME>.md` and leave docs/plans (2026-12-03: AWAY, DESERT_TENT, HOTSPOTS, MAPS_LINE, QUESTS, SLEEP, TEXT_AUDIT, TOWER). Their leftovers moved into the live plans.
 - The author's old notes and art sources (2014–2018) live outside the repo, in the sibling folder `wizardidle-old-ideas/`.
 
 ## Where we are
@@ -22,16 +23,15 @@ The index of Wizard Idle v2: where the project stands, one line per idea, and th
 New idea: one line here, its text in the matching file. Nothing here is a commitment.
 
 **With a plan**
-- Map revamp: ground and aboveground maps, delta and beach with nagas, bridges, border scenes → [docs/plans/MAPS.md](docs/plans/MAPS.md)
-- Line maps: redraw the three world maps as ink line maps like the Tower pages → [docs/plans/MAPS_LINE.md](docs/plans/MAPS_LINE.md)
+- Map revamp (mostly built): left are border scenes for the other zone pairs, the Heidan portals, the Dunes shore, names on the maps → [docs/plans/MAPS.md](docs/plans/MAPS.md)
 - Faith rebalance, belief levels, rescuers → [docs/plans/for_implementation_faith.md](docs/plans/for_implementation_faith.md)
-- Hotspots (nudging by clicking the scene): design waits for approval → [docs/plans/HOTSPOTS.md](docs/plans/HOTSPOTS.md)
 - Professions: reagents, items, vendors → [docs/plans/PROFESSIONS.md](docs/plans/PROFESSIONS.md)
 - Stats for almost everything, playtest tools → [docs/plans/STATS.md](docs/plans/STATS.md)
 - Souls of erased wizards in the final battle → [docs/plans/ERASURE.md](docs/plans/ERASURE.md)
 - Scene spells for bosses and the wizard → [docs/plans/SCENE_SPELLS.md](docs/plans/SCENE_SPELLS.md)
-- Soft sleep, dreams and nightmares → [docs/plans/SLEEP.md](docs/plans/SLEEP.md)
-- Dynamic scenes, map of places, exits → [docs/plans/SCENES.md](docs/plans/SCENES.md)
+- Big screens in landscape: scrolls in columns beside the game (not built) → [docs/plans/LANDSCAPE.md](docs/plans/LANDSCAPE.md)
+- Quest achievements and stats (draft, waits for the author) → [docs/plans/QUEST_ACHIEVEMENTS.md](docs/plans/QUEST_ACHIEVEMENTS.md)
+- Filling scenes between fixed places (built for 14 regions; variants open) → [docs/plans/SCENES.md](docs/plans/SCENES.md)
 - The story script, every scroll → [docs/STORY.md](docs/STORY.md) (review page in `artefacts_tests/`)
 
 **Story** → [docs/ideas/story.md](docs/ideas/story.md)

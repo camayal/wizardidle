@@ -1,6 +1,6 @@
 # After an erasure: the god's loop
 
-What happens to the next wizards after the god wins the final battle and **erases** a wizard. Asked by the author (with the story plan) on 2026-11-12: *"something special for wizards after an erasure, perhaps a super boost in the final battle against god."* Nothing is built yet. The story script is `docs/STORY.md` on branch `plan/story`.
+What happens to the next wizards after the god wins the final battle and **erases** a wizard. Asked by the author (with the story plan) on 2026-11-12: *"something special for wizards after an erasure, perhaps a super boost in the final battle against god."* Nothing is built yet. The story script is `docs/STORY.md`.
 
 ---
 
@@ -28,7 +28,7 @@ The loop has a built-in twist: **each time the god wins, the god brings his own 
 | **The boost** | **The souls of the erased wizards in the final battle.** Each one appears beside the new wizard as a translucent sprite of his tier, with his reversed name. |
 | **Turn order** | **Wizard → souls → god.** Each round the wizard attacks, then each soul attacks (or shields him), then it's the god's turn (the heal-or-hit buttons). |
 | **Stacking** | **One echo per erasure, up to 5.** 1 echo is a small help, 5 make the wizard very hard to beat. Past 5, the echoes don't grow, so the god can still win if the player is very good. |
-| **Earlier signs: small echoes** (decided) | **Only when `world.erasures.length > 0`** (at least one wizard erased; a true death or the kill button never counts). The **Prologue opens differently**: *"You have heard him before. You will hear him again. Time is nothing to you. To him, it is everything. Will this one win?"* A few **déjà vu lines** in the chapters (the stranger hesitates, Midas frowns as if he knew). The text lives in `docs/STORY.md` (branch `plan/story`). These are words only: **the souls and their help still appear only in the final battle.** |
+| **Earlier signs: small echoes** (decided) | **Only when `world.erasures.length > 0`** (at least one wizard erased; a true death or the kill button never counts). The **Prologue opens differently**: *"You have heard him before. You will hear him again. Time is nothing to you. To him, it is everything. Will this one win?"* A few **déjà vu lines** in the chapters (the stranger hesitates, Midas frowns as if he knew). The text lives in `docs/STORY.md`. These are words only: **the souls and their help still appear only in the final battle.** |
 | **Faith** | **No change to the faith rules.** The loop changes the story text and the final battle, not the faith economy (for_implementation_faith.md stays as decided). |
 | **Saving** | World level, next to the cemetery: `world.erasures = [{ name, lvl, age, date, loop }]` and `world.loop` (how many times the god has gone back). Killing a wizard with the kill button or a true death never adds to it. The black museum is `world.omni = { name, date, … }`, and once it's set the world is locked. |
 | **Museum** | The museum after an erasure lists the earlier erasures too ("the god has erased 3 wizards"), so the player sees the loop growing. **Decided:** the final battle's snapshot shows the souls that fought, after either ending, each labelled with his reversed name. |

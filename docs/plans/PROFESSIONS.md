@@ -385,3 +385,11 @@ Most questions were decided on 2026-11-11 (see "Decisions" at the top). Still op
 - **Dunes and Volcano** have no reagent: leave them empty or give them one later?
 - **Holy recipes:** which three, and what faith level unlocks them (when their turn comes)?
 - **Numbers:** drop rates, ring wear, success formula and prices are starting points for playtesting.
+
+## Carried from finished plans (2026-12-03)
+
+Leftovers of plans that are built and archived (completed_DESERT_TENT, completed_QUESTS, completed_TOWER), waiting for professions:
+
+- **Desert tent:** the tent keeper (one host for bed, dice and shop) is the Desert's vendor of section 6. Buying visits start when professions ship: she sells bone, and sometimes the Volcano's brimstone (the caravan comes from there). A visit picks its service by need first (rest), then chance (dice or buying); the shares wait for playtests. Dev found no "need first, then chance" rule in the tent today, so check it when the shop is built.
+- **Quests:** ingredient and crafting quests (decided to come with professions; fishing later). The parcel is only an icon today, never a bag item: decide whether it goes in the bag (section 8).
+- **Tower:** greenhouse gathering and brewing (la_torre_herbolario) and the scriptorium, both with professions.
