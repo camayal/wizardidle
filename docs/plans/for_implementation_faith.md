@@ -52,21 +52,22 @@ Switches `config.belief.fixHeld`, `fixPride`, `fixUnseen`, `fixSaturation` (all 
 - **D (saturation)** moves only the heavy healer, at strong values.
 - **All four, strong:** active 69% Devout, heavy 31% Devout. **Doubter and Atheist stay out of reach for any god who touches,** and **nothing leads into Atheist at all**: the idle wizard settles on the Believer/Doubter line.
 
-## The open balance problem
+### Belief setup sims (dev, 2026-12-04; docs/playtests/2026-12-03-belief-setup/)
 
-**Belief is not a choice today.** Any player who touches gets a Devout wizard who stays Devout; only a player who never touches gets a Doubter. Nobody reaches the Atheist game by playing, and an atheist started at −80 is pulled back by the hand itself. So the second "equally good way to play" never happens, and the belief meter stops moving after the first hours: a dead meter in an idle game is a lost reason to look.
+The author's choices wired in (A strong, B with no floor, C, ways back only through your act, D off), silence −0.6 a minute, act window 5 minutes, taint built. All values are placeholders until the author plays.
 
-Why (design reading, to check with dev's per-source stats):
-- Every touch raises belief (+0.5, more on crits, low-HP heals and saves), and tolerance never takes the gain to zero (floor 0.3).
-- Nothing pulls a Devout down while you keep touching: silence and expected-help losses only hit a god who stops.
-- The hand is unseen, yet its luck feeds belief through hidden blessings and close calls, so the Silent Guardian cannot keep him silent.
-- A **close call alone raises belief (+1)**: surviving with no help should feed self-reliance, not faith. This contradicts the goal.
+| God | Devout | Believer | Doubter | Atheist | Falls | Faith capped / healthy / starved |
+|---|---|---|---|---|---|---|
+| active 30% | 80% | 20% | 0 | 0 | 24 | 43 / 53 / 4 |
+| heavy 60% | 69% | 31% | 0 | 0 | 14 | 26 / 66 / 8 |
+| idle | 0 | 3% | 37% | 61% | 77 | 54 / 45 / 0 |
+| hand only, from −80 | 0 | 0 | 0 | 100% | 16 | 12 / 78 / 10 |
+| full god | 84% | 16% | 0 | 0 | 22 | 6 / 75 / 19 |
+| win-back god, from −80 | 62% | 25% | 6% | 8% | 24 | 36 / 52 / 12 |
 
-Directions (all four being simulated, see Decisions):
-- **A. Devout must be held:** at Devout he expects help. A hard fight with no touch, or help that comes late, costs belief (stronger than the current expected-help loss). Holding Devout takes attention, not faith, which suits an active player and never touches an idle one.
-- **B. Pride:** wins alone (close calls, bosses with no touch) lower belief a little instead of raising it. Self-reliance becomes the road to doubt.
-- **C. The hand stays unseen:** hand touches and their luck give no belief; only the deliberate winning-back actions (sign, dream, pilgrim, relics) do. Then keeping an atheist is your choice: help unseen and he stays proud.
-- **D. Saturation:** tolerance falls to zero for plain touches, so only big moments (saves, unanswered prayers answered) raise belief past Believer.
+- **Belief is a choice now:** the idle wizard first becomes an Atheist at about level 52 (27 to 80), after 2.4 h of play, and stays one; the hand-only god keeps him Atheist all game; the win-back god brings an Atheist back to Believer in about 21 levels (0.8 h).
+- **Idle is not punished:** he reaches level 150 about 20% faster than before (self-reliance) and falls a little less.
+- **Watch in play:** the act window (the bot acts often; a human less); the taint numbers have no sim backing yet; the away drift keeps its floor at 20, so one long absence never makes an Atheist.
 
 ## Decisions
 
