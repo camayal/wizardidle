@@ -7,6 +7,7 @@
 // positions (zones.js for scenes, travelPositions for waypoints) and regenerates the graph; reload after.
 // The map shows the cheapest paths from the source: green = a move inside the zone, yellow = a destination
 // in another zone, red = too far. Clicking a scene also shows that scene in the game.
+// Shapes: round = a scene, square = a connector, triangle = a border, diamond = a teleporting scene (portal tower, portal room, pentagram).
 // The source has a black dot in its centre. Shift-click adds or drops targets: the weight buttons set the link from the source to every target at once. The map layers (above, ground, under) are buttons beside the map, with the weight buttons below them.
 // Opened from the dev panel (Modes > Travel), on the right of the game; the game waits until it is closed.
 
@@ -21,6 +22,8 @@ import { loadBackground } from '../ui/render.js';
 import { art } from '../media.js';
 import { el } from '../ui/dom.js';
 import { connectorScenesOf } from '../data/connectors.js';
+import { PORTALS, PORTAL_ROOM } from '../data/portals.js';
+import { SECRET_ROUTES } from '../data/secretRoutes.js';
 import { FLOORS, floorOfLayer, layerOfFloor, mapFile } from '../data/towerFloors.js';
 
 const MAPS = { above: 'img/ui/mapaboveground.png', ground: 'img/ui/mapa.png', under: 'img/ui/mapaunderground.png' };
@@ -55,6 +58,10 @@ function lost() {
     const main = sizes.indexOf(Math.max(...sizes));
     return g.nodes.map((n, i) => i).filter((i) => names[i].length && group[i] !== main).sort((a, b) => group[a] - group[b]);
 }
+// Teleporting scenes get a diamond of their own so they are found at a glance: the portal towers (base and top), the Tower's portal room and the ends
+// of the secret routes that jump (the Dueñon pentagram and its study; the sewer's mouths are connectors, not teleports).
+const TELEPORTS = new Set([...Object.values(PORTALS).flatMap((q) => [q.base, q.top]), PORTAL_ROOM, ...SECRET_ROUTES.duenon_pentagram.links.flat()]);
+const diamond = (ctx, X, Y, r) => { ctx.moveTo(X, Y - r); ctx.lineTo(X + r, Y); ctx.lineTo(X, Y + r); ctx.lineTo(X - r, Y); ctx.closePath(); };
 const tri = (ctx, X, Y, r) => { ctx.moveTo(X, Y - r); ctx.lineTo(X + r, Y + r * 0.8); ctx.lineTo(X - r, Y + r * 0.8); ctx.closePath(); };
 const kindOf = (i) => (points[names[i][0]] || {}).kind || stageKinds[names[i].find((n) => stageKinds[n])] || g.nodes[i][3];       // a point's type can be switched before the graph is rebuilt
 const isCustom = (n) => n in points;
@@ -159,7 +166,9 @@ function draw() {
         ctx.globalAlpha = k === 'far' && !isSrc && !isTgt ? 0.3 : 1;      // red is see-through
         ctx.fillStyle = isSrc ? '#fff' : k ? COLORS[k] : kind === 'future' ? FUTURE : scene ? '#ddd' : '#9be';
         ctx.beginPath();
-        if (kind === 'border') tri(ctx, X, Y, 10);                         // triangle: a border (one static scene, both ways)
+        const teleport = names[i].some((n) => TELEPORTS.has(n));
+        if (teleport) { ctx.fillStyle = isSrc ? '#fff' : k ? COLORS[k] : '#c58bff'; diamond(ctx, X, Y, 11); }      // diamond: a teleporting scene (portal tower, portal room, pentagram)
+        else if (kind === 'border') tri(ctx, X, Y, 10);                         // triangle: a border (one static scene, both ways)
         else if (scene || kind === 'future') ctx.arc(X, Y, 8, 0, 7);       // round: a scene or a future scene
         else ctx.rect(X - 7, Y - 7, 14, 14);                          // square: a connector
         ctx.fill();

@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-03 08:40:17.482306",
+ "saved": "2026-12-04 13:43:27.972315",
  "verdicts": {
   "border_cueva_mina_e|la_Cueva1": "move",
   "border_cueva_mina_e|la_Cueva3": "far",
@@ -37,6 +37,7 @@
   "bridge_south|pier": "move",
   "bridge_spring|el_Bosque3": "move",
   "bridge_spring|el_Bosque4": "move",
+  "bridge_spring|el_Bosque6": "move",
   "bridge_spring|el_Poblado1": "move",
   "bridge_spring|el_Poblado2": "move",
   "bridge_spring|el_Poblado3": "move",
@@ -47,6 +48,7 @@
   "bridge_spring|pier": "far",
   "bridge_swamp|el_Pantano1": "move",
   "bridge_swamp|el_Pantano2": "move",
+  "bridge_swamp|el_Pantano8": "move",
   "el_Bosque1|el_Bosque2": "move",
   "el_Bosque1|la_Ciudad1": "move",
   "el_Bosque1|la_Ciudad2": "move",
@@ -78,6 +80,8 @@
   "el_Bosque5|la_Pradera7": "move",
   "el_Bosque5|la_Tundra3": "move",
   "el_Bosque5|la_Tundra4": "move",
+  "el_Bosque6|el_Bosque7": "move",
+  "el_Bosque6|la_Tundra5": "move",
   "el_Castillo1|el_Pantano6": "move",
   "el_Castillo1|la_Pradera15": "move",
   "el_Castillo1|la_Pradera5": "far",
@@ -109,6 +113,7 @@
   "el_Desierto1|la_Pradera2": "move",
   "el_Desierto1|mouth_desierto_mina": "move",
   "el_Desierto2|el_Desierto3": "move",
+  "el_Desierto2|el_Desierto6": "move",
   "el_Desierto2|el_Poblado1": "move",
   "el_Desierto2|el_Poblado2": "move",
   "el_Desierto2|el_Poblado3": "move",
@@ -122,6 +127,13 @@
   "el_Desierto4|stairs": "far",
   "el_Desierto5|mouth_desierto_mina": "move",
   "el_Desierto5|stairs": "move",
+  "el_Desierto6|el_Desierto7": "move",
+  "el_Desierto6|el_Poblado1": "move",
+  "el_Desierto6|el_Poblado2": "move",
+  "el_Desierto6|el_Poblado3": "move",
+  "el_Desierto6|el_Poblado4": "move",
+  "el_Desierto6|el_Poblado5": "move",
+  "el_Desierto6|la_Pradera7": "move",
   "el_Duenon1|el_Duenon2": "move",
   "el_Duenon1|el_Duenon3": "move",
   "el_Duenon1|el_Duenon5": "far",
@@ -141,6 +153,8 @@
   "el_Heidan10|el_Heidan8": "move",
   "el_Heidan11|el_Heidan5": "move",
   "el_Heidan11|el_Heidan8": "move",
+  "el_Heidan12|el_Heidan13": "move",
+  "el_Heidan1|el_Heidan12": "move",
   "el_Heidan1|el_Heidan2": "move",
   "el_Heidan1|el_Heidan3": "far",
   "el_Heidan2|el_Heidan3": "far",
@@ -159,8 +173,10 @@
   "el_Heidan8|stairs_above": "move",
   "el_Heidan9|stairs_above": "move",
   "el_Pantano1|el_Pantano2": "move",
+  "el_Pantano1|el_Pantano8": "move",
   "el_Pantano1|mouth_pantano_cueva": "move",
   "el_Pantano2|el_Pantano3": "move",
+  "el_Pantano2|el_Pantano8": "move",
   "el_Pantano2|mouth_pantano_cueva": "move",
   "el_Pantano3|el_Pantano4": "move",
   "el_Pantano3|el_Pantano5": "far",
@@ -171,6 +187,7 @@
   "el_Pantano5|mouth_pantano_cisterna": "move",
   "el_Pantano6|el_Pantano7": "move",
   "el_Pantano6|la_Tundra3": "move",
+  "el_Pantano8|el_Pantano9": "move",
   "el_Poblado1|la_Pradera2": "move",
   "el_Poblado1|la_Pradera7": "move",
   "el_Poblado2|la_Pradera2": "move",
@@ -235,6 +252,7 @@
   "la_Ciudad5|la_Pradera8": "move",
   "la_Ciudad5|la_Pradera9": "move",
   "la_Ciudad5|la_Tundra1": "far",
+  "la_Ciudad6|la_Ciudad7": "move",
   "la_Cueva1|la_Cueva2": "far",
   "la_Cueva1|la_Cueva4": "move",
   "la_Cueva1|la_Mina1": "far",
@@ -414,6 +432,46 @@
   "stairs|stairs_above": "move"
  },
  "positions": {
+  "el_Bosque6": [
+   138,
+   133
+  ],
+  "el_Bosque7": [
+   138,
+   130
+  ],
+  "el_Desierto6": [
+   195,
+   147
+  ],
+  "el_Desierto7": [
+   197,
+   144
+  ],
+  "el_Heidan12": [
+   44,
+   88
+  ],
+  "el_Heidan13": [
+   38,
+   88
+  ],
+  "el_Pantano8": [
+   169,
+   57
+  ],
+  "el_Pantano9": [
+   165,
+   54
+  ],
+  "la_Ciudad7": [
+   67,
+   113
+  ],
+  "la_Pradera1": [
+   47,
+   93
+  ],
   "la_Pradera9": [
    89,
    132
@@ -839,6 +897,13 @@
    "layer": "ground",
    "x": 79,
    "y": 43,
+   "note": ""
+  },
+  "border_bosque_tundra": {
+   "kind": "border",
+   "layer": "ground",
+   "x": 100,
+   "y": 120,
    "note": ""
   }
  },
