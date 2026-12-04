@@ -11,7 +11,7 @@ The index of Wizard Idle v2: where the project stands, one line per idea, and th
 ## Where we are
 
 - **Branch:** `dev-repo` (v2 work). `main` is the live site, so merge only when playable.
-- **Released:** 2.2.0 live since 2026-11-18 (animations, arrivals, boss attacks, belief, bestiary, cemetery, XP bar; 2.1.0 on 2026-11-12: cleanup and speed). **Now:** stage 3a; the dev test bar, the stats module and the playtest tools are built, with a baseline. **Next:** the faith stats and playtests ([for_implementation_faith.md](docs/plans/for_implementation_faith.md)); then the story with the faith rebalance.
+- **Released:** 2.2.0 live since 2026-11-18 (animations, arrivals, boss attacks, belief, bestiary, cemetery, XP bar; 2.1.0 on 2026-11-12: cleanup and speed). **Now:** stage 3b; stats, playtest tools and the faith rebalance are built (faith and belief balanced in sims, 2026-12-04). **Next:** release 2.3: the author tests TO_TEST_IN_BROWSER.md, dev fixes, then merges to main. **After:** the story chapters III–XI, then professions.
 - **Live:** [camayal.info/wizardidle](https://camayal.info/wizardidle/) serves 2.2.0 from `main`; `/legacy/` serves the frozen `v1.0.0` tag (not linked anywhere).
 
 ## Inboxes (notes from the dev tools, one per role)

@@ -15,10 +15,12 @@ Order decided by the author on 2026-11-12: the story depends on the faith rebala
 - [x] A stats module (`src/stats.js`, done 2026-11-12): counters, totals, records and firsts under dotted names, per wizard and per world, one history line per level ([plans/STATS.md](plans/STATS.md)).
 - [x] The curated stats scroll and the Records page (done 2026-11-12, `src/ui/statsPages.js`; chosen from mockups, options A + B).
 - [x] Playtest tools (done 2026-11-12): simulation mode (`?sim=1`, `src/dev/sim.js`: virtual clock, seeded random, no sound or drawing), god bots (`src/dev/bots.js`), the runner `tools/playtest.py`, results in `docs/playtests/`. A level-200 run takes about 2 real seconds.
-- [ ] Faith stats (`faithChange()`), then the faith playtests ([plans/for_implementation_faith.md](plans/for_implementation_faith.md)); professions and dice stats with their features; data-driven achievements.
+- [x] Faith stats and the faith playtests (done 2026-12-04: faith pacing and belief balanced in sims, [plans/for_implementation_faith.md](plans/for_implementation_faith.md)).
+- [ ] Data-driven achievements; professions stats with their feature.
 
 **3b. The story, planned together with the faith rebalance**
-- [ ] Faith rebalance: belief levels, a free revive, rescuers instead of the self-revive, the chapter X lock, the Last Escape scroll ([plans/for_implementation_faith.md](plans/for_implementation_faith.md)).
+- [x] Faith rebalance: belief levels, a free revive, rescuers, the chapter X lock, the Last Escape scroll (built, steps 1-8; leftovers in [plans/for_implementation_faith.md](plans/for_implementation_faith.md)).
+- [ ] **Release 2.3 (next, author 2026-12-04):** the author walks TO_TEST_IN_BROWSER.md, dev fixes what breaks, then dev merges dev-repo to main.
 - [ ] Implement the story from the ideas backlog in `ideas.md` ("Finish the story": chapters III–XI and the final battle, plus the related story ideas), balanced with the playtest tools.
 
 ## 4. Professions, then the rest
