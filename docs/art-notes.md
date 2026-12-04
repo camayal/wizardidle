@@ -152,3 +152,5 @@ The wizard walks along the walk line, so furniture drawn in diagonal isometric p
 2. Redraw those pieces straight (front or side view, like the rest of the scene), keeping the scene's style and size (256 x 96). Drop the new versions in the review drop for the author to approve; never touch img/.
 3. KEEP as they are: the innkeeper's bar table and the tavern (taberna) bar table, wherever they appear. They fit well.
 4. Also check the props (img/objects and the scene props) and tell the author which ones are in diagonal isometric perspective. List only for props; redraw only if the author asks.
+
+- Border Bosque-Tundra (author, 2026-12-04): draw the border scene between the Forest and the Tundra, same size and style as the other borders in img/places/borders (e.g. border_pradera_dunas); drop it in the review drop as border_bosque_tundra.png for the author to approve. Dev wires it afterwards.
