@@ -120,3 +120,6 @@ Author's note: we need to get rid of inflation or making it a little less intens
 ```
 
 (Passed on by dev 2026-12-01: price inflation by level; dev needs the target curve, then flattens it in config.js.)
+
+## Gold as a sink: buying secrets (author, 2026-12-03, from the gold sims)
+The wizard sits on 19k gold at level 50 and 27k at 60 with an idle god (about 86 kills' worth, nothing to buy); a tithing god keeps him near 15 kills' worth. The author's answer: gold is the fuel of tithes (faith) and the future shops, AND he can buy secrets. Please plan: what a secret costs (a multiple of an average kill's gold, which grows with his HP so it never goes stale), who sells them (innkeeper, the dog posters in the taverns, a fence...), what a secret is (secret routes, rare hunts, bestiary entries, a hint of a boss weakness...), and whether the god can nudge him to buy. Gold numbers: tools/gold_balance.py, docs/playtests/2026-12-03-gold-*; income knobs in config.balance (enemyGoldMult, bossGold, hydraGold, lootMax, chestMult, innMin/innMax).

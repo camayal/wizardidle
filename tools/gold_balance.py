@@ -15,10 +15,13 @@ import matplotlib.pyplot as plt
 
 def S(**kw): return fb.S(**kw)
 ACTIVE = 'god=active'
-GODS = {'idle': 'god=idle', 'active': 'god=active'}
+GODS = {'idle': 'god=idle', 'active': 'god=active', 'full': 'god=active&hit=0.6&nudge=1&sign=1'}
 def both(variants): return {f'{g}: {l}': q + '&' + S(**kw) for l, kw in variants.items() for g, q in GODS.items()}
 EXPERIMENTS = {
     'base': {'idle god (no tithe)': 'god=idle', 'active god (tithes)': ACTIVE, 'full god': 'god=active&hit=0.6&nudge=1&sign=1'},
+    'profile': both({'now': {}, 'A: loot x3, chest x4, boss x30, enemies x2': dict(balance__lootMax=3, balance__chestMult=4, balance__bossGold=30, balance__enemyGoldMult=2),
+                     'B: loot x2, chest x6, boss x50, enemies x3': dict(balance__lootMax=2, balance__chestMult=6, balance__bossGold=50, balance__enemyGoldMult=3),
+                     'C: loot x3, chest x4, boss x30, enemies x1.5': dict(balance__lootMax=3, balance__chestMult=4, balance__bossGold=30, balance__enemyGoldMult=1.5)}),
     'loot': both({f'loot max x{v}': dict(balance__lootMax=v) for v in (10, 5, 3, 2)}),
     'enemy': both({f'loot x3, enemies x{v}': dict(balance__lootMax=3, balance__enemyGoldMult=v) for v in (1, 2, 3)}),
     'boss': both({f'loot x3, boss x{v}': dict(balance__lootMax=3, balance__bossGold=v) for v in (5, 20, 50)}),
