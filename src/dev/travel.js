@@ -7,13 +7,14 @@
 // positions (zones.js for scenes, travelPositions for waypoints) and regenerates the graph; reload after.
 // The map shows the cheapest paths from the source: green = a move inside the zone, yellow = a destination
 // in another zone, red = too far. Clicking a scene also shows that scene in the game.
+// Blue numbers on the links: the filling scenes that link needs (grey 0: none).
 // Shapes: round = a scene, square = a connector, triangle = a border, diamond = a teleporting scene (portal tower, portal room, pentagram).
 // The source has a black dot in its centre. Shift-click adds or drops targets: the weight buttons set the link from the source to every target at once. The map layers (above, ground, under) are buttons beside the map, with the weight buttons below them.
 // Opened from the dev panel (Modes > Travel), on the right of the game; the game waits until it is closed.
 
 import { travelGraph as g, travelGraphBuilt } from '../data/travelGraph.js';
 import { places } from '../data/zones.js';
-import { setSecretsShown, neighbors, overrides, roads, pairKey, verdict, byName, rebuild, travelCost, routeIds, dynamicScenes, legLength, SIZE } from '../travelGraph.js';
+import { fillingsOnLeg, setSecretsShown, neighbors, overrides, roads, pairKey, verdict, byName, rebuild, travelCost, routeIds, dynamicScenes, legLength, SIZE } from '../travelGraph.js';
 import { config } from '../config.js';
 import { travelPoints, travelKinds, travelPositions, travelSaved } from '../data/travelOverrides.js';
 import { sidePanel } from './panel.js';
@@ -196,6 +197,17 @@ function draw() {
         ctx.strokeStyle = '#e00'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(x * ZOOM, y * ZOOM, 15, 0, 7); ctx.stroke();
     }
     const count = (k) => Object.values(kinds).filter((v) => v === k).length;
+    // The filling scenes each link needs (the number the route's cost counts: travelGraph fillingsOnLeg), at the middle of every link of the source
+    // and of every leg of the optimal path; 0 where the legs hold none (connectors, the Tower and the Castle).
+    const edgeNumber = (i, j) => {
+        if (g.nodes[i][0] !== layer || g.nodes[j][0] !== layer) return;
+        const A = pos(i), B = pos(j), n = fillingsOnLeg(names[i][0] || g.nodes[i][4], names[j][0] || g.nodes[j][4]);
+        ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 4; ctx.strokeStyle = '#fff'; ctx.fillStyle = n ? '#06c' : '#777';
+        const X = (A[0] + B[0]) / 2 * ZOOM, Y = (A[1] + B[1]) / 2 * ZOOM;
+        ctx.strokeText(n, X, Y); ctx.fillText(n, X, Y); ctx.textAlign = 'start';
+    };
+    if (src) for (const j of Object.keys(kinds)) edgeNumber(byName[src], Number(j));
+    if (showPath && src && goals.length === 1 && Number.isFinite(travelCost(src, goals[0]))) { const ids = routeIds(src, goals[0]); for (let k = 1; k < ids.length; k++) edgeNumber(ids[k - 1], ids[k]); }
     p.summary.textContent = src ? `${src}: ${count('move')} accessible, ${count('dest')} difficult, ${count('far')} red (see-through) direct links` : '';
     drawLink();
 }
