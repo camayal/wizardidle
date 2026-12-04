@@ -144,12 +144,3 @@ Date: 2026-12-03
 Author's note: for @artist, filling scenes (docs/plans/SCENES.md "Kickoff decisions"): dev builds the engine first with placeholders. Then you cut floors, props and a front layer for city to the bridge (the wizard's path never blocked, props he can pass behind). Wait for dev's go before drawing.
 ```
 
-## Blink (short teleport) effect, to hop obstacles on the walk line (dev, 2026-12-03, author's order)
-
-What it is for: the author is marking scenes that have an obstacle on the walk line (shaft, firepit, tables; Hotspots tool, kind walk_obstacle). Later the wizard, at about level 100, casts a Blink to hop one: he vanishes where he stands and reappears a short way ahead, on the walk line, past the obstacle. Dev builds the movement; the art is only the effect.
-
-What dev needs from artist (strips, one row of frames, transparent PNG, img/effects/fx/, dropped in the review drop first):
-1. fx_blink_out: the wizard dissolving at the start spot (arcane, the same palette family as the fx_portal_* strips so it reads as magic, not as a monster portal).
-2. fx_blink_in: the same effect run in reverse at the landing spot (re-forming). Can be the same frames if the artist prefers; say so.
-Suggested size: 64 wide x 64 tall frames (wizard is about 32 tall, feet at the bottom centre of the frame, so the burst has room around him), 6 to 8 frames each. The artist may pick another size: tell dev the frame size and dev reads it. Tier look (the wizard's tiers) is NOT needed: the effect hides him.
-Decided by the author (2026-12-03): no jump, he is a wizard, so every obstacle is hopped with the Blink. The colour is the arcane school's (the colour of the arcane spells in img/effects/spells/). No cast pose: he casts while walking, so the Blink must be quick (short strips, the lower end of 6 to 8 frames) and flow with the walk, with no stop before or after: the out burst plays as his steps carry him on, the in burst already at the landing spot.
