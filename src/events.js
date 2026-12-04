@@ -624,6 +624,7 @@ function findStatue(){
             playSound("statUp");
             print(`${wizardName()} ${learnTxt}. Increases the <i>${result}</i>`);
             quests.onStudy('statue', () => statueObj[`statue_${state.zone.current}`].event(), `increases the <i>${result}</i>`);
+            quests.studyQuest('statue');
         }
             run.multipleEventsCounter = 4;
         }else{
@@ -708,6 +709,7 @@ function findRuneOrBook(){
             print(`${wizardName()} ${learnTxt} ${run.objectToStudy} and increases the <i>${learned}</i>`) 
             stats.count(`study.skill.${statToIncrease.code}`);
             quests.onStudy(run.objectToStudy, () => statObj.increase(statToIncrease.code), `increases the <i>${learned}</i>`);
+            quests.studyQuest(run.objectToStudy);
             
             run.multipleEventsCounter = 4;
         }else{

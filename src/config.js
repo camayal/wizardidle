@@ -184,6 +184,9 @@ export const config = {
         pRune: 0.01,              // chance a rune he finds starts a secret quest (the rune's trail to another zone)
         pDeliverStranger: 0.5,      // a delivery goes to a stranger waiting on the road instead of an inn host (placeholder)
         pHuman: 0.03,              // chance an explore event in a safe area meets a stranger with a job (was 0.004, very rare; raised 2026-11-25: strangers are the main way to get quests)
+        pStudyQuest: 0.08,         // chance a successful study of a book or a statue also holds a job (placeholder, not playtested)
+        fadeFrom: 100,             // small jobs (deliveries) are offered less from this level and not at all from fadeTo (placeholders; the notes say the last levels)
+        fadeTo: 140,
         pPost: 0.06,               // chance an explore event in a region with a post reads it
         pTravelExplore: 0.75,      // on the way to a quest's target, chance each event is just exploring (walking on) instead of a random event
         turnUpCooldown: 8,         // events after the target turned up (a wanted enemy, a boss) before it can turn up again
@@ -193,6 +196,8 @@ export const config = {
             board: { rare: 4, boss: 2, delivery: 2, explore: 2, study: 1, shrine: 1 },
             human: { rare: 2, boss: 1, delivery: 3, explore: 3, study: 2, shrine: 1 },
             post:  { rare: 3, boss: 1 },       // hunts only
+            book:  { explore: 3, rare: 2, boss: 1, shrine: 1 },     // a margin note in a studied book
+            statue: { shrine: 3, pilgrimage: 1, explore: 2, boss: 1 },     // a line carved on a studied statue
         },
         stepTime: 2800,            // ms between the beats of a quest scene (meeting, guild): slower than the usual 1500 so the lines can be read
         studyBoost: 2,             // a study quest: the find gives its skill this many extra times

@@ -3137,3 +3137,7 @@ la_pradera9 (img/places/la_pradera/la_pradera9.png) is the crossroads where the 
 Date: 2026-11-27 10:22
 Author's note: we need to have a copy of the trophy wall in the hunters wall in some scroll. perhaps in achivements? perhaps in bestiary. or perhaps in quests? i think quest can be better,
 ```
+```
+Date: 2026-11-27 09:55
+Author's note: we need to add quest givers in the books the wizard sometimes study, those are mostly related with statues
+```

@@ -86,11 +86,6 @@ Author's note: there are things that are not being control byt the main look, fo
 ```
 
 ```
-Date: 2026-11-27 09:55
-Author's note: we need to add quest givers in the books the wizard sometimes study, those are mostly related with statues
-```
-
-```
 Date: 2026-11-27 09:57
 Author's note: we can create a main quest line, that is for thinker, it can be related with the main story never cancellable it can be in another part below Divine orders, can be something called Fate path or something similar. [[wt need to be involved
 ```

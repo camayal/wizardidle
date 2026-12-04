@@ -98,3 +98,4 @@ Quest X on the map: take a quest that names its place, open the map; the red X s
 - HUD heart: white edge visible in the top bar and the scroll bar.
 - Crossroads (la_Pradera9): trips between it and the Tundra, Tower or Volcano: he walks to the middle (about x 155) and the scene fades; coming from them he appears in the middle and walks left to his place. Check the door x (fallback 155 in crossroadsStages) and that City or Town trips are unchanged.
 - Quests page Trophies list: open the Quests page after a boss hunt and check the plaques show.
+- Study a book or statue many times: now and then a job appears (console line 'margin note' / 'carved line'). Also check deliveries stop appearing at level 140 (dev: set level).

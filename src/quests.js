@@ -582,6 +582,7 @@ export function wishKind() {
     const n = needs(), c = config.quests, tilt = TILT[qs().persona] || {};
     let best = '', bestScore = -1;
     for (const k of KINDS) {
+        if (k === 'delivery' && smallJobs() <= 0) continue;
         const s = NEEDS[k](n) + (tilt[k] ? c.personality * 0.2 : 0) + Math.random() * c.needNoise;
         if (s > bestScore) { best = k; bestScore = s; }
     }
@@ -619,9 +620,11 @@ export function giverHere() {
 // The kind of job a giver offers, by the weights of config.quests.offerKinds (a post only ever has hunts).
 // An artefact job (what shields him from Medusa) is on offer while he was petrified and has not found it, and none is on the list already.
 const artefactAvailable = () => !!state.petrifiedOnce && !state.petrifyImmune && ![state.quest, ...qs().queue].some((q) => q && q.kind === 'medusa');
+// Small jobs (deliveries) fade as he nears the last levels: full weight up to fadeFrom, none from fadeTo (placeholders), so the end is not spent carrying parcels.
+const smallJobs = () => { const c = config.quests, l = state.player.lvl; return l <= c.fadeFrom ? 1 : l >= c.fadeTo ? 0 : (c.fadeTo - l) / (c.fadeTo - c.fadeFrom); };
 function offerKind(giver) {
     const w = config.quests.offerKinds[giver] || config.quests.offerKinds.board;
-    const list = Object.entries(w).filter(([k]) => k !== 'artefact' || artefactAvailable()), total = list.reduce((t, [, n]) => t + n, 0);
+    const list = Object.entries(w).filter(([k]) => (k !== 'artefact' || artefactAvailable()) && (k !== 'delivery' || smallJobs() > 0)).map(([k, n]) => [k, k === 'delivery' ? n * smallJobs() : n]), total = list.reduce((t, [, n]) => t + n, 0);
     let r = Math.random() * total;
     for (const [k, n] of list) { r -= n; if (r < 0) return k; }
     return list[0][0];
@@ -648,6 +651,18 @@ export function beginOffer(giver) {
         : giver === 'human' ? `<i>The stranger explains his trouble to ${name}: ${tell}${pic}</i>`
         : `<i>${name} reads ${giver === 'board' ? 'a notice on the board' : 'a wanted poster'}: ${tell}${pic}</i>`);
     stats.count(`quest.offers.${giver}`);
+    return true;
+}
+
+// A book or a statue he studied successfully may hold a job (config.quests.pStudyQuest): the text points him somewhere. giver 'book' or 'statue'.
+export function studyQuest(object) {
+    const giver = object === 'statue' ? 'statue' : object === 'book' || object === 'artefact' ? 'book' : '';
+    if (!giver || !canTake() || !YesOrNot(config.quests.pStudyQuest, 0)) return false;
+    const pick = offerKind(giver), hunt = pick === 'rare' || pick === 'boss';
+    const q = makeQuest(hunt ? 'wanted' : pick, giver, undefined, hunt ? pick : undefined);
+    if (!q || !offer(q)) return false;
+    stats.count(`quest.offers.${giver}`);
+    print(`<i>${wizardName()} ${giver === 'book' ? 'finds a margin note in the book' : 'reads a line carved at the foot of the statue'}: ${briefOf(q)}</i>`);
     return true;
 }
 

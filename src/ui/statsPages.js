@@ -123,7 +123,8 @@ function questsSection() {
         rows += line(`&nbsp;&nbsp;${cap(kind)}`, `(${n(k.done || 0)}/${n(f)}/${n(k.cancelled || 0)})`);
     }
     return section('Quests (done/failed/cancelled)') + line('All', `(${n(done)}/${n(failed)}/${n(cancelled)})`) + rows +
-        line('Creatures hunted in your name', n(stats.get('quest.huntKills')));
+        line('Creatures hunted in your name', n(stats.get('quest.huntKills'))) +
+        line('Jobs found in books', n(stats.get('quest.offers.book'))) + line('Jobs found on statues', n(stats.get('quest.offers.statue')));
 }
 
 function diceSection() {
