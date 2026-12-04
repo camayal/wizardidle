@@ -1,7 +1,7 @@
 // Wizard Idle - the Tower's portal room, composed from layers (the author, 2026-12-04: each tower portal and the palantir wake on their own, in any order).
 // Art (img/places/la_torre/): the base with everything off, la_torre_portales_off (open look) and la_torre_portales_sellado_off (sealed look), and one
 // transparent "on" layer per element: la_torre_portales_on_<place> (ciudad, pantano, bosque, desierto, heidan) and la_torre_portales_on_palantir, with
-// the sealed look's own set (la_torre_portales_sellado_on_...) when it differs (a missing sealed layer falls back to the open look's).
+// one set of layers for both looks (the swirls fill each arch, covering the sealed coins). The palantir layer is drawn last.
 // While the layered art is not in place the plain picture shows. The picture is made once per combination (blob urls), like the filling scenes.
 import { PORTALS } from './data/portals.js';
 import { TOWER_STAGE } from './data/towerFloors.js';
@@ -35,7 +35,7 @@ export function composePortalRoom(scene) {
         const ctx = c.getContext('2d'); ctx.imageSmoothingEnabled = false;
         ctx.drawImage(base, 0, 0, W, H);
         for (const id of on) {
-            const layer = (await loadImage(art(`${look}_on_${id}`))) || (await loadImage(art(`la_torre_portales_on_${id}`)));
+            const layer = await loadImage(art(`la_torre_portales_on_${id}`));      // one set of lit layers serves both looks
             if (layer) ctx.drawImage(layer, 0, 0, W, H);
         }
         const url = await toUrl(c);
