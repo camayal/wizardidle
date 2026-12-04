@@ -172,7 +172,8 @@ function addXP(specialMultiplier = 1){
 
 // A random amount of faith for one action, scaled to the wizard's level.
 function calculateFe(){
-    return (getRandomInt(((state.player.hpBase * config.balance.rGold)),state.player.hpBase * config.balance.rGold * 5 ));
+    const f = config.faith, base = f.refHp * Math.pow(Math.max(1, state.player.hpBase) / f.refHp, f.feExp) * config.balance.rGold;       // feExp 1: grows with his HP (as it always did); 0: the same prayer at every level
+    return (getRandomInt(base, base * 5));
 }
 
 export {

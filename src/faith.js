@@ -10,7 +10,7 @@ import { godActed } from './milestones.js';
 const NOT_ACTS = ['skippedShrine', 'gotUpAlone', 'sin', 'lostHope', 'away'];      // faith losses that are not the god acting
 
 // The most faith he can hold: it grows with his strength (hpBase), so spare gold cannot snowball past it.
-export const faithMax = () => Math.max(config.faith.maxMin, state.player.hpBase * config.faith.maxPerHp);
+export const faithMax = () => Math.max(config.faith.maxMin, config.faith.maxPerHp * config.faith.refHp * Math.pow(Math.max(1, state.player.hpBase) / config.faith.refHp, config.faith.capExp));
 
 // Add (amount > 0) or spend (amount < 0) faith for a reason (`source`: prayer, offering, cleanse, shrine, heal, hit, ...).
 // Returns the change that really happened (a gain stops at the max, a loss at 0).

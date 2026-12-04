@@ -54,7 +54,7 @@ export const config = {
         toleranceKinds: 'touch,lowHpHeal,critic,superCritic,savedFromKillingBlow,bossHit,finalBlow',   // the same miracle again and again counts less
         toleranceStep: 0.15, toleranceFloor: 0.3,
         selfXp: 0.3, selfCrit: 0.1,            // self-reliance: at the lowest belief he earns this much more XP and crit chance on his own (placeholders)
-        healCostFactor: 0.5,                   // a healing touch costs this share of the faith an attack of the same size would (a first number to tune)
+        healCostFactor: 1,                     // a healing touch costs this share of the faith an attack of the same size would (a first number to tune)
         devoutShrine: 0.15, doubterShrine: -0.15,
     },
     // The invisible hand (an Atheist's touches, src/hand.js): placeholders, tune with the playtests.
@@ -107,7 +107,10 @@ export const config = {
 
     // Faith, the god's currency (docs/plans/for_implementation_faith.md): placeholders, tune with the playtests.
     faith: {
-        maxPerHp: 100,             // the most faith he can hold = hpBase x this
+        refHp: 13,                 // the HP at which feExp and capExp change nothing (the playtests: level 1 is about this)
+        feExp: 1,                  // how a prayer's faith grows with his HP: 1 = in step with it (inflation), 0 = never grows (tools/faith_balance.py)
+        capExp: 1,                 // the same for the faith maximum
+        maxPerHp: 10,              // the most faith he can hold = hpBase x this (was 100; tools/faith_balance.py, docs/playtests/2026-12-03-faith-*)
         maxMin: 200,               // ... but never less than this
         reviveFe: 3,               // faith the god gets back from a revive, in prayers' worth (calculateFe); double for an Atheist (placeholder)
         nudgeCostFe: 2,            // a nudge (touching a spot of the scene) costs this many prayers' worth of faith (calculateFe)

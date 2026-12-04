@@ -21,6 +21,7 @@ import { state, world } from './state.js';
 import { config } from './config.js';
 import { run } from './runtime.js';
 import * as loop from './loop.js';
+import { faithMax } from './faith.js';
 
 // Play time including the session running now.
 export function playTime() {
@@ -82,7 +83,10 @@ export function recordLevel() {
         lvl: state.player.lvl,
         playTimeMs: playTime(),
         faith: Math.round(state.player.faith),
-        pray: Math.round(state.player.hpBase * config.balance.rGold * 3),   // one prayer's worth of faith on average (calculateFe), the unit of the faith playtests
+        belief: Math.round(state.player.belief),
+        bl: state.player.beliefLevel || 'believer',
+        cap: Math.round(faithMax()),
+        pray: Math.max(1, Math.round(config.faith.refHp * Math.pow(Math.max(1, state.player.hpBase) / config.faith.refHp, config.faith.feExp) * config.balance.rGold * 3)),   // one prayer's worth of faith on average (calculateFe), the unit of the faith playtests
         gold: Math.round(state.player.gold),
         falls: stats.get('death.falls'),
         kills: stats.get('kill.enemies'),
