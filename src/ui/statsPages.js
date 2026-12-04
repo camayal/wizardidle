@@ -173,6 +173,8 @@ function travelsSection() {
         line('Statues studied', n(stats.get('explore.statues'))) +
         line('Secrets found', `${SECRETS.filter((s) => s.found()).length} of ${SECRETS.length}`) +
         line('Portal towers found', n(stats.get('portal.found'))) +
+        line("Midas's orb found", n(stats.get('midas.orbFound'))) +
+        line('Palantir linked', n(stats.get('midas.palantirLinked'))) +
         line('Tower portals awake', `${count('portal.activated.')} of 5`) +
         line('Trips through a portal', n(stats.get('portal.trips'))) +
         line('Walked up a sleeping portal', n(stats.get('portal.asleepVisits'))) +
