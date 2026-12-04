@@ -6,19 +6,9 @@ Trimmed 2026-12-03 after checking with dev: build steps 1 to 8 are built (untest
 
 Faith never punishes an idle player, and the believer and atheist games are **two equally good ways to play**: the **Shepherd** (Devout: big visible miracles, a wizard who leans on you) and the **Silent Guardian** (Atheist: you help unseen, a wizard strong on his own). Believer and Doubter are the bridges. You always have something to do, at every level.
 
-## Built (dev, 2026-12-03)
+## Built
 
-- **Two meters:** faith 0 to a max that grows with HP, one road for every change (src/faith.js); belief −100 to +100, four levels with a 10-point margin, the *Lost* lock in chapter X (src/belief.js).
-- **Faith in and out:** his own prayers, milestones, shrines and the tithe, the free revive gain, softer drains, silence drift (src/milestones.js).
-- **Belief moments:** all weights in config.belief.weights; unanswered prayers and Hardened Heart (src/prayers.js); miracle tolerance and expected help.
-- **Actions by level:** weaker Doubter heal, self-reliance, the invisible hand (weaken, graze, herb, luck excuses: src/hand.js), winning back (sign, dream of a shrine, pilgrim, hidden blessings: src/winback.js).
-- **Nudges** through the scene's clickable spots, followed by belief (src/nudge.js).
-- **Your face and miracles:** Mercy, Wrath, Distant from your acts; Sanctuary on every Mercy heal (1/2/3 hits by belief), Smite, Providence as the look of a tap on a spot; the Distant face's luck is now called *Last luck* (src/miracles_spells.js).
-- **Showing it:** the static candle per level plus Lost on the stats box, the Faith scroll, console lines on level changes, no popups.
-- **Death and rescue:** the free revive, rescuers by zone (caravan, shaman, gravedigger, ghost) as a scene, the Atheist's faster rescue, the story rescuers (corrupt staff VI–VIII, Last Escape X, the reforged staff XI), the chapter X lock.
-- **Time away:** built (completed_AWAY).
-- **Achievements:** *Atheist!*, *Hardened Heart*, one per face.
-- **Divine orders:** the square rock buttons with all nine icons, unlock by level, *Hunt in my name*, non-worship orders open to an atheist.
+Steps 1 to 8 (dev, 2026-12-03): the two meters, faith in and out, belief moments, actions by level (self-reliance, the invisible hand, winning back), nudges, your face and its miracles (Sanctuary, Smite, Providence, Last luck), the candle, rescuers and story rescuers, the chapter X lock, time away, the first faith achievements and the divine order buttons. Where each lives in the code: docs/MAP.md.
 
 ## Left to build
 
@@ -32,12 +22,10 @@ Faith never punishes an idle player, and the believer and atheist games are **tw
    | Letter from a fallen wizard | Scroll | From a cemetery wizard (by name) who died faithless and regretted it; a little belief and a story line |
 
 2. **Gravedigger's push toward sin:** he raises the wizard "not quite alive" at half HP; what the push does is not designed yet (thinker, with the story).
-3. **His own potion** as a rescuer: waits for the Health potion (professions).
-4. **Achievements:** reaching Devout, and *Repentance* (Atheist back to Believer). Not found in the code; each goes to the author for approval.
-5. **To confirm with dev:** whispers heard by belief (Believer always, Doubter sometimes, Atheist rarely as "a thought he can't shake") and its stat; the weaker invisible hand in chapter X; the skull only while you can still act; the nudge glow.
-6. **Divine orders not built yet:** knowledge statue, climb to hear me, cleanse a cursed place, the donation and the gigantic donation (the donation needs a quest kind that ends on the spot). **Parked:** who receives a donation, which orders work in chapters VI–XI, what counts as an excess of gold.
-7. **Revive farming guard** (the revive gain once every few minutes): only if playtests show farming. The sims say the revive gain barely matters.
-8. **Open bits of Sanctuary:** does a new heal renew it, and does the bonus cost faith.
+3. **Achievements:** reaching Devout, and *Repentance* (Atheist back to Believer). Not found in the code; each goes to the author for approval.
+4. **To confirm with dev:** whispers heard by belief (Believer always, Doubter sometimes, Atheist rarely as "a thought he can't shake") and its stat; the weaker invisible hand in chapter X; the skull only while you can still act; the nudge glow.
+5. **Divine orders not built yet:** knowledge statue, climb to hear me, cleanse a cursed place, the donation and the gigantic donation (the donation needs a quest kind that ends on the spot). **Parked:** who receives a donation, which orders work in chapters VI–XI, what counts as an excess of gold.
+6. **Open bits of Sanctuary:** does a new heal renew it, and does the bonus cost faith.
 
 ## Balance: what the sims say (dev, 2026-12-03)
 
@@ -45,10 +33,10 @@ Runs to level 150 with bot gods (tools/faith_balance.py; results in docs/playtes
 
 - **Faith pacing is settled:** max 10 per HP (was 100) and the heal cost raised. With heals only, an active god sits capped about half the levels, a heavy healer about a third; starved at most 1%.
 - **Hits and nudges make faith a real budget:** a god doing everything (heals, tithe, revive, hits, nudges, signs) is capped 5–12% and starved 7–16% of levels. That is good tension.
-- **Do not spend design time on** the revive gain, milestone faith or the prayer amount: changing them moves nothing.
+- **Do not spend design time on** the revive gain, milestone faith or the prayer amount: changing them moves nothing. So the revive farming guard is dropped.
 - **The invisible hand alone wins an atheist back** (start −80: belief climbs to about 98 with a 30% hand god). **Signs alone do not.**
 - **Belief pins at about 100 for any god who touches,** whatever the costs. The idle god sits near +4 (Believer/Doubter line) and falls about 80 times by level 150, against 7–33 for a healer.
-- **A Devout surcharge** (devoutTouchCost, now 1.5 in dev's uncommitted config, with the heal cost 1.5) only drains faith: belief still ends at 100. It also breaks the plan's rule that price does not change by level.
+- **A Devout surcharge** and a higher heal cost only drain faith: belief still ends at 100 (kept at 1.5 anyway, see Decisions).
 - **Not simulated yet:** whispers, Sanctuary, Smite and Providence, the chapter X hand, time-away drain.
 
 ## The open balance problem
@@ -61,7 +49,7 @@ Why (design reading, to check with dev's per-source stats):
 - The hand is unseen, yet its luck feeds belief through hidden blessings and close calls, so the Silent Guardian cannot keep him silent.
 - A **close call alone raises belief (+1)**: surviving with no help should feed self-reliance, not faith. This contradicts the goal.
 
-Directions (no numbers; each to be measured by the sims):
+Directions (all four being simulated, see Decisions):
 - **A. Devout must be held:** at Devout he expects help. A hard fight with no touch, or help that comes late, costs belief (stronger than the current expected-help loss). Holding Devout takes attention, not faith, which suits an active player and never touches an idle one.
 - **B. Pride:** wins alone (close calls, bosses with no touch) lower belief a little instead of raising it. Self-reliance becomes the road to doubt.
 - **C. The hand stays unseen:** hand touches and their luck give no belief; only the deliberate winning-back actions (sign, dream, pilgrim, relics) do. Then keeping an atheist is your choice: help unseen and he stays proud.
