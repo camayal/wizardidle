@@ -36,7 +36,7 @@ function pay() {
 
 // Returns true when the touch did something (the caller then stops).
 export function signTouch() {
-    if (fight.pjDead || run.simulation) return false;
+    if (fight.pjDead) return false;
     const doubting = isDoubting();
 
     if (ui.bagSpot != null) {                                     // asleep: a dream of a shrine

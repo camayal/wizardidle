@@ -5,12 +5,18 @@
 //   god=idle     never touches
 //   god=active   revives at once, heals below 30% HP, tithes at every shrine
 //   heal=0.5, revive=0|1, tithe=0|1   change one rule of either bot (a custom god)
+//   hit=0.5      hits the enemy now and then (every hitEvery=10 steps) while faith is above this share of the maximum
+//   sign=1       touches the scene while he is a Doubter or Atheist (signs, pilgrims: winning him back), outside altars
+//   belief=-80   he starts with this belief (to play the hand and the way back)
 //   nudge=1      touches a made-up spot of the scene now and then (a shrine, an inn, a study, a zone to walk to), src/nudge.js
 
 import { state } from '../state.js';
 import { fight, run, ui } from '../runtime.js';
-import { centerBtn, pjBtn } from '../divine.js';
+import { centerBtn, npcBtn, pjBtn } from '../divine.js';
+import { faithMax } from '../faith.js';
+import { isDoubting } from '../belief.js';
 import { newScene, touchSpot } from '../nudge.js';
+import { config } from '../config.js';
 import { zones } from '../data/zones.js';
 
 const BOTS = {
@@ -25,18 +31,26 @@ export function makeBot(params) {
     if (params.has('revive')) rules.revive = params.get('revive') == '1';
     if (params.has('tithe')) rules.tithe = params.get('tithe') == '1';
     rules.nudge = params.get('nudge') == '1';
+    rules.hit = params.has('hit') ? Number(params.get('hit')) : 0;
+    rules.hitEvery = Number(params.get('hitEvery') || 10);
+    rules.sign = params.get('sign') == '1';
+    const belief0 = params.has('belief') ? Number(params.get('belief')) : null;
     let steps = 0;
     const spots = () => [{ kind: 'place', to: 'shrine', label: 'the shrine' }, { kind: 'place', to: 'inn', label: 'the inn' }, { kind: 'place', to: 'study', label: 'the old stones' },
         { kind: 'exit', to: Object.keys(zones)[Math.floor(Math.random() * Object.keys(zones).length)], label: 'the road' }];
     return {
         name, rules,
         step() {
-            if (rules.nudge && ++steps % 15 == 0 && !fight.pjDead && !fight.enemy) { newScene(); const all = spots(); touchSpot(all[Math.floor(Math.random() * all.length)]); }
+            ++steps;
+            if (rules.nudge && steps % 15 == 0 && !fight.pjDead && !fight.enemy) { newScene(); const all = spots(); touchSpot(all[Math.floor(Math.random() * all.length)]); }
             if (fight.pjDead) {
                 if (rules.revive && !run.disablePjBtn) pjBtn();
                 return;
             }
             const p = state.player;
+            if (belief0 !== null && steps === 1) { p.belief = belief0; const c = config.belief; p.beliefLevel = belief0 >= c.devout ? 'devout' : belief0 >= c.doubter ? 'believer' : belief0 >= c.atheist ? 'doubter' : 'atheist'; }
+            if (rules.hit > 0 && steps % rules.hitEvery === 0 && fight.enemy && p.faith > faithMax() * rules.hit) npcBtn();
+            if (rules.sign && steps % 15 === 0 && isDoubting() && !/altar/i.test(ui.currentBackGround || '')) centerBtn();
             if (rules.heal > 0 && p.hp < p.hpBase * rules.heal && p.faith > 0 && !run.disablePjBtn) pjBtn();
             if (rules.tithe && !run.disableCenterBtn && p.gold > 0 && /altar/i.test(ui.currentBackGround || '')) centerBtn();
         },

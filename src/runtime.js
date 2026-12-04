@@ -62,6 +62,7 @@ export const run = {
     dreamShrine: false,            // he dreamt of a shrine: the next one he finds he enters, whatever his belief (src/winback.js, events.js prayEV)
     signAt: -1e9,                  // play time of the last sign and the last pilgrim (src/winback.js cool-downs)
     pilgrimAt: -1e9,
+    signAt: -1e9,
     godDream: '',                // the god's touch on a dream spot: tonight's sleep will be this ('nightmare'), src/dream.js
     studyBook: false,              // a nudge at the shelves: the next study is a book, never a statue
     nudge: null,                   // a followed nudge of the god waiting for his next decision (src/nudge.js)

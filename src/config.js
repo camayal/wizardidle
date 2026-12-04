@@ -49,12 +49,12 @@ export const config = {
         closeCallLine: 0.1,
         superCriticChance: 0.1,                // 1 in 10 of the god's critics (the author)
         superCriticMultiplier: 16,             // against x8 for a critic
-        devoutTouchCost: 1, doubterTouchCost: 1,   // touches cost the same at every level now (faith plan, section 5)
+        devoutTouchCost: 1.5, doubterTouchCost: 1,   // a Devout wizard pays more per heal and hit: the price of being highly involved (tools/faith_balance.py, docs/playtests/2026-12-03-faith-devout-cost)
         doubterHealFactor: 0.6,                // a Doubter's heal restores this share (the god's help works worse on a doubter)
         toleranceKinds: 'touch,lowHpHeal,critic,superCritic,savedFromKillingBlow,bossHit,finalBlow',   // the same miracle again and again counts less
         toleranceStep: 0.15, toleranceFloor: 0.3,
         selfXp: 0.3, selfCrit: 0.1,            // self-reliance: at the lowest belief he earns this much more XP and crit chance on his own (placeholders)
-        healCostFactor: 1,                     // a healing touch costs this share of the faith an attack of the same size would (a first number to tune)
+        healCostFactor: 1.5,                   // a healing touch costs this share of the faith an attack of the same size would (a first number to tune)
         devoutShrine: 0.15, doubterShrine: -0.15,
     },
     // The invisible hand (an Atheist's touches, src/hand.js): placeholders, tune with the playtests.

@@ -48,6 +48,45 @@ EXPERIMENTS = {
     'capheavy': {f'cap {v}/HP, heavy': 'god=active&heal=0.6&' + S(faith__maxPerHp=v) for v in (100, 40, 20, 10, 5)},
     'cost': {f'heal cost x{v}, cap 10, heavy': 'god=active&heal=0.6&' + S(faith__maxPerHp=10, belief__healCostFactor=v * 0.5) for v in (1, 2, 4, 8)},
     'costidle': {f'heal cost x{v}, cap 10, light': 'god=active&heal=0.3&' + S(faith__maxPerHp=10, belief__healCostFactor=v * 0.5) for v in (1, 2, 4, 8)},
+    'hits': {
+        'no hits (heal+tithe)': ACTIVE,
+        'hits above 90% faith': ACTIVE + '&hit=0.9',
+        'hits above 60% faith': ACTIVE + '&hit=0.6',
+        'hits above 30% faith': ACTIVE + '&hit=0.3',
+        'hits always (>5%), every 10': ACTIVE + '&hit=0.05',
+        'hits always (>5%), every 3': ACTIVE + '&hit=0.05&hitEvery=3',
+    },
+    'nudges': {
+        'no nudges': ACTIVE,
+        'nudges (every 15 steps)': ACTIVE + '&nudge=1',
+        'nudges + hits 60%': ACTIVE + '&nudge=1&hit=0.6',
+        'heavy heal + nudges': 'god=active&heal=0.6&nudge=1',
+    },
+    'hand': {
+        'believer, idle': 'god=idle',
+        'atheist, idle': 'god=idle&belief=-80',
+        'atheist, hand heal 30%': 'god=active&belief=-80&tithe=0',
+        'atheist, hand heal 60%': 'god=active&heal=0.6&belief=-80&tithe=0',
+        'atheist, hand + hits 60%': 'god=active&belief=-80&hit=0.6',
+    },
+    'winback': {
+        'atheist, idle': 'god=idle&belief=-80',
+        'atheist, revive only': 'god=active&heal=0&tithe=0&belief=-80',
+        'atheist, hand (no signs)': 'god=active&belief=-80',
+        'atheist, hand + signs': 'god=active&belief=-80&sign=1',
+        'atheist, signs only': 'god=idle&belief=-80&sign=1',
+        'doubter, signs + heal': 'god=active&belief=-20&sign=1',
+    },
+    'fullgod': {
+        'heal+tithe+revive': ACTIVE,
+        'full: + hits 60% + nudges + signs': ACTIVE + '&hit=0.6&nudge=1&sign=1',
+        'full, heavy heal': 'god=active&heal=0.6&hit=0.6&nudge=1&sign=1',
+        'full, hits always': ACTIVE + '&hit=0.05&nudge=1&sign=1',
+    },
+    'devoutcost': {f'devout touches x{v}, full god': 'god=active&hit=0.6&nudge=1&sign=1&' + S(belief__devoutTouchCost=v) for v in (1, 1.5, 2, 3)},
+    'devoutheavy': {f'devout touches x{v}, heavy heal only': 'god=active&heal=0.6&' + S(belief__devoutTouchCost=v) for v in (1, 1.5, 2, 3)},
+    'healcost': {f'heal cost x{v}, {n}': f'god=active&heal={h}&' + S(belief__healCostFactor=v) for n, h in (('light 30%', 0.3), ('heavy 60%', 0.6)) for v in (1, 1.5, 2, 3)},
+    'healdevout': {f'heal x{a}, devout x{b}, {n}': q + '&' + S(belief__healCostFactor=a, belief__devoutTouchCost=b) for n, q in (('heavy', 'god=active&heal=0.6'), ('full', 'god=active&hit=0.6&nudge=1&sign=1')) for a, b in ((1.5, 1.5), (2, 2))},
     'revive': {f'revive {v}': ACTIVE + '&' + S(faith__reviveFe=v) for v in (0, 1, 3, 6)},
 }
 LEVEL_STEP = 5
@@ -130,16 +169,19 @@ def plot_group(g, runs, folder):
     ax[2].set_title('Faith spent by use (prayers\' worth, median)'); ax[2].legend(fontsize=7)
     fig.tight_layout(); fig.savefig(os.path.join(folder, f'{g}_sources.png'), dpi=110); plt.close(fig)
 
+def med(rs, k): return statistics.median(r['stats'].get(k, 0) for r in rs)
+
 def table(g, runs):
-    lines = [f'## {g}', '', '| setting | runs | starved levels | capped levels | healthy levels | median belief | falls | god touches | end faith (prayers) |', '|---|---|---|---|---|---|---|---|---|']
+    lines = [f'## {g}', '', '| setting | runs | starved levels | capped levels | healthy levels | median belief | end belief | falls | heals | hits | nudges+signs+hand | end faith (prayers) |', '|' + '---|' * 12]
     for label in EXPERIMENTS[g]:
         rs = runs.get((g, label), [])
-        if not rs: lines.append(f'| {label} | 0 | | | | | | | |'); continue
+        if not rs: lines.append(f'| {label} | 0 |' + ' |' * 10); continue
         hs = [h for r in rs for h in r['history']]
         starved = sum(h['faith'] / h['pray'] < 2 for h in hs) / len(hs)
         capped = sum(h['faith'] >= 0.95 * h['cap'] for h in hs) / len(hs)
+        other = sum(med(rs, k) for k in ('nudge.sent', 'sign.sent', 'hand.handGraze', 'hand.handWeaken'))
         lines.append(f'| {label} | {len(rs)} | {starved:.0%} | {capped:.0%} | {1 - starved - capped:.0%} | {statistics.median(h["belief"] for h in hs):.0f} | '
-                     f'{statistics.median(r["stats"].get("death.falls", 0) for r in rs):.0f} | {statistics.median(r["stats"].get("god.touches", 0) + r["stats"].get("god.heals", 0) + r["stats"].get("god.hits", 0) for r in rs):.0f} | '
+                     f'{statistics.median(r["history"][-1]["belief"] for r in rs):.0f} | {med(rs, "death.falls"):.0f} | {med(rs, "god.heals"):.0f} | {med(rs, "god.hits"):.0f} | {other:.0f} | '
                      f'{statistics.median(r["history"][-1]["faith"] / r["history"][-1]["pray"] for r in rs):.0f} |')
     return '\n'.join(lines) + '\n'
 
