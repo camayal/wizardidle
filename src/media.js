@@ -120,7 +120,7 @@ export function art(name) {
     const portal = PORTAL_TOPS[String(name).toLowerCase()];
     if (portal && !(state.routes || []).includes(portal.key)) name = portal.off;      // a sleeping portal's top shows the empty arch (data/portals.js)
     name = FILE_OF[name] || name;
-    if (name === 'la_torre_portales' && state.midas && state.midas.linked) name += '_linked';      // the palantir answers to the orb (src/midas.js); the sealed look has no linked picture yet (asked of the artist)
+    if ((name === 'la_torre_portales' || name === 'la_torre_portales_sellado') && state.midas && state.midas.linked) name += '_linked';      // the palantir answers to the orb (src/midas.js)
     const folder = artFolder(name);
     if (!folder) unknown('image', name);
     return `img/${folder ? `${folder}/` : ''}${name}.png`;
