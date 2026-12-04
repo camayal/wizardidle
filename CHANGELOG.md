@@ -1,5 +1,6 @@
 # Changelog
 
+- Straight isometric furniture (the Tower look) in the City tavern (round tables), the healer cabin and its wild twin (desk) and the Castle hall (feast tables).
 - Poblado tavern: the diagonal tables are replaced by the round table of the dice houses (isometric straight, as the Tower furniture).
 - La Mina 1: the green gem is now a front layer (overlay_la_mina1.png) so the wizard walks behind it.
 - The Blink: where a scene has a walk_obstacle mark (six scenes so far: Swamp 2, Cave 4 and 5, Mine 2, the ladder mine side, the Volcano mine mouth inside) the wizard no longer walks through it: an arcane burst takes him to just past it and he walks on (about 0.4 s). Placeholder level gate config.balance.blinkLevel = 1 (the notes say about 100). New stat "Blinks past obstacles" in the Travels page. Untested in a browser.
