@@ -44,6 +44,7 @@ import { sidePanel } from './panel.js';
 import { EFFECTS, playAll, playEffect } from './textfx.js';
 import { buildNotesBox, setNoteSource } from './notes.js';
 import { startTowerWalk } from './towerWalk.js';
+import { startPortalWalk } from './portalWalk.js';
 
 const PENDING_KEY = 'wizardidle2:devScenario';   // scenario to prepare after the reload
 const SPEED_KEY = 'wizardidle2:devSpeed';
@@ -131,7 +132,24 @@ function towerWalk(mode, seen) {
     return {};
 }
 
+// The portal tower walks (src/dev/portalWalk.js): he stands at the base of a region's portal tower at level 200 and goes up; awake, he steps through to the Tower's portal room.
+function portalWalk(id, awake) {
+    const q = TOWER_PORTALS[id];
+    setLevel(200);
+    state.routes = (state.routes || []).filter((r) => r !== `portal_${id}`);
+    if (awake) secretRoutes.activatePortal(id, 'dev');
+    state.zone.current = q.zone;
+    state.zone.stage = Number(q.base.match(/\d+$/)[0]);
+    state.towerSeen = true;
+    startPortalWalk(id);
+    return {};
+}
+
 const scenarios = [
+    ...Object.keys(TOWER_PORTALS).flatMap((id) => [
+        { name: `Portal tower: ${TOWER_PORTALS[id].name}, awake (up and through to the Tower)`, check: 'Only walking. The base scene, the door, the top with the portal lit (colour swirl), then he steps through and arrives in the Tower's portal room with the portal lit there.', setup() { return portalWalk(id, true); } },
+        { name: `Portal tower: ${TOWER_PORTALS[id].name}, asleep (up, a pause, back down)`, check: 'Only walking. The base, the top with the empty arch, a short pause and he walks back down to the base.', setup() { return portalWalk(id, false); } },
+    ]),
     {
         name: 'Tower walk: first visit, every room (down, then up)',
         check: 'Only walking. The pan plays and fades into the gate, then he visits the basements, then the ground floor up to floor 7 through the doors and stairs. The console says [tour] done and lists any room he could not reach.',
