@@ -28,9 +28,9 @@ export function faithAfter(faith, hours) {
     return faith * Math.pow(1 - config.away.faithLossPerHour, hours);
 }
 
-// Gold after the absence: up or down by up to goldDriftPerHour per world hour (rand 0..1).
+// Gold after the absence: it only falls, by up to goldLossPerHour per world hour (rand 0..1).
 export function goldAfter(gold, hours, rand) {
-    return Math.max(0, gold * (1 + (rand * 2 - 1) * config.away.goldDriftPerHour * hours));
+    return Math.max(0, gold * (1 - rand * config.away.goldLossPerHour * hours));
 }
 
 // Levels gained: levelsPerHour * hours with a random rounding, at most maxLevels, and never up to
