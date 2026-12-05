@@ -1,6 +1,6 @@
 # Changelog
 
-- Quest notice boards stand 6 px higher, clear of the walk line, and the board or wanted post disappears as soon as the wizard has finished reading it instead of staying until he walks out of the scene.
+- Quest notice boards stand 6 px higher, clear of the walk line.
 - The Castle is linked on the travel graph (79 links by the author): all 26 castle scenes are reachable from the front gate, through the stairs, the back gate and the wall walks.
 - The Tower's and the Castle's floor pages on the map no longer have the room names written over them (too small to read); the floor's name stays. A switch in ui/towerMap.js brings them back.
 - The castle's chapel and grim vault are ordinary scenes of the castle too (stages el_Castillo25 and 26, with points on the ground floor and the basement map), so he can walk into them; the shrine and the statue events still happen in their own scenes.
