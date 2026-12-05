@@ -16,11 +16,13 @@ import { beliefLevel } from '../belief.js';
 import { config } from '../config.js';
 import { art } from '../media.js';
 import { TOWER_ROOMS, TOWER_STAGE } from '../data/towerFloors.js';
+import { CASTLE_ROOMS, CASTLE_STAGE } from '../data/castleRooms.js';
 import { carried, questsPageHtml } from '../quests.js';
 import { secondaryScrollHtml } from './scrollCards.js';
 
 
 // How many different Tower rooms he has stood in (explore.scene.<stage> is counted on every move).
+const castleRoomsSeen = () => CASTLE_ROOMS.filter((r) => stats.get(`explore.scene.${CASTLE_STAGE[r]}`)).length;
 const towerRoomsSeen = () => TOWER_ROOMS.filter((r) => stats.get(`explore.scene.${TOWER_STAGE[r]}`)).length;
 
 const n = roundNumbertoLetter;
@@ -186,6 +188,7 @@ function travelsSection() {
         (stats.get('explore.towerMapClosed') ? line('Tower maps closed', n(stats.get('explore.towerMapClosed'))) : '') +
         (stats.get('explore.towerMapOpened') ? line('Tower maps opened by tapping the Tower', n(stats.get('explore.towerMapOpened'))) : '') +
         (towerRoomsSeen() ? line('Tower rooms seen', n(towerRoomsSeen())) : '') +
+        (castleRoomsSeen() ? line('Castle rooms seen', n(castleRoomsSeen())) : '') +
         (stats.get('secret.route.walked.duenon_pentagram') ? line('Pentagram crossings (health paid)', `${n(stats.get('secret.route.walked.duenon_pentagram'))} (${n(stats.get('secret.route.hpPaid'))})`) : '') +
         (stats.get('secret.route.found') ? line('Secret routes learned', n(stats.get('secret.route.found'))) : '') +
         (stats.get('explore.towerPans') ? line('Came home to the Tower', n(stats.get('explore.towerPans'))) : '') +

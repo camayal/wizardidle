@@ -16,6 +16,7 @@ import { noFilling } from './data/filling.js';
 import { config } from './config.js';
 import { travelOverrides, travelRoads } from './data/travelOverrides.js';
 import { portalScene, towerLocked, TOWER_STAGE } from './data/towerFloors.js';
+import { isCastleRoom } from './data/castleRooms.js';
 import { state } from './state.js';
 import { SECRET_ROUTES } from './data/secretRoutes.js';
 
@@ -238,7 +239,7 @@ function moves(stage) {
 // The typed strings of zones.js (kept for stages not linked yet); a new stage with none borrows its zone's first stage.
 function oldList(stage, key) {
     const own = places[stage][key], first = places[`${places[stage].zone}1`][key];
-    return (own || (places[stage].zone === 'la_Torre' && stage !== 'la_Torre1' ? '' : first)).split(',').filter(Boolean);      // a Tower room never borrows the exterior's way out to the Tundra: only the exterior leaves the zone
+    return (own || ((places[stage].zone === 'la_Torre' && stage !== 'la_Torre1') || isCastleRoom(stage) ? '' : first)).split(',').filter(Boolean);      // a Tower room never borrows the exterior's way out to the Tundra: only the exterior leaves the zone; the same for the castle rooms 6 and up (the five old stages are the way in and out)
 }
 
 rebuild();

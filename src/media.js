@@ -25,6 +25,7 @@ import { DEV } from './config.js';
 import { enemySprites } from './data/enemies.js';
 import { bossesOf, zones } from './data/zones.js';
 import { TOWER_STAGE, TOWER_LOCKS } from './data/towerFloors.js';
+import { CASTLE_STAGE } from './data/castleRooms.js';
 import { PORTALS } from './data/portals.js';
 import { state } from './state.js';
 import { bossAttacks } from './data/bossAttacks.js';
@@ -37,7 +38,7 @@ const STORY = /^(rescuer_|god_|anim_god_|anim_shrine_|healer|curandero|mistico|c
 const OBJECTS = /^(chest\d|pot\d|bag$|barrel$|box$|libro\d|runa\d|item_|proof_|prop_|d[1-6]$|ship$|captain$|crew$|sleepingbag$|stuff$|staff_\d+$)/;
 const APP = /^(favicon|apple-touch-icon|mstile|icon\d*$|safari-pinned-tab)/;
 const FILLING_FOLDER = { bosque: 'el_bosque', desierto: 'el_desierto', dunas: 'las_dunas', pantano: 'el_pantano', tundra: 'la_tundra', poblado: 'el_poblado', ciudad: 'la_ciudad', playa: 'la_playa', duenon: 'el_duenon', volcan: 'el_volcan', cueva: 'la_cueva', gruta: 'la_gruta', mina: 'la_mina', heidan: 'el_heidan' };
-const UI = /^(tower_map_[a-z0-9]+|xp|achivement|attack|bocadillo|boss|CloseBtn|console|console_border|continue|crash|emptyLongBtn|frame|gold|heal|heart\d*|helpbtn|initBack|learn|mapa|mapaunderground|mapaboveground|mapbtn|matar|muerto|nubes|plegariabtn|scroll\w*|spirit|star|start|statsbtn|archbtn|diebtn|settingsbtn|slider_\w+|toggle_\w+|settings_btn_\w+|map_(?:wizard|quest_x)\w*|xp)$/;
+const UI = /^(tower_map_[a-z0-9]+|castle_map_[a-z0-9]+|xp|achivement|attack|bocadillo|boss|CloseBtn|console|console_border|continue|crash|emptyLongBtn|frame|gold|heal|heart\d*|helpbtn|initBack|learn|mapa|mapaunderground|mapaboveground|mapbtn|matar|muerto|nubes|plegariabtn|scroll\w*|spirit|star|start|statsbtn|archbtn|diebtn|settingsbtn|slider_\w+|toggle_\w+|settings_btn_\w+|map_(?:wizard|quest_x)\w*|xp)$/;
 
 // The folder of an image (without img/), or '' when no rule knows the name.
 export function artFolder(name) {
@@ -112,6 +113,7 @@ function unknown(kind, name) {
 const PORTAL_TOPS = Object.fromEntries(Object.entries(PORTALS).map(([id, p]) => [p.top.toLowerCase(), { key: `portal_${id}`, off: `${p.zone.toLowerCase()}_portal_off` }]));
 const FILE_OF = { la_torre1: 'la_torre_exterior' };
 for (const [room, stage] of Object.entries(TOWER_STAGE)) FILE_OF[stage.toLowerCase()] = room;      // the Tower's rooms are numbered stages (la_Torre2...), the picture has the room's name
+for (const [room, stage] of Object.entries(CASTLE_STAGE)) FILE_OF[stage.toLowerCase()] = room;      // the Castle's new rooms are numbered stages (el_Castillo6...), the picture has the room's name (data/castleRooms.js)
 for (const f of ['g', '1', '2', '3', '4', '5', '6', 'b1']) FILE_OF[`la_torre_escalera_${f}`] = 'la_torre_escalera';      // one stair picture for every floor (B2 has its own: the stair ends there)
 
 // The path of an image by its plain name: art('el_golem1') -> 'img/enemies/el_golem/el_golem1.png'.
