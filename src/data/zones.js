@@ -85,7 +85,7 @@ export const places = {
     el_Castillo21: {zone:"el_Castillo",x:0.732,y:0.364,moves:"el_Castillo11,el_Castillo12",destinations:""},      // NE defence top (el_castillo_torre_ne)
     el_Castillo22: {zone:"el_Castillo",x:0.732,y:0.364,moves:"el_Castillo12,el_Castillo13",destinations:""},      // SE defence top (el_castillo_torre_se)
     el_Castillo23: {zone:"el_Castillo",x:0.732,y:0.364,moves:"el_Castillo13,el_Castillo14",destinations:""},      // SW defence top (el_castillo_torre_sw)
-    el_Castillo24: {zone:"el_Castillo",x:0.732,y:0.364,moves:"el_Castillo2,el_Castillo8,el_Castillo18,el_Castillo20",destinations:""},      // basement stair hall (picture el_castillo_escalera)
+    el_Castillo24: {zone:"el_Castillo",x:0.732,y:0.364,moves:"el_Castillo2,el_Castillo8,el_Castillo18,el_Castillo20",destinations:""},      // basement stair hall (picture el_castillo_escalera_b1: the stair ends here)
     el_Desierto1: {zone:"el_Desierto",x:0.8,y:0.7,moves:"el_Desierto2,el_Desierto3,el_Desierto4,el_Desierto5",destinations:"el_Poblado1,el_Poblado2,el_Poblado3,el_Poblado4,el_Poblado5,la_Pradera2"},
     el_Desierto2: {zone:"el_Desierto",x:0.808,y:0.624,moves:"el_Desierto1,el_Desierto3,el_Desierto4",destinations:"la_Mina3,el_Bosque4,el_Poblado1,el_Poblado2,el_Poblado3,el_Poblado4,el_Poblado5,la_Pradera2"},
     el_Desierto3: {zone:"el_Desierto",x:0.852,y:0.632,moves:"el_Desierto1,el_Desierto2,el_Desierto4",destinations:"la_Pradera2"},
