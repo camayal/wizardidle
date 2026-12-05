@@ -1,6 +1,8 @@
 {
- "saved": "2026-12-04 13:43:27.972315",
+ "saved": "2026-12-04 19:03:30.508383",
  "verdicts": {
+  "border_bosque_tundra|el_Bosque3": "move",
+  "border_bosque_tundra|la_Tundra2": "move",
   "border_cueva_mina_e|la_Cueva1": "move",
   "border_cueva_mina_e|la_Cueva3": "far",
   "border_cueva_mina_e|la_Mina1": "far",
@@ -24,7 +26,7 @@
   "border_pradera_pantano|el_Bosque2": "move",
   "border_pradera_pantano|el_Pantano3": "move",
   "border_pradera_pantano|el_Pantano4": "move",
-  "border_pradera_pantano|el_Pantano5": "move",
+  "border_pradera_pantano|el_Pantano5": "dest",
   "border_pradera_pantano|la_Pradera1": "move",
   "border_pradera_pantano|la_Pradera6": "move",
   "border_pradera_pantano|stairs_n_ground": "move",
@@ -82,31 +84,58 @@
   "el_Bosque5|la_Tundra4": "move",
   "el_Bosque6|el_Bosque7": "move",
   "el_Bosque6|la_Tundra5": "move",
+  "el_Castillo10|stairs_castillo_atalaya_top": "move",
+  "el_Castillo11|el_Castillo21": "move",
+  "el_Castillo11|stairs_castillo_atalaya_top": "move",
+  "el_Castillo12|el_Castillo21": "move",
+  "el_Castillo12|stairs_castillo_este_top": "move",
+  "el_Castillo13|el_Castillo23": "move",
+  "el_Castillo13|stairs_castillo_este_top": "move",
+  "el_Castillo14|el_Castillo23": "move",
+  "el_Castillo14|stairs_castillo_atalaya_top": "move",
+  "el_Castillo15|el_Castillo7": "move",
+  "el_Castillo17|el_Castillo3": "move",
+  "el_Castillo1|el_Castillo15": "far",
+  "el_Castillo1|el_Castillo3": "move",
+  "el_Castillo1|el_Castillo4": "move",
+  "el_Castillo1|el_Castillo5": "move",
+  "el_Castillo1|el_Castillo7": "move",
   "el_Castillo1|el_Pantano6": "move",
+  "el_Castillo1|gate_castillo_in": "move",
   "el_Castillo1|la_Pradera15": "move",
   "el_Castillo1|la_Pradera5": "far",
   "el_Castillo1|la_playa4": "far",
   "el_Castillo1|la_playa5": "far",
+  "el_Castillo22|stairs_castillo_este_top": "move",
   "el_Castillo2|el_Pantano6": "move",
   "el_Castillo2|la_Pradera15": "move",
   "el_Castillo2|la_Pradera5": "far",
   "el_Castillo2|la_playa4": "far",
   "el_Castillo2|la_playa5": "far",
+  "el_Castillo3|el_Castillo5": "move",
   "el_Castillo3|el_Pantano6": "move",
   "el_Castillo3|la_Pradera15": "move",
   "el_Castillo3|la_Pradera5": "far",
   "el_Castillo3|la_playa4": "far",
   "el_Castillo3|la_playa5": "far",
+  "el_Castillo3|stairs_castillo_este": "move",
+  "el_Castillo4|el_Castillo5": "move",
+  "el_Castillo4|el_Castillo8": "move",
   "el_Castillo4|el_Pantano6": "move",
   "el_Castillo4|la_Pradera15": "move",
   "el_Castillo4|la_Pradera5": "far",
   "el_Castillo4|la_playa4": "far",
   "el_Castillo4|la_playa5": "far",
+  "el_Castillo4|stairs_castillo_atalaya": "far",
   "el_Castillo5|el_Pantano6": "move",
+  "el_Castillo5|gate_castillo_in": "move",
   "el_Castillo5|la_Pradera15": "move",
   "el_Castillo5|la_Pradera5": "far",
   "el_Castillo5|la_playa4": "far",
   "el_Castillo5|la_playa5": "far",
+  "el_Castillo7|el_Castillo8": "move",
+  "el_Castillo7|el_Pantano6": "move",
+  "el_Castillo8|stairs_castillo_atalaya": "move",
   "el_Desierto1|el_Desierto2": "move",
   "el_Desierto1|el_Desierto3": "move",
   "el_Desierto1|el_Desierto4": "move",
@@ -186,7 +215,7 @@
   "el_Pantano5|la_Tundra2": "dest",
   "el_Pantano5|mouth_pantano_cisterna": "move",
   "el_Pantano6|el_Pantano7": "move",
-  "el_Pantano6|la_Tundra3": "move",
+  "el_Pantano6|la_Tundra3": "dest",
   "el_Pantano8|el_Pantano9": "move",
   "el_Poblado1|la_Pradera2": "move",
   "el_Poblado1|la_Pradera7": "move",
@@ -216,6 +245,8 @@
   "el_Volcan4|mouth_tundra_volcan_under": "move",
   "el_Volcan4|mouth_volcan_mina": "move",
   "el_Volcan5|mouth_tundra_volcan_under": "move",
+  "gate_castillo|gate_castillo_in": "move",
+  "gate_castillo|la_Pradera15": "move",
   "gate_la_torre_in|la_Torre3": "move",
   "gate_la_torre|gate_la_torre_in": "move",
   "gate_la_torre|la_Torre1": "move",
@@ -429,6 +460,7 @@
   "mouth_tundra_volcan|mouth_tundra_volcan_under": "move",
   "mouth_volcan_mina|mouth_volcan_mina_under": "move",
   "stairs_N|stairs_n_ground": "move",
+  "stairs_castillo_este|stairs_castillo_este_top": "move",
   "stairs|stairs_above": "move"
  },
  "positions": {
@@ -489,8 +521,8 @@
   "border_bosque_tundra": {
    "kind": "border",
    "layer": "ground",
-   "x": 100,
-   "y": 120,
+   "x": 114,
+   "y": 118,
    "note": ""
   },
   "border_cueva_mina_e": {
@@ -535,187 +567,19 @@
    "y": 61,
    "note": ""
   },
-  "el_Castillo1": {
+  "el_Castillo25": {
    "kind": "scene",
    "layer": "cg",
-   "x": 100,
-   "y": 105,
-   "note": "back yard"
+   "x": 87,
+   "y": 167,
+   "note": "chapel"
   },
-  "el_Castillo10": {
-   "kind": "scene",
-   "layer": "ct1",
-   "x": 40,
-   "y": 107,
-   "note": "watchtower (NW top)"
-  },
-  "el_Castillo11": {
-   "kind": "scene",
-   "layer": "ct1",
-   "x": 86,
-   "y": 80,
-   "note": "north wall walk"
-  },
-  "el_Castillo12": {
-   "kind": "scene",
-   "layer": "ct1",
-   "x": 158,
-   "y": 96,
-   "note": "east wall walk"
-  },
-  "el_Castillo13": {
-   "kind": "scene",
-   "layer": "ct1",
-   "x": 142,
-   "y": 168,
-   "note": "south wall walk"
-  },
-  "el_Castillo14": {
-   "kind": "scene",
-   "layer": "ct1",
-   "x": 70,
-   "y": 152,
-   "note": "west wall walk"
-  },
-  "el_Castillo15": {
-   "kind": "scene",
-   "layer": "cg",
-   "x": 131,
-   "y": 50,
-   "note": "grain store (NE tower base)"
-  },
-  "el_Castillo16": {
-   "kind": "scene",
-   "layer": "cg",
-   "x": 97,
-   "y": 198,
-   "note": "woodshed (SW tower base)"
-  },
-  "el_Castillo17": {
-   "kind": "scene",
-   "layer": "cg",
-   "x": 168,
-   "y": 143,
-   "note": "arms store"
-  },
-  "el_Castillo18": {
-   "kind": "scene",
-   "layer": "cb1",
-   "x": 109,
-   "y": 71,
-   "note": "torture room"
-  },
-  "el_Castillo19": {
-   "kind": "scene",
-   "layer": "cb1",
-   "x": 89,
-   "y": 175,
-   "note": "barracks"
-  },
-  "el_Castillo2": {
-   "kind": "scene",
-   "layer": "cb1",
-   "x": 114,
-   "y": 124,
-   "note": "storage room"
-  },
-  "el_Castillo20": {
+  "el_Castillo26": {
    "kind": "scene",
    "layer": "cb1",
    "x": 73,
-   "y": 149,
-   "note": "lavatory"
-  },
-  "el_Castillo21": {
-   "kind": "scene",
-   "layer": "ct1",
-   "x": 131,
-   "y": 50,
-   "note": "NE defence top"
-  },
-  "el_Castillo22": {
-   "kind": "scene",
-   "layer": "ct1",
-   "x": 188,
-   "y": 141,
-   "note": "SE defence top"
-  },
-  "el_Castillo23": {
-   "kind": "scene",
-   "layer": "ct1",
-   "x": 97,
-   "y": 198,
-   "note": "SW defence top"
-  },
-  "el_Castillo24": {
-   "kind": "scene",
-   "layer": "cb1",
-   "x": 51,
-   "y": 109,
-   "note": "basement stair hall"
-  },
-  "el_Castillo3": {
-   "kind": "scene",
-   "layer": "cg",
-   "x": 152,
-   "y": 100,
-   "note": "great hall"
-  },
-  "el_Castillo4": {
-   "kind": "scene",
-   "layer": "cg",
-   "x": 65,
-   "y": 131,
-   "note": "kitchen"
-  },
-  "el_Castillo5": {
-   "kind": "scene",
-   "layer": "cg",
-   "x": 120,
-   "y": 134,
-   "note": "patio"
-  },
-  "el_Castillo6": {
-   "kind": "scene",
-   "layer": "cg",
-   "x": 117,
-   "y": 175,
-   "note": "guardroom"
-  },
-  "el_Castillo7": {
-   "kind": "scene",
-   "layer": "cg",
-   "x": 85,
-   "y": 88,
-   "note": "back gate, inside"
-  },
-  "el_Castillo8": {
-   "kind": "scene",
-   "layer": "cg",
-   "x": 48,
-   "y": 109,
-   "note": "stair hall (NW)"
-  },
-  "el_Castillo9": {
-   "kind": "scene",
-   "layer": "cb1",
-   "x": 162,
-   "y": 110,
-   "note": "prison"
-  },
-  "gate_castillo": {
-   "kind": "connector",
-   "layer": "ground",
-   "x": 183,
-   "y": 94,
-   "note": "the castle gate, outside (road, moat and drawbridge); joins gate_castillo_in"
-  },
-  "gate_castillo_in": {
-   "kind": "connector",
-   "layer": "cg",
-   "x": 158,
-   "y": 182,
-   "note": "the castle gate, inside (gatehouse, steps and braziers; ground floor, front gate at the bottom); joins gate_castillo"
+   "y": 93,
+   "note": "grim vault"
   },
   "gate_la_torre": {
    "kind": "connector",
@@ -1081,34 +945,6 @@
    "y": 43,
    "note": ""
   },
-  "stairs_castillo_atalaya": {
-   "kind": "connector",
-   "layer": "cg",
-   "x": 52,
-   "y": 113,
-   "note": "the climb to the watchtower: the east stair picture crossed twice (data/connectors.js); joins stairs_castillo_atalaya_top"
-  },
-  "stairs_castillo_atalaya_top": {
-   "kind": "connector",
-   "layer": "ct1",
-   "x": 44,
-   "y": 111,
-   "note": "top of the watchtower climb; joins stairs_castillo_atalaya"
-  },
-  "stairs_castillo_este": {
-   "kind": "connector",
-   "layer": "cg",
-   "x": 184,
-   "y": 137,
-   "note": "the east stair to the SE defence top, one crossing; joins stairs_castillo_este_top"
-  },
-  "stairs_castillo_este_top": {
-   "kind": "connector",
-   "layer": "ct1",
-   "x": 184,
-   "y": 137,
-   "note": "top of the east stair; joins stairs_castillo_este"
-  },
   "stairs_n_ground": {
    "kind": "connector",
    "layer": "ground",
@@ -1142,6 +978,7 @@
   "el_Poblado3|la_Pradera7": "road",
   "el_Poblado4|la_Pradera7": "road",
   "el_Poblado5|la_Pradera7": "road",
+  "gate_castillo|la_Pradera15": "road",
   "la_Ciudad1|la_Pradera9": "road",
   "la_Ciudad2|la_Pradera9": "road",
   "la_Ciudad3|la_Pradera9": "road",

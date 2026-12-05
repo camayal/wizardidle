@@ -1,5 +1,6 @@
 # Changelog
 
+- The castle's chapel and grim vault are ordinary scenes of the castle too (stages el_Castillo25 and 26, with points on the ground floor and the basement map), so he can walk into them; the shrine and the statue events still happen in their own scenes.
 - The castle's basement stair hall has its own picture where the spiral stair ends on a stone floor (it no longer reuses the ground floor's stair that goes on down).
 - The castle gate pair is on the travel graph now: gate_castillo (outside, on the world map by the castle) and gate_castillo_in (inside, on the castle's ground floor), to be placed exactly and linked in the travel console; the Castle's tap spot on the world map sits on the outside gate.
 - The Castle has its floor maps on the map scroll, like the Tower: standing in the castle, the three pages (tower tops, ground floor, basement) lie on the world map with his marker on his floor, the room names over them; swipe or tap the floor squares to turn them, close with the wax seal, and tap the castle on the world map to open them again. A pile closed in one building stays open in the other.
