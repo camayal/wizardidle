@@ -18,8 +18,9 @@ import { config } from './config.js';
 import { addXP } from './wizard.js';
 import { steer, onStep } from './quests.js';
 import { hotspots } from './data/hotspots.js';
+import { PORTALS } from './data/portals.js';
 import { playTowerPan, towerFirstArrival } from './ui/towerPan.js';
-import { drawWizard, fadeScene, loadBackground, printIn, setFacing, showStage, walkAcross, walkDeadEnd, walkThroughScene, walkWizardTo, wizardName } from './ui/render.js';
+import { drawWizard, fadeScene, loadBackground, printIn, setFacing, showStage, walkAcross, walkDeadEnd, walkVanish, walkThroughScene, walkWizardTo, wizardName } from './ui/render.js';
 const print = printIn('journey');      // the console category (Settings: Text in the console)
 
 const OFF_SCENE_RIGHT = 240, OFF_SCENE_LEFT = -72;     // just past the scene's edges (ui/render.js)
@@ -384,8 +385,11 @@ function pickRandomBackgroundForCurrentZone(onArrive, onScene, fromStair = false
         if (onScene) onScene();
     };
     const cross = crossing(origin, randomLocality, fromStair);
+    // A portal tower (data/portals.js): base to top and top to anywhere he melts away at the door spot the author marked (an exit hotspot) and appears at the next scene's own
+    const portal = Object.values(PORTALS).find((p) => (p.base === origin && p.top === randomLocality) || p.top === origin);
     const go = () => {
-        if (cross && !(cross.fillingOnly && deadEndAt(origin))) walkAcross(cross.steps, change, cross.passOn ? () => pickRandomBackgroundForCurrentZone(onArrive, onScene, true) : onArrive);
+        if (portal && doorOf(origin, null)) { const d = doorOf(origin, null), at = doorOf(randomLocality, null); if (deadEndAt(origin)) sleepingVisit(origin); walkVanish(d - 48, deadEndAt(origin) ? deadEndAt(origin).stay : 0, change, at != null ? at - 48 : 0, onArrive); }
+        else if (cross && !(cross.fillingOnly && deadEndAt(origin))) walkAcross(cross.steps, change, cross.passOn ? () => pickRandomBackgroundForCurrentZone(onArrive, onScene, true) : onArrive);
         else if (deadEndAt(origin)) { sleepingVisit(origin); walkDeadEnd(deadEndAt(origin).stop, deadEndAt(origin).stay, change, onArrive); }      // a dead end: out to its end, a stop, and back the way he came
         else walkThroughScene(change, onArrive);
     };

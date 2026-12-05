@@ -481,6 +481,23 @@ function walkDeadEnd(stop, stay, changeScene, onArrive) {
     });
 }
 
+// A portal tower's door (author, 2026-12-05): he walks to the door spot, melts away there (only he fades, the scene stays), the scene changes and
+// he appears at the spot `land` (an offset) of the next scene, fading in. `stay`: ms he watches first (a sleeping portal).
+const VANISH_MS = 700;
+function walkVanish(door, stay, changeScene, land, onArrive) {
+    if (!run.simulation) clearBubble();
+    const fade = (to, done) => { if (run.simulation) return done(); pjCanvas.style.transition = `opacity ${VANISH_MS}ms`; pjCanvas.style.opacity = to; setTimeout(() => { pjCanvas.style.transition = ""; done(); }, VANISH_MS); };
+    const vanish = () => fade(0, () => {
+        changeScene(); ui.wizardOffset = land;
+        if (!run.simulation) drawWizard();
+        fade(1, () => walkWizardTo(0, onArrive));
+    });
+    walkWizardTo(door, () => {
+        if (stay && !run.simulation && document.hasFocus()) { loop.freezeGame(); loop.every("crossPause", () => { loop.stop("crossPause"); loop.thawGame(); vanish(); }, stay); }
+        else vanish();
+    });
+}
+
 function wizardX() {
     return ui.squareSide + (ui.wizardOffset || 0) * ui.charWidth / 32;
 }
@@ -1318,6 +1335,7 @@ export {
     walkThroughScene,
     walkLeftThroughScene,
     walkDeadEnd,
+    walkVanish,
     clearBubble,
     npcBox,
     npcWalk,

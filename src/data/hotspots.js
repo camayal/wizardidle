@@ -59,6 +59,17 @@ export const hotspots = {
             "label": ""
         }
     ],
+    "el_bosque7": [
+        {
+            "x": 148,
+            "y": 38,
+            "w": 41,
+            "h": 15,
+            "kind": "exit",
+            "to": "el_Bosque6",
+            "label": ""
+        }
+    ],
     "el_castillo2": [
         {
             "x": 131,
@@ -90,6 +101,17 @@ export const hotspots = {
             "h": 15,
             "kind": "exit",
             "to": "el_Desierto7",
+            "label": ""
+        }
+    ],
+    "el_desierto7": [
+        {
+            "x": 142,
+            "y": 38,
+            "w": 46,
+            "h": 15,
+            "kind": "exit",
+            "to": "el_Desierto6",
             "label": ""
         }
     ],
@@ -180,6 +202,17 @@ export const hotspots = {
             "label": ""
         }
     ],
+    "el_pantano9": [
+        {
+            "x": 140,
+            "y": 36,
+            "w": 47,
+            "h": 17,
+            "kind": "exit",
+            "to": "el_Pantano8",
+            "label": ""
+        }
+    ],
     "la_ciudad4": [
         {
             "x": 41,
@@ -200,6 +233,17 @@ export const hotspots = {
             "h": 18,
             "kind": "exit",
             "to": "la_Ciudad7",
+            "label": ""
+        }
+    ],
+    "la_ciudad7": [
+        {
+            "x": 146,
+            "y": 40,
+            "w": 43,
+            "h": 18,
+            "kind": "exit",
+            "to": "la_Ciudad6",
             "label": ""
         }
     ],
