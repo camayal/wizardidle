@@ -59,6 +59,7 @@ export function activatePortal(id, how = 'quest') {
 }
 // A switched-off portal's top is a dead end (he walks up, watches, pauses and walks back): the Tower's dungeon pattern, until the portal wakes.
 const offTops = Object.fromEntries(Object.entries(SECRET_ROUTES).filter(([, r]) => r.portal).map(([k, r]) => [r.top, k]));
+export const isPortalTop = (stage) => Object.values(SECRET_ROUTES).some(r => r.portal && r.top === stage);      // a portal tower's top: only for travelling and looking, no fights, chests or finds
 export const deadEndAt = (stage) => deadEnds[stage] || (offTops[stage] && !knows(offTops[stage]) ? { stop: 100, stay: 3000 } : undefined);
 // Map marks: seeing a portal tower's base or top puts a tiny tower on his map (state.marks), for good.
 export function discover(stage) {

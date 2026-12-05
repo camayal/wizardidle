@@ -29,6 +29,7 @@ import { pickDream } from './dream.js';
 import { markup } from './ui/text.js';
 import * as quests from './quests.js';
 import * as secretRoutes from './secretRoutes.js';
+import { isPortalTop } from './secretRoutes.js';
 import { connectorsBetween, destinations, moves } from './travelGraph.js';
 import { gateDoors, towerStairFloor } from './data/connectors.js';
 import { beliefMoment, isAtheist, isDoubting, shrineChance } from './belief.js';
@@ -159,7 +160,7 @@ function event() {
     }
 
     let masterOption;
-    if(run.towerWalk){masterOption = 2}      // dev Tower walks (src/dev/towerWalk.js): only exploring
+    if(run.towerWalk || isPortalTop(state.zone.current + state.zone.stage)){masterOption = 2}      // portal tops too: only walking      // dev Tower walks (src/dev/towerWalk.js): only exploring
     else if(run.forceOnce){//dev tools: one forced event (src/dev/tests.js)
         masterOption = run.forceOnce;
         run.forceOnce = undefined;
@@ -221,7 +222,7 @@ const GAMBLER = { la_Ciudad: "jugon", el_Poblado: "jugon_poblado", el_Desierto: 
 // Explore: maybe loot, maybe a dice house in town, maybe change zone, otherwise walk on.
 // A restless wizard (see restless) goes straight to another zone.
 function exploreEV() {
-    if (run.towerWalk) return exploreOn();      // dev Tower walks: no board, loot, dice or pier, only the walk
+    if (run.towerWalk || isPortalTop(state.zone.current + state.zone.stage)) return exploreOn();      // dev Tower walks: no board, loot, dice or pier, only the walk
     const giver = quests.giverHere();       // a board or a wanted post stands here and he reads it (src/quests.js)
     if (giver) {
         run.questMeet = giver;

@@ -15,7 +15,7 @@ const FLIP_MS = 550;
 // The buildings with floor pages: their floors (top floor first), the picture of a floor, the page the pile starts on when he taps the building
 // on the world map, whether the top and bottom floors carry the Tower's '7' and 'B2' marks on the floor column, and whether the rooms' names are written over the pages (off: the pages are small on the map; the floor's own name stays; set `names: true` to bring them back).
 const BUILDINGS = {
-    tower: { id: 'tower', floors: TOWER_FLOORS, mapFile: towerMapFile, start: 'G', marks: true, names: false },
+    tower: { id: 'tower', floors: TOWER_FLOORS, mapFile: towerMapFile, start: 'G', marks: true, names: true },
     castle: { id: 'castle', floors: CASTLE_FLOORS, mapFile: castleMapFile, start: 'g', marks: false, names: false },
 };
 let B = BUILDINGS.tower;        // the building of the open pile

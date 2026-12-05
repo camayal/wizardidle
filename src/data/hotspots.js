@@ -48,6 +48,17 @@ export const hotspots = {
             "note": "get some fruits"
         }
     ],
+    "el_bosque6": [
+        {
+            "x": 118,
+            "y": 33,
+            "w": 20,
+            "h": 17,
+            "kind": "exit",
+            "to": "el_Bosque7",
+            "label": ""
+        }
+    ],
     "el_castillo2": [
         {
             "x": 131,
@@ -69,6 +80,17 @@ export const hotspots = {
             "kind": "place",
             "to": "inn",
             "label": "the tent"
+        }
+    ],
+    "el_desierto6": [
+        {
+            "x": 118,
+            "y": 32,
+            "w": 20,
+            "h": 15,
+            "kind": "exit",
+            "to": "el_Desierto7",
+            "label": ""
         }
     ],
     "el_duenon2": [
@@ -143,8 +165,19 @@ export const hotspots = {
             "w": 22,
             "h": 16,
             "kind": "exit",
-            "to": "leadstocastle",
+            "to": "el_Castillo7",
             "label": "the gate"
+        }
+    ],
+    "el_pantano8": [
+        {
+            "x": 118,
+            "y": 31,
+            "w": 22,
+            "h": 16,
+            "kind": "exit",
+            "to": "el_Pantano9",
+            "label": ""
         }
     ],
     "la_ciudad4": [
@@ -157,6 +190,17 @@ export const hotspots = {
             "to": "",
             "label": "the dice house",
             "note": "go into the dice house (needs a dice-house event)"
+        }
+    ],
+    "la_ciudad6": [
+        {
+            "x": 118,
+            "y": 28,
+            "w": 22,
+            "h": 18,
+            "kind": "exit",
+            "to": "la_Ciudad7",
+            "label": ""
         }
     ],
     "la_cueva4": [

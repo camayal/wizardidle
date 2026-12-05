@@ -3148,3 +3148,24 @@ Built and committed, all untested in a browser (no node in the dev session): bri
 - Connector scenes as scenes (2026-11-20): registry done (connectorSceneInfo: point, label, n of m; map dot, map title, console line). Author also asked for 'events inside' and 'each scene a stage entry': NOT done. Stage entries in places{} would be read as stages by the pathfinder (reachesPoint skips places[n]) and the Travel tool, so they need a design first; events inside needs the thinker (chance, how long a scene lasts, which zone's enemies, mirrored cast).
 - Fights inside connector scenes: not done. When a fight happens in a mirrored (east to west) scene, mirror the wizard cast, spells, scene spells, enemy entrance and attacks only (never the art); a flag like ui.facing read by those. Start small, extend if it looks good. Open: do enemies appear in connector scenes at all, and how long a scene lasts.
 - Still open from the author: bridge halves shown as neighbours with no gap (done by order, no joined wide scene); exit markers drawn per connector pair; enter_mine_S placement.
+
+```
+Date: 2026-12-04 21:40
+Author's note: Room names in the Tower map need to be restored. onlyin the castle they are not good.
+
+also conguent with the story, he lived in the tower, he knows well the area
+```
+
+
+```
+Date: 2026-12-04 21:41
+Author's note: top of portal towers are only for traveling orinspecting thearea, no for geting enemies, open boxes, etc.
+```
+
+
+```
+Date: 2026-12-04 21:41
+Author's note: -
+```
+
+(done 2026-12-05: tower map names back; portal tops explore only, no fights or finds)

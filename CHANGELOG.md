@@ -1,5 +1,6 @@
 # Changelog
 
+- The Tower's floor pages on the map have their room names back (only the Castle's stay off). The top of a portal tower is only for walking and looking: no fights, chests or finds there.
 - Quest notice boards stand 6 px higher, clear of the walk line.
 - The Castle is linked on the travel graph (79 links by the author): all 26 castle scenes are reachable from the front gate, through the stairs, the back gate and the wall walks.
 - The Tower's and the Castle's floor pages on the map no longer have the room names written over them (too small to read); the floor's name stays. A switch in ui/towerMap.js brings them back.
