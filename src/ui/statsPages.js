@@ -16,13 +16,13 @@ import { beliefLevel } from '../belief.js';
 import { config } from '../config.js';
 import { art } from '../media.js';
 import { TOWER_ROOMS, TOWER_STAGE } from '../data/towerFloors.js';
-import { CASTLE_ROOMS, CASTLE_STAGE } from '../data/castleRooms.js';
+import { CASTLE_STAGE_PICTURE } from '../data/castleRooms.js';
 import { carried, questsPageHtml } from '../quests.js';
 import { secondaryScrollHtml } from './scrollCards.js';
 
 
 // How many different Tower rooms he has stood in (explore.scene.<stage> is counted on every move).
-const castleRoomsSeen = () => CASTLE_ROOMS.filter((r) => stats.get(`explore.scene.${CASTLE_STAGE[r]}`)).length;
+const castleRoomsSeen = () => new Set(Object.entries(CASTLE_STAGE_PICTURE).filter(([stage]) => stats.get(`explore.scene.${stage}`)).map(([, room]) => room)).size;      // rooms, not stages: the stair hall counts once
 const towerRoomsSeen = () => TOWER_ROOMS.filter((r) => stats.get(`explore.scene.${TOWER_STAGE[r]}`)).length;
 
 const n = roundNumbertoLetter;

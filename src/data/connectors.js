@@ -34,7 +34,13 @@ export const borderScenes = {
 export const stairScenes = {
     stairs: { top: "stairs_above", scenes: ["stairs_s_base", "stairs_s_mid", "stairs_s_top"] },
     stairs_n_ground: { top: "stairs_N", scenes: ["stairs_n_base", "stairs_n_mid", "stairs_n_top"] },
+    // The Castle's two climbs to the tower tops (points on the castle floor maps, graph layers cg and ct1). The watchtower is twice as high as the
+    // defence towers, so its climb crosses the same stair picture twice (el_castillo_escalera_cima is an alias of el_castillo_escalera_este in
+    // media.js, so each crossing is a step of its own); the east stair to the SE defence top crosses it once. Linked in the travel console.
+    stairs_castillo_atalaya: { top: "stairs_castillo_atalaya_top", scenes: ["el_castillo_escalera_cima", "el_castillo_escalera_cima"] },
+    stairs_castillo_este: { top: "stairs_castillo_este_top", scenes: ["el_castillo_escalera_este"] },
 };
+export const castleStair = (point) => String(point).startsWith("stairs_castillo");      // within the castle a stair is a crossing, like the Tower's
 
 // The pier is a dead end (the future fishing place): he walks out to its end, stops there, and walks back
 // the way he came, right to left. One trip of steps for render.walkAcross; the stop is in ms.
@@ -91,7 +97,7 @@ const SCENE_INFO = {};
 const addScenes = (point, label, scenes) => scenes.forEach((s, i) =>
     { SCENE_INFO[s.toLowerCase()] = { point, label, n: i + 1, of: scenes.length }; });
 for (const [c, scenes] of Object.entries(connectorScenes)) addScenes(c, `the ${c.replace("bridge_", "")} bridge`, scenes);
-for (const [c, s] of Object.entries(stairScenes)) addScenes(c, "the Heidan stairs", s.scenes);
+for (const [c, s] of Object.entries(stairScenes)) addScenes(c, castleStair(c) ? "the castle stair" : "the Heidan stairs", s.scenes);
 addScenes("gate_castillo", "the castle gate, outside", ["gate_castillo"]);
 addScenes("gate_castillo_in", "the castle gate, inside", ["gate_castillo_in"]);
 addScenes("gate_la_torre", "the Tower gate, outside", ["gate_la_torre"]);

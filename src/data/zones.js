@@ -63,19 +63,29 @@ export const places = {
     el_Bosque6: {zone:"el_Bosque",x:0.49,y:0.59,moves:"el_Bosque7",destinations:""},      // portal tower base (data/portals.js)
     el_Bosque7: {zone:"el_Bosque",x:0.5,y:0.59,moves:"el_Bosque6",destinations:""},      // portal tower top
     el_Castillo1: {zone:"el_Castillo",x:0.732,y:0.364,moves:"el_Castillo2,el_Castillo3,el_Castillo4,el_Castillo5,el_Castillo7,el_Castillo8",destinations:"el_Bosque5,la_Pradera5,la_Tundra3"},
-    el_Castillo2: {zone:"el_Castillo",x:0.732,y:0.364,moves:"el_Castillo1,el_Castillo3,el_Castillo4,el_Castillo5,el_Castillo9",destinations:"el_Bosque5,la_Pradera5,la_Tundra3"},
-    el_Castillo3: {zone:"el_Castillo",x:0.732,y:0.364,moves:"el_Castillo1,el_Castillo2,el_Castillo4,el_Castillo5",destinations:"el_Bosque5,la_Pradera5,la_Tundra3"},
+    el_Castillo2: {zone:"el_Castillo",x:0.732,y:0.364,moves:"el_Castillo1,el_Castillo3,el_Castillo4,el_Castillo5,el_Castillo9,el_Castillo24",destinations:"el_Bosque5,la_Pradera5,la_Tundra3"},
+    el_Castillo3: {zone:"el_Castillo",x:0.732,y:0.364,moves:"el_Castillo1,el_Castillo2,el_Castillo4,el_Castillo5,el_Castillo15,el_Castillo17",destinations:"el_Bosque5,la_Pradera5,la_Tundra3"},
     el_Castillo4: {zone:"el_Castillo",x:0.732,y:0.364,moves:"el_Castillo1,el_Castillo2,el_Castillo3,el_Castillo5,el_Castillo8",destinations:"el_Bosque5,la_Pradera5,la_Tundra3"},
     el_Castillo5: {zone:"el_Castillo",x:0.732,y:0.364,moves:"el_Castillo1,el_Castillo2,el_Castillo3,el_Castillo4,el_Castillo6",destinations:"el_Bosque5,la_Pradera5,la_Tundra3"},
-    el_Castillo6: {zone:"el_Castillo",x:0.732,y:0.364,moves:"el_Castillo5",destinations:""},      // guardroom (el_castillo_cuartel)
+    el_Castillo6: {zone:"el_Castillo",x:0.732,y:0.364,moves:"el_Castillo5,el_Castillo16",destinations:""},      // guardroom (el_castillo_cuartel)
     el_Castillo7: {zone:"el_Castillo",x:0.732,y:0.364,moves:"el_Castillo1",destinations:""},      // back gate, from inside (el_castillo_trasera)
-    el_Castillo8: {zone:"el_Castillo",x:0.732,y:0.364,moves:"el_Castillo1,el_Castillo4,el_Castillo10",destinations:""},      // stair hall, ground and basement (el_castillo_escalera)
-    el_Castillo9: {zone:"el_Castillo",x:0.732,y:0.364,moves:"el_Castillo2",destinations:""},      // prison (el_castillo_celdas)
+    el_Castillo8: {zone:"el_Castillo",x:0.732,y:0.364,moves:"el_Castillo1,el_Castillo4,el_Castillo10,el_Castillo24",destinations:""},      // stair hall, ground and basement (el_castillo_escalera)
+    el_Castillo9: {zone:"el_Castillo",x:0.732,y:0.364,moves:"el_Castillo2,el_Castillo18",destinations:""},      // prison (el_castillo_celdas)
     el_Castillo10: {zone:"el_Castillo",x:0.732,y:0.364,moves:"el_Castillo8,el_Castillo11,el_Castillo14",destinations:""},      // watchtower (el_castillo_atalaya)
-    el_Castillo11: {zone:"el_Castillo",x:0.732,y:0.364,moves:"el_Castillo10,el_Castillo12",destinations:""},      // north wall walk (el_castillo_adarve_n)
-    el_Castillo12: {zone:"el_Castillo",x:0.732,y:0.364,moves:"el_Castillo11,el_Castillo13",destinations:""},      // east wall walk (el_castillo_adarve_e)
-    el_Castillo13: {zone:"el_Castillo",x:0.732,y:0.364,moves:"el_Castillo12,el_Castillo14",destinations:""},      // south wall walk (el_castillo_adarve_s)
-    el_Castillo14: {zone:"el_Castillo",x:0.732,y:0.364,moves:"el_Castillo13,el_Castillo10",destinations:""},      // west wall walk (el_castillo_adarve_w)
+    el_Castillo11: {zone:"el_Castillo",x:0.732,y:0.364,moves:"el_Castillo10,el_Castillo21",destinations:""},      // north wall walk (el_castillo_adarve_n)
+    el_Castillo12: {zone:"el_Castillo",x:0.732,y:0.364,moves:"el_Castillo21,el_Castillo22",destinations:""},      // east wall walk (el_castillo_adarve_e)
+    el_Castillo13: {zone:"el_Castillo",x:0.732,y:0.364,moves:"el_Castillo22,el_Castillo23",destinations:""},      // south wall walk (el_castillo_adarve_s)
+    el_Castillo14: {zone:"el_Castillo",x:0.732,y:0.364,moves:"el_Castillo23,el_Castillo10",destinations:""},      // west wall walk (el_castillo_adarve_w)
+    el_Castillo15: {zone:"el_Castillo",x:0.732,y:0.364,moves:"el_Castillo3",destinations:""},      // grain store (el_castillo_almacen_ne)
+    el_Castillo16: {zone:"el_Castillo",x:0.732,y:0.364,moves:"el_Castillo6",destinations:""},      // woodshed and tools (el_castillo_almacen_sw)
+    el_Castillo17: {zone:"el_Castillo",x:0.732,y:0.364,moves:"el_Castillo3",destinations:""},      // arms store (el_castillo_armeria)
+    el_Castillo18: {zone:"el_Castillo",x:0.732,y:0.364,moves:"el_Castillo9,el_Castillo24",destinations:""},      // torture room (el_castillo_tortura)
+    el_Castillo19: {zone:"el_Castillo",x:0.732,y:0.364,moves:"el_Castillo20",destinations:""},      // barracks (el_castillo_barracas)
+    el_Castillo20: {zone:"el_Castillo",x:0.732,y:0.364,moves:"el_Castillo19,el_Castillo24",destinations:""},      // lavatory (el_castillo_letrinas)
+    el_Castillo21: {zone:"el_Castillo",x:0.732,y:0.364,moves:"el_Castillo11,el_Castillo12",destinations:""},      // NE defence top (el_castillo_torre_ne)
+    el_Castillo22: {zone:"el_Castillo",x:0.732,y:0.364,moves:"el_Castillo12,el_Castillo13",destinations:""},      // SE defence top (el_castillo_torre_se)
+    el_Castillo23: {zone:"el_Castillo",x:0.732,y:0.364,moves:"el_Castillo13,el_Castillo14",destinations:""},      // SW defence top (el_castillo_torre_sw)
+    el_Castillo24: {zone:"el_Castillo",x:0.732,y:0.364,moves:"el_Castillo2,el_Castillo8,el_Castillo18,el_Castillo20",destinations:""},      // basement stair hall (picture el_castillo_escalera)
     el_Desierto1: {zone:"el_Desierto",x:0.8,y:0.7,moves:"el_Desierto2,el_Desierto3,el_Desierto4,el_Desierto5",destinations:"el_Poblado1,el_Poblado2,el_Poblado3,el_Poblado4,el_Poblado5,la_Pradera2"},
     el_Desierto2: {zone:"el_Desierto",x:0.808,y:0.624,moves:"el_Desierto1,el_Desierto3,el_Desierto4",destinations:"la_Mina3,el_Bosque4,el_Poblado1,el_Poblado2,el_Poblado3,el_Poblado4,el_Poblado5,la_Pradera2"},
     el_Desierto3: {zone:"el_Desierto",x:0.852,y:0.632,moves:"el_Desierto1,el_Desierto2,el_Desierto4",destinations:"la_Pradera2"},

@@ -21,6 +21,9 @@ LAYERS = {'ground': 'mapa', 'under': 'mapaunderground', 'above': 'mapaboveground
 # The Tower's floor maps (img/ui/tower_map_<id>.png, src/data/towerFloors.js): one layer per floor; rooms are points the author adds in the dev tool.
 for _f in ['7', '6', '5', '4', '3', '2', '1', 'g', 'b1', 'b2']:
     LAYERS['f' + _f] = 'tower_map_' + _f
+# The Castle's floor maps (img/ui/castle_map_<id>.png, src/data/castleFloors.js): layers cg, cb1, ct1, rooms as points like the Tower's.
+for _f in ['t1', 'g', 'b1']:
+    LAYERS['c' + _f] = 'castle_map_' + _f
 UNDER_ZONES = {'la_Mina', 'la_Cueva', 'el_Volcan'}
 ABOVE_ZONES = {'el_Heidan'}
 

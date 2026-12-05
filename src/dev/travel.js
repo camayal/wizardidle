@@ -26,9 +26,11 @@ import { connectorScenesOf } from '../data/connectors.js';
 import { PORTALS, PORTAL_ROOM } from '../data/portals.js';
 import { SECRET_ROUTES } from '../data/secretRoutes.js';
 import { FLOORS, floorOfLayer, layerOfFloor, mapFile } from '../data/towerFloors.js';
+import { CASTLE_FLOORS, castleFloorOfLayer, castleLayerOfFloor, castleMapFile } from '../data/castleFloors.js';
 
 const MAPS = { above: 'img/ui/mapaboveground.png', ground: 'img/ui/mapa.png', under: 'img/ui/mapaunderground.png' };
 for (const f of FLOORS) MAPS[layerOfFloor(f.id)] = `img/ui/${mapFile(f.id)}.png`;       // the Tower's floors: add a room as a point on its floor (future/connector/border)
+for (const f of CASTLE_FLOORS) MAPS[castleLayerOfFloor(f.id)] = `img/ui/${castleMapFile(f.id)}.png`;       // the Castle's floors, the same way
 const ZOOM = 2, COLORS = { move: '#2fd02f', dest: '#f2d21c', far: '#e03030' }, FUTURE = '#f0f';
 const NAMES = { move: 'Accessible', dest: 'Difficult', far: 'Impossible' };
 const DRAFT = 'wizardidle2:travelDraft';
@@ -103,7 +105,7 @@ function draw() {
     ctx.imageSmoothingEnabled = false;
     ctx.clearRect(0, 0, c.width, c.height);
     if (imgs[layer] && imgs[layer].complete) ctx.drawImage(imgs[layer], 0, 0, c.width, c.height);
-    const floor = floorOfLayer(layer);
+    const floor = floorOfLayer(layer) || castleFloorOfLayer(layer);
     if (floor) {            // a Tower floor: the room names are text, so they are drawn here too (grey, to find where a room goes)
         ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 3; ctx.strokeStyle = '#fff'; ctx.fillStyle = '#555';
         for (const [name, x, y] of floor.labels) { const t = name.replace(/\n/g, ' '); ctx.strokeText(t, x * ZOOM, y * ZOOM); ctx.fillText(t, x * ZOOM, y * ZOOM); }
@@ -326,6 +328,7 @@ function setLayer(l) {
     layer = l;
     p.layers.querySelectorAll('button').forEach((b) => { b.style.fontWeight = b.dataset.l == l ? 'bold' : ''; });
     if (p.towerSel) { p.towerSel.value = floorOfLayer(l) ? l : ''; p.towerSel.style.fontWeight = floorOfLayer(l) ? 'bold' : ''; }
+    if (p.castleSel) { p.castleSel.value = castleFloorOfLayer(l) ? l : ''; p.castleSel.style.fontWeight = castleFloorOfLayer(l) ? 'bold' : ''; }
     if (!imgs[l]) { imgs[l] = new Image(); imgs[l].onload = draw; imgs[l].src = MAPS[l]; }
     draw();
 }
@@ -359,7 +362,7 @@ export async function open(devTools) {
         <div data-id="summary" class="muted"></div>
         <canvas data-id="canvas" width="${SIZE * ZOOM}" height="${SIZE * ZOOM}" style="width:100%;min-width:0;image-rendering:pixelated;cursor:crosshair;display:block"></canvas>
         <div style="display:flex;flex-wrap:wrap;gap:6px 18px;align-items:flex-start;margin:6px 0">
-            <div data-id="layers" style="display:flex;gap:4px;align-items:center"><b>Map</b>${['above', 'ground', 'under'].map((l) => `<button data-l="${l}">${l}</button>`).join('')}<select data-id="towerSel" title="the Tower's floors"><option value="">Tower...</option>${FLOORS.map((f) => `<option value="${layerOfFloor(f.id)}">${f.name}</option>`).join('')}</select></div>
+            <div data-id="layers" style="display:flex;gap:4px;align-items:center"><b>Map</b>${['above', 'ground', 'under'].map((l) => `<button data-l="${l}">${l}</button>`).join('')}<select data-id="towerSel" title="the Tower's floors"><option value="">Tower...</option>${FLOORS.map((f) => `<option value="${layerOfFloor(f.id)}">${f.name}</option>`).join('')}</select><select data-id="castleSel" title="the Castle's floors"><option value="">Castle...</option>${CASTLE_FLOORS.map((f) => `<option value="${castleLayerOfFloor(f.id)}">${f.name}</option>`).join('')}</select></div>
             <div data-id="weights" style="display:flex;gap:4px;align-items:center"><b>Weight</b>
                 <button data-v="move" style="background:${COLORS.move}">Accessible</button>
                 <button data-v="dest" style="background:${COLORS.dest}">Difficult</button>
@@ -436,6 +439,7 @@ export async function open(devTools) {
     p.weights.onclick = (e) => { if (e.target.dataset.v !== undefined) setVerdict(e.target.dataset.v); };
     p.layers.onclick = (e) => e.target.dataset.l && setLayer(e.target.dataset.l);
     p.towerSel.onchange = () => p.towerSel.value && setLayer(p.towerSel.value);
+    p.castleSel.onchange = () => p.castleSel.value && setLayer(p.castleSel.value);
     p.canvas.onclick = (e) => {
         const h = nearest(e);
         if (placing === 'new') {

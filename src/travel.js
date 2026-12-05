@@ -4,7 +4,7 @@
 import { places, zones } from './data/zones.js';
 import { deadEndAt, discover, sleepingVisit, toll } from './secretRoutes.js';
 import { connectorsBetween, destinations, moves, reachesPoint, spotX } from './travelGraph.js';
-import { arrivalScene, crossroadsStages, borderScenes, bridgeLeftZone, connectorScenes, DOOR_STOP, gateDoors, mouthDoors, pierSteps, STAIR_DOOR, STAIR_MID, stairDoors, stairScenes, towerStairFloor } from './data/connectors.js';
+import { castleStair, arrivalScene, crossroadsStages, borderScenes, bridgeLeftZone, connectorScenes, DOOR_STOP, gateDoors, mouthDoors, pierSteps, STAIR_DOOR, STAIR_MID, stairDoors, stairScenes, towerStairFloor } from './data/connectors.js';
 import { fillingLegs } from './fillingScenes.js';
 import { pickRandomItem, YesOrNot } from './utils.js';
 import { state } from './state.js';
@@ -128,7 +128,7 @@ function crossingSteps(origin, target, fromStair = false) {
     if (gate) return gate;
     // within one zone a connector only passes the trip on (all the Town's stages link to the same bridge): no crossing, except a gate
     const chain = connectorsBetween(origin, target), steps = [];
-    if (places[origin].zone === places[target].zone && !chain.some(c => gateDoors[c] !== undefined || towerStairFloor(c) >= 0)) return null;
+    if (places[origin].zone === places[target].zone && !chain.some(c => gateDoors[c] !== undefined || towerStairFloor(c) >= 0 || castleStair(c))) return null;
     for (let i = 0; i < chain.length; i++) {
         const c = chain[i];
         if (borderScenes[c]) {

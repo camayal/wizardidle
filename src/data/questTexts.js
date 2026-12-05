@@ -428,7 +428,7 @@ export const DONE_STORIES = {
 // Key places of each zone: [what the giver says, what the wizard finds, the scene number that shows it (optional: only standing there completes an explore quest)].
 // Scenes were matched by eye from the art; spots with no number have no matching scene yet (any stage of the zone counts).
 export const SPOTS = {
-    el_Castillo: [["the old watchtower still gives a view of the whole valley", "the old watchtower, with a view over the whole valley"]],
+    el_Castillo: [["the old watchtower still gives a view of the whole valley", "the old watchtower, with a view over the whole valley", 10]],
     la_Ciudad: [["the market square is well worth a morning", "the market square, loud and bright"], ["the fountain in the middle is a nice place to rest", "the fountain in the middle, where he rests a while"]],
     la_Pradera: [["there is a quiet hill with a view of everything", "the quiet hill, with a view of the whole prairie", 9], ["a stream there runs clear and cold", "a clear cold stream, where he drinks", 10]],
     el_Poblado: [["the round huts are a pretty sight at dusk", "the round huts, glowing at dusk"], ["they brew a good cider at the end of the road", "the cider house at the end of the road", 3]],
