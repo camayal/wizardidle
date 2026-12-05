@@ -567,6 +567,125 @@
    "y": 61,
    "note": ""
   },
+  "el_Castillo1": {
+   "kind": "scene",
+   "layer": "cg",
+   "x": 100,
+   "y": 105,
+   "note": "back yard"
+  },
+  "el_Castillo10": {
+   "kind": "scene",
+   "layer": "ct1",
+   "x": 40,
+   "y": 107,
+   "note": "watchtower (NW top)"
+  },
+  "el_Castillo11": {
+   "kind": "scene",
+   "layer": "ct1",
+   "x": 86,
+   "y": 80,
+   "note": "north wall walk"
+  },
+  "el_Castillo12": {
+   "kind": "scene",
+   "layer": "ct1",
+   "x": 158,
+   "y": 96,
+   "note": "east wall walk"
+  },
+  "el_Castillo13": {
+   "kind": "scene",
+   "layer": "ct1",
+   "x": 142,
+   "y": 168,
+   "note": "south wall walk"
+  },
+  "el_Castillo14": {
+   "kind": "scene",
+   "layer": "ct1",
+   "x": 70,
+   "y": 152,
+   "note": "west wall walk"
+  },
+  "el_Castillo15": {
+   "kind": "scene",
+   "layer": "cg",
+   "x": 131,
+   "y": 50,
+   "note": "grain store (NE tower base)"
+  },
+  "el_Castillo16": {
+   "kind": "scene",
+   "layer": "cg",
+   "x": 97,
+   "y": 198,
+   "note": "woodshed (SW tower base)"
+  },
+  "el_Castillo17": {
+   "kind": "scene",
+   "layer": "cg",
+   "x": 168,
+   "y": 143,
+   "note": "arms store"
+  },
+  "el_Castillo18": {
+   "kind": "scene",
+   "layer": "cb1",
+   "x": 109,
+   "y": 71,
+   "note": "torture room"
+  },
+  "el_Castillo19": {
+   "kind": "scene",
+   "layer": "cb1",
+   "x": 89,
+   "y": 175,
+   "note": "barracks"
+  },
+  "el_Castillo2": {
+   "kind": "scene",
+   "layer": "cb1",
+   "x": 114,
+   "y": 124,
+   "note": "storage room"
+  },
+  "el_Castillo20": {
+   "kind": "scene",
+   "layer": "cb1",
+   "x": 73,
+   "y": 149,
+   "note": "lavatory"
+  },
+  "el_Castillo21": {
+   "kind": "scene",
+   "layer": "ct1",
+   "x": 131,
+   "y": 50,
+   "note": "NE defence top"
+  },
+  "el_Castillo22": {
+   "kind": "scene",
+   "layer": "ct1",
+   "x": 188,
+   "y": 141,
+   "note": "SE defence top"
+  },
+  "el_Castillo23": {
+   "kind": "scene",
+   "layer": "ct1",
+   "x": 97,
+   "y": 198,
+   "note": "SW defence top"
+  },
+  "el_Castillo24": {
+   "kind": "scene",
+   "layer": "cb1",
+   "x": 51,
+   "y": 109,
+   "note": "basement stair hall"
+  },
   "el_Castillo25": {
    "kind": "scene",
    "layer": "cg",
@@ -580,6 +699,69 @@
    "x": 73,
    "y": 93,
    "note": "grim vault"
+  },
+  "el_Castillo3": {
+   "kind": "scene",
+   "layer": "cg",
+   "x": 152,
+   "y": 100,
+   "note": "great hall"
+  },
+  "el_Castillo4": {
+   "kind": "scene",
+   "layer": "cg",
+   "x": 65,
+   "y": 131,
+   "note": "kitchen"
+  },
+  "el_Castillo5": {
+   "kind": "scene",
+   "layer": "cg",
+   "x": 120,
+   "y": 134,
+   "note": "patio"
+  },
+  "el_Castillo6": {
+   "kind": "scene",
+   "layer": "cg",
+   "x": 117,
+   "y": 175,
+   "note": "guardroom"
+  },
+  "el_Castillo7": {
+   "kind": "scene",
+   "layer": "cg",
+   "x": 85,
+   "y": 88,
+   "note": "back gate, inside"
+  },
+  "el_Castillo8": {
+   "kind": "scene",
+   "layer": "cg",
+   "x": 48,
+   "y": 109,
+   "note": "stair hall (NW)"
+  },
+  "el_Castillo9": {
+   "kind": "scene",
+   "layer": "cb1",
+   "x": 162,
+   "y": 110,
+   "note": "prison"
+  },
+  "gate_castillo": {
+   "kind": "connector",
+   "layer": "ground",
+   "x": 183,
+   "y": 94,
+   "note": "the castle gate, outside (road, moat and drawbridge); joins gate_castillo_in"
+  },
+  "gate_castillo_in": {
+   "kind": "connector",
+   "layer": "cg",
+   "x": 158,
+   "y": 182,
+   "note": "the castle gate, inside (gatehouse, steps and braziers; ground floor, front gate at the bottom); joins gate_castillo"
   },
   "gate_la_torre": {
    "kind": "connector",
@@ -944,6 +1126,34 @@
    "x": 79,
    "y": 43,
    "note": ""
+  },
+  "stairs_castillo_atalaya": {
+   "kind": "connector",
+   "layer": "cg",
+   "x": 52,
+   "y": 113,
+   "note": "the climb to the watchtower: the east stair picture crossed twice (data/connectors.js); joins stairs_castillo_atalaya_top"
+  },
+  "stairs_castillo_atalaya_top": {
+   "kind": "connector",
+   "layer": "ct1",
+   "x": 44,
+   "y": 111,
+   "note": "top of the watchtower climb; joins stairs_castillo_atalaya"
+  },
+  "stairs_castillo_este": {
+   "kind": "connector",
+   "layer": "cg",
+   "x": 184,
+   "y": 137,
+   "note": "the east stair to the SE defence top, one crossing; joins stairs_castillo_este_top"
+  },
+  "stairs_castillo_este_top": {
+   "kind": "connector",
+   "layer": "ct1",
+   "x": 184,
+   "y": 137,
+   "note": "top of the east stair; joins stairs_castillo_este"
   },
   "stairs_n_ground": {
    "kind": "connector",
