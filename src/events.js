@@ -296,7 +296,8 @@ function readBoard() {
     const finish = () => {
         run.previousEvent = "board"; addXP(0.25); endEvent();
         if (human) { clearBubble(); npcWalk(state.npc, "out", nextEvent); return; }      // the stranger walks off to the right
-        walkThroughScene(() => { clearNPC(); newStage(); }, nextEvent);      // the board or post stays until he walks out, then he walks into the next scene
+        clearNPC();      // the board or post goes as soon as he has read it, then he walks out and into the next scene
+        walkThroughScene(() => newStage(), nextEvent);
     };
     switch (run.multipleEventsCounter) {
     case 1:         // the first beat: the stranger calls out (he may be ignored), or he reads what is pinned

@@ -879,6 +879,7 @@ function leavePlace(changeScene, done) {
     }));
 }
 
+const BOARD_LIFT = 6;      // art px the notice board is drawn higher than the walk line (the wanted posts are 4 back, in npcBox)
 // Props that stand in the scene (the notice board, the wanted posts) are drawn on their own layer
 // (backPropCanvas, behind the wizard), so he walks in front of them.
 function clearFrontProp() {
@@ -994,6 +995,8 @@ function npcBox(npc, squareSideIn = ui.squareSide, headLevelIn = ui.headLevel, c
     if (npc === "sleepingbag" && ui.bagSpot != null) return [ui.bagSpot * charWidthIn / 32, headLevelIn, charWidthIn, charWidthIn];
     // props that stand in the scene: the notice board (32x32) and the wanted posts (24x32 in a 32 square, centred)
     if (npc.startsWith("prop_wanted_post")) return [squareSideIn * 6 + charWidthIn * 4 / 32, headLevelIn - charWidthIn * 4 / 32, charWidthIn * 24 / 32, charWidthIn];     // set 4 px back, out of the wizard's path
+    // the notice board stands 6 px back too (BOARD_LIFT), clear of the walk line
+    if (npc === "prop_notice_board") return [squareSideIn * 6, headLevelIn - charWidthIn * BOARD_LIFT / 32, charWidthIn, charWidthIn];
     // the desert tent keeper stands 8 px left of the usual spot, clear of the counter art on the right
     if (npc === "jugon_desierto") return [squareSideIn * 6 - charWidthIn * 8 / 32, headLevelIn, charWidthIn, charWidthIn];
     //the remaining (32x32px)
