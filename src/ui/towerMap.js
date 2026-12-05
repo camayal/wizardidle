@@ -13,10 +13,10 @@ import { stats } from '../stats.js';
 const WIDTH = 0.7;              // a page is this share of the world map's width
 const FLIP_MS = 550;
 // The buildings with floor pages: their floors (top floor first), the picture of a floor, the page the pile starts on when he taps the building
-// on the world map, and whether the top and bottom floors carry the Tower's '7' and 'B2' marks on the floor column.
+// on the world map, whether the top and bottom floors carry the Tower's '7' and 'B2' marks on the floor column, and whether the rooms' names are written over the pages (off: the pages are small on the map; the floor's own name stays; set `names: true` to bring them back).
 const BUILDINGS = {
-    tower: { id: 'tower', floors: TOWER_FLOORS, mapFile: towerMapFile, start: 'G', marks: true },
-    castle: { id: 'castle', floors: CASTLE_FLOORS, mapFile: castleMapFile, start: 'g', marks: false },
+    tower: { id: 'tower', floors: TOWER_FLOORS, mapFile: towerMapFile, start: 'G', marks: true, names: false },
+    castle: { id: 'castle', floors: CASTLE_FLOORS, mapFile: castleMapFile, start: 'g', marks: false, names: false },
 };
 let B = BUILDINGS.tower;        // the building of the open pile
 const flags = { tower: { tapped: false, turned: false, closed: false }, castle: { tapped: false, turned: false, closed: false } };
@@ -71,7 +71,7 @@ function pageFor(floor, i) {
         s.style.cssText = `left:${x / 2.5}%;top:${y / 2.5}%;font-size:${pw * size}px;${extra}`;
         page.appendChild(s);
     };
-    for (const [t, x, y] of floor.labels) text(lines(t), x, y, 0.046, 'white-space:pre;text-align:center;line-height:1.05');       // two words or more: split over two lines
+    if (B.names) for (const [t, x, y] of floor.labels) text(lines(t), x, y, 0.046, 'white-space:pre;text-align:center;line-height:1.05');       // two words or more: split over two lines
     text(floor.name, 125, 22, 0.07, 'background:none;text-shadow:none');
     if (B.marks) { text('7', 232, 69, 0.04); text('B2', 232, 198, 0.04); }
     const hits = document.createElement('div');

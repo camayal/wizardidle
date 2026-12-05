@@ -1,5 +1,6 @@
 # Changelog
 
+- The Tower's and the Castle's floor pages on the map no longer have the room names written over them (too small to read); the floor's name stays. A switch in ui/towerMap.js brings them back.
 - The castle's chapel and grim vault are ordinary scenes of the castle too (stages el_Castillo25 and 26, with points on the ground floor and the basement map), so he can walk into them; the shrine and the statue events still happen in their own scenes.
 - The castle's basement stair hall has its own picture where the spiral stair ends on a stone floor (it no longer reuses the ground floor's stair that goes on down).
 - The castle gate pair is on the travel graph now: gate_castillo (outside, on the world map by the castle) and gate_castillo_in (inside, on the castle's ground floor), to be placed exactly and linked in the travel console; the Castle's tap spot on the world map sits on the outside gate.
