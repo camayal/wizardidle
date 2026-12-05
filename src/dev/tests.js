@@ -157,7 +157,7 @@ function portalTour() {
 }
 
 const scenarios = [
-    { name: 'Portal tower: grand tour (all five, awake)', check: 'Only walking. Per tower: up (he melts away at the door), down, out to another scene, back to the base, up, into the portal and the Tower's portal room; then through the next tower's portal onto its top. Console: [tour] portal <name>, then [tour] all portals done.', setup() { return portalTour(); } },
+    { name: 'Portal tower: grand tour (all five, awake)', check: 'Only walking. Per tower: up (he melts away at the door), down, out to another scene, back to the base, up, into the portal and the Tower portal room; then through the portal of the next tower onto its top. Console: [tour] portal <name>, then [tour] all portals done.', setup() { return portalTour(); } },
     ...Object.keys(TOWER_PORTALS).flatMap((id) => [
         { name: `Portal tower: ${TOWER_PORTALS[id].name}, awake (up and through to the Tower)`, check: 'Only walking. The base scene, the door, the top with the portal lit (colour swirl), then he steps through and arrives in the portal room of the Tower with the portal lit there.', setup() { return portalWalk(id, true); } },
         { name: `Portal tower: ${TOWER_PORTALS[id].name}, asleep (up, a pause, back down)`, check: 'Only walking. The base, the top with the empty arch, a short pause and he walks back down to the base.', setup() { return portalWalk(id, false); } },
