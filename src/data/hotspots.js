@@ -127,6 +127,28 @@ export const hotspots = {
             "note": "hurt wizard a little bit, if killed we need ach"
         }
     ],
+    "el_heidan12": [
+        {
+            "x": 119,
+            "y": 31,
+            "w": 20,
+            "h": 17,
+            "kind": "exit",
+            "to": "el_Heidan13",
+            "label": ""
+        }
+    ],
+    "el_heidan13": [
+        {
+            "x": 144,
+            "y": 37,
+            "w": 44,
+            "h": 16,
+            "kind": "exit",
+            "to": "el_Heidan12",
+            "label": ""
+        }
+    ],
     "el_heidan3": [
         {
             "x": 216,

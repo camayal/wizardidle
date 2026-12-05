@@ -114,3 +114,4 @@ Quest X on the map: take a quest that names its place, open the map; the red X s
 - [ ] Notice board (City) and wanted posts: the board stands a little higher than before, the wizard's feet are clear of it as he reads; the board or post stays in the scene after he has finished reading, until he walks out and the scene fades (author reported it vanishing earlier: note exactly when).
 - Portal tops: no fights/chests/finds (isPortalTop); Tower map room names back.
 - Portal tower vanish at the door spots (up, down, awake portal); needs Heidan and portal room spots.
+- Portal room: needs exit hotspots (to = each top) on la_Torre22 to test the landing.
