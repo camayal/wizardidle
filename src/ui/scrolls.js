@@ -30,7 +30,8 @@ import { PORTAL_COLOR } from '../data/portals.js';
 import { portalOn } from '../secretRoutes.js';
 import { fillingSpot } from '../fillingScenes.js';
 import { ROOM_AT, floorOfLayer } from '../data/towerFloors.js';
-import { showTowerPile, openTowerPile, towerPileClosed } from './towerMap.js';
+import { castleFloorOfLayer } from '../data/castleFloors.js';
+import { showTowerPile, openTowerPile, towerPileClosed, tappedBuilding } from './towerMap.js';
 
 let scrollIDContent;
 
@@ -235,20 +236,26 @@ function placeZoneName() {
 }
 document.addEventListener("DOMContentLoaded", () => el("backMapa").addEventListener("load", placeZoneName));
 
-// The Tower on the world map is a tap target: it opens the floor pages again (ui/towerMap.js) once he closed them.
-function placeTowerSpot(on){
-    let spot = el("towerSpot");
-    if (!spot) {
-        spot = document.createElement("div");
-        spot.id = "towerSpot";
-        spot.title = "The Tower";
-        spot.style.cssText = "position:absolute; z-index:2; cursor:pointer; transform:translate(-50%,-50%)";
-        spot.onclick = () => openTowerPile();
-        el("mapZoomInner").appendChild(spot);
+// The Tower and the Castle on the world map are tap targets: they open the floor pages again (ui/towerMap.js) once he closed them.
+// The Tower sits on its gate point of the graph; the Castle on its gate point too (gate_castillo) until the author places it, else on the castle's own spot.
+const BUILDING_SPOTS = { tower: { id: "towerSpot", title: "The Tower", point: "gate_la_torre" }, castle: { id: "castleSpot", title: "The Castle", point: "gate_castillo" } };
+const buildingSpot = (key) => pointSpot(BUILDING_SPOTS[key].point) || (key == "castle" ? places.el_Castillo1 : null);
+function placeTowerSpot(on, only){
+    for (const key of Object.keys(BUILDING_SPOTS)) {
+        const b = BUILDING_SPOTS[key];
+        let spot = el(b.id);
+        if (!spot) {
+            spot = document.createElement("div");
+            spot.id = b.id;
+            spot.title = b.title;
+            spot.style.cssText = "position:absolute; z-index:2; cursor:pointer; transform:translate(-50%,-50%)";
+            spot.onclick = () => openTowerPile(key);
+            el("mapZoomInner").appendChild(spot);
+        }
+        const gate = buildingSpot(key), map = el("backMapa"), w = map.offsetWidth || parseFloat(map.style.width);
+        if (!on || !gate || !w || (only && only != key)) { spot.style.display = "none"; continue; }
+        Object.assign(spot.style, { display: "block", left: `${map.offsetLeft + gate.x * w}px`, top: `${map.offsetTop + gate.y * w}px`, width: `${w * 0.1}px`, height: `${w * 0.1}px` });
     }
-    const gate = pointSpot("gate_la_torre"), map = el("backMapa"), w = map.offsetWidth || parseFloat(map.style.width);
-    if (!on || !gate || !w) { spot.style.display = "none"; return; }
-    Object.assign(spot.style, { display: "block", left: `${map.offsetLeft + gate.x * w}px`, top: `${map.offsetTop + gate.y * w}px`, width: `${w * 0.1}px`, height: `${w * 0.1}px` });
 }
 document.addEventListener("wizardidle:maprefresh", () => { if (ui.scrollCurrentContent == "map") localizarBocadillo(); });
 
@@ -267,18 +274,21 @@ function localizarBocadillo(){
     el("zoneName").innerHTML = page == mine && !ui.currentBackGround.startsWith("curanderobg") ? (info ? info.label[0].toUpperCase() + info.label.slice(1) : `The ${zones[state.zone.current].name}`) : "";
     placeZoneName();
     // a Tower room: the floor pages lie on the world map, the wizard's marker on his floor's page (ui/towerMap.js)
-    const at = spot || pointSpot(ui.currentBackGround), floor = at && floorOfLayer(at.layer);      // a room of the Tower graph (floor layers f7 ... fb2)
-    const room = ROOM_AT[ui.currentBackGround.toLowerCase()] || (floor ? { floor: floor.id, x: at.x * 250, y: at.y * 250 } : null);
+    const at = spot || pointSpot(ui.currentBackGround), tf = at && floorOfLayer(at.layer), cf = at && castleFloorOfLayer(at.layer);      // a room of the Tower graph (floor layers f7 ... fb2) or of the Castle's (cg, cb1, ct1)
+    const floor = tf || cf, here = cf ? "castle" : "tower";      // the building he stands in
+    const tapped = tappedBuilding(), building = tapped || here;       // the pile of the building he tapped on the world map, else his own
+    const room = building != here ? null : (cf ? null : ROOM_AT[ui.currentBackGround.toLowerCase()]) || (floor ? { floor: floor.id, x: at.x * 250, y: at.y * 250 } : null);      // his marker only on his own building's pages
     const devFloor = DEV ? new URLSearchParams(location.search).get("tower") : null;      // ?tower=3 shows the pile on floor 3 anywhere
-    if (page == "ground" && showTowerPile(room, devFloor)) {
-        el("zoneName").innerHTML = "The Tower";
+    const name = building == "castle" ? "The Castle" : "The Tower";
+    if (page == "ground" && showTowerPile(room, building == "tower" ? devFloor : null, null, building)) {
+        el("zoneName").innerHTML = name;
         placeTowerSpot(false);
         return hide();
     }
     placeTowerSpot(page == "ground");
-    // the pile is closed while he is inside the Tower: his marker sits on the Tower's gate of the world map
-    const gate = page == "ground" && (room || floor) && pointSpot("gate_la_torre");
-    if (gate) el("zoneName").innerHTML = "The Tower";
+    // the pile is closed while he is inside the Tower or the Castle: his marker sits on the building's spot of the world map
+    const gate = page == "ground" && (room || floor) && buildingSpot(here);
+    if (gate) el("zoneName").innerHTML = here == "castle" ? "The Castle" : "The Tower";
     if (ui.currentBackGround.startsWith("curanderobg")) return hide();
     if (page != mine || ui.currentBackGround.match(/_altar/) || ui.currentBackGround.match(/_estatua/)) return hide();
     const localidad = gate || spot || places[ui.currentBackGround];
