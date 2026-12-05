@@ -13,3 +13,28 @@ export function startPortalWalk(id) {
         return null;
     };
 }
+
+// The grand tour: all five portals awake. For each tower: up and down once, out to another scene and back to the base, up again, through the portal to the
+// Tower's portal room; from the room through the next tower's portal (he arrives on its top), and so on, to the last one.
+export function startPortalTour() {
+    const order = Object.keys(PORTALS);
+    let i = 0, down = false, explored = false;
+    run.towerWalk = { mode: 'portal', seen: new Set(), target: null, done: false, all: [] };
+    run.walkPick = (origin, list) => {
+        const cur = PORTALS[order[i]];
+        if (origin === PORTAL_ROOM) {
+            if (++i >= order.length) { console.log('[tour] all portals done'); run.walkPick = null; return null; }
+            const next = PORTALS[order[i]];
+            down = false; explored = false;
+            console.log(`[tour] portal ${order[i]}`);
+            return list.includes(next.top) ? next.top : null;
+        }
+        if (origin === cur.top) { if (!down) { down = true; return list.includes(cur.base) ? cur.base : null; } return list.includes(PORTAL_ROOM) ? PORTAL_ROOM : null; }
+        if (origin === cur.base) {
+            if (!down || explored) return list.includes(cur.top) ? cur.top : null;
+            explored = true;
+            return list.find((s) => s !== cur.top && s !== cur.base) || (list.includes(cur.top) ? cur.top : null);      // out to another scene
+        }
+        return list.includes(cur.base) ? cur.base : null;      // back to the base from the other scene
+    };
+}

@@ -1,5 +1,6 @@
 # Changelog
 
+- Dev scenario "Portal tower: grand tour (all five, awake)": per tower up, down, out to another scene and back, up, through the portal to the Tower, then the next tower.
 - The Tower's portal room works with the same melting: mark an exit spot in front of each portal (pointing at that tower's top, el_Pantano9...) and he appears at it coming out of a portal and melts away at it going back through one.
 - The portal towers: he walks to the door spot marked on each scene (base and top), melts away there and appears at the other scene's spot, going up, down and into an awake portal (a sleeping top still pauses first). Heidan's towers and the Tower's portal room have no marked spots yet and keep the old walk.
 - The Tower's floor pages on the map have their room names back (only the Castle's stay off). The top of a portal tower is only for walking and looking: no fights, chests or finds there.
