@@ -703,6 +703,20 @@
    "y": 110,
    "note": "prison"
   },
+  "gate_castillo": {
+   "kind": "connector",
+   "layer": "ground",
+   "x": 183,
+   "y": 94,
+   "note": "the castle gate, outside (road, moat and drawbridge); joins gate_castillo_in"
+  },
+  "gate_castillo_in": {
+   "kind": "connector",
+   "layer": "cg",
+   "x": 158,
+   "y": 182,
+   "note": "the castle gate, inside (gatehouse, steps and braziers; ground floor, front gate at the bottom); joins gate_castillo"
+  },
   "gate_la_torre": {
    "kind": "connector",
    "layer": "ground",
