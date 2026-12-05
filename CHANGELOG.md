@@ -1,5 +1,6 @@
 # Changelog
 
+- The Castle is linked on the travel graph (79 links by the author): all 26 castle scenes are reachable from the front gate, through the stairs, the back gate and the wall walks.
 - The Tower's and the Castle's floor pages on the map no longer have the room names written over them (too small to read); the floor's name stays. A switch in ui/towerMap.js brings them back.
 - The castle's chapel and grim vault are ordinary scenes of the castle too (stages el_Castillo25 and 26, with points on the ground floor and the basement map), so he can walk into them; the shrine and the statue events still happen in their own scenes.
 - The castle's basement stair hall has its own picture where the spiral stair ends on a stone floor (it no longer reuses the ground floor's stair that goes on down).
