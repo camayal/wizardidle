@@ -481,3 +481,17 @@ Author's note: for games like dice or tarot, i think when wizard walks to the ri
 Date: 2026-12-05 19:20
 Author's note: add perhaps legend in the map below the map and make the text of the region a little bit larger
 ```
+
+```
+Date: 2026-12-06 09:21
+Author's note: when he visit each portal towwer he says something, the first he can say what is this and wonders if still works. he can say the only he new was in the city and he thought it was a monuments.
+
+with each one we can add texk like another one,  this is the ## he has found, he wonders if htere is ome mechanism to use them.
+```
+
+```
+Date: 2026-12-06 09:40
+Author's note: map name should be larger and also the legend only need to show what is in the map at the moment, if not exact target, no needed to show
+
+Abefore the Quest we put active quest or something
+```

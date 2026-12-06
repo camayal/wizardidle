@@ -37,6 +37,7 @@ Read this before opening any code. Plain JavaScript modules, no build step; the 
 - data/castleRooms.js: the Castle's rooms as stages el_Castillo6 to 24 (`CASTLE_ROOMS`, `CASTLE_STAGE_PICTURE` for media.js, `isCastleRoom`). data/castleFloors.js: its three floor maps (layers cg, cb1, ct1 of the travel graph, labels; shown in Modes > Travel > Castle... and on the map scroll). The Castle's stairs are connector points (data/connectors.js stairScenes, `castleStair`).
 - data/overlays.js: the scenes that have a front layer (img/places/overlays/overlay_<scene>.png, drawn on overlayCanvas over the wizard and sprites).
 - dev/travel.js: dev mode (Modes > Travel): the map of a layer with the cheapest paths from a clicked scene (green move, yellow destination, red too far).  Shift-click a second scene to set a manual verdict for the pair (saved in data/travel.json, applied by travelGraph.js).
+- dev/areas.js: dev mode (Modes > Areas): draw normalized polygons over any world-map layer, give each area a name, drag nodes to refine them, right-click to remove one, and save directly to src/data/areas.js through the local server.
 - achievements.js: unlocking and listing achievements.
 - away.js: time away (plan archived as completed_AWAY): settles away time / 108 on load (faith, gold, levels, soft dead, permadeath and the poem) and reloads a long-hidden page. awayMath.js: its formulas; data/awayTexts.js: its texts; numbers in config.away.
 - stats.js: counters, totals and records (`stats.count/add/max/min`), play time. Read by achievements and stats pages.
@@ -47,6 +48,7 @@ Read this before opening any code. Plain JavaScript modules, no build step; the 
 ## src/data/ (content tables)
 
 - enemies.js: families, sprite variants (`enemySprites`, `max` = how many numbered sprites), gold flag.
+- areas.js: named, normalized polygons drawn in Modes > Areas and saved from the local dev server. Names ending in `_zone` match a zone ID; multiple suffix parts (for example `_N_zone` and `_S_zone`) are drawn as one quest region.
 - zones.js: zones, stages, their enemies, boss, destinations.
 - spells.js: spell sprite sheets (name_frames), school, display name.
 - bossAttacks.js: each boss's attacks, frame counts, scene spell and its start frame.
@@ -58,7 +60,7 @@ Read this before opening any code. Plain JavaScript modules, no build step; the 
 - render.js: heading (HP, XP, gold, faith), console, backgrounds, wizard and enemy drawing and idle animation.
 - layout.js: sizes everything from the window, portrait or landscape; the text scale (screen height x browser text size x the player's choice) and the toolbar size come from prefs.js.
 - prefs.js: device preferences (text size, sound) in `wizardidle2:prefs`; settings section at the top of the help scroll (scrolls.js updateHelp).
-- menu.js: toolbar buttons. scrolls.js: parchment scroll pages (stats, achievements, help, kill, map). statsPages.js: the Stats page the Inventory page (the stats scroll's second tab) and the Faith scroll (the prayer button, btn4). bestiary.js: kill scroll's bestiary page. cemetery.js: kill scroll's cemetery page (a tomb per dead wizard, name and age carved in the tomb font, the secondary scroll on tap; erased = cracked tomb). scrollCards.js: the two small scrolls over the main ones, secondaryScrollHtml (card with picture, title, text: quests, inventory, cemetery) and alertScroll (small parchment note: Kill and forget-quest confirmations).
+- menu.js: toolbar buttons. scrolls.js: parchment scroll pages (stats, achievements, help, kill, map); the map legend explains the area and exact-target markers, and tapping the active quest opens its existing quest card. Zone-wide targets use matching `_zone` polygons from areas.js, drawn with a translucent fill and rounded corners, while exact scene, inn and shrine targets keep the X marker. statsPages.js: the Stats page the Inventory page (the stats scroll's second tab) and the Faith scroll (the prayer button, btn4). bestiary.js: kill scroll's bestiary page. cemetery.js: kill scroll's cemetery page (a tomb per dead wizard, name and age carved in the tomb font, the secondary scroll on tap; erased = cracked tomb). scrollCards.js: the two small scrolls over the main ones, secondaryScrollHtml (card with picture, title, text: quests, inventory, cemetery) and alertScroll (small parchment note: Kill and forget-quest confirmations).
 - bossAttacks.js: plays boss attack strips, scene spells, earthquake shake, Medusa's gaze.
 - enemyMoves.js: how normal enemies attack (sprite moved by code plus an effect).
 - entrances.js: how enemies arrive (glide, float, rise, jump, flicker, walk; mages also fade in; rare mages and the mage bosses through fx_portal_* strips).
@@ -114,7 +116,7 @@ Code asks by plain name; only src/media.js knows folders. A name that fits no ru
 ## Dev tools
 
 - Run: `python tools/serve.py` (port 8000, or give another), open http://localhost:8000. DEV in config.js must be true.
-- Panels: left holds the dev menus; Modes open on the right: Sounds, Art, Texts. The game waits while a mode is open. Hide from Help, Developer tools.
+- Panels: left holds the dev menus; Modes open on the right: Sounds, Art, Texts, Areas. The game waits while a mode is open. Hide from Help, Developer tools.
 - Notes box: type a comment; "Capture moment" freezes the technical details; "Save to file" appends to docs/sound-notes.md, docs/art-notes.md, docs/dev-notes.md or, from the Texts mode, docs/history-notes.md (the edited texts, to copy into the code) (localhost only, via serve.py).
 - Review drop: the folder wizardidle-review/ beside the main folder, outside the project (tools/serve.py serves it at review/ from any working folder). Roles drop new art and sounds only there, never in img/ or snd/; dev copies an approved file into the game. Add a line to its index.txt: `date | who | file | game file it would replace, or - | short note`. Art and Sounds modes list them newest first. Delete handled lines and files.
 - Achievements: every time one is added, give it a tier in src/data/rarity.js and re-run `python tools/playtest.py --name achievement-rates --seeds 12 --setting idle:god=idle --setting active:god=active` (its summary lists the share of runs earning each); the bots do not do everything (no studying, inns, runes), so judge those by hand.

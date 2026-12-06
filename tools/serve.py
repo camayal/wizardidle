@@ -18,9 +18,10 @@ The game's own music is plain text, songs/<name>.txt (format in src/synth.js). T
 
 The dev tools' notes box (src/dev/notes.js) can save here: a POST to /notes/<mode> (sound, art,
 dev, or history for the game's texts) appends the note to docs/<mode>-notes.md. Only from this computer (localhost).
+The Areas dev mode saves polygons to src/data/areas.js with a localhost-only POST to /areas/save.
 Standard library only.
 """
-import functools, http.server, json, os, re, subprocess, sys, urllib.parse
+import functools, http.server, json, math, os, re, subprocess, sys, urllib.parse
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -102,6 +103,8 @@ class NoCacheHandler(http.server.SimpleHTTPRequestHandler):
             return
         if self.path == '/hotspots/save':
             return self.hotspots_post(local)
+        if self.path == '/areas/save':
+            return self.areas_post(local)
         if self.path in ('/travel/overrides', '/travel/capture'):
             return self.travel_post(local)
         if not self.path.startswith('/notes/') or mode not in NOTE_FILES or not local:
@@ -147,6 +150,53 @@ class NoCacheHandler(http.server.SimpleHTTPRequestHandler):
         with open(target, 'w', encoding='utf-8', newline='\n') as f:
             f.write(head + 'export const hotspots = ' + json.dumps(clean, indent=4, ensure_ascii=False) + ';\n')
         msg = 'saved %d spots in %d scenes: reload the page' % (sum(len(v) for v in clean.values()), len(clean))
+        self.send_response(200)
+        self.send_header('Content-Type', 'text/plain; charset=utf-8')
+        self.end_headers()
+        self.wfile.write(msg.encode('utf-8'))
+
+    def areas_post(self, local):
+        # The Areas mode (src/dev/areas.js) writes normalized polygons to src/data/areas.js.
+        length = int(self.headers.get('Content-Length') or 0)
+        if not local or not 0 < length <= 1000000:
+            return self.send_error(400)
+        try:
+            payload = json.loads(self.rfile.read(length).decode('utf-8'))
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            return self.send_error(400, 'Invalid areas JSON')
+        data = payload.get('areas') if isinstance(payload, dict) else None
+        if not isinstance(data, list):
+            return self.send_error(400, 'Areas must be a list')
+        clean, names = [], set()
+        for area in data:
+            if not isinstance(area, dict):
+                return self.send_error(400, 'Each area must be an object')
+            name, layer, points = area.get('name'), area.get('map'), area.get('points')
+            if not isinstance(name, str):
+                return self.send_error(400, 'Area names must be unique, non-empty strings under 120 characters')
+            name = name.strip()
+            if not name or len(name) > 120 or name in names:
+                return self.send_error(400, 'Area names must be unique, non-empty strings under 120 characters')
+            if layer not in ('above', 'ground', 'under') or not isinstance(points, list) or len(points) > 1000:
+                return self.send_error(400, f'Invalid map layer or points for area "{name}"')
+            clean_points = []
+            for point in points:
+                if (not isinstance(point, list) or len(point) != 2 or
+                        any(not isinstance(value, (int, float)) or isinstance(value, bool) or
+                            not math.isfinite(value) or value < 0 or value > 1 for value in point)):
+                    return self.send_error(400, f'Invalid normalized point in area "{name}"')
+                clean_points.append([float(point[0]), float(point[1])])
+            names.add(name)
+            clean.append({'name': name, 'map': layer, 'points': clean_points})
+        target = os.path.join(REPO, 'src', 'data', 'areas.js')
+        tmp = target + '.tmp'
+        with open(tmp, 'w', encoding='utf-8', newline='\n') as f:
+            f.write('// Wizard Idle - named map areas drawn in the dev tools (Modes > Areas).\n')
+            f.write('// Points are normalized map coordinates [x, y] in the selected map layer.\n')
+            f.write('export const areas = ' + json.dumps(clean, indent=4, ensure_ascii=False) + ';\n')
+        os.replace(tmp, target)
+        label = 'area' if len(clean) == 1 else 'areas'
+        msg = f'saved {len(clean)} {label} to src/data/areas.js; reload to load the saved data'
         self.send_response(200)
         self.send_header('Content-Type', 'text/plain; charset=utf-8')
         self.end_headers()

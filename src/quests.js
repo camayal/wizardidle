@@ -316,8 +316,17 @@ function complete(q, extra = {}) {
     finish(q, 'done');
 }
 
-// Does the quest's text name the place (everything but the prism's hunt)? Only then the map rings it for players.
+// Does the quest's text name the place (everything but the prism's hunt)? Without an area, only named quests get an X.
 export const questNamesPlace = () => !!state.quest && state.quest.kind !== 'prism';
+
+// Region-wide tasks use an authored map area. Quests that name a scene or a particular place keep their point marker.
+export function questAreaZone() {
+    const q = state.quest, target = q && q.target;
+    if (!target || !target.zone || target.scene || target.report) return '';
+    if (q.kind === 'delivery' && target.to === 'host') return '';
+    if (['seek', 'shrine', 'hidden', 'pilgrimage'].includes(q.kind)) return '';
+    return target.zone;
+}
 
 // The way ahead for the map: points {layer, x, y} (fractions of the map) from where he stands to the nearest stage of the target zone, or null.
 export function questPath() {
@@ -869,6 +878,9 @@ const PIC = { rare: 'rare', boss: 'boss', delivery: 'parcel', explore: 'visit', 
 function infoCard(q) {
     const k = cardKey(q), [title, line] = CARD[k] || ['A quest', q.text];
     return secondaryScrollHtml({ sprite: 'quest_scroll_' + PIC[k], title, text: `${q.text}.<br>${line}` });
+}
+export function questCardHtml(q = state.quest) {
+    return q ? infoCard(q) : '';
 }
 // What he knew when he hung a trophy (state.trophyInfo[boss]), noted by events.js when the plaque goes up.
 export function noteTrophy(boss) {

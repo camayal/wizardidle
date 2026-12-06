@@ -59,19 +59,10 @@ const offlineStatusText = el('offlineStatusText');
 const offlineProgress = el('offlineProgress');
 const offlineProgressFill = el('offlineProgressFill');
 const offlineRetry = el('offlineRetry');
+const offlineProgressButton = el('offlineProgressButton');
 let offlineStatusTimer;
 
-function fitOfflineStatus() {
-    const consoleWidth = el('backConsole').getBoundingClientRect().width;
-    offlineStatus.style.width = consoleWidth
-        ? `${Math.min(consoleWidth, window.innerWidth * 0.9)}px`
-        : '';
-}
-
-window.addEventListener('load', fitOfflineStatus);
-window.addEventListener('resize', fitOfflineStatus);
-
-function showOfflineStatus({ cached, total, failed = 0 }) {
+function updateOfflineStatus({ cached, total, failed = 0 }) {
     if (!total) {
         offlineStatusText.textContent = 'Offline files unavailable. Connect and retry.';
         offlineProgress.hidden = true;
@@ -91,18 +82,25 @@ function showOfflineStatus({ cached, total, failed = 0 }) {
         offlineRetry.hidden = !failed;
     }
 
-    offlineStatus.hidden = false;
-    clearTimeout(offlineStatusTimer);
     if (!total || failed || cached === total) offlineRetry.disabled = false;
-    if (total && cached === total && !failed) {
-        offlineStatusTimer = setTimeout(() => { offlineStatus.hidden = true; }, 5000);
-    }
+}
+
+function openOfflineStatus() {
+    offlineStatus.hidden = false;
+    offlineProgressButton.setAttribute('aria-expanded', 'true');
+    clearTimeout(offlineStatusTimer);
+    offlineStatusTimer = setTimeout(() => {
+        offlineStatus.hidden = true;
+        offlineProgressButton.setAttribute('aria-expanded', 'false');
+    }, 5000);
 }
 
 if ('serviceWorker' in navigator) {
+    if (!DEV) offlineProgressButton.hidden = false;
+    offlineProgressButton.onclick = openOfflineStatus;
     navigator.serviceWorker.addEventListener('message', ({ data }) => {
-        if (data?.type === 'OFFLINE_PROGRESS') showOfflineStatus(data);
-        if (data?.type === 'OFFLINE_ERROR') showOfflineStatus({ cached: 0, total: 0 });
+        if (data?.type === 'OFFLINE_PROGRESS') updateOfflineStatus(data);
+        if (data?.type === 'OFFLINE_ERROR') updateOfflineStatus({ cached: 0, total: 0 });
     });
     offlineRetry.onclick = async () => {
         offlineRetry.disabled = true;

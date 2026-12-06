@@ -17,7 +17,7 @@ import { consoleNotice, loadBackground } from './render.js';
 import { SCENE_ROWS } from '../data/sceneRows.js';
 import { stats } from '../stats.js';
 import { faithPageHtml, inventoryPageHtml, questsPageHtml, statsPageHtml } from './statsPages.js';
-import { questNamesPlace, questPath, godDrop, godMove, godOrder, isSecretAt } from '../quests.js';
+import { questAreaZone, questCardHtml, questNamesPlace, questPath, godDrop, godMove, godOrder, isSecretAt } from '../quests.js';
 import { DEV } from '../config.js';
 import { bestiaryPageHtml, paintInkStains } from './bestiary.js';
 import { cemeteryPageHtml, paintCemetery } from './cemetery.js';
@@ -32,6 +32,7 @@ import { fillingSpot } from '../fillingScenes.js';
 import { ROOM_AT, floorOfLayer } from '../data/towerFloors.js';
 import { castleFloorOfLayer } from '../data/castleFloors.js';
 import { showTowerPile, openTowerPile, towerPileClosed, tappedBuilding } from './towerMap.js';
+import { areas } from '../data/areas.js';
 
 let scrollIDContent;
 let scrollClosing = false;
@@ -154,14 +155,43 @@ function mapLayerFor(zone){
 
 // The three map pages (the map scroll's ribbons, top to bottom of the world) and their pictures.
 const MAP_PAGES = { above: "mapaboveground", ground: "mapa", underground: "mapaunderground" };
+const AREA_PAGE = { above: "above", ground: "ground", under: "underground" };
 
 // The map page that shows a zone.
 function mapPageFor(zone){
     return Object.keys(MAP_PAGES).find((page) => MAP_PAGES[page] == mapLayerFor(zone));
 }
 
-// The quest's way ahead on the open map page: a dotted line along the route (only the part on this layer) and a ring on the goal.
+// The quest's way ahead on the open map page: its route, a region polygon when available, or an X for a precise target.
 const LAYER_PAGE = { ground: "ground", under: "underground", above: "above" };
+function questAreasFor(zone) {
+    if (!zone) return [];
+    const prefix = `${zone}_`.toLowerCase();
+    return areas.filter((area) => typeof area.name === 'string' && area.name.toLowerCase().startsWith(prefix)
+        && area.name.toLowerCase().endsWith('_zone') && Array.isArray(area.points) && area.points.length >= 3);
+}
+function roundedAreaPath(points) {
+    const corners = points.map((point, index) => {
+        const previous = points[(index + points.length - 1) % points.length];
+        const next = points[(index + 1) % points.length];
+        const incoming = Math.hypot(point[0] - previous[0], point[1] - previous[1]);
+        const outgoing = Math.hypot(next[0] - point[0], next[1] - point[1]);
+        const cut = Math.min(0.018, incoming / 2, outgoing / 2);
+        const start = incoming
+            ? [point[0] + (previous[0] - point[0]) * cut / incoming, point[1] + (previous[1] - point[1]) * cut / incoming]
+            : point;
+        const end = outgoing
+            ? [point[0] + (next[0] - point[0]) * cut / outgoing, point[1] + (next[1] - point[1]) * cut / outgoing]
+            : point;
+        return { point, start, end };
+    });
+    const fmt = ([x, y]) => `${x.toFixed(5)},${y.toFixed(5)}`;
+    const curve = corners.map(({ point, end }, index) => {
+        const next = corners[(index + 1) % corners.length];
+        return `Q ${fmt(point)} ${fmt(end)}${index < corners.length - 1 ? ` L ${fmt(next.start)}` : ""}`;
+    }).join(" ");
+    return `M ${fmt(corners[0].start)} ${curve} Z`;
+}
 // The wizard is out of the map (a secret altar, a statue, the healer's hideout): the map shows no marker and no quest route either.
 const offTheMap = () => { const bg = String(ui.currentBackGround); return bg.startsWith("curanderobg") || /_altar|_estatua/.test(bg); };
 // Centripetal Catmull-Rom (alpha 0.5) through the route's nodes, sampled into points: passes through every node,
@@ -210,10 +240,15 @@ function drawQuestPath(page){
     svg.setAttribute("viewBox", `0 0 1 ${h / w}`);
     const on = path.filter((p) => LAYER_PAGE[p.layer] == page);
     let html = "";
+    const zoneAreas = questAreasFor(questAreaZone());
+    for (const area of zoneAreas) {
+        if (AREA_PAGE[area.map] !== page) continue;
+        html += `<path d="${roundedAreaPath(area.points)}" fill="#d9271c" fill-opacity="0.16" stroke="#cf2116" stroke-opacity="0.5" stroke-width="0.004" stroke-linejoin="round"/>`;
+    }
     // the dotted way is a developer option
     if (DEV && on.length > 1) html += `<polyline points="${(SMOOTH_ROUTE ? smoothRoute(on) : on).map((p) => `${p.x.toFixed(4)},${p.y.toFixed(4)}`).join(" ")}" fill="none" stroke="#c0392b" stroke-width="0.008" stroke-dasharray="0.012 0.014" stroke-linecap="round" stroke-linejoin="round"/>`;
     const goal = path[path.length - 1];
-    if (LAYER_PAGE[goal.layer] == page && questNamesPlace()) html += `<image href="${art("map_quest_x")}" x="${goal.x - 0.018}" y="${goal.y - 0.018}" width="0.036" height="0.036" style="image-rendering:pixelated"/>`;      // the red-ink X (9 px of the 250 px map), centred on the goal
+    if (!zoneAreas.length && LAYER_PAGE[goal.layer] == page && questNamesPlace()) html += `<image href="${art("map_quest_x")}" x="${goal.x - 0.018}" y="${goal.y - 0.018}" width="0.036" height="0.036" style="image-rendering:pixelated"/>`;      // the red-ink X (9 px of the 250 px map), centred on the goal
     svg.innerHTML = html;
 }
 
@@ -252,7 +287,48 @@ function placeZoneName() {
     const em = parseFloat(el("scrollText").style.fontSize) || ui.em;
     el("zoneName").style.top = `${parseFloat(map.style.top) + (map.clientHeight || map.width * 0.6) + em * 0.5}px`;
 }
-document.addEventListener("DOMContentLoaded", () => el("backMapa").addEventListener("load", placeZoneName));
+function placeMapLegend() {
+    const map = el("backMapa");
+    const em = parseFloat(el("scrollText").style.fontSize) || ui.em;
+    el("mapLegend").style.top = `${parseFloat(map.style.top) + (map.clientHeight || map.width * 0.6) + em * 1.75}px`;
+}
+function updateMapLegend() {
+    const legend = el("mapLegend");
+    legend.replaceChildren();
+    const markers = document.createElement("div");
+    markers.className = "mapLegendMarkers";
+    markers.setAttribute("aria-label", "Quest marker legend");
+    const area = document.createElement("span");
+    area.className = "mapLegendItem";
+    area.innerHTML = "<i class='mapLegendArea'></i>Quest area";
+    const exact = document.createElement("span");
+    exact.className = "mapLegendItem";
+    const icon = document.createElement("img");
+    icon.src = art("map_quest_x");
+    icon.alt = "";
+    exact.append(icon, document.createTextNode("Exact target"));
+    markers.append(area, exact);
+    legend.append(markers);
+    if (state.quest) {
+        const activeQuest = document.createElement("button");
+        activeQuest.className = "mapActiveQuest";
+        activeQuest.type = "button";
+        activeQuest.textContent = state.quest.text;
+        activeQuest.setAttribute("aria-label", `View active quest: ${state.quest.text}`);
+        activeQuest.addEventListener("click", () => {
+            const html = questCardHtml();
+            if (!html) return;
+            legend.insertAdjacentHTML("beforeend", html);
+            const card = legend.querySelector(".questCard");
+            if (card) card.addEventListener("click", () => card.remove(), { once: true });
+        });
+        legend.append(activeQuest);
+    }
+}
+document.addEventListener("DOMContentLoaded", () => el("backMapa").addEventListener("load", () => {
+    placeZoneName();
+    placeMapLegend();
+}));
 
 // The Tower and the Castle on the world map are tap targets: they open the floor pages again (ui/towerMap.js) once he closed them.
 // The Tower sits on its gate point of the graph; the Castle on its gate point too (gate_castillo) until the author places it, else on the castle's own spot.
@@ -291,6 +367,8 @@ function localizarBocadillo(){
     el("zoneMap").innerHTML = "Map";      // the scroll's title; the region's name hangs under the map
     el("zoneName").innerHTML = page == mine && !ui.currentBackGround.startsWith("curanderobg") ? (info ? info.label[0].toUpperCase() + info.label.slice(1) : `The ${zones[state.zone.current].name}`) : "";
     placeZoneName();
+    updateMapLegend();
+    placeMapLegend();
     // a Tower room: the floor pages lie on the world map, the wizard's marker on his floor's page (ui/towerMap.js)
     const at = spot || pointSpot(ui.currentBackGround), tf = at && floorOfLayer(at.layer), cf = at && castleFloorOfLayer(at.layer);      // a room of the Tower graph (floor layers f7 ... fb2) or of the Castle's (cg, cb1, ct1)
     const floor = tf || cf, here = cf ? "castle" : "tower";      // the building he stands in
