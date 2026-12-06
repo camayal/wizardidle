@@ -1,11 +1,12 @@
-// Wizard Idle - the translucent HP / gold / faith bar while a scroll is open, on any device.
-// The scroll hides the heading, so while it is open the same translucent bar as the phone landscape HUD shows, kept up to date:
-// along the top of the scene where the scene is in view, or over the scroll in phone landscape, where the scroll covers the whole screen.
+// Wizard Idle - the translucent HP / gold / faith bar while a scroll is open.
+// When the full heading (name and stats boxes) is shown, opening a scroll covers it and moves the scene below the scroll,
+// so this translucent bar overlays the top edge of the scene viewer while the scroll is down.
+// In compact HUD / full-screen scroll layouts (landscape mobile) or before the game starts, it stays hidden so it never overlays the scroll or other UI.
 
 import { ui } from '../runtime.js';
 import { art } from '../media.js';
 import { el } from './dom.js';
-import { isLandscapeMobile } from './layout.js';
+import { hasWideScrollColumn, isLandscapeMobile } from './layout.js';
 
 const last = {};
 let bar;
@@ -19,17 +20,19 @@ function build() {
     document.body.appendChild(bar);
 }
 
-// Where the bar goes: over the scroll in phone landscape while a scroll covers the screen, else along the top of the scene (wherever the layout has put it now).
-function place() {
-    const W = window.innerWidth, H = window.innerHeight, u = ui.objectSize / 256;
+// Show only while a scroll is open and the full name + stats boxes layout is active (never over a full-screen scroll or hidden main view).
+function fullHeadingDisplayed() {
+    if (isLandscapeMobile() || hasWideScrollColumn()) return false;
+    const main = el('main'), xpPlate = el('xpPlate'), xpBar = el('XPprogressBar'), name = el('pjName'), stats = el('indicadores');
+    return Boolean(main && xpPlate && xpBar && name && stats
+        && xpPlate.offsetWidth > 0 && xpBar.offsetWidth > 0 && name.offsetWidth > 0 && stats.offsetWidth > 0);
+}
+
+// Place along the top of the scene viewer.
+function place(r) {
+    const u = ui.objectSize / 256;
     const hudH = Math.max(20, Math.round(15 * u)), fontPx = Math.max(9, Math.round(9.375 * u));
-    let left, top, width;
-    if (isLandscapeMobile()) {
-        width = Math.min(W * 0.9, H * 1.35); left = (W - width) / 2; top = H * 0.02;
-    } else {
-        const r = el('esceneCanvas').getBoundingClientRect();
-        width = r.width; left = r.left + window.scrollX; top = r.top + window.scrollY;
-    }
+    const width = r.width, left = r.left + window.scrollX, top = r.top + window.scrollY;
     Object.assign(bar.style, { left: `${left}px`, top: `${top}px`, width: `${width}px`, height: `${hudH}px`, fontSize: `${fontPx}px`, lineHeight: `${hudH}px` });
     for (const id of ['hp', 'gold', 'fe']) {
         const img = bar.querySelector(`[data-for="${id}"]`);
@@ -47,13 +50,15 @@ function refresh() {
     }
 }
 
-// The bar is up exactly while a scroll is open, and gone when it closes.
+// The bar is up while a scroll is open over a full-heading layout (with the scene viewer below), and gone otherwise.
 function sync() {
     if (!bar) build();
-    const open = Boolean(ui.scrollCurrentContent);
-    if (!open) { if (bar.style.display !== 'none') bar.style.display = 'none'; return; }
+    const scene = el('esceneCanvas');
+    const r = scene ? scene.getBoundingClientRect() : null;
+    const show = Boolean(ui.scrollCurrentContent) && fullHeadingDisplayed() && r && r.width > 0 && r.height > 0;
+    if (!show) { if (bar.style.display !== 'none') bar.style.display = 'none'; return; }
     if (bar.style.display === 'none') bar.style.display = 'flex';
-    place();
+    place(r);
     refresh();
 }
 

@@ -70,6 +70,7 @@ function startGesture() {
 
 export function setupMapZoom() {
     const view = el('scrollText');
+    el('backMapa').addEventListener('load', () => { if (isMap()) apply(); });
     view.addEventListener('wheel', (e) => {
         if (!isMap()) return;
         const p = local(e);

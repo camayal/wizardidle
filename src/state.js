@@ -89,6 +89,7 @@ function newWorld() {
     return {
         deviceId: Math.random().toString(36).substr(2, 16),
         cemetery: [],                 // { name, lvl, age, born, died } of every killed wizard
+        achievementHistory: {},       // first wizard to earn each achievement: achievement name -> { time, by }
         stats: {},                    // lifetime stats across wizards (src/stats.js)
     };
 }
@@ -142,6 +143,16 @@ export const state = newState();
 export const world = newWorld();
 merge(state, read(SAVE_KEY) || {});
 merge(world, read(WORLD_KEY) || {});
+// Older worlds stored achievements only on each cemetery entry. Build the unique historic
+// record once, preserving the earliest entry found for each achievement.
+if (!world.achievementHistory) world.achievementHistory = {};
+for (const dead of world.cemetery || []) {
+    for (const [name, time] of Object.entries(dead.achievements || {})) {
+        if (!world.achievementHistory[name]) {
+            world.achievementHistory[name] = { time: typeof time == "number" ? time : 0, by: dead.name };
+        }
+    }
+}
 // Nothing of the scene comes back: while the game was closed the god (the player) could not
 // watch the world, and what was on the right of the scene has gone its way. The layout draws
 // state.npc as the page loads, so it is forgotten here, before anything is drawn.
@@ -164,6 +175,20 @@ export function freshStart() {
     Object.assign(state, newState());
     for (const key of Object.keys(world)) delete world[key];
     Object.assign(world, newWorld());
+}
+
+// Move a wizard's achievements into the world history only when each achievement is earned
+// for the first time. Later wizards keep their copy in the current-wizard tab only.
+export function archiveAchievements(wizardName, achievements) {
+    if (!world.achievementHistory) world.achievementHistory = {};
+    for (const [name, time] of Object.entries(achievements || {})) {
+        if (!world.achievementHistory[name]) {
+            world.achievementHistory[name] = {
+                time: typeof time == "number" ? time : 0,
+                by: wizardName,
+            };
+        }
+    }
 }
 
 // Kill the wizard: forget the current save (the world, with the cemetery, stays).

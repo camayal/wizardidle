@@ -113,15 +113,6 @@ there you are and the final battle starts.
 ```
 
 ```
-Date: 2026-11-28 19:55
-Author's note: i put all tarot cards in pixel art each card is 10x20px.
-
-I would like to generate a card reader for the game, card reader  can appear misteriously in different places, we need to have the tent. 
-
-card reader need to affect the game, kind of what tarot is suppose to "work"
-```
-
-```
 Date: 2026-11-28 20:03
 Author's note: Full tower needs some improvements. I love bannes and win 5 floor windows in version a, but  i love windoes for floor 4 and 7 in version c.
 
@@ -137,16 +128,6 @@ C:\Users\camayal\OneDrive\Documentos\GitHub\wizardidle-review\f0f7756c90f0128c7a
 C:\Users\camayal\OneDrive\Documentos\GitHub\wizardidle-review\d77d1a10823fba1705ae41e1f58b16bc.png
 
 Say [[wa that get inspiration from these to see what we can have, from version d create 3 to 4 drafts
-```
-
-```
-Date: 2026-11-29 09:09
-Author's note: along the lines with tarot, i would like to implement the following
-
-Séance – Summon spirits to ask questions, uncover history, or negotiate with the dead. this should be only available when we have other wizards in the cementery  [[wt ask for implications and a plan
-
-and perhaps
-Dowsing – Use a pendulum or enchanted rod to locate buried treasures, underground water, or hidden entrances.
 ```
 
 ```
@@ -274,7 +255,7 @@ Author's note: For thinker:
 I would like to systems:
 Eat
 Sleep already implemented but make more elaborated, for example, amke healing after battle just a healing power and done, but wizard start geting fatigue, with ay and night cycle this is imperative. camping still will be something, but he can have ambush attacts, or robberies
-Rest or hobby (fishing, gather ingredients, gambling, studying checking for tarot houses, etc)
+Rest or hobby (fishing, gather ingredients, gambling, studying, etc)
 ```
 
 
@@ -341,3 +322,162 @@ Author's note: top of portal towers he appears in the stairs, then walk left unt
 in the portal room, same happens, he vanishes in front of a given portal
 ```
 
+
+```
+Game test
+Wizard: level 205, HP 4603 / 4603, gold 166700, faith 15384
+Zone: Dunes, stage 2
+On the scene: nothing
+Speed x1
+Date: 2026-12-05 06:37
+Author's note: i  would like to switch the purple portal for the blue portal in positions, being the blue (city) in the middle of all of them
+```
+
+```
+Date: 2026-12-05 06:43
+Author's note: found this error
+
+2rescuers.js:144 Uncaught ReferenceError: fx is not defined
+    at fall (rescuers.js:144:16)
+    at rescueScene (rescuers.js:121:5)
+    at Object.fn (combat.js:313:22)
+    at tick (loop.js:117:19)
+```
+
+```
+Date: 2026-12-05 06:45
+Author's note: carretilla prop in some scenes are ugly it is just stamp in the wall, i think we can remove it as prop
+```
+
+```
+Game test
+Wizard: level 209, HP 2351 / 4702, gold 288129, faith 40686
+Zone: Tower, stage 22
+On the scene: nothing
+Speed x1
+Date: 2026-12-05 06:48
+Author's note: Uncaught ReferenceError: fx is not defined
+    at fall (rescuers.js:144:16)
+    at rescueScene (rescuers.js:121:5)
+    at Object.fn (combat.js:313:22)
+    at tick (loop.js:117:19)
+```
+
+```
+Date: 2026-12-05 06:53
+Author's note: portal towers scenes are not working as expected, in eed you to create a multiple questions questionary for me so we can identify and fix the problem. mostly is how the wizard is moving, walking and teleporting
+```
+
+```
+Game test
+Wizard: level 212, HP 4776 / 4776, gold 312098, faith 183
+Zone: Town, stage 4
+On the scene: nothing
+Speed x1
+Date: 2026-12-05 06:55
+Author's note: weaking enemy in silent hand moment give a werd TEXT - Number, not sure what is that number i thing enemy health, but that is not elevant here
+```
+
+```
+Date: 2026-12-05 06:55
+Author's note: nudges need to be more clear and flashy, they are very subtle now and I dont like it
+```
+
+```
+Date: 2026-12-05 06:56
+Author's note: is this warning in our console good or bad
+[Violation] Forced reflow while executing JavaScript took 32ms
+```
+
+```
+Date: 2026-12-05 06:59
+Author's note: i think we need to create a battery of god spells, and instead of casting random spells we should cast only those divine spells, including healing, wizard healing will be the same, divine healing different
+```
+
+```
+Date: 2026-12-05 07:05
+Author's note: when wizar is exploring a place in look for a specific rare, the console should indicate that so player do no think it is a bug that the wizard is walking in loops
+```
+
+```
+Date: 2026-12-05 07:08
+Author's note: ask artist to create some props for filling scenes per habitat were the wizard can use blink, so little obstacles, for example a bounder in the grotto, a lava patch in the magma chamber,  some logs on the road. we need to specify those props are walk obstacles, so when the filling scenes have them  we need to adapt them properly
+```
+
+```
+Date: 2026-12-05 07:09
+Author's note: is this a bad warning in our console?
+
+[Intervention] Images loaded lazily and replaced with placeholders. Load events are deferred. See https://go.microsoft.com/fwlink/?linkid=2048113
+```
+
+```
+Date: 2026-12-05 07:10
+Author's note: blink spell is good but isi skinda exaggerated, i need artist soft it a little bit
+```
+
+```
+Date: 2026-12-05 07:12
+Author's note: water prop in swamp is not good,
+```
+
+```
+Date: 2026-12-05 07:15
+Author's note: in all wizards achievments, we dont need to repeat each achiements, just ignore them if they are already in the list,
+```
+
+```
+Date: 2026-12-05 08:43
+Author's note: old man in the dunes inn should not have idle animation
+```
+
+```
+Date: 2026-12-05 08:56
+Author's note: map scroll is not working properly, it is not filling the width of the scroll and the title and subtitle is not keepiing the regualr size of other scrolls. I know map scroll is differnt because it has a zoomable map, but please check this to fix it.
+
+title and subtitle need to be respecting the font size of other scrolls (and obvisly the accesibility option of changing the text sisze) and the map should utilize all the width of the scroll
+```
+
+```
+Date: 2026-12-05 09:07
+Author's note: ii am considering changing name to my name there is now a famus "Idle wizard" game so i want something unique.
+
+some ideas another chat game me, not totally convinced
+
+The Wrong God is my favorite. It's short and odd, and it tells new players their role right away. It also carries the twist that you're an outsider among a hundred gods.
+
+Heard by One is the first line of the prophecy ("An exile, heard by a single god…"). It sounds mysterious, and it gets richer once players learn the verse.
+
+Are You Listening? is the last line of your Prologue. It talks straight to the player, the same way your scrolls do.
+
+Other directions
+
+If you want to keep the hook, Idle Exile and The Exile's Prayer focus on the wizard. Omni and God of Gods point at the ending and the stakes. Time Is Nothing and The Unmaking lean on the loops and erasure, which suit a game you replay. Divine Idle and Faith Idle keep the genre word, which helps people find it in search. The Borrowed Staff draws on the staff that changes through the story.
+
+I think i am more inclined for: The Wrong One
+
+it is interesting, and the abrevieation can be just TWO
+
+Send this to [[wt
+
+```
+
+```
+Game test
+Wizard: level 3, HP 27 / 44, gold 40, faith 96
+Zone: Forest, stage 6
+On the scene: nothing
+Speed x1
+Date: 2026-12-05 13:41
+Author's note: this tower need polish the area were it is , it looks like crushing some trees
+```
+
+```
+Date: 2026-12-05 17:36
+Author's note: for games like dice or tarot, i think when wizard walks to the right to the table, the left side can show a "magnificed version" of the table, and in that we can show the old big dice and also the tarot cards
+```
+
+```
+Date: 2026-12-05 19:20
+Author's note: add perhaps legend in the map below the map and make the text of the region a little bit larger
+```

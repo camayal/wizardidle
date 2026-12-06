@@ -9,7 +9,7 @@ import * as loop from '../loop.js';
 import { version } from '../game.js';
 import { achievementList, countLogros, hasOthers, othersList } from '../achievements.js';
 import { playSound } from '../audio.js';
-import { isLandscapeMobile, responsiveLayout } from './layout.js';
+import { hasWideScrollColumn, isLandscapeMobile, responsiveLayout } from './layout.js';
 import { prefs, CONSOLE_LINES, DEFAULTS, TEXT_SIZES, VOLUMES, setTextSize, setSound, setVolume, setWake, setFlag, buzz, resetPrefs, canVibrate, canWake, volumeScale } from '../prefs.js';
 import { realKill } from './menu.js';
 import { el } from './dom.js';
@@ -34,6 +34,8 @@ import { castleFloorOfLayer } from '../data/castleFloors.js';
 import { showTowerPile, openTowerPile, towerPileClosed, tappedBuilding } from './towerMap.js';
 
 let scrollIDContent;
+let scrollClosing = false;
+let afterScrollClose;
 
 
 // Stats page helpers
@@ -51,7 +53,6 @@ function counterText(name){
 // When the scroll has finished closing: hide its content and put the scene back on top.
 function hideScrollContent(){
     loop.stop("stats");
-    enableMainButtons()
     el("scrollBackDown").style.opacity = 0;
     el("scrollBackUp").style.opacity = 0;
     el("mapa").style.display = "none"
@@ -66,14 +67,25 @@ function hideScrollContent(){
 	//switch positions scene and console
 	ui.sceneOnTop = true;
 	responsiveLayout()
+	scrollClosing = false;
+	const reopen = afterScrollClose;
+	afterScrollClose = null;
+	if (reopen) reopen();
 }
   
 // Close the scroll with its animation.
-function scrollClose(){
+function scrollClose(onClosed){
+	if (scrollClosing) {
+	    if (onClosed) afterScrollClose = onClosed;
+	    return;
+	}
+	scrollClosing = true;
+	afterScrollClose = onClosed;
     ui.scrollCurrentContent = "";
     placeScrollTabs(null);
     playSound("scroll");
     el("btnClose").style.display = "none";
+	el("scrollBackCenter").removeEventListener("transitionend", showCloseButton);
     el("btnClose").style.top = `${ui.objectSize * 0.065}px`;
     const content = el("scrollText");
     const scrollBack = el("scrollBackCenter");
@@ -87,6 +99,10 @@ function scrollClose(){
     scrollBack.addEventListener("transitionend", hideScrollContent);
 	
   }
+
+function isScrollClosing(){
+    return scrollClosing;
+}
 
 // Show the close button once the scroll has finished opening.
 function showCloseButton(){
@@ -102,11 +118,12 @@ function scrollOpen(currentContent,height = (window.innerHeight - (ui.objectSize
     content.dataset.page = currentContent;   // lets the CSS style one page (the faith border)
     const scrollBack = el("scrollBackCenter");
 
-    if (isLandscapeMobile()){
+    if (hasWideScrollColumn()){
+        height = window.innerHeight * 0.96;
+    } else if (isLandscapeMobile()){
         height = window.innerHeight * 0.9;
     }
 
-    disableMainButtons()
     el("scrollBackUp").style.opacity = 1;
     const sbd =  el("scrollBackDown");
     sbd.style.top = `${ui.objectSize * 0.02}px`;
@@ -232,7 +249,8 @@ function drawMapMarks(page){
 // The region's name sits just under the map picture (whose height is known once it has loaded).
 function placeZoneName() {
     const map = el("backMapa");
-    el("zoneName").style.top = `${parseFloat(map.style.top) + (map.clientHeight || map.width * 0.6) + ui.em * 0.5}px`;
+    const em = parseFloat(el("scrollText").style.fontSize) || ui.em;
+    el("zoneName").style.top = `${parseFloat(map.style.top) + (map.clientHeight || map.width * 0.6) + em * 0.5}px`;
 }
 document.addEventListener("DOMContentLoaded", () => el("backMapa").addEventListener("load", placeZoneName));
 
@@ -301,22 +319,6 @@ function localizarBocadillo(){
 }
 
 
-
-// Block the toolbar while a scroll is open (remembers each button's handler).
-function disableMainButtons() {
-    const eles = document.getElementsByClassName('dis');
-    for (let i=0; i < eles.length; i++) {
-      if (eles[i].onclick) eles[i].prev_click = eles[i].onclick; // save it once: a second disable must not overwrite it with false
-      eles[i].onclick = false;
-    }
-}
-
-// Give the toolbar its handlers back.
-function enableMainButtons() {
-    const eles = document.getElementsByClassName('dis');
-    for (let i=0; i < eles.length; i++)
-       if (eles[i].prev_click) eles[i].onclick = eles[i].prev_click;  // restore the previous value
-}
 
 // Fill the achievements scroll.
 function updateAchievements(){
@@ -583,24 +585,54 @@ let consoleOpen = true;      // the Settings section Text in the console, open o
 
 // Fill the help scroll (collapsible sections).
 function updateHelp(){
-    const frequentQuestions = '<b>Why does everyone have a name?</b> - All individuals of sentient species have one (Pybryas are very smart!)<br>' +
-    '<b>Why does the wizard know all the names?</b> - The console is not what the wizard sees, it is what you see, and you are an all-seeing deity who knows every name<br>' +
-    '<b>Why is everyone so hostile?</b> - It is a very conflict-ridden world and interspecies hate is widely accepted<br>' +
-    '<b>Do I have to do anything?</b> - No. The wizard fights, explores, rests, studies and prays on his own. Everything you do is a nudge, and every nudge costs faith.<br>' +
-    '<b>My touch did nothing. Why?</b> - Either you have no faith left, or the wizard does not believe in you any more: an atheist refuses every touch except a revive. Look at the Faith scroll to see how he feels.<br>' +
-    '<b>Why does the wizard sometimes ignore what I suggest?</b> - He has free will. Orders, nudges and suggestions are followed according to his belief: a devout wizard nearly always listens, a doubter often does not.<br>' +
-    '<b>Can I lose the wizard for good?</b> - Yes, in two ways: you kill him yourself with the Kill button, or you leave him alone for far too long. He then rests in the cemetery of the Kill scroll and the next wizard begins. A fall in battle alone is not the end: the revive touch is free, and if you do not come, he gets up by himself.<br>' +
-    '<b>Why was my wizard lying on the ground when I came back?</b> - The world does not wait for a deity who looks away, but it does not hurry either. A deity who comes back in time can still lift him.<br>' +
-    '<b>What is the ring on the map?</b> - When a quest names a place, the map rings it, so you can see where he is heading.<br>' +
-    '<b>Why does the wizard stop and talk to strangers?</b> People offer him jobs: an innkeeper, a notice board, a wanted post or a traveller on the road. You can suggest an answer by touching the giver (accept) or the door (leave), but he decides.<br>' +
-    '<b>What are the Errands?</b> - The quests he follows, one at a time, with the rest waiting in a queue. On the Quests page of the Faith scroll you can move them up or down, cancel them, or give the divine orders, the little picture buttons at the top (touch and hold to read a name). Whether he obeys each order depends on his belief; new orders unlock as the story goes on.<br>' +
-    '<b>What do the hunters do?</b> - When he hunts a rare enemy or a boss, he must report to the hunters\' guild in the Town after the kill. He tells the story, gets paid, and a boss hunt leaves a trophy hung on the wall of the hut.<br>' +
-    '<b>Why is a quest sometimes dropped?</b> - If he searches too long or gets lost, he gives up and makes up an errand of his own. Secret quests are never dropped.<br>' +
-    '<b>What is the difference between faith and belief?</b> - Faith is your currency, what your touches cost. Belief is how much the wizard trusts you, from doubt to devotion, in four levels (devout, believer, doubter, atheist). A devout wizard pays less for your touches and prays more; an atheist refuses them. You see it in the Faith scroll.<br>' +
-    '<b>Does the wizard dream?</b> - Sometimes, when he sleeps at an inn or in his sleeping bag. Some dreams strengthen his belief, some nightmares sow doubt.<br>' +
-    '<b>What is that dice game?</b> - Six, five, four. In the dice houses of the City, the Town and the Desert the wizard may bet gold against a gambler. A ship (6), a captain (5) and a crew (4) must be banked in that order, and the other two dice are the cargo.<br>' +
-    '<b>I opened the game in another tab and it fell apart. Is that a bug?</b> - Not exactly. There is one world and one tab: the first tab keeps and saves the world, any other is a dimension that is unstable and collapses by itself. Close the extra tab.<br>' +
-    '<b>Where is my game saved?</b> - In your browser, on this device only. Clearing the site data erases it. The game also works offline once it has loaded.<br>';
+    const faqItem = (question, answer) =>
+        '<div class="faq faqQuestion">' + question + '</div><div class="a faqAnswer">' + answer + '</div>';
+    const faqCategories = [
+        {
+            title: 'Playing the game',
+            items: [
+                ['Do I have to do anything?', 'No. The wizard fights, explores, rests, studies and prays on his own. Everything you do is a nudge, and every nudge costs faith.'],
+                ['Why does everyone have a name?', 'All individuals of sentient species have one (Pybryas are very smart!).'],
+                ['Why does the wizard know all the names?', 'The console is not what the wizard sees; it is what you see, and you are an all-seeing deity who knows every name.'],
+                ['Why is everyone so hostile?', 'It is a very conflict-ridden world and interspecies hate is widely accepted.'],
+                ['Why does the wizard sometimes ignore what I suggest?', 'He has free will. Orders, nudges and suggestions are followed according to his belief: a devout wizard nearly always listens, a doubter often does not.'],
+                ['Can I lose the wizard for good?', 'Yes, in two ways: you kill him yourself with the Kill button, or you leave him alone for far too long. He then rests in the cemetery of the Kill scroll and the next wizard begins. A fall in battle alone is not the end: the revive touch is free, and if you do not come, he gets up by himself.'],
+                ['Why was my wizard lying on the ground when I came back?', 'The world does not wait for a deity who looks away, but it does not hurry either. A deity who comes back in time can still lift him.'],
+                ['Does the wizard dream?', 'Sometimes, when he sleeps at an inn or in his sleeping bag. Some dreams strengthen his belief; some nightmares sow doubt.'],
+            ],
+        },
+        {
+            title: 'Faith and divine help',
+            items: [
+                ['My touch did nothing. Why?', 'Either you have no faith left, or the wizard does not believe in you any more: an atheist refuses every touch except a revive. Look at the Faith scroll to see how he feels.'],
+                ['What is the difference between faith and belief?', 'Faith is your currency, what your touches cost. Belief is how much the wizard trusts you, from doubt to devotion, in four levels (devout, believer, doubter, atheist). A devout wizard pays less for your touches and prays more; an atheist refuses them. You see it in the Faith scroll.'],
+                ['Why are ANKHs the shrines?', 'The Authority of Numinous Knowledge and Holiness (ANKH) is the officially sanctioned and only recognized institution where deities may be worshipped. It oversees religious ceremonies, maintains sacred traditions, and regulates access to divine worship. Worship outside an authorized ANKH is forbidden.'],
+                ['How does the wizard recover from a fall?', 'Touching a fallen wizard revives him for free at full health and strengthens his belief. If you do not intervene, he gets up by himself after some time; this costs faith and weakens his belief. A fall in battle also costs him some gold.'],
+            ],
+        },
+        {
+            title: 'Quests, travel and the world',
+            items: [
+                ['What is the ring on the map?', 'When a quest names a place, the map rings it so you can see where he is heading.'],
+                ['Why does the wizard stop and talk to strangers?', 'People offer him jobs: an innkeeper, a notice board, a wanted post or a traveller on the road. You can suggest an answer by touching the giver (accept) or the door (leave), but he decides.'],
+                ['What are the Errands?', 'The quests he follows, one at a time, with the rest waiting in a queue. On the Quests page of the Faith scroll you can move them up or down, cancel them, or give divine orders using the picture buttons at the top (touch and hold to read a name). Whether he obeys each order depends on his belief; new orders unlock as the story goes on.'],
+                ['What do the hunters do?', 'When he hunts a rare enemy or a boss, he must report to the hunters\' guild in the Town after the kill. He tells the story, gets paid, and a boss hunt leaves a trophy hung on the wall of the hut.'],
+                ['Why is a quest sometimes dropped?', 'If he searches too long or gets lost, he gives up and makes up an errand of his own. Secret quests are never dropped.'],
+                ['What happens when he travels over bridges, borders and mouths?', 'Some trips cross a place between two zones: a bridge, a border, a cave or mine mouth, a stair or a ladder. The wizard walks across each scene of the crossing instead of appearing on the other side; a mouth fades out, the wizard walks through its tunnel and comes out on the other side. Near the pier, an exploring wizard sometimes walks out to its end, stands there a while and walks back.'],
+                ['Can a fight interrupt a journey?', 'A crossing can be stopped halfway by a normal fight against the zone he is entering. It happens about one crossing in ten, and never on stairs or ladders; only normal enemies take part. If he wins he walks on; if he falls he wakes up in the zone he was heading to.'],
+                ['How does the wizard learn skills?', 'During the wizard\'s trip, he finds books, runes and statues to study. Each successful study raises a skill, so he can become a mighty archmage or a devoted donor to your cause.'],
+                ['What is that dice game?', 'Six, five, four. In the dice houses of the City, the Town and the Desert the wizard may bet gold against a gambler. A ship (6), a captain (5) and a crew (4) must be banked in that order, and the other two dice are the cargo.'],
+            ],
+        },
+        {
+            title: 'Saving and offline play',
+            items: [
+                ['I opened the game in another tab and it fell apart. Is that a bug?', 'Not exactly. There is one world and one tab: the first tab keeps and saves the world, any other is a dimension that is unstable and collapses by itself. Close the extra tab.'],
+                ['Where is my game saved?', 'In your browser, on this device only. Clearing the site data erases it. The game also works offline once it has loaded.'],
+                ['What does the offline progress bar show?', 'It tracks how many game files have been saved on this device while the offline copy is prepared. When it finishes, the offline copy is ready. If the copy is incomplete, connect to the internet and use Retry offline download.'],
+            ],
+        },
+    ];
 
     const sizeIndex = TEXT_SIZES.findIndex(s => s.id == prefs.textSize);
     const TAB = '&emsp;&emsp;';      // HTML ignores 	: two em spaces indent the sub switches
@@ -610,6 +642,7 @@ function updateHelp(){
         '<input id="' + id + '" class="setSlider" type="range" min="0" max="' + steps + '" step="1" value="' + value + '"></div><span class="aBig">' + big + '</span></div></div>';
     const settings = '<div id="settings">' +
         sliderRow('textSizeSlider', 'Text size', 'textSizeName', TEXT_SIZES[sizeIndex].short, TEXT_SIZES.length - 1, sizeIndex, '<img src="' + art('slider_a_small') + '">', '<img src="' + art('slider_a_big') + '">') +
+        switchRow('desktopModeToggle', 'Desktop mode') +
         switchRow('soundToggle', 'Sound') +
         sliderRow('volumeSlider', 'Volume', 'volumeName', Math.round(volumeScale() * 100) + '%', VOLUMES.length - 1, prefs.volume, '<img src="' + art('slider_vol_low') + '" data-w="7">', '<img src="' + art('slider_vol_high') + '" data-w="11">') +
         
@@ -625,55 +658,30 @@ function updateHelp(){
         (DEV ? switchRow('devToggle', 'Developer panel') : '') +
         '<div class="setRow version">Version ' + version + '</div></div>';
 
-    const faqBody = '' +
-   '<div class="faq">Wizard Idle, what is it?</div><div class="a">A game with the usual elements of an RPG; the difference is your role. You are the wizard\'s deity, and his free will limits what you can do. With or without your help he will meet his fate, as a deep believer or a hardened atheist.</div>' +
-   '<div class="faq">About the Gameplay</div><div class="a">This is an idle game, a true one: you do not have to do anything. The wizard does everything without your help. It is a different way to play: you watch another being live, and can only interfere a little, through miracles. <b><i>You play the deity, not the hero</i></b>. When no deity is watching the world is in no hurry: it counts its time in the beads of a mala.</div>' +
-   '<div class="faq">Graphical layout</div><div class="a">The screen is divided into three main parts. From top to bottom:<br> <b>The control</b>, this is an informational panel with the name, experience bar, level, health points, gold and faith points. In this panel you can find the buttons to access other information displayed in <b>The scroll</b>.<br><b>The console</b>, where all actions performed by the wizard are printed.<br><b>The scene</b>, this is the graphical version of the console, <i>you can click or touch to interact</i> with the wizard, non-player characters or environments. </div>' +
-   '<div class="faq">Icons explanation</div><div class="a">' +
+    const icons = '' +
         '<div class="divTableRow"><div class="divTableCell"><img src="' + art('boss') + '" height="' + ui.em + 'px" /></div><div class="divTableCell">Boss: harder than other encounters, with a bigger reward.</div></div>' +
         '<div class="divTableRow"><div class="divTableCell"><img src="' + art('attack') + '" height="' + ui.em + 'px" /></div><div class="divTableCell">Attack, followed by the damage dealt to the wizard or the enemy.</div></div>' +
         '<div class="divTableRow"><div class="divTableCell"><img src="' + art('heart') + '" height="' + ui.em + 'px" /></div><div class="divTableCell">Wizard health, shown in five states by percentage (100%, 75%, 50%, 10%, and 0%).</div></div>' +
-        '<div class="divTableRow"><div class="divTableCell"><img style="filter: hue-rotate(45deg)" src="' + art('heart') + '" height="' + ui.em + 'px" /></div><div class="divTableCell">Enemy health, as well as wizard health, it can be found in five states.</div></div>' +
-        '<div class="divTableRow"><div class="divTableCell"><img src="' + art('achivement') + '" height="' + ui.em + 'px" /></div><div class="divTableCell">Achievement, just won an achievement.</div></div>' +
+        '<div class="divTableRow"><div class="divTableCell"><img style="filter: hue-rotate(45deg)" src="' + art('heart') + '" height="' + ui.em + 'px" /></div><div class="divTableCell">Enemy health, shown in five states.</div></div>' +
+        '<div class="divTableRow"><div class="divTableCell"><img src="' + art('achivement') + '" height="' + ui.em + 'px" /></div><div class="divTableCell">An achievement was just won.</div></div>' +
         '<div class="divTableRow"><div class="divTableCell"><img src="' + art('gold') + '" height="' + ui.em + 'px" /></div><div class="divTableCell">Gold, the game\'s currency.</div></div>' +
-        '<div class="divTableRow"><div class="divTableCell"><img src="' + art('heal') + '" height="' + ui.em + 'px" /></div><div class="divTableCell">Healing, followed by amount of health recovered.</div></div>' +
-        '<div class="divTableRow"><div class="divTableCell"><img src="' + art('spirit') + '" height="' + ui.em + 'px" /></div><div class="divTableCell">Faith, the divine currency: divine touches and other miracles cost faith instead of gold.</div></div>' +
-        '<div class="divTableRow"><div class="divTableCell"><span style="font-size:' + ui.em * 1.5 + 'px">!</span></div><div class="divTableCell">Shown near the bottom-right corner, new content or an update is on the server. Reload the game to download it for offline play.</div></div>' +
-        '<div class="divTableRow"><div class="divTableCell"><span style="font-size:' + ui.em * 1.5 + 'px">...</span></div><div class="divTableCell">Shown near the bottom-right corner, searching for new content or updates.</div></div>' +
-        '<div class="divTableRow"><div class="divTableCell"><span style="font-size:' + ui.em * 1.5 + 'px">.</span></div><div class="divTableCell">Shown near the bottom-right corner, the game runs, but offline play has a problem: not enough space, the browser does not allow caching, or the cache conflicts with an older one.</div></div>' +
-   '</div>' +
-   '<div class="faq">The wizard</div><div class="a">The center of this game, ' + (state.player.name) + ' is growing in power and ambitions. The fate is just one.</div>' +
-   '<div class="faq">The player</div><div class="a"><b>You</b>. To respect the free will of the wizard, you can only watch and help in a limited way, and every help costs your faith. When your faith runs out you cannot heal or strike for him, and an atheist wizard refuses your help (a revive he always accepts).</div>' +
-   '<div class="faq">Why ANKHs as shrines?</div><div class="a">The Authority of Numinous Knowledge and Holiness (ANKH) is the officially sanctioned and only recognized institution where deities may be worshipped. They oversee religious ceremonies, maintain sacred traditions, and regulate access to divine worship. Worship outside an authorized ANKH is forbidden.</div>' +
-   '<div class="faq">Divine touches</div><div class="a">This is the main player interaction with the wizard and happens when you click or touch the Scene panel. Some basic interactions are: <ol><li>Touch the wizard to heal him (costs faith).</li><li>Touch the wizard when he has fallen to revive him (free, and it strengthens his belief).</li><li>Touch the enemy to hurt it (costs faith; it can be the killing blow).</li><li>Touch a shrine to make the wizard give a tribute in gold (gains faith).</li><li>While someone offers him a job, touch the giver to suggest he takes it, or the door to suggest he leaves it.</li>'+(state.travelFavor ? "<li>Touch the map to teleport the wizard to the selected area.</li>" : "")+'</ol></div>' +
-   '<div class="faq">Kill the wizard</div><div class="a">' +
-   '<div class="divTableRow"><div class="divTableCell"><img src="' + art('diebtn') + '" height="' + ui.objectSize * 0.09375 + 'px" /></div><div class="divTableCell">This is final: it destroys the current wizard to make way for a new one, <b>this action cannot be undone.</b> The scroll also keeps the bestiary of the enemies he has met and the cemetery of the wizards who came before, each with a tomb.</div></div>' +
-   '</div>' +
-   '<div class="faq">Achievements</div><div class="a">' + 
-   '<div class="divTableRow"><div class="divTableCell"><img src="' + art('archbtn') + '" height="' + ui.objectSize * 0.09375 + 'px" /></div><div class="divTableCell">A record of what your wizard achieves on his journey.</div></div>' +
-   '</div>' +
-   '<div class="faq">Stats</div><div class="a">' +
-   '<div class="divTableRow"><div class="divTableCell"><img src="' + art('statsbtn') + '" height="' + ui.objectSize * 0.09375 + 'px" /></div><div class="divTableCell">Stats about the wizard\'s journey, just for information. The second page, Inventory, shows what he carries: his staff, his gold and the artefacts he found.</div></div>' +
-   '</div>' +
-   '<div class="faq">Faith scroll</div><div class="a">' +
-   '<div class="divTableRow"><div class="divTableCell"><img src="' + art('plegariabtn') + '" height="' + ui.objectSize * 0.09375 + 'px" /></div><div class="divTableCell">Your faith, and the wizard\'s belief in you: its level, a meter from doubt to devotion, and where faith came from. A second page, Quests, lists his errands and the divine orders you can give.</div></div>' +
-   '</div>' +
-   '<div class="faq">Map</div><div class="a">' + 
-   '<div class="divTableRow"><div class="divTableCell"><img src="' + art('mapbtn') + '" height="' + ui.objectSize * 0.09375 + 'px" /></div><div class="divTableCell">   A map of the continent where everything happens. ' + (state.travelFavor ? "Touching it can teleport the wizard to the selected area." : "") + '</div></div>' +
-   '</div>' +
-   '<div class="faq">Travelling over bridges, borders and mouths</div><div class="a">Some trips cross a place between two zones: a bridge, a border, a cave or mine mouth, a stair or a ladder. The wizard walks across each scene of the crossing instead of appearing on the other side; a mouth fades out, the wizard walks through its tunnel and comes out on the other side. Near the pier, an exploring wizard sometimes walks out to its end, stands there a while and walks back.</div>' +
-   '<div class="faq">Fights on the road</div><div class="a">A crossing can be stopped halfway by a normal fight against the zone he is entering. It happens about one crossing in ten, and never on stairs or ladders; only normal enemies take part. If he wins he walks on; if he falls he wakes up in the zone he was heading to.</div>' +
-   '<div class="faq">Study and skills</div><div class="a">During the wizard\'s trip, the wizard finds books, runes and statues to study. Each successful study raises a skill, so the wizard can become a mighty archmage or a devoted donor to your cause.</div>' +
-   '<div class="faq">Faith</div><div class="a">Your interaction with the wizard\'s world depends on this currency. The wizard gains faith by praying and making offerings at your shrines. He loses faith when he passes a shrine without entering, when he gets up by himself after a fall, and with each divine touch. How much a touch costs depends on his belief.</div>' +
-   '<div class="faq">Rest and healing</div><div class="a">There are different ways to heal the wizard:<br><ol><li>By himself, casting some restoration spell during the battles.</li><li>By himself, sleeping.</li><li>By your interaction, in exchange for faith.</li></ol></div>' +
-   '<div class="faq">Revive (soft dead)</div><div class="a">' +
-        '<div class="divTableRow"><div class="divTableCell"><img src="' + art('muerto') + '" height="' + ui.em * 3 + 'px" /></div><div class="divTableCell">If the wizard falls in battle, he can come back in two ways: <ol><li>By divine intervention touching the fallen wizard: it is free, he wakes up at full health (strengthens his belief).</li><li>By himself, after some time, which costs a lot of faith (weakens his belief).</li></ol>A fall in battle also costs some of his gold.</div></div>' +
-   '</div>' +
-   '<div class="faq">FAQ</div><div class="a">' + frequentQuestions + '</div>' +
-   '<div class="faq">Licences</div><div class="a">' + 
+        '<div class="divTableRow"><div class="divTableCell"><img src="' + art('heal') + '" height="' + ui.em + 'px" /></div><div class="divTableCell">Healing, followed by the amount of health recovered.</div></div>' +
+        '<div class="divTableRow"><div class="divTableCell"><img src="' + art('spirit') + '" height="' + ui.em + 'px" /></div><div class="divTableCell">Faith, the divine currency: divine touches and other miracles cost faith instead of gold.</div></div>';
+    const generalInfo = '<div class="helpHeading">General information</div>' +
+        '<div class="helpInfo">' +
+        '<p><b>Wizard Idle</b> is an idle RPG where you play the wizard\'s deity, not the hero. He acts on his own; you can watch and occasionally influence his journey through divine touches.</p>' +
+        '<div class="helpSubheading">Screen and controls</div>' +
+        '<p>The screen has three main parts: the <b>control panel</b> shows the wizard\'s name, level, health, gold and faith, and opens the other information scrolls; the <b>console</b> records his actions; the <b>scene</b> shows those events and lets you touch the wizard, other characters or the environment to interact.</p>' +
+        '<div class="helpSubheading">On-screen icons</div><div class="divTable">' + icons + '</div>' +
+        '<div class="helpSubheading">Other scrolls</div>' +
+        '<p><b>Kill</b> ends the current wizard permanently; the scroll also contains the cemetery and bestiary. <b>Achievements</b> records his accomplishments. <b>Stats</b> and <b>Inventory</b> show journey statistics and what he carries. <b>Faith</b> shows your faith and his belief; <b>Quests</b> lists errands and divine orders. The <b>map</b> shows the continent.' +
+        (state.travelFavor ? ' Touching the map can teleport him to the selected area.' : '') + '</p>' +
+        '</div>';
+    const credits = '<div class="faq">Credits and licences</div><div class="a">' +
    'All media included in this game was provided by the authors under Creative Commons licenses or in the public domain (CC0, CC-BY 3.0, CC-BY-SA 3.0).<br><br>The vast majority of the graphics were created by: David E. Gervais, found in this repository <a href="http://pousse.rapiere.free.fr/tome/" target="_blank">http://pousse.rapiere.free.fr/tome/</a>.  <br>Some other graphics were created by multiple artists and distributed by Crawl Stone Soup team (<a href="http://crawl.develz.org/wordpress/" target="_blank">http://crawl.develz.org/wordpress/</a>) based on the rltiles work (<a href="http://rltiles.sourceforge.net/" target="_blank">http://rltiles.sourceforge.net/</a>). The repository can be found at <a href="https://github.com/crawl/tiles" target="_blank">https://github.com/crawl/tiles</a> <br><br>Some of the sounds were created by:<br>David McKee (VIRiX Dreamcore) (<a href="https://soundcloud.com/virix" target="_blank">https://soundcloud.com/virix</a>) <br>Little Robot Sound Factory (<a href="http://www.littlerobotsoundfactory.com/" target="_blank">http://www.littlerobotsoundfactory.com/</a>) <br>p0ss (<a href="https://opengameart.org/users/p" target="_blank">https://opengameart.org/users/p</a>) 0ss) <br>wobbleboxx (<a href="http://wobbleboxx.com" target="_blank">http://wobbleboxx.com</a>) <br>kenney (<a href="http://kenney.nl" target="_blank">http://kenney.nl</a>) <br>Iwan Gabovitch (<a href="http://qubodup.net" target="_blank">http://qubodup.net</a>) <br>Bart Kelsey (<a href="https://opengameart.org/users/bart" target="_blank">https://opengameart.org/users/bart</a>) <br>spookymodem (<a href="https://opengameart.org/users/spookymodem" target="_blank">https://opengameart.org/users/spookymodem</a>) <br>artisticdude (<a href="https://opengameart.org/users/artisticdude" target="_blank">https://opengameart.org/users/artisticdude</a>) <br>DoKashiteru (<a href="https://opengameart.org/users/dokashiteru" target="_blank">https://opengameart.org/users/dokashiteru</a>) <br>Vehicle (<a href="http://www.vehiclemusic.eu" target="_blank">http://www.vehiclemusic.eu</a>) <br>Ogrebane (<a href="https://opengameart.org/users/ogrebane" target="_blank">https://opengameart.org/users/ogrebane</a>) <br>Dragon Studio (<a href="https://ko-fi.com/dragonstudio" target="_blank">https://ko-fi.com/dragonstudio</a>), for a bunch of sounds <br>freesound_community (<a href="https://pixabay.com/users/freesound_community-46691455/" target="_blank">https://pixabay.com/users/freesound_community-46691455/</a>), for many more sounds <br><br>Thanks to all the kind artists who share their art for other people\'s projects' +
-   '</div>' +
-   '';
+   '</div>';
+   const faqBody = generalInfo + credits +
+       faqCategories.map(({ title, items }) => '<div class="faq faqCategory">' + title + '</div><div class="a faqCategoryContent">' + items.map(([question, answer]) => faqItem(question, answer)).join('') + '</div>').join('');
 
     const page = ui.scrollViews.help;
     const txt = '<div id="help"><span class="titles" id="titleHelp">' + PAGE_NAMES[page] + '</span><br>' + (page == "faq" ? faqBody : settings) + '</div>';
@@ -700,6 +708,7 @@ function updateHelp(){
         volumeSlider.onchange = () => { setVolume(Number(volumeSlider.value)); playSound("scroll"); };
         const flag = (id, key, after) => { if (el(id)) drawToggle(el(id), su, () => prefs[key], () => { setFlag(key, !prefs[key]); if (after) after(); }); };
         drawToggle(el("soundToggle"), su, () => prefs.sound, () => setSound(!prefs.sound));
+        flag("desktopModeToggle", "desktopMode", () => { responsiveLayout(); updateHelp(); });
         el("consoleHead").onclick = () => { consoleOpen = !consoleOpen; updateHelp(); };
         flag("fightToggle", "fightLines");
         flag("fxToggle", "textFx");
@@ -751,20 +760,33 @@ function updateHelp(){
         });
     }
 
-    //collapsible in help scroll
+    // Collapsible sections and nested questions in the help scroll.
     const coll = document.getElementsByClassName("faq");
     let i;
     for (i = 0; i < coll.length; i++) {
-    coll[i].style.lineHeight = `${ui.em * 2}px`;
-    coll[i].addEventListener("click", function() {
-        this.classList.toggle("active");
-        const content = this.nextElementSibling;
-        if (content.style.maxHeight){
-        content.style.maxHeight = null;
-        } else {
-        content.style.maxHeight = `${content.scrollHeight}px`;
-        } 
-    });
+        coll[i].style.lineHeight = `${ui.em * 2}px`;
+        coll[i].addEventListener("click", function() {
+            const content = this.nextElementSibling;
+            const opening = !content.style.maxHeight;
+            this.classList.toggle("active", opening);
+            content.style.maxHeight = opening ? `${content.scrollHeight}px` : null;
+            const resizeExpandedParents = () => {
+                let parent = content.parentElement;
+                while (parent && parent != el("help")) {
+                    if (parent.classList.contains("a") && parent.style.maxHeight) {
+                        parent.style.maxHeight = `${parent.scrollHeight}px`;
+                    }
+                    parent = parent.parentElement;
+                }
+            };
+            const onContentTransitionEnd = (event) => {
+                if (event.target != content || event.propertyName != "max-height") return;
+                content.removeEventListener("transitionend", onContentTransitionEnd);
+                resizeExpandedParents();
+            };
+            content.addEventListener("transitionend", onContentTransitionEnd);
+            resizeExpandedParents();
+        });
     }
 }
 
@@ -845,6 +867,7 @@ const PAGE_RENDER = { stats: updateStats, faith: updateFaith, kill: updateKill, 
 
 export {
     counterText,
+    isScrollClosing,
     localizarBocadillo,
     mapPageFor,
     scrollClose,

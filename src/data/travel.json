@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-04 19:17:22.426052",
+ "saved": "2026-12-05 19:08:41.553789",
  "verdicts": {
   "border_bosque_tundra|el_Bosque3": "move",
   "border_bosque_tundra|la_Tundra2": "move",
@@ -98,7 +98,7 @@
   "el_Castillo15|el_Castillo7": "move",
   "el_Castillo16|el_Castillo6": "move",
   "el_Castillo17|el_Castillo3": "move",
-  "el_Castillo17|el_Castillo5": "move",
+  "el_Castillo17|el_Castillo5": "far",
   "el_Castillo17|stairs_castillo_este": "move",
   "el_Castillo18|el_Castillo2": "move",
   "el_Castillo18|el_Castillo24": "move",
@@ -109,6 +109,7 @@
   "el_Castillo19|el_Castillo24": "move",
   "el_Castillo19|el_Castillo26": "move",
   "el_Castillo1|el_Castillo15": "far",
+  "el_Castillo1|el_Castillo25": "move",
   "el_Castillo1|el_Castillo3": "move",
   "el_Castillo1|el_Castillo4": "move",
   "el_Castillo1|el_Castillo5": "move",

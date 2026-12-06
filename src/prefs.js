@@ -1,4 +1,4 @@
-// Wizard Idle v2 - Device preferences (text size, sound). Kept apart from the save: they belong to
+// Wizard Idle v2 - Device preferences (layout, text size, sound). Kept apart from the save: they belong to
 // the device, not to the wizard or the world, and they survive killing a wizard.
 // Stored as plain JSON under `wizardidle2:prefs`.
 
@@ -28,14 +28,14 @@ const CONSOLE_LINES = [
     { id: 'journey', label: 'The journey' },
 ];
 
-const DEFAULTS = { textSize: 'normal', sound: true, volume: 3, wake: false, shake: true, vibrate: true, fightLines: true, textFx: true, readTime: true, ...Object.fromEntries(CONSOLE_LINES.map(l => ['line_' + l.id, true])) };
+const DEFAULTS = { textSize: 'normal', sound: true, volume: 3, wake: false, shake: true, vibrate: true, fightLines: true, textFx: true, readTime: true, desktopMode: false, ...Object.fromEntries(CONSOLE_LINES.map(l => ['line_' + l.id, true])) };
 const prefs = { ...DEFAULTS };
 
 try {
     const saved = JSON.parse(localStorage.getItem(PREFS_KEY) || 'null');
     if (saved && TEXT_SIZES.some(t => t.id == saved.textSize)) prefs.textSize = saved.textSize;
     if (saved) {
-        for (const key of ['sound', 'wake', 'shake', 'vibrate', 'fightLines', 'textFx', 'readTime', ...CONSOLE_LINES.map(l => 'line_' + l.id)]) if (typeof saved[key] == 'boolean') prefs[key] = saved[key];
+        for (const key of ['sound', 'wake', 'shake', 'vibrate', 'fightLines', 'textFx', 'readTime', 'desktopMode', ...CONSOLE_LINES.map(l => 'line_' + l.id)]) if (typeof saved[key] == 'boolean') prefs[key] = saved[key];
         if (Number.isInteger(saved.volume) && saved.volume >= 0 && saved.volume < VOLUMES.length) prefs.volume = saved.volume;
     }
 } catch (e) { /* no storage: defaults */ }

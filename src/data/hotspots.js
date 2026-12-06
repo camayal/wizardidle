@@ -269,17 +269,6 @@ export const hotspots = {
             "label": ""
         }
     ],
-    "la_cueva4": [
-        {
-            "x": 219,
-            "y": 39,
-            "w": 36,
-            "h": 19,
-            "kind": "walk_obstacle",
-            "to": "",
-            "label": ""
-        }
-    ],
     "la_cueva5": [
         {
             "x": 88,
@@ -480,6 +469,53 @@ export const hotspots = {
             "h": 21,
             "kind": "exit",
             "to": "stairs",
+            "label": ""
+        }
+    ],
+    "la_torre22": [
+        {
+            "x": 167,
+            "y": 17,
+            "w": 24,
+            "h": 27,
+            "kind": "exit",
+            "to": "la_Ciudad7",
+            "label": ""
+        },
+        {
+            "x": 113,
+            "y": 11,
+            "w": 31,
+            "h": 32,
+            "kind": "exit",
+            "to": "el_Pantano9",
+            "label": ""
+        },
+        {
+            "x": 14,
+            "y": 14,
+            "w": 27,
+            "h": 29,
+            "kind": "exit",
+            "to": "el_Bosque7",
+            "label": ""
+        },
+        {
+            "x": 217,
+            "y": 16,
+            "w": 25,
+            "h": 29,
+            "kind": "exit",
+            "to": "el_Desierto7",
+            "label": ""
+        },
+        {
+            "x": 62,
+            "y": 16,
+            "w": 29,
+            "h": 29,
+            "kind": "exit",
+            "to": "el_Heidan13",
             "label": ""
         }
     ],

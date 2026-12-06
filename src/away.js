@@ -9,7 +9,7 @@
 // (about 40 days away); the page saves again on hide, so do it right before reloading.
 
 import { config } from './config.js';
-import { state, world, deleteSave, reloadAway } from './state.js';
+import { archiveAchievements, state, world, deleteSave, reloadAway } from './state.js';
 import { fight, run, ui } from './runtime.js';
 import * as loop from './loop.js';
 import { chapter } from './story.js';
@@ -89,6 +89,7 @@ export function settleAway(rand = Math.random) {
 // He died for good while away: the cemetery, the save forgotten, the poem over the dark
 // scene, then the next wizard.
 function dieAway() {
+    archiveAchievements(state.player.name, state.achievements);
     world.cemetery.push({
         name: state.player.name,
         lvl: state.player.lvl,

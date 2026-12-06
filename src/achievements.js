@@ -75,11 +75,11 @@ function achievementRow(text, time, by){
     return `<div class="divTableRow achRow"><div class="divTableCell"><span class="achIcon seal-${rarityOf[text] || "common"}">${layer("logro_frame", false)}${layer(logro[text].name, true)}${sealImg(text)}</span></div><div class="divTableCell"><strong>${logro[text].title}</strong> ${rarityTag(text)}<br>${logro[text].description}${wonText(time)}${earned}</div></div>`;
 }
 
-// Achievements earned by wizards who died (kept in their cemetery entry), newest first.
+// First-ever achievements earned across all wizards, newest first.
 function othersAchievements(){
     const rows = [];
-    for (const dead of world.cemetery){
-        for (const [text, time] of Object.entries(dead.achievements || {})) rows.push({text, time, by: dead.name});
+    for (const [text, record] of Object.entries(world.achievementHistory || {})){
+        if (logro[text] && record) rows.push({text, time: record.time, by: record.by});
     }
     return rows.sort((a, b) => (b.time || 0) - (a.time || 0));
 }

@@ -8,7 +8,7 @@ import { drawWizard, drawWizardPose, loadNPC, placeDivine } from './render.js';
 import { el } from './dom.js';
 import { art } from '../media.js';
 import { SCENE_ROWS } from '../data/sceneRows.js';
-import { chosenTextScale, browserTextScale, heightScale } from '../prefs.js';
+import { chosenTextScale, browserTextScale, heightScale, prefs } from '../prefs.js';
 
 //seg
 
@@ -133,6 +133,12 @@ function isLandscapeMobile() {
     return landscape && detectmob();
 }
 
+function hasWideScrollColumn() {
+    const W = window.innerWidth, H = window.innerHeight, s = ui.objectSize;
+    const columnsWidth = s * (1.0625 + 0.08 + 1.075);
+    return !isLandscapeMobile() && W > H && W >= columnsWidth + s * 0.1;
+}
+
 // Use spare landscape height for the console first; switch to the full toolbar when it can show ten lines.
 function landscapeSpec() {
     const W = window.innerWidth, H = window.innerHeight;
@@ -171,8 +177,9 @@ function defineObjectSize() {
 }
 
 
-// Is this a phone or tablet (by user agent)?
+// Use the device user agent as a mobile-layout hint unless desktop mode is enabled.
 function detectmob() { 
+ if (prefs.desktopMode) return false;
  if( navigator.userAgent.match(/Android/i)
  || navigator.userAgent.match(/webOS/i)
  || navigator.userAgent.match(/iPhone/i)
@@ -271,10 +278,25 @@ function layoutXPPlate(top, width, u) {
     setEach(HEADING_ICONS, { height: 11 * u, width: 11 * u });
 }
 
+// The map is wider than the game square in landscape scrolls, and its labels follow the scroll's text scale.
+function layoutMap() {
+    const scroll = el("scrollText");
+    const width = parseFloat(scroll.style.width);
+    const em = parseFloat(scroll.style.fontSize);
+    setStyles("zoneMap", { fontSize: em * 2.5 });
+    setStyles("zoneName", { fontSize: em, width, left: 0 });
+    setStyles("backMapa", { width, left: 0, top: width * 0.1 });
+    setStyles("pjMapa", { width: width * 0.044 });      // 11 pixels of the 250 px map
+    if (ui.scrollCurrentContent == "map") document.dispatchEvent(new Event("wizardidle:maprefresh"));
+}
+
 // Layout for desktop and phones held upright: heading, scene, then the console.
 // Everything is proportional to ui.objectSize (s); the console fills the remaining height.
 function layoutPortrait(){
     const s = ui.objectSize, em = ui.em, W = window.innerWidth, H = window.innerHeight;
+    const sideScroll = hasWideScrollColumn();
+    if (sideScroll) ui.sceneOnTop = true;
+    else if (ui.scrollCurrentContent) ui.sceneOnTop = false;
     setToolbarDrawerOpen(false);
     setStyles("toolbarToggle", { display: "none", left: "", top: "", width: "", height: "", fontSize: "", lineHeight: "", padding: "", alignItems: "", justifyContent: "", background: "", border: "", color: "", textShadow: "", cursor: "", touchAction: "" });
     setStyles("mainButtons", { display: "block", position: "", right: "", top: "", width: "", height: "", boxSizing: "", padding: "", background: "", border: "", zIndex: "", pointerEvents: "" });
@@ -305,11 +327,16 @@ function layoutPortrait(){
     const marcoH = marcoBase + extra;
     const sceneH = s * 0.25;                         // the characters' canvases always cover the lower 64 rows
     const backConsoleH = H - parseInt(sceneH + extra) * 1.2 - parseInt(headingH) * 1.2;
-    const fullScroll = isLandscapeMobile();
-    const scrollH = fullScroll ? H * 0.9 : H - (s * 0.25 + extra) * 1.5;       // in landscape, scrolls use the full screen height instead of shrinking above the scene
+    const fullScroll = isLandscapeMobile() || sideScroll;
+    const scrollH = sideScroll ? H * 0.96 : fullScroll ? H * 0.9 : H - (s * 0.25 + extra) * 1.5;
     const sceneLeft = parseInt(marcoBase) * 0.1;
     const pjBtnW = s * 0.325, centerBtnW = s * 0.35;
     const startBtnW = (button * 1.90625) * 1.5;
+    const gameWidth = s * 1.0625, scrollColumnGap = s * 0.08;
+    const columnsWidth = gameWidth + scrollColumnGap + s * 1.075;
+    const mainLeft = sideScroll && ui.scrollCurrentContent
+        ? (W - columnsWidth) / 2
+        : (W - gameWidth) / 2;
 
     // heading (restore any HUD overlay styles from phone landscape)
     setStyles("heading", { height: headingH, left: "", top: "", width: "", background: "", zIndex: "", pointerEvents: "" });
@@ -325,7 +352,7 @@ function layoutPortrait(){
     setEach(["btn4", "btn5", "btn6"], { top: tbTop + step });
 
     // game area, scene and console
-    setStyles("main", { width: s, height: H, left: (W / 2) - (s * 1.0625 / 2), top: H * 0.005 });
+    setStyles("main", { width: s, height: H, left: mainLeft, top: H * 0.005 });
     setStyles("marco", { left: 0, width: s * 1.0625, height: marcoH, backgroundImage: `url('${art("frame")}')` });
     setEach(CANVASES, { width: s, height: sceneH, left: sceneLeft });
     setStyles("esceneCanvas", { height: sceneH + extra });
@@ -370,21 +397,24 @@ function layoutPortrait(){
     // scroll and map
     const scrollTop = fullScroll ? H * 0.02 : s * 0.02;
     const scrollTextTop = fullScroll ? H * 0.06 : s * 0.065;
-    setStyles("scroll", { width: s, left: (W / 2) - (s * 1.0625 / 2), top: scrollTop });
+    const scrollLeft = sideScroll && ui.scrollCurrentContent
+        ? mainLeft + gameWidth + scrollColumnGap
+        : (W / 2) - (s * 1.0625 / 2);
+    setStyles("scroll", { width: s, left: scrollLeft, top: scrollTop });
     setEach(["scrollBackCenter", "scrollBackUp", "scrollBackDown"], { width: s + (s * 0.075), left: (s * -0.01) });
     setEach(["scrollBackCenter", "scrollBackUp"], { top: scrollTop });
     setStyles("scrollText", { fontSize: em, margin: em / 2, width: s, height: scrollH, left: s * 0.03, top: scrollTextTop });
-    setStyles("btnClose", { width: tb, left: tbLeft + step * 2, top: scrollTextTop });
+    const closeTop = sideScroll
+        ? scrollTop + el("scrollBackUp").getBoundingClientRect().height + 2
+        : scrollTextTop;
+    setStyles("btnClose", { width: tb, left: tbLeft + step * 2, top: closeTop });
     if (parseInt(el("scrollBackCenter").style.minHeight) > 0) {     // the scroll is open: resize it too
         setStyles("scrollBackCenter", { minHeight: scrollH * 0.97 });
         setStyles("scrollText", { minHeight: scrollH * 0.92 });
         setStyles("scrollBackDown", { top: scrollTop + scrollH * 0.97 });
     }
+    layoutMap();
     document.dispatchEvent(new Event("wizardidle:layout"));    // e.g. the stats scroll tab fits itself again
-    setStyles("zoneMap", { fontSize: em * 2.5 });
-    setStyles("zoneName", { fontSize: em * 2, width: s, left: 0 });
-    setStyles("backMapa", { width: s, left: 0, top: s * 0.1 });
-    setStyles("pjMapa", { width: s * 0.044 });      // 11 pixels of the 250 px map
 }
 
 
@@ -481,6 +511,7 @@ function layoutLandscapeMobile(showConsole = false){
         setStyles("scrollText", { minHeight: scrollH * 0.92 });
         setStyles("scrollBackDown", { top: H * 0.02 + scrollH * 0.97 });
     }
+    layoutMap();
     document.dispatchEvent(new Event("wizardidle:layout"));    // e.g. the stats scroll tab fits itself again
 }
 
@@ -489,6 +520,7 @@ export {
     defineObjectSize,
     detectmob,
     getEM,
+    hasWideScrollColumn,
     isLandscapeMobile,
     landscapeSpec,
     layoutPortrait,

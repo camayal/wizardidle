@@ -1,13 +1,13 @@
 // Wizard Idle v2 - The toolbar: achievements, stats, kill, map and help buttons, and closing the scroll.
 // Code from v1 (hand-written by Carlos Alonso Maya Lastra), split into modules in phase 3.
 
-import { deleteSave, state, world } from '../state.js';
+import { archiveAchievements, deleteSave, state, world } from '../state.js';
 import { run, ui } from '../runtime.js';
 import * as loop from '../loop.js';
 import { pauseToggle } from '../game.js';
 import { chapterRead } from '../story.js';
 import { masterTime } from '../config.js';
-import { localizarBocadillo, mapPageFor, scrollClose, scrollOpen, updateAchievements, updateFaith, updateHelp, updateKill, updateStats } from './scrolls.js';
+import { isScrollClosing, localizarBocadillo, mapPageFor, scrollClose, scrollOpen, updateAchievements, updateFaith, updateHelp, updateKill, updateStats } from './scrolls.js';
 import { forgetTowerPile } from './towerMap.js';
 import { resetMapZoom } from './mapZoom.js';
 import { el } from './dom.js';
@@ -35,9 +35,18 @@ function killBtn(){
     scrollOpen("kill");    
 }
 
+function openToolbarScroll(open){
+    if (ui.scrollCurrentContent || isScrollClosing()) {
+        scrollClose(open);
+    } else {
+        open();
+    }
+}
+
 // Kill the wizard for good: record him in the cemetery, stop every clock, delete the save; he
 // falls for the last time (the true-death animation) and the page reloads.
 function realKill(){
+    archiveAchievements(state.player.name, state.achievements);
     world.cemetery.push({
         name: state.player.name,
         lvl: state.player.lvl,
@@ -78,10 +87,8 @@ function mapBtn(){
     el("pjMapa").src = art("map_wizard_b");      // the red-ink wizard, feet on the spot (the bubble marker is retired)
     el("mapa").style.display = "block";
     resetMapZoom();
-    localizarBocadillo()
-    
-    
     scrollOpen("map");
+    localizarBocadillo();
 }
 
 
@@ -126,6 +133,7 @@ export {
     helpBtn,
     killBtn,
     mapBtn,
+    openToolbarScroll,
     realKill,
     statsBtn,
 };

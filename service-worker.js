@@ -17,6 +17,35 @@
 
 const VERSION = 'dev';
 const CACHE = `wizardidle2-${VERSION}`;
+const STATUS_KEY = new URL('__offline_status__', self.registration.scope).href;
+const MANIFEST_KEY = new URL('__offline_manifest__', self.registration.scope).href;
+
+async function notifyClients(message) {
+    const clients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    clients.forEach((client) => client.postMessage(message));
+}
+
+async function saveStatus(cache, status) {
+    await cache.put(STATUS_KEY, new Response(JSON.stringify(status)));
+}
+
+async function cacheFiles(cache, files, total, cached) {
+    let completed = 0;
+    const results = await Promise.allSettled(files.map(async (url) => {
+        await cache.add(url);
+        cached++;
+        completed++;
+        if (completed % 10 === 0 || completed === files.length) {
+            const status = { cached, total, failed: 0 };
+            await saveStatus(cache, status);
+            await notifyClients({ type: 'OFFLINE_PROGRESS', ...status });
+        }
+    }));
+    const failed = results.filter((result) => result.status === 'rejected').length;
+    const status = { cached, total, failed };
+    await saveStatus(cache, status);
+    await notifyClients({ type: 'OFFLINE_PROGRESS', ...status });
+}
 
 self.addEventListener('install', (event) => {
     event.waitUntil((async () => {
@@ -25,14 +54,50 @@ self.addEventListener('install', (event) => {
             const response = await fetch('precache.json', { cache: 'no-store' });
             if (response.ok) {
                 const { files } = await response.json();
-                // one missing file must not break the whole install
-                await Promise.allSettled(files.map((url) => cache.add(url)));
+                const total = files.length;
+                await cache.put(MANIFEST_KEY, new Response(JSON.stringify(files)));
+                await saveStatus(cache, { cached: 0, total, failed: 0 });
+                await notifyClients({ type: 'OFFLINE_PROGRESS', cached: 0, total });
+                await cacheFiles(cache, files, total, 0);
+            } else {
+                await notifyClients({ type: 'OFFLINE_ERROR' });
             }
         } catch (e) {
-            // no list: files are stored as they are used
+            await notifyClients({ type: 'OFFLINE_ERROR' });
         }
         await self.skipWaiting();
     })());
+});
+
+self.addEventListener('message', (event) => {
+    if (event.data?.type === 'OFFLINE_CHECK') {
+        event.waitUntil((async () => {
+            const cache = await caches.open(CACHE);
+            const response = await cache.match(STATUS_KEY);
+            if (response) {
+                event.source?.postMessage({ type: 'OFFLINE_PROGRESS', ...await response.json() });
+            }
+        })());
+    } else if (event.data?.type === 'OFFLINE_RETRY') {
+        event.waitUntil((async () => {
+            const cache = await caches.open(CACHE);
+            let manifest = await cache.match(MANIFEST_KEY);
+            if (!manifest) {
+                const response = await fetch('precache.json', { cache: 'no-store' });
+                if (!response.ok) throw new Error(`precache.json returned ${response.status}`);
+                const { files } = await response.json();
+                await cache.put(MANIFEST_KEY, new Response(JSON.stringify(files)));
+                manifest = await cache.match(MANIFEST_KEY);
+            }
+            const files = await manifest.json();
+            const present = await Promise.all(files.map((file) => cache.match(new URL(file, self.registration.scope))));
+            const missing = files.filter((file, index) => !present[index]);
+            await cacheFiles(cache, missing, files.length, files.length - missing.length);
+        })().catch(async (error) => {
+            console.warn('[offline] retry failed:', error);
+            await notifyClients({ type: 'OFFLINE_ERROR' });
+        }));
+    }
 });
 
 self.addEventListener('activate', (event) => {
@@ -57,7 +122,9 @@ self.addEventListener('fetch', (event) => {
                 // 'no-cache': always ask the server whether the file changed (a quick check when
                 // it didn't), so the browser's own cache never hands out an old copy of the code
                 const response = await fetch(request.url, { cache: 'no-cache', credentials: 'same-origin' });
-                if (response.ok) cache.put(request, response.clone());
+                if (response.ok) {
+                    event.waitUntil(cache.put(request, response.clone()).catch((error) => console.warn('[offline] cache write failed:', error)));
+                }
                 return response;
             } catch (e) {
                 return (await cache.match(request, { ignoreSearch: true })) || Response.error();
@@ -69,7 +136,9 @@ self.addEventListener('fetch', (event) => {
             const stored = await cache.match(request);
             if (stored) return stored;
             const response = await fetch(request);
-            if (response.ok) cache.put(request, response.clone());
+            if (response.ok) {
+                event.waitUntil(cache.put(request, response.clone()).catch((error) => console.warn('[offline] cache write failed:', error)));
+            }
             return response;
         })());
     }
