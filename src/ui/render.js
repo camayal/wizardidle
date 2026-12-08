@@ -495,7 +495,7 @@ function dotAway(inward, done) {
     if (run.simulation || !pjCanvas.animate) return done();
     pjCanvas.style.transformOrigin = `${wizardX() + ui.charWidth / 2}px ${ui.headLevel + ui.charHeight / 2}px`;      // the middle of his body, which is the middle of the portal
     pjCanvas.style.opacity = "1";
-    const a = pjCanvas.animate(inward ? DOT.slice().reverse() : DOT, { duration: VANISH_MS, easing: inward ? "ease-out" : "ease-in", fill: "forwards" });
+    const a = pjCanvas.animate(DOT, { duration: VANISH_MS, easing: "ease-in", direction: inward ? "reverse" : "normal", fill: "forwards" });      // the way back is the same keyframes played backwards (reversing the array breaks the offsets)
     a.onfinish = () => { a.cancel(); pjCanvas.style.transformOrigin = ""; pjCanvas.style.opacity = inward ? "1" : "0"; done(); };
 }
 // stayAt: he lands on a portal tower's top and starts from where he appears (no walk to his usual place first).
