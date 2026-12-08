@@ -25,6 +25,11 @@ export const borderScenes = {
     border_pantano_pradera: { left: "el_Pantano", scene: "border_pantano_pradera" },      // the Prairie's east edge
     border_pradera_dunas: { left: "la_Pradera", scene: "border_pradera_dunas" },          // north and south on the map
     border_bosque_tundra: { left: "el_Bosque", scene: "border_bosque_tundra" },      // Forest on the left, Tundra on the right (the other way he sees it mirrored)
+    // Slots waiting for art and for the travel console (author, 2026-12-08); not on the travel graph yet.
+    border_desierto_pradera: { left: "el_Desierto", scene: "border_desierto_pradera" },
+    border_pantano_tundra: { left: "el_Pantano", scene: "border_pantano_tundra" },
+    border_pradera_tundra: { left: "la_Pradera", scene: "border_pradera_tundra" },        // a ROAD: the only way from the Prairie to the tower
+    border_torre_tundra: { left: "la_Torre", scene: "border_torre_tundra" },
     border_cueva_mina_w: { left: "la_Cueva", scene: "border_cueva_mina_w" },
     border_cueva_mina_e: { left: "la_Cueva", scene: "border_cueva_mina_e" },
 };
