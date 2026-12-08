@@ -22,6 +22,12 @@ Steps 1 to 8 (dev, 2026-12-03): the two meters, faith in and out, belief moments
    | Letter from a fallen wizard | Scroll | From a cemetery wizard (by name) who died faithless and regretted it; a little belief and a story line |
 
 2. **Gravedigger's taint:** built 2026-12-04 (src/taint.js, config.taint). Missing: the Cleanse order (call `cleanseTaint("order")` when it exists).
+   - **Settled (Decisions 2026-12-03):** what it is (a taint), what it does (weaker heals on him, more corrupted foes, no faith for killing them), how he leaves it (shrine, boss kill, time, the Cleanse order). How long and how strong: from playtests only (15 min and half heals are placeholders).
+   - **Open, to ask the author one at a time (2026-12-08):**
+     1. *Taint and "in sin":* the old v1 flag `inSin` still keys the infernal recipes (PROFESSIONS.md, 7th reagent) and the corruption chapters. Is the taint the short, light form of being in sin (so it opens the infernal recipes while it lasts), or a separate state?
+     2. *Reward:* none yet. The idle player doesn't feel the taint at all (he gets no heals), so only the engaged player feels it, and it feels like a slap. Should the taint give him something back?
+     3. *The Cleanse order:* is it the same as the divine order "cleanse a cursed place" (kill corrupted foes), or a separate order? If they are the same, a tainted wizard doing the order earns no faith for those kills.
+     4. *Who it touches:* only the wizard, or also the people around him (camp folk, the cemetery letters)?
 3. **Achievements:** reaching Devout, and *Repentance* (Atheist back to Believer). Not found in the code; each goes to the author for approval.
 4. **Whispers heard by belief** (not built, dev 2026-12-03): today the secret quests' whispers reach every wizard alike. Planned: a Believer or Devout always hears one, a Doubter sometimes, an Atheist rarely and then as his own thought (*"a thought he can't shake"*); whispers don't move belief. Plus a whispers heard/missed stat.
 5. **Chapter X hand** (not built): while *Lost*, the invisible hand works weaker, and his luck excuses turn bitter (*"luck, again. I need no one"*). Today Lost only counts as Atheist.
