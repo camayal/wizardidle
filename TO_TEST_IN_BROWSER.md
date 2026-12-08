@@ -149,3 +149,4 @@ Quest X on the map: take a quest that names its place, open the map; the red X s
 - [ ] After the break, fights in Desert/Swamp/Beach/Tundra/Heidan (air elsewhere) sometimes are a fragment (pFragment); it floats in, casts its element's spell, is named 'Fragment of ...'.
 - [ ] Bestiary Secrets list shows the line and six slots, filled once seen and marked on a kill; killing all six in one life gives 'The prison, undone'.
 - [ ] An Etymos hunt reports at the guild with the guild line and no trophy; later fragment hunts are offered.
+- [ ] Etymos break strip (when the artist's anim_etymos_break.png is in img/bosses/etymos): it plays anchored on him at the last blow, nothing cut at the borders, then your line shows; with no strip the scene just clears.

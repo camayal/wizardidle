@@ -337,6 +337,33 @@ export function playExit(done) {
     loop.every("animNPC", step, STEP_MS);
 }
 
+// Etymos breaks (src/fragments.js): the strip (anim_etymos_break, frames 256 x 80 strip px, art by the artist) is drawn anchored on his place, his sprite at x 171, y 16 of
+// the frame (he stands at the right of the scene: the room is to the left; nothing of the art touches the borders). Then the scene is empty, and done runs.
+const BREAK = { src: "anim_etymos_break", frame: 256, high: 80, ex: 171, ey: 16, ms: 100 };
+export const preloadBreak = () => imageNow(art(BREAK.src));       // loaded while the fight goes on, so the strip is ready at the last blow
+export function playBreak(done) {
+    const npc = state.npc, file = art(BREAK.src), strip = imageNow(file), img = npc && imageNow(art(npc));
+    if (run.simulation || !document.hasFocus() || !npc || !img || !strip) { if (npc) clearNPC(); return done && done(); }
+    cancelNPCDraw();
+    loop.freezeGame();
+    npcCanvas.width = npcCanvas.offsetWidth;
+    npcCanvas.height = npcCanvas.offsetHeight;
+    const frames = Math.round(strip.naturalWidth / BREAK.frame);
+    const [bx, by, bw] = npcBox(npc), s = bw / img.naturalWidth;          // strip px -> screen px
+    let k = 0;
+    const finish = () => { loop.stop("animNPC"); loop.thawGame(); clearNPC(); if (done) done(); };
+    const step = () => {
+        if (k >= frames) return finish();
+        const ctx = pixelContext(npcCanvas);
+        ctx.clearRect(0, 0, npcCanvas.width, npcCanvas.height);
+        drawFrame(ctx, strip, k * BREAK.frame, 0, BREAK.frame, strip.naturalHeight, bx - BREAK.ex * s, by - BREAK.ey * s, BREAK.frame * s, BREAK.high * s);
+        k++;
+    };
+    imageNow(file);
+    step();
+    loop.every("animNPC", step, BREAK.ms);
+}
+
 // The wizard has fallen: the enemy that beat him leaves its own way in, played backwards (the
 // author: like the entrances, done with code). npc is the one that was on the scene: it stays
 // there (state.npc) while its last attack, its scene spell and the effect on the wizard play out

@@ -24,7 +24,7 @@ const print = printIn('fight');      // the console category (Settings: Text in 
 import { enemyMove, playEnemyMove } from './ui/enemyMoves.js';
 import { mutedLanding } from './data/bossAttacks.js';
 import { hasBossAttacks, playBossAttack, playHydraAttack, startHydraIdle } from './ui/bossAttacks.js';
-import { playAura, playEntrance, playLeave } from './ui/entrances.js';
+import { playAura, playBreak, playEntrance, playLeave, preloadBreak } from './ui/entrances.js';
 import { applyBossEffect, attackPrevented, bossAttackFor, resetBossEffects, startOfTurn } from './bossEffects.js';
 import { beliefMoment, isAtheist, isDoubting, selfReliance } from './belief.js';
 import { art } from './media.js';
@@ -123,7 +123,7 @@ function defeatEnemy() {
     if (fight.bossCombat) {
         stats.count("kill.bosses", 1, { world: true });
         stats.count(`kill.boss.${fight.enemy}`);
-        if (fight.enemy === 'etymos' && breakEtymos()) print(`<i>${FRAGMENT_LINE}</i>`);       // the prison breaks (the break strip comes with the artist's art)
+        if (fight.enemy === 'etymos' && breakEtymos()) playBreak(() => print(`<i>${FRAGMENT_LINE}</i>`));       // the prison breaks: the strip plays, then the line (src/ui/entrances.js playBreak)
         stats.first("first.bossKill");
         milestone("boss");
         cleanseTaint("boss");
@@ -421,6 +421,7 @@ function setUpBoss() {
     stats.count(`combat.boss.${boss}`);
     stats.count(`seen.boss.${boss}`);          // the bestiary shows it from now on
     loadNPC(boss);
+    if (boss === 'etymos' && !etymosBroken()) preloadBreak();
     fight.enemyHP = (getRandomInt(state.player.enemyHpRange * 0.75, state.player.enemyHpRange * 1.25)) * fight.bossMultiplier;
     fight.enemyHPbase = Math.round(fight.enemyHP);
     updateHeartNPC();
