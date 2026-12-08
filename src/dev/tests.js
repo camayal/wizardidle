@@ -569,6 +569,11 @@ function afterWizardChange() {
 }
 
 // What the notes box says when no mode is open: where the game stands.
+// The last lines the console shows, newest first, as plain text (so a capture says what he was doing).
+function consoleLines(count) {
+    return [...document.querySelectorAll('#consoleContent .cl')].slice(0, count).map((l) => '  ' + l.textContent.replace(/\s+/g, ' ').trim());
+}
+
 function gameDetails() {
     const p = state.player, zone = zones[state.zone.current];
     return [
@@ -577,6 +582,8 @@ function gameDetails() {
         `Zone: ${zone ? zone.name : state.zone.current}, stage ${state.zone.stage}`,
         `On the scene: ${state.npc || 'nothing'}${fight.bossCombat ? ' (boss fight)' : fight.hydraCombat ? ' (hydra fight)' : ''}`,
         `Speed x${loop.getSpeed()}${run.pause ? ', paused' : ''}`,
+        'Console (newest first):',
+        ...consoleLines(10),
     ].join(String.fromCharCode(10));
 }
 

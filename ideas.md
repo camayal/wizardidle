@@ -591,3 +591,4 @@ All scenes are tall now: short art archived in wizardidle-old-ideas/short-scenes
 - 2026-12-08 (dev): journal style extended to inns, rest, shrines, statues, pier, gaming house and fight spell/heal lines, no switch; checked with node (node.exe lives in Program Files, not on the bash PATH). Still named on purpose: heavy beats and other-actor lines.
 - 2026-12-08 (dev): journal rules extended from a source scan (journalMisses() only fills while playing): study, offerings, prayers, guild, healer, region leaving, scene arrival. Zone entry stays named. Next: play, then read journalMisses() in the browser console for what is left.
 - 2026-12-08 (dev): quest exploring lines (quests.js exploreLine) repeated: now never the same line twice in a row, a few more variants; the repeat was in the source, not the journal step.
+- 2026-12-08 (dev): the capture moment in the dev notes box now includes the last ten console lines (src/dev/tests.js gameDetails).

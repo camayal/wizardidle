@@ -1,5 +1,6 @@
 # Changelog
 
+- Dev tools: "Capture moment" in the notes box now also captures the last ten console lines (newest first), so a report says what he was doing.
 - The quest's exploring line no longer repeats the same sentence twice in a row, and the hunt, parcel and study errands have a few more wordings.
 - More journal lines: studying statues, runes and books (what he learns, what he fails to read), offerings and prayers at shrines, the hunters' guild, the mysterious healer, leaving a region and arriving at a scene now read like the chronicle too.
 - Journal style for the console: routine journey and fight lines now read like a chronicle without the wizard's name ("A forgotten bag yields 568", "The road goes on...", "Another fight!", "A critical strike!"), with a few variants each; lines it does not know stay as they were. Journal style now covers shrines, the road, pier, statues, runes and books, inns and rest, the gaming house and the fight-round spell and heal lines too, and it is the only style (no switch). Heavy beats (falls, quests, belief, divine lines, zone entry, other characters) keep the name. The texts mode preview shows the journal wording. Also fixed the wording: "is entering the", "enters a battle", "starts a fight", "critical strike", and the unfinished boss fight no longer blames "the god".
