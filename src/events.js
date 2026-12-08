@@ -131,8 +131,9 @@ export function interruptForNudge() {
 }
 
 // A relic is waiting (src/relics.js): its picture lies in the scene, he walks to it, takes it, and `then` goes on.
+const RELIC_AT_BOSS = 198;      // sprite x of a relic lying where a chest or a boss stood (they are drawn at x 192; the relic is centred 10 px in)
 function takeRelic(then) {
-    ui.findSpot = Math.round(80 + looksRandom() * 90);
+    ui.findSpot = run.relicPending.source == "quest" ? Math.round(80 + looksRandom() * 90) : RELIC_AT_BOSS;      // a chest's or a boss's relic lies where it stood
     loadNPC(`prop_relic_${run.relicPending.id}`);
     print(relicSeenLine());
     walkWizardTo(ui.findSpot - 66, () => {
