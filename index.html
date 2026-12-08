@@ -434,8 +434,8 @@
             .fxDream { font-style: italic; animation: fxDream 2.4s ease-in-out 1; }
             @keyframes fxDream { 0% { opacity: 0; filter: blur(4px); } 35% { opacity: 0.8; filter: blur(2px); } 55% { opacity: 0.45; filter: blur(1px); } 100% { opacity: 1; filter: none; } }
             .fxLoot { animation: fxSweep 1.1s ease-in-out 1 both; background: linear-gradient(100deg, currentColor 40%, #fff6c4 50%, currentColor 60%) 120% 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-            .fxBless { animation: fxBless 2.2s ease-out 1; }
-            @keyframes fxBless { 0% { opacity: 0.2; color: #fff6c4; text-shadow: 0 0 12px #ffd45a; } 50% { opacity: 1; color: #e8b830; text-shadow: 0 0 8px #ffe08a, 1px 1px 0 #000; } 100% { color: inherit; text-shadow: none; } }
+            .fxBless { animation: fxBless 2.6s ease-out 1 forwards; color: #e8b830; text-shadow: 0 0 5px #ffd45a, 1px 1px 0 #000; background: linear-gradient(90deg, rgba(255, 212, 90, 0.35), rgba(255, 212, 90, 0) 90%); }      /* the god's own doing: three gold pulses, then it stays gold with a soft glow */
+            @keyframes fxBless { 0% { opacity: 0.1; color: #fffbe0; text-shadow: 0 0 18px #fff1a8, 0 0 6px #ffd45a; background-color: rgba(255, 240, 160, 0.7); } 20% { opacity: 1; color: #ffe27a; text-shadow: 0 0 14px #ffd45a; background-color: rgba(255, 212, 90, 0.4); } 35% { color: #e8b830; text-shadow: 0 0 4px #ffd45a, 1px 1px 0 #000; background-color: rgba(255, 212, 90, 0); } 50% { color: #fff3b0; text-shadow: 0 0 14px #ffe08a; background-color: rgba(255, 212, 90, 0.35); } 70% { color: #e8b830; text-shadow: 0 0 4px #ffd45a, 1px 1px 0 #000; background-color: rgba(255, 212, 90, 0); } 85% { color: #fff3b0; text-shadow: 0 0 12px #ffe08a; } 100% { color: #e8b830; text-shadow: 0 0 5px #ffd45a, 1px 1px 0 #000; } }
             #hotspotLayer { pointer-events: none; z-index: 5; }
             #hotspotLayer .spot { position: absolute; pointer-events: auto; background: transparent; border: none; padding: 0; cursor: default; outline: none; -webkit-tap-highlight-color: transparent; }
             .transparentBtn {

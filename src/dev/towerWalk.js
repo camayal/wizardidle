@@ -62,5 +62,5 @@ function pick(origin, list) {
 export function startTowerWalk(mode) {
     const all = Object.keys(places).filter(isRoom);
     run.towerWalk = { mode, seen: new Set(), target: null, done: false, all };
-    run.walkPick = pick;
+    run.walkPick = pick; run.walkLeaves = null;
 }

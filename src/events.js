@@ -334,13 +334,16 @@ function readBoard() {
 // Explore: now and then change zone, otherwise walk on to another stage of this one (from where he stands).
 function exploreOn() {
     const questMode = quests.mode();         // on a quest the route decides: leave toward the target, or stay and roam (src/quests.js)
-    const walkIn = run.towerWalk && state.zone.current !== 'la_Torre';      // a dev Tower walk first enters the Tower, then never leaves it
-    const canLeave = !(run.towerWalk && !walkIn) && destinations(state.zone.current + state.zone.stage).length > 0;      // a Tower room has no way out of the zone: he leaves from the exterior only
+    const portalLeave = run.towerWalk && run.walkLeaves ? !!run.walkLeaves(state.zone.current + state.zone.stage) : null;      // the dev portal walks decide it themselves (src/dev/portalWalk.js)
+    const walkIn = portalLeave ?? (run.towerWalk && state.zone.current !== 'la_Torre');      // a dev Tower walk first enters the Tower, then never leaves it
+    const canLeave = portalLeave ?? (!(run.towerWalk && !walkIn) && destinations(state.zone.current + state.zone.stage).length > 0);      // a Tower room has no way out of the zone: he leaves from the exterior only
     if (canLeave && (walkIn || questMode === 'leave' || (!questMode && YesOrNot(changeZoneChance(), 0)))) {
-        print(`${wizardName()} is exploring...`);
+        const leaveLine = quests.exploreLine();
+        print(leaveLine ? `${wizardName()}${leaveLine}` : `${wizardName()} is exploring...`);
         startEvent(changeLocality);
     } else {
-        print(wizardName() + pickRandomItem(" continues exploring the , sees something interesting and goes on into the , advances through the ") + zones[state.zone.current].name);
+        const questLine = quests.exploreLine();       // with a quest in hand the line speaks of it (src/quests.js)
+        print(questLine ? wizardName() + questLine : wizardName() + pickRandomItem(" continues exploring the , sees something interesting and goes on into the , advances through the ") + zones[state.zone.current].name);
         pickRandomBackgroundForCurrentZone(() => {   // walks on to the next spot
             addXP(0.5);
             nextEvent();

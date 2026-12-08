@@ -115,3 +115,9 @@ Quest X on the map: take a quest that names its place, open the map; the red X s
 - Portal tops: no fights/chests/finds (isPortalTop); Tower map room names back.
 - Portal tower vanish at the door spots (up, down, awake portal); needs Heidan and portal room spots.
 - Portal room: needs exit hotspots (to = each top) on la_Torre22 to test the landing.
+
+## Dev round 2026-12-08
+- [ ] Dev panel > scenarios 'Portal tower: <place>, awake/asleep' and the grand tour: he goes up from the base (also Forest, Desert, Swamp), an awake top steps into the Tower, an asleep top pauses and walks back.
+- [ ] A god's touch or nudge line in the console: gold pulses, a star, stays gold.
+- [ ] With a quest in hand the exploring lines speak of the quest (hunt, explore, delivery, study, shrine).
+- [ ] Leaving a region over filling scenes or a bridge prints 'sets out to leave the X, bound for the Y' and later 'has left the X behind'.

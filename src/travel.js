@@ -319,11 +319,13 @@ function changeLocality() {
     case 1:
         //get new zone
         state.zone.last = state.zone.current;
-        print(`${wizardName()} left the ${zones[state.zone.last].name}`);
         {
             const origin = state.zone.current + state.zone.stage;
             getZone();
             run.crossing = crossing(origin, state.zone.current + state.zone.stage);
+            // several scenes lie between the two regions (filling scenes, a bridge): he only sets out now and has left when the last one is behind him (author, 2026-12-07)
+            run.leavingFar = run.crossing && run.crossing.steps.length > 1 ? state.zone.last : null;
+            print(run.leavingFar ? `${wizardName()} sets out to leave the ${zones[state.zone.last].name}, bound for the ${zones[state.zone.current].name}` : `${wizardName()} left the ${zones[state.zone.last].name}`);
             toll(origin, state.zone.current + state.zone.stage);      // a secret route may cost health
         }
         // walks out of the scene to the right (to the left when a bridge is crossed west)
@@ -336,6 +338,7 @@ function changeLocality() {
             // the scenes of the crossing come first ("comes to the spring bridge"); he enters the zone when its own scene shows
             walkAcross(steps, () => {
                 showStage();
+                if (run.leavingFar) { print(`${wizardName()} has left the ${zones[run.leavingFar].name} behind`); run.leavingFar = null; }
                 print(`${wizardName()} is entering to the ${zones[state.zone.current].name}, ${pickRandomItem(zones[state.zone.current].legend)}`);
             });
             break;

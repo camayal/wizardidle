@@ -40,6 +40,7 @@ export const fight = {
 export const run = {
     crossFightDone: undefined,     // a fight on a crossing is running: what to do when it is won (travel.js)
     crossFightAbort: undefined,    // and what to do if he falls in it
+    leavingFar: null,              // the zone he set out to leave over several scenes, until the last one is behind him (travel.js)
     previousEvent: undefined,      // last event type, for texts like "finds another enemy"
     multipleEventsCounter: undefined,
     timeStart: undefined,          // loop.now() when play time was last counted

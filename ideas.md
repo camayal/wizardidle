@@ -59,6 +59,7 @@ New idea: one line here, its text in the matching file. Nothing here is a commit
 
 Newest first; keep the last three, cut older ones to the archive.
 
+- 2026-12-08 (dev): portal walk fix (run.walkLeaves hook, events.js exploreOn), flashier divine lines (css fxBless), quest explore lines (quests.exploreLine), leaving-region lines (run.leavingFar in travel.js). Gravedigger: nothing found by reading, waits for the author's description. All untested in a browser.
 - 2026-12-08 (dev): portal tower finds now print his first thoughts (src/secretRoutes.js discover); art and thinker notes routed to their inboxes; the two main-quest priority notes became one idea line.
 - 2026-12-08 (dev): quest console lines (questTexts.js DONE_STORIES, GUILD_TELL, LINES) lost their semicolons and start with {name}; this leans the opposite way from the pending console narrative proposal (implicit subject), so redo them if thinker adopts it. Portal-order swap and the castle statue are art, sent to art-notes.
 - 2026-12-08 (dev): bookkeeping: Capricor trophy found already built (trophyWall.js, hung at x 222), stale quest-doc items gone; Fate path and wandering events logged as ideas.

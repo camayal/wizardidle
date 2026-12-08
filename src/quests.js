@@ -317,6 +317,25 @@ function complete(q, extra = {}) {
 }
 
 // Does the quest's text name the place (everything but the prism's hunt)? Without an area, only named quests get an X.
+// What the console says while he explores with a quest in hand (author, 2026-12-06): a clause for "{name}<this>", or '' when the plain exploring line will do.
+export function exploreLine() {
+    const q = state.quest;
+    if (!q) return '';
+    const t = q.target || {}, here = zones[state.zone.current] ? zones[state.zone.current].name : 'land', goal = t.zone && zones[t.zone] ? zones[t.zone].name : '';
+    const prey = t.boss && enemyTypes[t.boss] ? enemyTypes[t.boss].name : t.enemy && enemySprites[t.enemy] ? enemySprites[t.enemy].altName : '';
+    const by = {
+        wanted: t.report ? [` walks on through the ${here} with the proof of the hunt in his bag, bound for the hunters' guild`, ` keeps the hunt's proof close and goes on through the ${here}, to report at the guild`]
+            : [` goes on through the ${here}, watching for ${t.boss ? 'any trace of ' : 'the '}${prey}`, ` keeps his eyes open in the ${here} for ${prey}, as the hunt asks`],
+        explore: [` goes on through the ${here}, looking for ${goal ? 'the way to the ' + goal : 'the place he was told of'}`, ` follows his errand through the ${here}${goal ? ', towards the ' + goal : ''}`],
+        delivery: [` walks on through the ${here}, careful with the parcel${goal ? ' meant for the ' + goal : ''}`, ` keeps the parcel dry and goes on through the ${here}`],
+        study: [` goes on through the ${here}, looking for something worth studying`, ` keeps an eye out in the ${here} for a rune, a book or a statue`],
+        shrine: [` goes on through the ${here}, listening for the quiet of a shrine`], pilgrimage: [` walks on through the ${here}, on his pilgrimage, listening for the next shrine`],
+        hidden: [` goes on through the ${here}, searching for the shrine nobody speaks of`],
+        seek: [` goes on through the ${here}, looking for an inn that needs a hand`],
+    }[q.kind];
+    if (!by || (q.kind === 'wanted' && !t.report && !prey)) return '';
+    return pickFrom(by);
+}
 export const questNamesPlace = () => !!state.quest && state.quest.kind !== 'prism';
 
 // Region-wide tasks use an authored map area. Quests that name a scene or a particular place keep their point marker.
