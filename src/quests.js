@@ -904,6 +904,7 @@ const trophyOf = (q) => {
     if (!q.target.report) return '';
     if (TROPHIES.includes(q.target.boss)) return `item_trophy_${q.target.boss}`;
     const fam = (q.target.enemy || '').replace(/\d+$/, '');
+    if (/^fragment_/.test(fam)) return `proof_shard_${fam.replace('fragment_', '')}`;      // a fragment of Etymos: a bottle with a shard of its shell
     return fam === 'el_capricor' ? 'item_trophy_capricor' : PROOFS[fam] ? `proof_${PROOFS[fam]}` : '';
 };
 // What he carries only for a while: the trophy or proof of a finished hunt, until he reports at the guild (the inventory shows it on a different background).
