@@ -21,6 +21,7 @@ export const enemyTypes = {
     el_enano: {max:14,name:"dwarf",hasgold:true},
     el_ent: {max:15,name:"quent",hasgold:false},
     el_espectro: {translucid:true,max:27,name:"spectre",hasgold:false},
+    fragment: {translucid:true,max:0,name:"fragment",hasgold:false},   // the six fragments of Etymos (src/fragments.js): max 0 keeps them out of the bestiary count
     spectrum: {translucid:true,max:0,name:"spectrum",hasgold:false},   // the seven secret spectra of the Tundra (src/spectra.js): max 0 keeps them out of the bestiary count
     el_esqueleto: {max:26,name:"skeleton",hasgold:false},
     el_falconifen: {max:6,name:"falconifen",hasgold:true},
@@ -345,6 +346,12 @@ export const enemySprites = {
     el_ent7: {type:"melee", rare:false, corrupted:false, altName:""},
     el_ent8: {type:"fire", rare:true, corrupted:false, altName:""},
     el_ent9: {type:"melee", rare:false, corrupted:false, altName:""},
+    fragment_air: {type:"thunder", rare:true, corrupted:false, altName:"fragment of air"},
+    fragment_fire: {type:"fire", rare:true, corrupted:false, altName:"fragment of fire"},
+    fragment_poison: {type:"range", rare:true, corrupted:false, altName:"fragment of poison"},
+    fragment_water: {type:"water", rare:true, corrupted:false, altName:"fragment of water"},
+    fragment_ice: {type:"frost", rare:true, corrupted:false, altName:"fragment of ice"},
+    fragment_gold: {type:"divine", rare:true, corrupted:false, altName:"fragment of gold"},
     spectrum_red: {type:"fire", rare:true, corrupted:false, altName:"red"},
     spectrum_orange: {type:"fire", rare:true, corrupted:false, altName:"orange"},
     spectrum_yellow: {type:"thunder", rare:true, corrupted:false, altName:"yellow"},

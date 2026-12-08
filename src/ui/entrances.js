@@ -40,7 +40,7 @@ import { fusionDone, fusionPending } from '../spectra.js';
 // Families by how they arrive (walk is the default).
 const ENTRANCE = {
     fly: ["el_angelicus", "el_demonio", "el_dragus", "arcangel", "fenix"],
-    float: ["el_espectro", "spectrum", "la_esencia", "el_ojo", "infraespectro", "etymos"],
+    float: ["el_espectro", "spectrum", "fragment", "la_esencia", "el_ojo", "infraespectro", "etymos"],
     rise: ["baba", "polipoide", "el_ent", "el_umigubi", "momia", "el_esqueleto", "mother", "hydskon", "icedra",
         "herbus", "la_naga"],
     seaJump: ["lamia"],
@@ -122,7 +122,7 @@ const FUSION = { src: "anim_rainbow_fusion", frame: 256, high: 64, ms: 83, fusio
 const OFF_RIGHT = 80;               // sprite px from its place to just past the scene's right edge
 
 export function entranceKind(npc) {
-    const family = (npc || "").replace(/\d+$/, "").replace(/^spectrum_.*/, "spectrum");     // the spectra: spectrum_<colour>
+    const family = (npc || "").replace(/\d+$/, "").replace(/^spectrum_.*/, "spectrum").replace(/^fragment_.*/, "fragment");     // the spectra: spectrum_<colour>
     return KIND[family] || "walk";
 }
 

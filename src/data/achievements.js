@@ -41,6 +41,14 @@ export const achievements = {
     logro_vistoaguilaencueva: {name:"logro_vistoaguilaencueva", title:"Why is this animal here?", description:"Find an eagle in the cave."},
     logro_killedbysheep: {name:"logro_killedbysheep", title:"Shaaaaame on you", description:"Get killed by a mighty sheep."},//ok
     logro_killedbychicken: {name:"logro_killedbychicken", title:"The last cluck-cluck", description:"Get badly beaten by a demonic chicken."},//ok
+    logro_etymosbreak: {name:"logro_etymosbreak", title:"The empty shell", description:"Destroy Etymos and see what he was holding"},
+    logro_fragment_air: {name:"logro_fragment_air", title:"Wind without a name", description:"Defeat the fragment of air that Etymos held"},
+    logro_fragment_fire: {name:"logro_fragment_fire", title:"Ember of the pit", description:"Defeat the fragment of fire that Etymos held"},
+    logro_fragment_poison: {name:"logro_fragment_poison", title:"Venom set free", description:"Defeat the fragment of poison that Etymos held"},
+    logro_fragment_water: {name:"logro_fragment_water", title:"The tide let go", description:"Defeat the fragment of water that Etymos held"},
+    logro_fragment_ice: {name:"logro_fragment_ice", title:"Frost without a winter", description:"Defeat the fragment of ice that Etymos held"},
+    logro_fragment_gold: {name:"logro_fragment_gold", title:"A spark of the divine", description:"Defeat the fragment of gold that Etymos held"},
+    logro_fragments: {name:"logro_fragments", title:"The prison, undone", description:"Defeat all six fragments of Etymos in one life"},
     logro_spectra: {name:"logro_spectra", title:"All the colours", description:"Defeat the seven secret spectra of the Tundra"},
     logro_namesake: {name:"logro_namesake", title:"Tocayo", description:"Find a namesake, something almost impossible in these lands"},//ok -i
     logro_hategod:  {name:"logro_hategod", title:"Atheist!", description:"A new way of life: pure, honest hatred for the heavens. Lose every belief in the heavens."},//ok -i

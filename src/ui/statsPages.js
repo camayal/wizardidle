@@ -198,6 +198,8 @@ function travelsSection() {
         (stats.get('secret.route.walked.duenon_pentagram') ? line('Pentagram crossings (health paid)', `${n(stats.get('secret.route.walked.duenon_pentagram'))} (${n(stats.get('secret.route.hpPaid'))})`) : '') +
         (stats.get('secret.route.found') ? line('Secret routes learned', n(stats.get('secret.route.found'))) : '') +
         (stats.get('explore.towerPans') ? line('Came home to the Tower', n(stats.get('explore.towerPans'))) : '') +
+        (stats.get('etymos.broken') ? line('Etymos shattered', 'yes') : '') +
+        (stats.get('fragment.killed') ? line('Fragments of Etymos fallen', `${n(stats.get('fragment.killed'))} (${['air', 'fire', 'poison', 'water', 'ice', 'gold'].filter((f) => stats.get(`fragment.killed.${f}`)).length} of 6 kinds)`) : '') +
         (stats.get('spectra.killed') ? line('Spectra fallen', `${n(stats.get('spectra.killed'))} of 7`) : '') +
         (stats.get('spectra.prism') ? line('Prism found', 'yes') : '');
 }

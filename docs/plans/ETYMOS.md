@@ -192,3 +192,6 @@ bestiary hide a whole section until a flag is set?
 2. The destruction strip from the step-by-step concept, scene-wide 256 x 96 frames, first frame matching the Etymos sprite; options first on a few key frames.
 3. Optional: a cracked Etymos for the bestiary, shard trophies (only if question 10 says so), drawn silhouettes (only if the author wants them drawn instead of darkened in code).
 4. Everything goes to the review drop with a line in its index.txt; rejected options to wizardidle-old-ideas/art-options/etymos.
+
+## Build status (dev, 2026-12-08)
+Built: break flag, boss pool, six rare fragments with homes, kill and all-six achievements, bestiary Secrets, Etymos guild report, fragment hunts (no trophy yet), stats. Waiting for the artist: fragment sprites, break strip (dev wires it when it lands), shard trophies, cracked Etymos.

@@ -67,6 +67,7 @@ function newState() {
         petrifiedOnce: false,         // Medusa turned him to stone at least once (src/bossEffects.js)
         artefacts: [],                // what he carries: { sprite, name } of each artefact found (the inventory page)
         petrifyImmune: false,         // he found the artefact against her gaze
+        fragments: { broken: false, killed: [] },   // the six fragments of Etymos (src/fragments.js): broken once per wizard
         spectra: { killed: [], met: 0, quest: false, prism: false, fused: false },   // the seven secret spectra of the Tundra (src/spectra.js)
         routes: [],                   // ids of the secret routes he knows (src/secretRoutes.js, data/secretRoutes.js)
         midas: { zone: '', found: false, linked: false },      // Midas's orb and the palantir (src/midas.js)

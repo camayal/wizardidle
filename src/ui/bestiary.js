@@ -15,6 +15,7 @@ import { state } from '../state.js';
 import { stats } from '../stats.js';
 import { ui } from '../runtime.js';
 import { art } from '../media.js';
+import { FRAGMENTS, FRAGMENT_LINE } from '../fragments.js';
 
 // Families that live in some zone, taken when the game loads: the capricor is taken off the
 // Forest's list once the last one dies, and it must stay in the bestiary.
@@ -66,14 +67,17 @@ export function bestiaryPageHtml() {
     const hydras = [...new Set(Object.values(zones).map((z) => z.hidrasName).filter(Boolean))];
     // the Bosses section shows once the first boss is met, the Secrets once the first hydra is
     const bossMet = bosses.some((b) => stats.get(`seen.boss.${b}`) || stats.get(`kill.boss.${b}`));
+    const fragMet = FRAGMENTS.some((f) => stats.get(`seen.sprite.fragment_${f}`) || stats.get(`kill.sprite.fragment_${f}`));
     const hydraMet = hydras.some((h) => stats.get(`seen.hydra.${h}`) || stats.get(`kill.hydra.${h}`));
     return `<div style='text-align:center'>${found} of ${total} creatures seen, ${defeated} defeated</div>` +
         (met.length ? met.map(familySection).join('') : '<br>No creature defeated yet.<br>') +
         (bossMet ? "<br><span class='subtitles'>Bosses</span><br>" +
             bosses.map((b) => cell(b, stats.get(`seen.boss.${b}`), stats.get(`kill.boss.${b}`), 1.25)).join('') : '') +
         // the hydras are a secret (they only come after the hydra mystery): stains until met
-        (hydraMet ? "<br><span class='subtitles'>Secrets</span><br>" +
-            hydras.map((h) => cell(`${h}${hydraHeads(h)}`, stats.get(`seen.hydra.${h}`), stats.get(`kill.hydra.${h}`), 1.25, 'Secret')).join('') : '');
+        (hydraMet || fragMet || state.fragments?.broken ? "<br><span class='subtitles'>Secrets</span><br>" : '') +
+        (hydraMet ? hydras.map((h) => cell(`${h}${hydraHeads(h)}`, stats.get(`seen.hydra.${h}`), stats.get(`kill.hydra.${h}`), 1.25, 'Secret')).join('') : '') +
+        // the six fragments of Etymos (src/fragments.js): the Secrets list holds them once the prison has broken and the first is met, under the author's line
+        (fragMet || state.fragments?.broken ? `<br><small><i>${FRAGMENT_LINE}</i></small><br>` + FRAGMENTS.map((f) => cell(`fragment_${f}`, stats.get(`seen.sprite.fragment_${f}`), stats.get(`kill.sprite.fragment_${f}`), 1.25, 'Secret')).join('') : '');
 }
 
 // ------------------------------------------------------------------ the ink stains

@@ -143,3 +143,9 @@ Quest X on the map: take a quest that names its place, open the map; the red X s
 ## Portal quest and door glow (2026-12-08)
 - [ ] At level 140+ a whisper starts "Wake the ... portal", he walks to that tower's top and the portal wakes (Tower portal room lights); check all five.
 - [ ] A followed nudge on an exit or a mouth shows the gold door glow over the spot (32px, door at the bottom centre) and not Providence.
+
+## Etymos fragments (2026-12-08, no art yet: sprites show broken until the artist delivers)
+- [ ] Kill Etymos (Dev tests: force the boss): the line shows, he is gone from the Duenon boss pool, the stats page says 'Etymos shattered'.
+- [ ] After the break, fights in Desert/Swamp/Beach/Tundra/Heidan (air elsewhere) sometimes are a fragment (pFragment); it floats in, casts its element's spell, is named 'Fragment of ...'.
+- [ ] Bestiary Secrets list shows the line and six slots, filled once seen and marked on a kill; killing all six in one life gives 'The prison, undone'.
+- [ ] An Etymos hunt reports at the guild with the guild line and no trophy; later fragment hunts are offered.

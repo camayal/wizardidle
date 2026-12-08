@@ -25,6 +25,7 @@ import { beliefLevel } from './belief.js';
 import { faithChange } from './faith.js';
 import { cleanseTaint, corruptedOf } from './taint.js';
 import { relicFromQuest } from './relics.js';
+import { etymosBroken, FRAGMENT_LINE, fragmentsHere } from './fragments.js';
 import { PORTALS, PORTAL_OPENS_AT } from './data/portals.js';
 import { activatePortal, portalOn } from './secretRoutes.js';
 import { secondaryScrollHtml } from './ui/scrollCards.js';
@@ -52,7 +53,8 @@ export const POST_ZONES = () => ['la_Pradera', 'el_Bosque', 'la_Gruta', 'la_Mina
 // The rare sprites that live in a zone (families of its enemy list).
 function raresOf(z) {
     const fam = zones[z].enemies.toLowerCase().split(',');
-    return Object.keys(enemySprites).filter((s) => enemySprites[s].rare && !/^spectrum_/.test(s) && fam.includes(s.replace(/\d+$/, '')));
+    const rares = Object.keys(enemySprites).filter((s) => enemySprites[s].rare && !/^spectrum_|^fragment_/.test(s) && fam.includes(s.replace(/\d+$/, '')));
+    return etymosBroken() ? [...rares, ...fragmentsHere(z).map((f) => `fragment_${f}`)] : rares;      // after the break the board can offer fragment hunts (docs/plans/ETYMOS.md)
 }
 
 // Has he been there already? (the zones he has stood in are counted by the stats)
@@ -68,7 +70,7 @@ const base = (kind, giver, text, target, rewardKind) => ({ id: Date.now() * 10 +
 const MAKERS = {
     wanted(giver, zone, how) {       // how: 'rare' (a rare enemy) or 'boss'; unset = by config.quests.pWantedRare
         const z = zone || pickRandomItem(ZONES().join(','));
-        const rares = raresOf(z), boss = pickRandomItem(reachableBosses(bossesOf(zones[z])).filter((b) => !(qs().bossHunts || []).includes(b)).join(','));     // one hunt per boss, ever
+        const rares = raresOf(z), boss = pickRandomItem(reachableBosses(bossesOf(zones[z])).filter((b) => !(qs().bossHunts || []).includes(b) && !(b === 'etymos' && etymosBroken())).join(','));     // one hunt per boss, ever
         const wantRare = how ? how === 'rare' : YesOrNot(config.quests.pWantedRare, 0);
         if (rares.length && (wantRare || !boss)) {
             const s = pickRandomItem(rares.join(','));
@@ -334,6 +336,7 @@ function complete(q, extra = {}) {
     const who = q.target.boss ? enemyTypes[q.target.boss].name : q.target.enemy ? enemySprites[q.target.enemy].altName : '';
     const tale = doneStory(key, { name: wizardName(), where: zoneName(q.target.huntZone || q.target.zone), who, found: q.target.found, gain: extra.gain });
     print(`<i>${tale || `${wizardName()} has finished his quest (${q.text})`}${got ? ' ' + got : ''}</i>`);
+    if (q.target.boss === 'etymos' && q.target.report) print(`<i>At the guild he tells what the boss held: ${lc(FRAGMENT_LINE)} The hunters write it down in silence.</i>`);       // the Etymos report (no trophy, docs/plans/ETYMOS.md)
     relicFromQuest();
     finish(q, 'done');
 }

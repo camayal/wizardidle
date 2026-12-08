@@ -26,6 +26,7 @@ const rarityOf = {
     logro_tocado: "rare", logro_vistoaguilaencueva: "rare",
     logro_pots: "epic", logro_botines: "epic",
     logro_tabernero: "legendary", logro_capricorreturns: "legendary",
+    logro_etymosbreak: "rare", logro_fragment_air: "epic", logro_fragment_fire: "epic", logro_fragment_poison: "epic", logro_fragment_water: "epic", logro_fragment_ice: "epic", logro_fragment_gold: "epic", logro_fragments: "mythic",      // placeholders: the break below every fragment, all six above them; set the real tiers after the odds playtest
     logro_libros: "mythic", logro_spectra: "legendary",
     logro_namesake: "divine",
 };

@@ -6,6 +6,7 @@ import { enemySprites, enemyTypes } from './data/enemies.js';
 import { bossesOf, zones } from './data/zones.js';
 import { npcSpells, spells } from './data/spells.js';
 import { onKill, onFall, secret as questSecret } from './quests.js';
+import { breakEtymos, etymosBroken, FRAGMENT_LINE, fragmentKilled, isFragment, pickFragment } from './fragments.js';
 import { isSpectrum, pickSpectrum, reachableBosses, spectrumKilled, spectrumSeen } from './spectra.js';
 import { capitalize, getRandomInt, pickRandomItem, roundNumbertoLetter, YesOrNot } from './utils.js';
 import { config, RAREMULTIPLIER, selfrevivetime } from './config.js';
@@ -122,6 +123,7 @@ function defeatEnemy() {
     if (fight.bossCombat) {
         stats.count("kill.bosses", 1, { world: true });
         stats.count(`kill.boss.${fight.enemy}`);
+        if (fight.enemy === 'etymos' && breakEtymos()) print(`<i>${FRAGMENT_LINE}</i>`);       // the prison breaks (the break strip comes with the artist's art)
         stats.first("first.bossKill");
         milestone("boss");
         cleanseTaint("boss");
@@ -139,6 +141,7 @@ function defeatEnemy() {
             run.forceOnce = 1;              // the next event is the Rainbow itself, arriving by the fusion (ui/entrances.js)
             run.forceBoss = "rainbow";
         }
+        if (isFragment(fight.enemyAndNumber) && fragmentKilled(fight.enemyAndNumber)) print(`<i>The last fragment falls. Nothing of Etymos is left to hold anything.</i>`);
         stats.count("kill.rare", 1, { world: true });
         stats.count(`kill.sprite.${fight.enemyAndNumber}`);
         stats.first("first.rareKill");
@@ -369,7 +372,7 @@ const NAMELESS = ["baba", "el_esqueleto", "animalejo", "polipoide", "momia"];
 function getEnemy(plain = false) {      // plain: a normal enemy only (a fight on a crossing): no boss, spectrum or hydra
     fight.bossCombat = false;
     fight.hydraCombat = false;
-    const spectrum = plain || run.forceEnemy || run.forceBoss ? "" : pickSpectrum();     // a secret spectrum of the Tundra (src/spectra.js)
+    const spectrum = plain || run.forceEnemy || run.forceBoss ? "" : pickSpectrum() || pickFragment();     // a secret spectrum of the Tundra (src/spectra.js) or a fragment of Etymos (src/fragments.js)
     if (spectrum) run.forceEnemy = spectrum;
     if (!plain && !spectrum && (run.forceBoss || (YesOrNot(config.balance.pGetBoss, 0) && bossPool().length))) {
         setUpBoss();
@@ -398,7 +401,7 @@ function getEnemy(plain = false) {      // plain: a normal enemy only (a fight o
 // The zone boss: 2.5x HP, 5x gold.
 // The bosses this zone can throw at him now: the Rainbow only after the seven spectra (src/spectra.js).
 function bossPool() {
-    return reachableBosses(bossesOf(zones[state.zone.current]));
+    return reachableBosses(bossesOf(zones[state.zone.current])).filter((b) => !(b === 'etymos' && etymosBroken()));      // a broken Etymos never comes back
 }
 
 function setUpBoss() {
@@ -428,7 +431,7 @@ function setUpBoss() {
 function setUpEnemy() {
     const forced = run.forceEnemy || taintedEnemy(state.zone.current);    // dev tools can ask for one sprite (src/dev/tests.js); a tainted wizard meets corruption more often (src/taint.js)
     run.forceEnemy = undefined;
-    if (isSpectrum(forced)) return setUpSpectrum(forced);
+    if (isSpectrum(forced) || isFragment(forced)) return setUpSpectrum(forced);
     fight.enemy = forced ? forced.replace(/\d+$/, "") : pickRandomItem(zones[state.zone.current].enemies).toLowerCase();
     stats.count(`combat.enemy.${fight.enemy}`);
     const number = forced ? Number(forced.match(/\d+$/)[0]) : Math.floor((Math.random() * enemyTypes[fight.enemy].max) + 1);
@@ -446,8 +449,8 @@ function setUpEnemy() {
 
 // One of the seven secret spectra: a rare of the colour's school, named by its colour only.
 function setUpSpectrum(sprite) {
-    fight.enemy = "spectrum";
-    stats.count("combat.enemy.spectrum");
+    fight.enemy = isFragment(sprite) ? "fragment" : "spectrum";       // the fragments of Etymos are set up the same way
+    stats.count(`combat.enemy.${fight.enemy}`);
     fight.enemyAndNumber = sprite;
     fight.spellEnemy = pickRandomItem(npcSpells[enemySprites[sprite].type]);
     stats.count("combat.rareEncounters");
@@ -457,13 +460,14 @@ function setUpSpectrum(sprite) {
     fight.enemyHPbase = Math.round(fight.enemyHP);
     updateHeartNPC();
     fight.enemyName = enemyDisplayName(enemySprites[sprite]);
-    if (spectrumSeen()) { fight.spectrumQuest = true; questSecret('prism'); }      // told after the arrival line, in getEnemy
+    if (!isFragment(sprite) && spectrumSeen()) { fight.spectrumQuest = true; questSecret('prism'); }      // told after the arrival line, in getEnemy
 }
 
 // "A slime", "The Capricor", or a random name plus the sprite's own name; rare ones are marked.
 function enemyDisplayName(sprite) {
     const raretext = (sprite.rare ? " <b><small>(RARE)</small></b> " : "");
     if (fight.enemy == "spectrum") return `${capitalize(sprite.altName)}${raretext}`;       // just the colour it stands for
+    if (fight.enemy == "fragment") return `${capitalize(sprite.altName)}${raretext}`;
     if (NAMELESS.includes(fight.enemy)) return `A ${sprite.altName}${raretext}`;
     if (fight.enemy == "el_capricor") return `The ${capitalize(enemyTypes[fight.enemy].name)}${raretext}`;
     if (sprite.altName) return `<i>${randomName()}</i> the ${capitalize(sprite.altName)}${raretext}`;
