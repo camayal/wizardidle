@@ -126,3 +126,15 @@ Quest X on the map: take a quest that names its place, open the map; the red X s
 - [ ] The Cleanse order (Faith scroll): the quest names a region, corrupted creatures turn up there, 3 to 5 kills finish it and print the taint's "cleansed at your word" line when he was tainted (config.quests.cleanseOrderKills).
 - Status icons: taint (dev), a poison-cloud boss, Medusa's gaze: dots appear under the XP box, hover text, also on the bar when a scroll is open; compact/mobile layout too.
 - Relics: raise config.relics chances in the console or play: finish a quest / open chests / kill a boss, a relic line appears, the Inventory shows it with its card, Stats shows a Relics section.
+
+## Backlog from the dev notes (2026-12-08)
+- [ ] Bridge arrival: no walk-in after the last bridge scene.
+- [ ] Stranger parcel delivery.
+- [ ] Information scroll.
+- [ ] Sparkle lines.
+- [ ] Hotspots mode (Modes > Hotspots) and the Tower hotspots (door, shelves).
+- [ ] Crossing fights: Dev panel > Connectors > "Walk it with a fight", also mirrored (right to left).
+- [ ] Dice house (City and Town): he walks to the round table, the throw is mirrored for the gambler.
+- [ ] Desert tent dice: the bone table in el_desierto_taberna, the gambler jugon as keeper.
+- [ ] Dunas2 underground inn.
+- [ ] Healer cabin (src/cabin.js): the four looks.
