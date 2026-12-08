@@ -145,16 +145,18 @@ function rollTurn(nameDicePlayer) {
 
 // What the player says before rolling.
 function rollMessage(nameDicePlayer) {
+    // the first roll of a turn says whose turn it is; the rest of the turn is told without the name (journal style)
+    const first = run.multipleEventsCounter == 1;
     if (riskinDice > cargo && ship && captain && crew) {
-        print(`${nameDicePlayer} feels risky and rolls the dice to try a better cargo`);
+        print(first ? `${nameDicePlayer} feels risky and rolls the dice to try a better cargo` : `A risky roll for a better cargo`);
     } else if (cargo <= cargoFirstPlayer && ship && captain && crew) {
-        print(`${nameDicePlayer} rolls the dice to try to get more cargo`);
+        print(first ? `${nameDicePlayer} rolls the dice to try to get more cargo` : `The dice roll for more cargo`);
     } else if (run.multipleEventsCounter == 3) {
-        print(`${nameDicePlayer} rolls the dice again ${inParens(symbolCurrentHand)}`);
+        print(`The dice roll again ${inParens(symbolCurrentHand)}`);
     } else if (run.multipleEventsCounter == 5) {
-        print(`${nameDicePlayer} plays the last turn ${inParens(symbolCurrentHand)}`);
+        print(`The last turn ${inParens(symbolCurrentHand)}`);
     } else {
-        print(`${nameDicePlayer} rolls the dice`);
+        print(first ? `${nameDicePlayer} rolls the dice` : `The dice roll`);
     }
 }
 
@@ -173,13 +175,13 @@ function bankDie(face) {
 // The cargo is good enough: end the turn early.
 function skipRoll(enemyStart, nameDicePlayer) {
     endEvent();
-    print(`${nameDicePlayer} thinks the cargo is enough and skips`);
+    print(`The cargo is enough: the turn ends early`);
     startEvent(function () { evalSixFiveFour(enemyStart, nameDicePlayer); });
 }
 
 // Show what was rolled and banked; after the third roll the turn ends.
 function showRoll(enemyStart, nameDicePlayer) {
-    print(`${nameDicePlayer} gets ${resultDice}${(currentHand != '') ? ' and banks ' + currentHand : ''}`);
+    print(`The dice show ${resultDice}${(currentHand != '') ? ' and bank ' + currentHand : ''}`);
     currentHand = "";
     symbolCurrentHand = "";
     if (run.multipleEventsCounter == 6) {

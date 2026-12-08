@@ -1,5 +1,6 @@
 # Changelog
 
+- The dice game's lines no longer start with a name each time: the first roll of a turn, the turn's result and the winner name who plays, the rolls in between are told without a name.
 - Dev tools: "Capture moment" in the notes box now also captures the last ten console lines (newest first), so a report says what he was doing.
 - The quest's exploring line no longer repeats the same sentence twice in a row, and the hunt, parcel and study errands have a few more wordings.
 - More journal lines: studying statues, runes and books (what he learns, what he fails to read), offerings and prayers at shrines, the hunters' guild, the mysterious healer, leaving a region and arriving at a scene now read like the chronicle too.
