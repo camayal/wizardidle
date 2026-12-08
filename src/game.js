@@ -23,7 +23,7 @@ import { faithChange } from './faith.js';
 import { logro } from './achievements.js';
 import { silenceTick } from './milestones.js';
 
-const version = "2.20.1251"; // 2.<big changes>.<commits>, kept by tools/version.py (docs/VERSIONS.md); v1: "02nov2020_10pm"
+const version = "2.20.1252"; // 2.<big changes>.<commits>, kept by tools/version.py (docs/VERSIONS.md); v1: "02nov2020_10pm"
 let uniqueID;
 ui.objectSize = defineObjectSize();
 ui.headLevel = ui.objectSize * headLevelShare(ui.currentBackGround);      // row 28 of 256; row 24 in the connector scenes
@@ -98,7 +98,7 @@ function start() {
             stats.count("combat.bossFled");
             stats.count("death.falls", 1, { world: true });
             logro.set(logro.logro_gallina);
-            print(fx('Bad', `${wizardName()} left a boss fight unfinished and was struck down while the god looked away (${ui.spiritIcon}-${roundNumbertoLetter(hope)}). He loses hope and lies there until a touch lifts him`));
+            print(fx('Bad', `${wizardName()} left a boss fight unfinished and was struck down while you looked away (${ui.spiritIcon}-${roundNumbertoLetter(hope)}). He loses hope and lies there until a touch lifts him`));
         }
     }
     if (away != "soft" && !fledBoss && state.player.hp <= 0){//perfom a weak revive if the player does not revive after reload, loss faith

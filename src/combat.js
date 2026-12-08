@@ -376,11 +376,11 @@ function getEnemy(plain = false) {      // plain: a normal enemy only (a fight o
     } else {
         setUpEnemy();
     }
-    let startBattleText = `has entered in ${run.previousEvent == "enemy" ? "another" : "a"} battle!,finds ${run.previousEvent == "enemy" ? "another" : "an"} enemy!,start ${run.previousEvent == "enemy" ? "another" : "a"} fight!`;
+    let startBattleText = `enters ${run.previousEvent == "enemy" ? "another" : "a"} battle!,finds ${run.previousEvent == "enemy" ? "another" : "an"} enemy!,starts ${run.previousEvent == "enemy" ? "another" : "a"} fight!`;
     if (fight.bossCombat) {
         // v1 overwrote previousEvent before reading it here, so this always said "a Boss"
         const article = (run.previousEvent == "boss" ? "another" : "a");
-        startBattleText = `has entered in ${article} battle with a Boss!,finds ${article} Boss!,start ${article} fight with a Boss!`;
+        startBattleText = `enters ${article} battle with a Boss!,finds ${article} Boss!,starts ${article} fight with a Boss!`;
         run.previousEvent = "boss";
     } else {
         if (fight.enemyAndNumber == "el_mediano14") startBattleText = "shouts: HEY, YOU! LOOK AT ME!";
@@ -588,7 +588,7 @@ function criticAttack() {
     stats.count(`spell.school.${spells[spellId].school}`);
     stats.count(`spell.cast.${spellId}`);
     spell(spellId, false, true);
-    print(`${wizardName()} performs a <b>critic attack!</b> (${ui.attackIcon}${roundNumbertoLetter(state.player.attack * stat("fAttack"))}) &times; ${Math.round(stat("fCritic"))} - ${ui.heartIcon}${roundNumbertoLetter(fight.enemyHP)}`, true);
+    print(`${wizardName()} performs a <b>critical strike!</b> (${ui.attackIcon}${roundNumbertoLetter(state.player.attack * stat("fAttack"))}) &times; ${Math.round(stat("fCritic"))} - ${ui.heartIcon}${roundNumbertoLetter(fight.enemyHP)}`, true);
     stats.count("combat.critics");
     return damage;
 }

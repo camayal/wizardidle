@@ -342,7 +342,7 @@ function changeLocality() {
                 toll(origin, state.zone.current + state.zone.stage);
                 walkVanish(hop.out - 48, 0, () => {
                     showStage();
-                    print(`${wizardName()} is entering to the ${zones[state.zone.current].name}, ${pickRandomItem(zones[state.zone.current].legend)}`);
+                    print(`${wizardName()} is entering the ${zones[state.zone.current].name}, ${pickRandomItem(zones[state.zone.current].legend)}`);
                 }, hop.land - 48, () => { addXP(1); run.previousEvent = "changeLocality"; endEvent(); nextEvent(); }, hop.onTop, hop.rise);
                 break;
             }
@@ -362,7 +362,7 @@ function changeLocality() {
             walkAcross(steps, () => {
                 showStage();
                 if (run.leavingFar) { print(`${wizardName()} has left the ${zones[run.leavingFar].name} behind`); run.leavingFar = null; }
-                print(`${wizardName()} is entering to the ${zones[state.zone.current].name}, ${pickRandomItem(zones[state.zone.current].legend)}`);
+                print(`${wizardName()} is entering the ${zones[state.zone.current].name}, ${pickRandomItem(zones[state.zone.current].legend)}`);
             });
             break;
         }
@@ -372,7 +372,7 @@ function changeLocality() {
             const show = () => {
                 const gate = state.towerSeen && arrivalScene[state.zone.current + state.zone.stage];      // he arrives at the Tower's gate (also after the first pan)
                 if (gate) loadBackground(gate); else showStage();
-                print(`${wizardName()} is entering to the ${zones[state.zone.current].name}, ${pickRandomItem(zones[state.zone.current].legend)}`);
+                print(`${wizardName()} is entering the ${zones[state.zone.current].name}, ${pickRandomItem(zones[state.zone.current].legend)}`);
                 ui.wizardOffset = OFF_SCENE_LEFT;    // and into the new zone from the left
             };
             const enter = () => fadeScene(() => { show(); }, () => walkWizardTo(0), undefined, "soft");

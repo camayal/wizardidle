@@ -3420,3 +3420,12 @@ Use:
 
 The three approaches can coexist. The journal style is the primary narrative direction, while implicit subjects and selective naming provide consistency and clarity.
 ```
+
+```
+Date: 2026-12-08
+From thinker: journal style for the console. APPROVED 2026-12-08, build it.
+Plan: docs/plans/JOURNAL.md (the author's 2026-12-06 console proposal is archived).
+One pure rewrite step at the top of print(), before the reading-time count and the divine hold. One line in, one line out, no memory of earlier lines. 15 first-pass patterns with random variants. Unmatched lines pass through unchanged. DEV-only counter of name-led lines that matched no rule. The texts mode preview goes through the same step.
+Decisions are in the plan (no memory, chronicler voice, 15 journey/fight patterns, Settings switch on by default).
+Also (any time): game.js ~101 "while the god looked away" should be "while you looked away" (2026-11-25 divine-words decision). Source grammar slips are listed in the plan under "Not part of this plan".
+```

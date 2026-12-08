@@ -130,12 +130,12 @@ function parseCode(file, text) {
     return found;
 }
 
-// Zone arrival lines (src/data/zones.js, legend): "... is entering to the Castle, <one of them>".
+// Zone arrival lines (src/data/zones.js, legend): "... is entering the Castle, <one of them>".
 function zoneLines() {
     return Object.entries(zones).map(([key, z]) => {
         const list = String(z.legend || '').split(',').map((s) => s.trim()).filter(Boolean);
         return list.length && { label: `Entering the ${z.name}`, where: `src/data/zones.js, ${key}.legend (one per line; the game picks one)`,
-            lines: list, prefix: `{name} is entering to the ${z.name}, ` };
+            lines: list, prefix: `{name} is entering the ${z.name}, ` };
     }).filter(Boolean);
 }
 

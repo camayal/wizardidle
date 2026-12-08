@@ -20,7 +20,7 @@ export function taintWizard() {
     p.taintedAt = playTime() || 1;
     stats.count("taint.raised");
     stats.count("status.taint");
-    print(`<span style='color:#5a6a4a'><i>The grave dust clings to ${wizardName()}: your heals work weaker on him and corruption comes for him</i></span>`);
+    print(`<span style='color:#5a6a4a'><i>The grave dust clings to ${wizardName()}: your heals work less well on him and corruption comes for him</i></span>`);
 }
 
 // Tainted now? A taint that has run out is cleared here, with its line.
