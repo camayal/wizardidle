@@ -194,4 +194,5 @@ bestiary hide a whole section until a flag is set?
 4. Everything goes to the review drop with a line in its index.txt; rejected options to wizardidle-old-ideas/art-options/etymos.
 
 ## Build status (dev, 2026-12-08)
+Fragments art: look A approved by the author (wired in img/enemies/fragment/); look C kept in old-ideas/art-options/etymos. The break strip is being redone (author: cracks too thin, ending scenes not like his reference sheet).
 Built: break flag, boss pool, six rare fragments with homes, kill and all-six achievements, bestiary Secrets, Etymos guild report, fragment hunts (no trophy yet), stats. Waiting for the artist: fragment sprites, break strip (dev wires it when it lands), shard trophies, cracked Etymos.
