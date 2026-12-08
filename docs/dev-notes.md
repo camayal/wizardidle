@@ -89,33 +89,13 @@ Say [[wa that get inspiration from these to see what we can have, from version d
 ```
 
 ```
-Date: 2026-11-29 09:23
-Author's note: we need ai battle for sure
-```
-
-```
-Date: 2026-11-29 11:07
-Author's note: we need to indicate clearly what is the dice houses in the scene art with a poster or similar.
-```
-
-```
 Date: 2026-11-29 11:10
 Author's note: BIG artist task. expand all the scene spells to the new scene viewer dimensions
 ```
 
 ```
 Date: 2026-11-29 16:59
-Author's note: we need a little pier outside the city
-```
-
-```
-Date: 2026-11-29 16:59
 Author's note: -
-```
-
-```
-Date: 2026-11-29 17:15
-Author's note: We need to make the system feel hungry, cook, buy food, be sure have rations, and eat when needed
 ```
 
 ```
@@ -201,70 +181,15 @@ Author's note: nudges need to be more clear and flashy, they are very subtle now
 ```
 
 ```
-Date: 2026-12-05 06:59
-Author's note: i think we need to create a battery of god spells, and instead of casting random spells we should cast only those divine spells, including healing, wizard healing will be the same, divine healing different
-```
-
-
-
-```
 Date: 2026-12-05 07:08
 Author's note: ask artist to create some props for filling scenes per habitat were the wizard can use blink, so little obstacles, for example a bounder in the grotto, a lava patch in the magma chamber,  some logs on the road. we need to specify those props are walk obstacles, so when the filling scenes have them  we need to adapt them properly
 ```
-
-```
-Date: 2026-12-05 07:10
-Author's note: blink spell is good but isi skinda exaggerated, i need artist soft it a little bit
-```
-
-```
-Date: 2026-12-05 07:12
-Author's note: water prop in swamp is not good,
-```
-
-
-
-
 
 ```
 Date: 2026-12-05 08:56
 Author's note: map scroll is not working properly, it is not filling the width of the scroll and the title and subtitle is not keepiing the regualr size of other scrolls. I know map scroll is differnt because it has a zoomable map, but please check this to fix it.
 
 title and subtitle need to be respecting the font size of other scrolls (and obvisly the accesibility option of changing the text sisze) and the map should utilize all the width of the scroll
-```
-
-```
-Date: 2026-12-05 09:07
-Author's note: ii am considering changing name to my name there is now a famus "Idle wizard" game so i want something unique.
-
-some ideas another chat game me, not totally convinced
-
-The Wrong God is my favorite. It's short and odd, and it tells new players their role right away. It also carries the twist that you're an outsider among a hundred gods.
-
-Heard by One is the first line of the prophecy ("An exile, heard by a single god…"). It sounds mysterious, and it gets richer once players learn the verse.
-
-Are You Listening? is the last line of your Prologue. It talks straight to the player, the same way your scrolls do.
-
-Other directions
-
-If you want to keep the hook, Idle Exile and The Exile's Prayer focus on the wizard. Omni and God of Gods point at the ending and the stakes. Time Is Nothing and The Unmaking lean on the loops and erasure, which suit a game you replay. Divine Idle and Faith Idle keep the genre word, which helps people find it in search. The Borrowed Staff draws on the staff that changes through the story.
-
-I think i am more inclined for: The Wrong One
-
-it is interesting, and the abrevieation can be just TWO
-
-Send this to [[wt
-
-```
-
-```
-Game test
-Wizard: level 3, HP 27 / 44, gold 40, faith 96
-Zone: Forest, stage 6
-On the scene: nothing
-Speed x1
-Date: 2026-12-05 13:41
-Author's note: this tower need polish the area were it is , it looks like crushing some trees
 ```
 
 ```
@@ -289,47 +214,6 @@ Author's note: we need to improve the quest executions,  explorations need to sh
 ```
 
 ```
-Date: 2026-12-06 15:19
-Author's note: priority development: main quest
-```
-
-```
-Date: 2026-12-06 15:19
-Author's note: priority development: main quest
-```
-
-```
-Date: 2026-12-06 15:27
-Author's note: Potential idea:
-
-Rather than change tier by level, make wizard change tier based on the main quest. Player as god could have some influence on push the wizardto follow main quest, even when ateist.
-
-For example when previous quest is done a new button on main quest appears in the actual quest scroll,  it is variable depending on the actual belief, but it will edd in the same thing, I am thiking in a nice multiquest line with perhaps a couple of forks to give some variety.
-
-Enemies can keep scaling with level, but at some point, the wizard can be just overpowered being only, bosses, rares and corrupt challenging because they can keep scaling forever with wizard  level.
-
-this way we can allow peaople that want to see everything to wait to do complete some parts of the main quest, also there is the "indirect farming experience" typical in rpgs.
-
-we can acomodate some areas like castle, duenon and grotto to be elevated level, they start with a multiplayer that reduce with time, so when wizard gets some levels he became okay with those ares. similar heidan, that could be one of the last zones wizard is confortoble entering.
-
-no restrictive enterin, the wizard can enter, but battles can be though even with a simple common enemy.
-
-Send this to thinker for analyses
-```
-
-```
-Date: 2026-12-06 15:31
-Author's note: Fix caravana props, some logs are on top of strangers, remove props
-also talking about props, i need artist to check C:\Users\camayal\OneDrive\Documentos\GitHub\wizardidle-review\ToAddToInspire
-
-and 
-
-C:\Users\camayal\OneDrive\Documentos\GitHub\wizardidle-old-ideas\unorganzed_sprites\Sprites\Tiles Gervais
-
-to extract all possible props we can use, in that way we can avoid some props that are not working wwell (the ones that are too flat).
-```
-
-```
 Date: 2026-12-06 15:32
 Author's note: develop quest regarding the dog, checknotes
 ```
@@ -337,11 +221,6 @@ Author's note: develop quest regarding the dog, checknotes
 ```
 Date: 2026-12-06 15:32
 Author's note: we need minimap for village and city
-```
-
-```
-Date: 2026-12-06 16:02
-Author's note: i would like to change the rainbow spells for only multielemental (the special school)
 ```
 
 ```
@@ -414,11 +293,5 @@ Date: 2026-12-07 06:50
 Author's note: when he left a region, sometimes need topass multipl efilling scenes, we need to arrange that to indicate the leaving whe n is really leaving or simple want to leave xxx area
 ```
 
-
-
-```
-Date: 2026-12-07 07:05
-Author's note: we need to balance the xp gained for multiple factors, for example hunting quest usually make wizard to go 2 levels, also  in 3 hours he cnan reach 41 levels. considering that probably we will separate  levels from quest progress we can try to balance this better
-```
 
 

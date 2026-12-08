@@ -1,5 +1,6 @@
 # Changelog
 
+- Finding a portal tower now makes him think aloud: the first one he wonders if it still works, the City one he had taken for a monument, and each next one he counts and wonders if some mechanism uses them.
 - The quest lines in the console now read like the rest: no semicolons, and each one starts with the wizard.
 - The desert tent now has a random stranger standing where the innkeeper would be, so the quest bubble has someone to point at.
 - The inn's quest bubble goes away when he lies down to sleep.

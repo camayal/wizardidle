@@ -49,6 +49,7 @@ New idea: one line here, its text in the matching file. Nothing here is a commit
 **Other** → [docs/ideas/extras.md](docs/ideas/extras.md)
 - Fate path: an uncancellable main quest line below Divine orders, tied to the story (for thinker, author 2026-11-27)
 - Wandering events: wandering merchant (odd items), wishing wells (castle, city), fairy circle (lose time or another realm's boss), mysterious book (spells, hidden places) (author 2026-11-29)
+- Main quest: author's priority development (2026-12-06); tiers by main quest instead of level is in the thinker's inbox
 - The 13 placeholder achievements · real offline mode · background notifications · levelling pace (XP per enemy)
 - Unused sprites (card game, town, shops, boss crowns) · pixel-art UI tiles · ideas from the v1 code comments · what's already built
 
@@ -58,6 +59,7 @@ New idea: one line here, its text in the matching file. Nothing here is a commit
 
 Newest first; keep the last three, cut older ones to the archive.
 
+- 2026-12-08 (dev): portal tower finds now print his first thoughts (src/secretRoutes.js discover); art and thinker notes routed to their inboxes; the two main-quest priority notes became one idea line.
 - 2026-12-08 (dev): quest console lines (questTexts.js DONE_STORIES, GUILD_TELL, LINES) lost their semicolons and start with {name}; this leans the opposite way from the pending console narrative proposal (implicit subject), so redo them if thinker adopts it. Portal-order swap and the castle statue are art, sent to art-notes.
 - 2026-12-08 (dev): bookkeeping: Capricor trophy found already built (trophyWall.js, hung at x 222), stale quest-doc items gone; Fate path and wandering events logged as ideas.
 - 2026-12-03 (dev): belief fixes A (held Devout), B (pride), C (unseen hand), D (saturation) built behind config.belief.fix* switches, all off (src/fixes.js, belief.js, hand.js, combat.js, divine.js); sims in docs/playtests/2026-12-03-belief-fixes (read reading.md). Only A moves belief for a touching god (needs about 4x the first placeholders); B only nudges the idle player to Doubter; C changes nothing until the Atheist's free ways back (passedShrine, reviveAtheist, dreamAtheist) are made a choice, then a hand god keeps -80 with no punishment. Faith committed config (1.5/1.5) was already in. Untested in a browser.

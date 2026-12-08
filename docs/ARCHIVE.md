@@ -3297,3 +3297,15 @@ Author's note: the quest tesxt do not follow the pattern or other console lines,
 ```
 
 (answered by dev 2026-12-08: both console warnings are harmless browser notices; quest console lines now have no semicolons and start with the wizard's name.)
+
+```
+Date: 2026-12-06 15:19
+Author's note: priority development: main quest
+```
+
+```
+Date: 2026-12-06 15:19
+Author's note: priority development: main quest
+```
+
+(merged into one ideas.md line 2026-12-08)

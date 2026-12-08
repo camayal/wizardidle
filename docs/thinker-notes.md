@@ -211,3 +211,83 @@ that is fine a spot, another knowdleat allow him to open a portal, that portal m
 there you are and the final battle starts.
 ```
 
+
+Moved from the dev inbox 2026-12-08:
+
+```
+Date: 2026-11-29 17:15
+Author's note: We need to make the system feel hungry, cook, buy food, be sure have rations, and eat when needed
+```
+
+
+```
+Date: 2026-11-29 09:23
+Author's note: we need ai battle for sure
+```
+
+
+```
+Date: 2026-12-05 06:59
+Author's note: i think we need to create a battery of god spells, and instead of casting random spells we should cast only those divine spells, including healing, wizard healing will be the same, divine healing different
+```
+
+
+
+
+```
+Date: 2026-12-07 07:05
+Author's note: we need to balance the xp gained for multiple factors, for example hunting quest usually make wizard to go 2 levels, also  in 3 hours he cnan reach 41 levels. considering that probably we will separate  levels from quest progress we can try to balance this better
+```
+
+
+
+```
+Date: 2026-12-06 16:02
+Author's note: i would like to change the rainbow spells for only multielemental (the special school)
+```
+
+
+```
+Date: 2026-12-05 09:07
+Author's note: ii am considering changing name to my name there is now a famus "Idle wizard" game so i want something unique.
+
+some ideas another chat game me, not totally convinced
+
+The Wrong God is my favorite. It's short and odd, and it tells new players their role right away. It also carries the twist that you're an outsider among a hundred gods.
+
+Heard by One is the first line of the prophecy ("An exile, heard by a single god…"). It sounds mysterious, and it gets richer once players learn the verse.
+
+Are You Listening? is the last line of your Prologue. It talks straight to the player, the same way your scrolls do.
+
+Other directions
+
+If you want to keep the hook, Idle Exile and The Exile's Prayer focus on the wizard. Omni and God of Gods point at the ending and the stakes. Time Is Nothing and The Unmaking lean on the loops and erasure, which suit a game you replay. Divine Idle and Faith Idle keep the genre word, which helps people find it in search. The Borrowed Staff draws on the staff that changes through the story.
+
+I think i am more inclined for: The Wrong One
+
+it is interesting, and the abrevieation can be just TWO
+
+Send this to [[wt
+
+```
+
+
+```
+Date: 2026-12-06 15:27
+Author's note: Potential idea:
+
+Rather than change tier by level, make wizard change tier based on the main quest. Player as god could have some influence on push the wizardto follow main quest, even when ateist.
+
+For example when previous quest is done a new button on main quest appears in the actual quest scroll,  it is variable depending on the actual belief, but it will edd in the same thing, I am thiking in a nice multiquest line with perhaps a couple of forks to give some variety.
+
+Enemies can keep scaling with level, but at some point, the wizard can be just overpowered being only, bosses, rares and corrupt challenging because they can keep scaling forever with wizard  level.
+
+this way we can allow peaople that want to see everything to wait to do complete some parts of the main quest, also there is the "indirect farming experience" typical in rpgs.
+
+we can acomodate some areas like castle, duenon and grotto to be elevated level, they start with a multiplayer that reduce with time, so when wizard gets some levels he became okay with those ares. similar heidan, that could be one of the last zones wizard is confortoble entering.
+
+no restrictive enterin, the wizard can enter, but battles can be though even with a simple common enemy.
+
+Send this to thinker for analyses
+```
+

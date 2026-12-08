@@ -69,7 +69,12 @@ export function discover(stage) {
     stats.count('portal.found');
     stats.first('portal.firstFound');
     print(`<i>He marks ${SECRET_ROUTES[hit[0]].name.replace(' portal', ' tower')} on his map.</i>`);
+    const n = state.marks.length, first = n == 1;
+    const thought = hit[0] == 'portal_ciudad' ? 'It is the one he knew, and he had always taken it for a monument.' : first ? 'What is this? He wonders if it still works.' : '';
+    const count = !first ? `That makes ${ORDINALS[n - 1] || n + 'th'} tower like it, and he wonders if some mechanism uses them.` : '';
+    print(`<i>${[thought, count].filter(Boolean).join(' ')}</i>`);      // his first thoughts on each portal tower he finds
 }
+const ORDINALS = ['the first', 'the second', 'the third', 'the fourth', 'the fifth'];
 // He stands at a dead end: a sleeping portal's top counts as a visit.
 export function sleepingVisit(stage) {
     if (offTops[stage] && !knows(offTops[stage])) { stats.count('portal.asleepVisits'); stats.first('portal.firstAsleepVisit'); }

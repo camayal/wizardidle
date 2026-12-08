@@ -217,3 +217,57 @@ Author's note: statue in the castle (el_castillo_estatua) needs to be moved a li
 ```
 
 Dev note on the portal swap: in la_torre_portales (open and sealed, _off and the lit layers) the order is green Forest, amber Heidan, big purple Swamp, palantir, blue City, orange Desert. The purple arch is wider than the blue one, so it is a redraw, not a mirror; the exit spots in src/data/hotspots.js follow once the art is in.
+
+Moved from the dev inbox 2026-12-08 (author approved):
+
+```
+Date: 2026-11-29 16:59
+Author's note: we need a little pier outside the city
+```
+
+
+```
+Date: 2026-12-05 07:10
+Author's note: blink spell is good but isi skinda exaggerated, i need artist soft it a little bit
+```
+
+
+```
+Date: 2026-12-05 07:12
+Author's note: water prop in swamp is not good,
+```
+
+
+
+
+
+
+```
+Game test
+Wizard: level 3, HP 27 / 44, gold 40, faith 96
+Zone: Forest, stage 6
+On the scene: nothing
+Speed x1
+Date: 2026-12-05 13:41
+Author's note: this tower need polish the area were it is , it looks like crushing some trees
+```
+
+
+```
+Date: 2026-12-06 15:31
+Author's note: Fix caravana props, some logs are on top of strangers, remove props
+also talking about props, i need artist to check C:\Users\camayal\OneDrive\Documentos\GitHub\wizardidle-review\ToAddToInspire
+
+and 
+
+C:\Users\camayal\OneDrive\Documentos\GitHub\wizardidle-old-ideas\unorganzed_sprites\Sprites\Tiles Gervais
+
+to extract all possible props we can use, in that way we can avoid some props that are not working wwell (the ones that are too flat).
+```
+
+
+```
+Date: 2026-11-29 11:07
+Author's note: we need to indicate clearly what is the dice houses in the scene art with a poster or similar.
+```
+
