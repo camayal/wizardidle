@@ -154,3 +154,40 @@ The wizard walks along the walk line, so furniture drawn in diagonal isometric p
 4. Also check the props (img/objects and the scene props) and tell the author which ones are in diagonal isometric perspective. List only for props; redraw only if the author asks.
 
 - Border Bosque-Tundra (author, 2026-12-04): draw the border scene between the Forest and the Tundra, same size and style as the other borders in img/places/borders (e.g. border_pradera_dunas); drop it in the review drop as border_bosque_tundra.png for the author to approve. Dev wires it afterwards.
+
+Moved from the dev inbox 2026-12-08 (author approved sending to the artist):
+
+```
+Date: 2026-11-27 08:05
+Author's note: the caravan resque scene need to be revamp
+```
+
+
+```
+Date: 2026-11-27 10:20
+Author's note: [[wa improve past wizard gost, the lower part is weird, a little longer can be good
+```
+
+```
+Date: 2026-11-29 10:14
+Author's note: [[wa the tall version of el_bosque4 has some floating pixels on top of the spiderwebs
+```
+
+
+```
+Date: 2026-11-29 10:16
+Author's note: bosque_altar is having a weird arc on top of the ank, we can modify that, it is better to have a continous like of trees
+```
+
+
+```
+Date: 2026-11-29 10:52
+Author's note: trapdoor in healers cabin is very drawer-looking now. can we improve that [[wa
+```
+
+
+```
+Date: 2026-11-26 09:48
+Author's note: cueva6 needs that the little water has a small wall opening and look like a little cave with the pond inside
+```
+

@@ -127,3 +127,87 @@ The wizard sits on 19k gold at level 50 and 27k at 60 with an idle god (about 86
 - Midas's artefact (author, 2026-12-04; for a plan, then dev builds): when Midas learns of the danger of the wizard he hides and seals his teleport artefact. After he kills Midas, a note on Midas's study desk points to the quest (independent of portal activation); a secret, chance activity. The artefact sits in a RANDOM zone for each wizard (per wizard seed). He brings it to the Tower; the link to the palantir-like structure in the portal room comes by chance. It only gives access to the portal room (the throne and the other rooms stay locked following the story); when the Tower is fully accessible it gives access to the Tower and the whole Tower. While he is outcast from the Tower (levels 149-199) every arrival in the portal room is a fight against a guard mage. Dev notes: the Due\u00f1on pentagram secret route is the model; fights on arrival in a room are not built yet.
 
 - Portal activation quest (author, 2026-12-04; STILL TO THINK, for a plan): one quest per portal wakes it (five: City, Swamp bridge, Forest by the spring bridge, Desert, Heidan). Fixed so far: the portal tower is always open to him (he can walk up and see the empty arch); only waking waits for full Tower access (level to decide: placeholder Midas dead, 140; the Tower shuts floors 6 and 7 from 149 to 199, and the portal room is on floor 6); an awake portal always leads to the Tower's portal room; the portals join the travel graph and the optimal path; the map shows a tiny tower for each portal tower found and a spark in the portal's colour once it is awake. Open: what each quest asks (a visit, a hunt, an offering, an item), whether the five differ by zone, how they start (the wizard's wish, a note, an NPC), the reward and the story beat of the first one. Related: the Midas artefact note above.
+
+Moved from the dev inbox 2026-12-08:
+
+```
+Date: 2026-11-29 09:47
+Author's note: i loved my approach of putthing wizards name all the time in the console, but i am seeing this as tired repetition. send to Thinker for new ideas and check the console narrative style.
+```
+
+
+```
+Date: 2026-11-29 10:46
+Author's note: we have two posters with a dog in both taverns we need to develop a secret with that.
+
+there would be a very rare chance to find that dog in the town and city dog sprite is in the toadd folder is shared.
+
+when the encounter happen it can happen multiple things:
+1. wizard walks an pet the dog
+2. dog leaves while the wizard walks towards the dog
+3. dog is aggressive an bite the wizard when the reach the dog
+
+if 3 happens next time wizard finds the dog will be in battle like a regular animalejo
+if wizard kills the dog it will disapear from that wizard game, 
+
+also after 3 happens, other dogs can appear in city and town as animalejo (only the one in the poster is special)
+If the dog is killed we need to change the poster for other thing like a beerimage or similar, more tavern promotional.
+
+multiple achiements need to be related with this event:
+1. finding the dog, something like Wow the dog from the poster
+2. when dog kills wizard in bite event (wizard need to be very low level to die here) -- legendari ach for sure
+3. kill the dog in a battle
+4. being killed by the dog in battle
+5. being killed by the dog in battle and being bite by the dog
+
+thoughts?
+```
+
+
+```
+Date: 2026-11-29 10:52
+Author's note: i want a big change with tundra and wizard towwer regions. that should be a chain of mountains, so in some scenes in the prairie that that is visible of the distance we need to adapt them to make the chain of mountains, map also need to be modified
+```
+
+
+```
+Date: 2026-11-29 11:04
+Author's note: BIG feature, let [[wt to coordinate, weather, day and night.
+
+1. remove all sky and make it transparent
+2. artist create a underlay that is the sky, the sky is the same but some scenes enviroments can change the hue (swamp, tundra, etc.) 
+3. create a sun with minisun and 2 moons rotation cycle. despite it is 2 suns, they are link smaller sun rotate around bigger sun. two moons need something astronomically accurate., for example some nights are longer thatn others????
+
+day and night need to be implemented, perhaps a over over layer can achieve this, think about from code perspective
+light sources need to be reimagine, perhaps at night staff produce constant light for the wizard
+
+then weather, simple like:
+rain
+cloudy sky
+clear sky
+snow in the tundra
+blizzard n the tundra
+sand storms
+high and low tide
+
+for this first phase those are only decoration, in future develoment sessions we need to make this influential
+```
+
+
+```
+Date: 2026-11-27 10:36
+Author's note: for [[wt  when wizard got a top level when he is king again game play can change, small enemies can fly away, also he will be a little more in his tower, we need a dice house in the tower, the enemy is a magic entity that play games. his quest are only get rares and get bosses. but instead of he traverl to get the quest, hunters go to the tower to ask him it.
+
+in that momen we need to implement an event called Throne (also useful after midas is killed). in thone he just sit in the throne for tome periods of time and people is comming asking for money, decisions or big quests or favors. 
+
+other events are also okay but we need to design a mechanism that indicate the wizard to stay in tower a little more.
+
+Traveling using the tower can be easy when is possible (check story) portals will be liknked to different areas in the world.
+
+in quests we hacn have a final thing that detonates the final quest. Look ing for you. My main idea is after activate that depending of the belif  wizard find the way to find the healer cabin, and go there, use a knowdlesge got in previous chapter to open the trapdoor and decend
+
+that is fine a spot, another knowdleat allow him to open a portal, that portal move the wizard to the divine realm 
+
+there you are and the final battle starts.
+```
+

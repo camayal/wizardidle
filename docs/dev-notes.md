@@ -59,23 +59,8 @@ Author's note: lamina7 y lamina6 (now the borders border_cueva_mina_w and border
 ```
 
 ```
-Date: 2026-11-26 09:48
-Author's note: cueva6 needs that the little water has a small wall opening and look like a little cave with the pond inside
-```
-
-```
-Date: 2026-11-27 08:05
-Author's note: the caravan resque scene need to be revamp
-```
-
-```
 Date: 2026-11-27 09:33
 Author's note: i need a play test dev console, i already create x1000, but i would like to see plots of every important parameter to follow in the right
-```
-
-```
-Date: 2026-11-27 09:50
-Author's note: there are things that are not being control byt the main look, for example dreams, entrance animations. I think we should keep everythign under the same loop right?
 ```
 
 ```
@@ -83,27 +68,6 @@ Date: 2026-11-27 10:01
 Author's note: idea, we can create another tab called stat for nerd, it is hidden, just in information scroll we can hide an option to activate it, that will be plots for different things along the time, same plot differnt options.
 
 options can be simple lines of text, bold when the stat is shown
-```
-
-```
-Date: 2026-11-27 10:20
-Author's note: [[wa improve past wizard gost, the lower part is weird, a little longer can be good
-```
-```
-Date: 2026-11-27 10:36
-Author's note: for [[wt  when wizard got a top level when he is king again game play can change, small enemies can fly away, also he will be a little more in his tower, we need a dice house in the tower, the enemy is a magic entity that play games. his quest are only get rares and get bosses. but instead of he traverl to get the quest, hunters go to the tower to ask him it.
-
-in that momen we need to implement an event called Throne (also useful after midas is killed). in thone he just sit in the throne for tome periods of time and people is comming asking for money, decisions or big quests or favors. 
-
-other events are also okay but we need to design a mechanism that indicate the wizard to stay in tower a little more.
-
-Traveling using the tower can be easy when is possible (check story) portals will be liknked to different areas in the world.
-
-in quests we hacn have a final thing that detonates the final quest. Look ing for you. My main idea is after activate that depending of the belif  wizard find the way to find the healer cabin, and go there, use a knowdlesge got in previous chapter to open the trapdoor and decend
-
-that is fine a spot, another knowdleat allow him to open a portal, that portal move the wizard to the divine realm 
-
-there you are and the final battle starts.
 ```
 
 ```
@@ -127,81 +91,6 @@ Say [[wa that get inspiration from these to see what we can have, from version d
 ```
 Date: 2026-11-29 09:23
 Author's note: we need ai battle for sure
-```
-
-```
-Date: 2026-11-29 09:47
-Author's note: i loved my approach of putthing wizards name all the time in the console, but i am seeing this as tired repetition. send to Thinker for new ideas and check the console narrative style.
-```
-
-```
-Date: 2026-11-29 10:14
-Author's note: [[wa the tall version of el_bosque4 has some floating pixels on top of the spiderwebs
-```
-
-```
-Date: 2026-11-29 10:16
-Author's note: bosque_altar is having a weird arc on top of the ank, we can modify that, it is better to have a continous like of trees
-```
-
-```
-Date: 2026-11-29 10:46
-Author's note: we have two posters with a dog in both taverns we need to develop a secret with that.
-
-there would be a very rare chance to find that dog in the town and city dog sprite is in the toadd folder is shared.
-
-when the encounter happen it can happen multiple things:
-1. wizard walks an pet the dog
-2. dog leaves while the wizard walks towards the dog
-3. dog is aggressive an bite the wizard when the reach the dog
-
-if 3 happens next time wizard finds the dog will be in battle like a regular animalejo
-if wizard kills the dog it will disapear from that wizard game, 
-
-also after 3 happens, other dogs can appear in city and town as animalejo (only the one in the poster is special)
-If the dog is killed we need to change the poster for other thing like a beerimage or similar, more tavern promotional.
-
-multiple achiements need to be related with this event:
-1. finding the dog, something like Wow the dog from the poster
-2. when dog kills wizard in bite event (wizard need to be very low level to die here) -- legendari ach for sure
-3. kill the dog in a battle
-4. being killed by the dog in battle
-5. being killed by the dog in battle and being bite by the dog
-
-thoughts?
-```
-
-```
-Date: 2026-11-29 10:52
-Author's note: i want a big change with tundra and wizard towwer regions. that should be a chain of mountains, so in some scenes in the prairie that that is visible of the distance we need to adapt them to make the chain of mountains, map also need to be modified
-```
-
-```
-Date: 2026-11-29 10:52
-Author's note: trapdoor in healers cabin is very drawer-looking now. can we improve that [[wa
-```
-
-```
-Date: 2026-11-29 11:04
-Author's note: BIG feature, let [[wt to coordinate, weather, day and night.
-
-1. remove all sky and make it transparent
-2. artist create a underlay that is the sky, the sky is the same but some scenes enviroments can change the hue (swamp, tundra, etc.) 
-3. create a sun with minisun and 2 moons rotation cycle. despite it is 2 suns, they are link smaller sun rotate around bigger sun. two moons need something astronomically accurate., for example some nights are longer thatn others????
-
-day and night need to be implemented, perhaps a over over layer can achieve this, think about from code perspective
-light sources need to be reimagine, perhaps at night staff produce constant light for the wizard
-
-then weather, simple like:
-rain
-cloudy sky
-clear sky
-snow in the tundra
-blizzard n the tundra
-sand storms
-high and low tide
-
-for this first phase those are only decoration, in future develoment sessions we need to make this influential
 ```
 
 ```

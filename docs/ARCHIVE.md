@@ -3270,3 +3270,10 @@ The mysterious book – Decode passages to discover spells or hidden locations.
 - Capricor trophy: art in img/objects/item_trophy_capricor.png and shown in the quest row; hung over the counter at x=222,y=-5 (author said 'on top of the table', 2026-11-24; the old note follows): the main hut wall (el_poblado_cazadores.png) has no free 32 px spot (wall only 22 px tall, rows 9-30, full of posters). Artist's closest spots: x=222,y=-5 (covers the right poster) or x=179,y=-5 (covers the first poster); or the artist redraws the scene without a poster. Waiting for the author's pick; the hanging also needs state.trophies to carry the capricor (trophyBoss only knows bosses).
 
 (11, part) QUESTS.md cap 3 / stale CHANGELOG bullet: plan already archived, bullet gone.
+
+```
+Date: 2026-11-27 09:50
+Author's note: there are things that are not being control byt the main look, for example dreams, entrance animations. I think we should keep everythign under the same loop right?
+```
+
+(answered by dev 2026-12-08: loop.js is the one setInterval with named clocks; entrance and walk animations in ui/render.js run on their own requestAnimationFrame loops and rescuers.js uses real-time setTimeout beats; dreams and entrances are not clocks in loop.js.)
