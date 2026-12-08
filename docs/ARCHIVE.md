@@ -3336,3 +3336,9 @@ Author's note: when he left a region, sometimes need topass multipl efilling sce
 ## Open bug (dev, 2026-12-04): the portal tower scenarios do not make him go up
 Dev panel scenarios 'Portal tower: <place>, awake/asleep' (src/dev/portalWalk.js, tests.js portalWalk): the author reports he never goes up from the base to the top. Checked by reading, not run: the base-top links exist in travel.json (la_Ciudad6|la_Ciudad7, el_Bosque6|el_Bosque7, ...), the walk needs no door hotspot (without an exit mark he walks off the right edge), run.walkPick returns the top from moves(base). Not yet explained. Also: the Forest, Desert and Swamp bases are linked to other zones, so canLeave in events.js exploreOn lets them leave the zone instead of going up (walkPick gets the destinations list and returns null). Next: the author sends the console lines ('scene ...', '[dev]', red errors) of the City awake scenario and what he sees; then trace run.walkPick / moves(la_Ciudad6) in the browser.
 
+
+```
+Date: 2026-12-04 21:33
+Author's note: gravedigger apparetnly is not working well
+```
+(removed 2026-12-08: the author will investigate the gravedigger himself.)

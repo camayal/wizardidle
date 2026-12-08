@@ -118,6 +118,7 @@ Quest X on the map: take a quest that names its place, open the map; the red X s
 
 ## Dev round 2026-12-08
 - [ ] Dev panel > scenarios 'Portal tower: <place>, awake/asleep' and the grand tour: he goes up from the base (also Forest, Desert, Swamp), an awake top steps into the Tower, an asleep top pauses and walks back.
-- [ ] A god's touch or nudge line in the console: gold pulses, a star, stays gold.
+- [ ] Tap a nudge spot: the Providence flash in the scene is about three times bigger (the console line is the old style again).
+- [ ] A tower's awake portal: he walks to the arch (x about 108 on the top), melts away, appears at that tower's portal in the portal room; from the room he melts away at a portal and appears at the arch on the top.
 - [ ] With a quest in hand the exploring lines speak of the quest (hunt, explore, delivery, study, shrine).
 - [ ] Leaving a region over filling scenes or a bridge prints 'sets out to leave the X, bound for the Y' and later 'has left the X behind'.

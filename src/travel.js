@@ -18,7 +18,7 @@ import { config } from './config.js';
 import { addXP } from './wizard.js';
 import { steer, onStep } from './quests.js';
 import { hotspots } from './data/hotspots.js';
-import { PORTALS, PORTAL_ROOM } from './data/portals.js';
+import { PORTALS, PORTAL_ROOM, PORTAL_TOP_X } from './data/portals.js';
 import { playTowerPan, towerFirstArrival } from './ui/towerPan.js';
 import { drawWizard, fadeScene, loadBackground, printIn, setFacing, showStage, walkAcross, walkDeadEnd, walkVanish, walkThroughScene, walkWizardTo, wizardName } from './ui/render.js';
 const print = printIn('journey');      // the console category (Settings: Text in the console)
@@ -312,6 +312,16 @@ function visitPier(onArrive) {
     walkAcross(pierWalk(state.zone.current + state.zone.stage), showStage, onArrive);
 }
 
+// A hop between a tower's top and the Tower's portal room: where he melts away and where he appears (offsets are the spot's centre), or null.
+// On the top the portal is the arch (PORTAL_TOP_X, not the stairs); in the room it is that tower's own portal (its exit spot).
+function portalHop(from, to) {
+    const p = Object.values(PORTALS).find((q) => (from === q.top && to === PORTAL_ROOM) || (from === PORTAL_ROOM && to === q.top));
+    if (!p) return null;
+    const inRoom = doorOf(PORTAL_ROOM, null, p.top);
+    if (inRoom == null) return null;
+    return from === p.top ? { out: PORTAL_TOP_X, land: inRoom } : { out: inRoom, land: PORTAL_TOP_X };
+}
+
 // Steps of travelling: leave the zone, enter a new one and show its legend.
 function changeLocality() {
     run.multipleEventsCounter += 1;
@@ -323,6 +333,18 @@ function changeLocality() {
             const origin = state.zone.current + state.zone.stage;
             getZone();
             run.crossing = crossing(origin, state.zone.current + state.zone.stage);
+            const hop = portalHop(origin, state.zone.current + state.zone.stage);
+            if (hop) {       // a portal (author, 2026-12-08): he walks to the portal itself, melts away and appears at the portal on the other side, then the event is over
+                run.crossing = null; run.leavingFar = null;
+                loop.stop("event");
+                print(`${wizardName()} steps into the portal`);
+                toll(origin, state.zone.current + state.zone.stage);
+                walkVanish(hop.out - 48, 0, () => {
+                    showStage();
+                    print(`${wizardName()} is entering to the ${zones[state.zone.current].name}, ${pickRandomItem(zones[state.zone.current].legend)}`);
+                }, hop.land - 48, () => { addXP(1); run.previousEvent = "changeLocality"; endEvent(); nextEvent(); });
+                break;
+            }
             // several scenes lie between the two regions (filling scenes, a bridge): he only sets out now and has left when the last one is behind him (author, 2026-12-07)
             run.leavingFar = run.crossing && run.crossing.steps.length > 1 ? state.zone.last : null;
             print(run.leavingFar ? `${wizardName()} sets out to leave the ${zones[state.zone.last].name}, bound for the ${zones[state.zone.current].name}` : `${wizardName()} left the ${zones[state.zone.last].name}`);

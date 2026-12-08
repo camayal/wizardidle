@@ -71,10 +71,6 @@ those will be normal scenes (base of the tower) and the top of the tower with th
 tower must be located in the center of the scene
 ```
 
-```
-Date: 2026-12-04 21:33
-Author's note: gravedigger apparetnly is not working well
-```
 Dev check 2026-12-08, by reading: zones el_Castillo, el_Duenon and la_Gruta do pick him (BY_ZONE), the art rescuer_digger.png exists, the taint is wired in combat.js and the scene is src/rescuers.js fall(); nothing found wrong. Needs the author's description (what he sees, which zone) or the Faith > Rescue scene: digger test.
 
 ```

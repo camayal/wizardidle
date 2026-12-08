@@ -19,3 +19,5 @@ export const PORTALS = {
 };
 // The colour of each portal (the Tower's portal room, same as the art): the spark on its map mark once it is awake.
 export const PORTAL_COLOR = { ciudad: '#4fc3f7', pantano: '#d946ef', bosque: '#4ade80', desierto: '#fb923c', heidan: '#facc15' };
+// Where the awake portal stands on every tower's top scene (the arch in the art spans x 90-127): he walks here to step through, and appears here coming out of it.
+export const PORTAL_TOP_X = 108;

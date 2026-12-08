@@ -1294,7 +1294,7 @@ function fx(kind, data) { return !prefs.textFx ? data : `<span class="fx fx${kin
 // A line about the god's own doing (a touch, a nudge): a gold light (the Bless effect); the console waits 2.6 s so it is seen.
 function printDivine(data, minor = false) {
     if (run.simulation || prefs.line_divine === false) return;
-    print(fx('Bless', `✦ ${data}`), minor, true, 'divine');
+    print(fx('Bless', data), minor, true, 'divine');
     holdUntil = performance.now() + DIVINE_HOLD_MS;
     clearTimeout(holdTimer);
     holdTimer = setTimeout(() => { holdUntil = 0; const q = held; held = []; q.forEach(([d, m, c]) => print(d, m, false, c)); }, DIVINE_HOLD_MS);

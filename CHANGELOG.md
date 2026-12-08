@@ -1,7 +1,8 @@
 # Changelog
 
+- A portal now works as a portal: on a tower's top he walks to the arch (not the stairs), melts away like the bosses do and appears at that tower's own portal in the Tower's portal room; coming back he melts away at the portal and appears at the arch.
 - The dev portal tower scenarios now go up the tower (the Forest, Desert and Swamp bases used to leave the zone by chance) and an awake portal's top steps through to the Tower; the grand tour leaves only through portals.
-- The god's own lines (touches and nudges) are flashier: three gold pulses, a star in front, and the line stays gold with a soft glow.
+- The Providence flash that answers a nudge in the scene is three times bigger.
 - While he explores with a quest in hand the console speaks of it (the hunt's prey, the errand's place, the parcel, the study, the shrine) instead of the generic exploring line.
 - Leaving a region over several scenes now says he sets out to leave it, bound for the next one, and that he has left it behind when the last scene is passed.
 - Finding a portal tower now makes him think aloud: the first one he wonders if it still works, the City one he had taken for a monument, and each next one he counts and wonders if some mechanism uses them.

@@ -15,7 +15,7 @@ import { SCENE_ROWS } from './data/sceneRows.js';
 
 
 // Play a spell animation from img/<spell>.png on the wizard or the enemy (bigger on a critic) and its sound.
-// at: {x, y} in scene sprite px (the lower 64 rows, 256 x 64) to place the effect somewhere else, e.g. above a find.
+// at: {x, y[, scale]} in scene sprite px (the lower 64 rows, 256 x 64) to place the effect somewhere else, e.g. above a find; scale draws it bigger around the same centre.
 function spell(img, pj, critic = 0, center = 0, at = null, silent = false){
     if (run.simulation) return;
     const frameWidth = spells[img].size || 30, frameHeight = spells[img].h || frameWidth, gap = spells[img].gap ?? 1;    // size of one frame in the sprite sheet and the gutter between frames (the 30 px ones)
@@ -91,7 +91,7 @@ function spell(img, pj, critic = 0, center = 0, at = null, silent = false){
         let y = (at ? at.y * unit : ui.headLevel * topMultiHeadLocation) + lift;
         cellCtx.clearRect(0, 0, frameWidth, frameHeight);
         cellCtx.drawImage(myImage, shift, 0, frameWidth, frameHeight, 0, 0, frameWidth, frameHeight);
-        let side = ui.squareSide * multiSize * frameWidth / 30, sideH = side * frameHeight / frameWidth, pad = (ui.squareSide * multiSize - side) / 2, padY = (ui.squareSide * multiSize - sideH) / 2;     // a smaller sprite stays centred where a 30 px one would sit
+        let side = ui.squareSide * multiSize * frameWidth / 30 * ((at && at.scale) || 1), sideH = side * frameHeight / frameWidth, pad = (ui.squareSide * multiSize - side) / 2, padY = (ui.squareSide * multiSize - sideH) / 2;     // a smaller sprite stays centred where a 30 px one would sit
         if (spells[img].exact) {        // drawn 1:1 in art pixels, centred over the enemy, its bottom on the walk line (the Wrath strike)
             side = frameWidth * unit; sideH = frameHeight * unit; pad = 0; padY = 0;
             if (!at) { x = ui.squareSide * 6 + (ui.squareSide - side) / 2; y = lift - (SCENE_ROWS - 64) * unit; }
