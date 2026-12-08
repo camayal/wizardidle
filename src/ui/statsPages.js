@@ -326,7 +326,7 @@ function relicsSection() {
         line('Relics found', `${n(stats.get('relic.found'))} of ${n(relics.filter((r) => r.pool !== false).length)}`) +
         line('Given for quests', n(stats.get('relic.from.quest'))) +
         line('Found in chests', n(stats.get('relic.from.chest'))) +
-        line('Found among a boss's belongings', n(stats.get('relic.from.boss')));
+        line("Found among a boss's belongings", n(stats.get('relic.from.boss')));
 }
 
 function achievementsSection() {
