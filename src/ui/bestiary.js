@@ -72,7 +72,7 @@ export function bestiaryPageHtml() {
     return `<div style='text-align:center'>${found} of ${total} creatures seen, ${defeated} defeated</div>` +
         (met.length ? met.map(familySection).join('') : '<br>No creature defeated yet.<br>') +
         (bossMet ? "<br><span class='subtitles'>Bosses</span><br>" +
-            bosses.map((b) => cell(b, stats.get(`seen.boss.${b}`), stats.get(`kill.boss.${b}`), 1.25)).join('') : '') +
+            bosses.map((b) => cell(b === 'etymos' && state.fragments?.broken ? 'etymos_cracked' : b, stats.get(`seen.boss.${b}`), stats.get(`kill.boss.${b}`), 1.25)).join('') : '') +
         // the hydras are a secret (they only come after the hydra mystery): stains until met
         (hydraMet || fragMet || state.fragments?.broken ? "<br><span class='subtitles'>Secrets</span><br>" : '') +
         (hydraMet ? hydras.map((h) => cell(`${h}${hydraHeads(h)}`, stats.get(`seen.hydra.${h}`), stats.get(`kill.hydra.${h}`), 1.25, 'Secret')).join('') : '') +
