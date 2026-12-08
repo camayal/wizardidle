@@ -54,74 +54,8 @@ Read first: docs/plans/for_implementation_faith.md (section 13 build order) and 
 - Handoff 2026-11-26 (dev, end of session): rescuers are DONE except the gravedigger's sin push (thinker: what it is, how long, how he leaves sin, reward, who it affects) and the own potion (needs a potion item and loot hooks). Built this session, all UNTESTED in a browser: rescue as a scene (src/rescuers.js rescueScene: fade, dream, wake at x=32; camp overlay and folk in src/ui/camp.js; dev tests Faith > Rescue scene), caravan relocation to open zones, story rescuers (staff VI-VII, Last Escape X, reforged staff XI) and the chapter X belief lock, the tall Wrath (sword a, pillar b; spell canvas grows upward), the viewer ALWAYS tall (no setting; scenes without tall art show black above; 67 zone scenes, 28 connector scenes and casadados need tall art, list in the review drop tall_todo.txt, waiting for the author's order), the quest bubble mark unmirrored, the faith line after a fall. Next: the author's three connector notes (intersection as a connection, walk into the next scene after a connection, pier teleporting to town skipping the bridge), a browser test pass, chapter VIII death scene, Last Escape burn counter.
 
 ```
-Date: 2026-11-26 09:48
-Author's note: lamina7 y lamina6 (now the borders border_cueva_mina_w and border_cueva_mina_e, 2026-12-01; for artist) need rework on the tall scene the junktion is not nice, perhaps the overlay need to be considered in the artistic desing
-```
-
-```
 Date: 2026-11-27 09:33
 Author's note: i need a play test dev console, i already create x1000, but i would like to see plots of every important parameter to follow in the right
-```
-
-```
-Date: 2026-11-27 10:01
-Author's note: idea, we can create another tab called stat for nerd, it is hidden, just in information scroll we can hide an option to activate it, that will be plots for different things along the time, same plot differnt options.
-
-options can be simple lines of text, bold when the stat is shown
-```
-
-```
-Date: 2026-11-28 20:03
-Author's note: Full tower needs some improvements. I love bannes and win 5 floor windows in version a, but  i love windoes for floor 4 and 7 in version c.
-
-So in summary, a version full_a with floor 4 and 7 from version full_c.
-
-so version d would be a mix of both towers.
-
-not sure about the snowy aspect in version c. 
-
-Additionally, y put some images about "mage towers" i think a full column-like building like now is not very interesting, changes in width give aa very intersting aspect to the tower, for example:
-C:\Users\camayal\OneDrive\Documentos\GitHub\wizardidle-review\wizard-tower-screenshots-1.png
-C:\Users\camayal\OneDrive\Documentos\GitHub\wizardidle-review\f0f7756c90f0128c7a440e01b645ddc2.jpg
-C:\Users\camayal\OneDrive\Documentos\GitHub\wizardidle-review\d77d1a10823fba1705ae41e1f58b16bc.png
-
-Say [[wa that get inspiration from these to see what we can have, from version d create 3 to 4 drafts
-```
-
-```
-Date: 2026-11-29 11:10
-Author's note: BIG artist task. expand all the scene spells to the new scene viewer dimensions
-```
-
-```
-Date: 2026-11-29 16:59
-Author's note: -
-```
-
-```
-Date: 2026-11-29 20:47
-Author's note: For thinker:
-
-I would like to systems:
-Eat
-Sleep already implemented but make more elaborated, for example, amke healing after battle just a healing power and done, but wizard start geting fatigue, with ay and night cycle this is imperative. camping still will be something, but he can have ambush attacts, or robberies
-Rest or hobby (fishing, gather ingredients, gambling, studying, etc)
-```
-
-
-```
-Date: 2026-11-29 20:55
-Author's note: In order to fit better with some modifications we have in the game, I think it is imperative to have an Alchemist hut in the swamp; this would be a merchant, quest giver, and also an inn.
-```
-
-```
-Date: 2026-11-29 21:04
-Author's note: For thinker to consult artist. some of the old scenes have obstacles in the middle of the walkline. better approach to fix that:
-
-1. redo all those scenes to move or remove them?"
-2. detect and mark them, whenever the wizard encounter them he can jump (shot obstacles), of he can do a Blink (short distance wizard teleportation)
-
-Teleportation will be important in the future, with more powerful wizard, he can jump dynamic scenes making travel from one point to another easy but not inmediate. That will be overpowered when he reach top parts of the midas tower where some strategicaly located tower points will be used as one of the main mechanisms for travel.
 ```
 
 ```
@@ -136,21 +70,6 @@ those will be normal scenes (base of the tower) and the top of the tower with th
 
 tower must be located in the center of the scene
 ```
-
-```
-Date: 2026-11-29 21:49
-Author's note: when Midas is defeated we need to add the event when enters in the towers room where the midas picture is that the wizard cast a fire spell the picture is in flmames and them burned. from that point that scene will only show the burned picture. (marked as secret)
-```
-
-
-
-
-
-```
-Date: 2026-12-03 (dev, from the author's chat)
-Full right-to-left (for [[wt first, then dev): make walks, battles, events, everything work both ways, so the Tower can be walked clockwise and anticlockwise and trips east to west or north to south get their own scenes. Today only crossings (walkAcross dir -1, mirror) and crossing fights (setFacing) go right to left; plain moves (walkThroughScene), events, shrines, inns, entrances and normal fights are left to right. Needs a trip heading (ui.heading, from map position or Tower room order) that picks the exit side, the entry side and the mirrored fight spot.
-```
-
 
 ## Open bug (dev, 2026-12-04): the portal tower scenarios do not make him go up
 Dev panel scenarios 'Portal tower: <place>, awake/asleep' (src/dev/portalWalk.js, tests.js portalWalk): the author reports he never goes up from the base to the top. Checked by reading, not run: the base-top links exist in travel.json (la_Ciudad6|la_Ciudad7, el_Bosque6|el_Bosque7, ...), the walk needs no door hotspot (without an exit mark he walks off the right edge), run.walkPick returns the top from moves(base). Not yet explained. Also: the Forest, Desert and Swamp bases are linked to other zones, so canLeave in events.js exploreOn lets them leave the zone instead of going up (walkPick gets the destinations list and returns null). Next: the author sends the console lines ('scene ...', '[dev]', red errors) of the City awake scenario and what he sees; then trace run.walkPick / moves(la_Ciudad6) in the browser.
@@ -181,11 +100,6 @@ Author's note: nudges need to be more clear and flashy, they are very subtle now
 ```
 
 ```
-Date: 2026-12-05 07:08
-Author's note: ask artist to create some props for filling scenes per habitat were the wizard can use blink, so little obstacles, for example a bounder in the grotto, a lava patch in the magma chamber,  some logs on the road. we need to specify those props are walk obstacles, so when the filling scenes have them  we need to adapt them properly
-```
-
-```
 Date: 2026-12-05 08:56
 Author's note: map scroll is not working properly, it is not filling the width of the scroll and the title and subtitle is not keepiing the regualr size of other scrolls. I know map scroll is differnt because it has a zoomable map, but please check this to fix it.
 
@@ -211,16 +125,6 @@ with each one we can add texk like another one,  this is the ## he has found, he
 ```
 Date: 2026-12-06 13:05
 Author's note: we need to improve the quest executions,  explorations need to show related text with thecurrent quests
-```
-
-```
-Date: 2026-12-06 15:32
-Author's note: develop quest regarding the dog, checknotes
-```
-
-```
-Date: 2026-12-06 15:32
-Author's note: we need minimap for village and city
 ```
 
 ```

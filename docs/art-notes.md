@@ -271,3 +271,48 @@ Date: 2026-11-29 11:07
 Author's note: we need to indicate clearly what is the dice houses in the scene art with a poster or similar.
 ```
 
+
+Moved from the dev inbox 2026-12-08 (author approved):
+
+```
+Date: 2026-11-26 09:48
+Author's note: lamina7 y lamina6 (now the borders border_cueva_mina_w and border_cueva_mina_e, 2026-12-01; for artist) need rework on the tall scene the junktion is not nice, perhaps the overlay need to be considered in the artistic desing
+```
+
+
+```
+Date: 2026-11-28 20:03
+Author's note: Full tower needs some improvements. I love bannes and win 5 floor windows in version a, but  i love windoes for floor 4 and 7 in version c.
+
+So in summary, a version full_a with floor 4 and 7 from version full_c.
+
+so version d would be a mix of both towers.
+
+not sure about the snowy aspect in version c. 
+
+Additionally, y put some images about "mage towers" i think a full column-like building like now is not very interesting, changes in width give aa very intersting aspect to the tower, for example:
+C:\Users\camayal\OneDrive\Documentos\GitHub\wizardidle-review\wizard-tower-screenshots-1.png
+C:\Users\camayal\OneDrive\Documentos\GitHub\wizardidle-review\f0f7756c90f0128c7a440e01b645ddc2.jpg
+C:\Users\camayal\OneDrive\Documentos\GitHub\wizardidle-review\d77d1a10823fba1705ae41e1f58b16bc.png
+
+Say [[wa that get inspiration from these to see what we can have, from version d create 3 to 4 drafts
+```
+
+
+```
+Date: 2026-11-29 11:10
+Author's note: BIG artist task. expand all the scene spells to the new scene viewer dimensions
+```
+
+
+```
+Date: 2026-12-05 07:08
+Author's note: ask artist to create some props for filling scenes per habitat were the wizard can use blink, so little obstacles, for example a bounder in the grotto, a lava patch in the magma chamber,  some logs on the road. we need to specify those props are walk obstacles, so when the filling scenes have them  we need to adapt them properly
+```
+
+
+```
+Date: 2026-12-06 15:32
+Author's note: we need minimap for village and city
+```
+

@@ -291,3 +291,65 @@ no restrictive enterin, the wizard can enter, but battles can be though even wit
 Send this to thinker for analyses
 ```
 
+
+Moved from the dev inbox 2026-12-08:
+
+```
+Date: 2026-11-29 20:47
+Author's note: For thinker:
+
+I would like to systems:
+Eat
+Sleep already implemented but make more elaborated, for example, amke healing after battle just a healing power and done, but wizard start geting fatigue, with ay and night cycle this is imperative. camping still will be something, but he can have ambush attacts, or robberies
+Rest or hobby (fishing, gather ingredients, gambling, studying, etc)
+```
+
+
+
+```
+Date: 2026-11-29 20:55
+Author's note: In order to fit better with some modifications we have in the game, I think it is imperative to have an Alchemist hut in the swamp; this would be a merchant, quest giver, and also an inn.
+```
+
+
+```
+Date: 2026-11-29 21:04
+Author's note: For thinker to consult artist. some of the old scenes have obstacles in the middle of the walkline. better approach to fix that:
+
+1. redo all those scenes to move or remove them?"
+2. detect and mark them, whenever the wizard encounter them he can jump (shot obstacles), of he can do a Blink (short distance wizard teleportation)
+
+Teleportation will be important in the future, with more powerful wizard, he can jump dynamic scenes making travel from one point to another easy but not inmediate. That will be overpowered when he reach top parts of the midas tower where some strategicaly located tower points will be used as one of the main mechanisms for travel.
+```
+
+
+```
+Date: 2026-11-29 21:49
+Author's note: when Midas is defeated we need to add the event when enters in the towers room where the midas picture is that the wizard cast a fire spell the picture is in flmames and them burned. from that point that scene will only show the burned picture. (marked as secret)
+```
+
+
+
+
+
+
+```
+Date: 2026-12-03 (dev, from the author's chat)
+Full right-to-left (for [[wt first, then dev): make walks, battles, events, everything work both ways, so the Tower can be walked clockwise and anticlockwise and trips east to west or north to south get their own scenes. Today only crossings (walkAcross dir -1, mirror) and crossing fights (setFacing) go right to left; plain moves (walkThroughScene), events, shrines, inns, entrances and normal fights are left to right. Needs a trip heading (ui.heading, from map position or Tower room order) that picks the exit side, the entry side and the mirrored fight spot.
+```
+
+
+
+```
+Date: 2026-11-27 10:01
+Author's note: idea, we can create another tab called stat for nerd, it is hidden, just in information scroll we can hide an option to activate it, that will be plots for different things along the time, same plot differnt options.
+
+options can be simple lines of text, bold when the stat is shown
+```
+
+
+```
+Date: 2026-12-06 15:32
+Author's note: develop quest regarding the dog, checknotes
+```
+
