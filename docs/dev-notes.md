@@ -179,4 +179,3 @@ The three approaches can coexist. The journal style is the primary narrative dir
 ```
 
 
-- Wizard status icons (2026-12-08): BUILT with dot stand-ins (src/statuses.js). Waiting for the artist's icons: copy them as img/ui/status_<id>.png (ids taint, poison, stone, charm, frozen, shaken) and add each id to HAS_ICON in src/statuses.js. Untested in a browser; the layout under the plate (statusIcons in layout.js) needs an eye on phone and compact layouts.

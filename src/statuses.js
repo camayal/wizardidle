@@ -6,7 +6,7 @@
 import { fight } from './runtime.js';
 import { isTainted } from './taint.js';
 
-const HAS_ICON = new Set();      // ids whose img/ui/status_<id>.png has been wired (none yet: coloured dots)
+const HAS_ICON = new Set(["poison", "taint", "stone", "charm", "frozen", "shaken"]);      // ids with img/ui/status_<id>.png (all six wired)
 
 export const statuses = [
     { id: "taint",  text: "Tainted by the gravedigger: heals work weaker",   color: "#6a7a52", on: () => isTainted() },
