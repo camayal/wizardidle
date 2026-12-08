@@ -123,3 +123,4 @@ Quest X on the map: take a quest that names its place, open the map; the red X s
 - [ ] With a quest in hand the exploring lines speak of the quest (hunt, explore, delivery, study, shrine).
 - [ ] Leaving a region over filling scenes or a bridge prints 'sets out to leave the X, bound for the Y' and later 'has left the X behind'.
 - [ ] On a tower top he does not walk to his usual place after appearing (fade out and fade in at the portal and the stairs).
+- [ ] Portal pull: at a tower's arch and the Tower's portal room he rises into the portal as a shrinking dot, and comes out of the other as a dot growing back (check the height matches each portal's centre; tune `rise` in portalHop, src/travel.js).

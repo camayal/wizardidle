@@ -484,14 +484,35 @@ function walkDeadEnd(stop, stay, changeScene, onArrive) {
 // A portal tower's door (author, 2026-12-05): he walks to the door spot, melts away there (only he fades, the scene stays), the scene changes and
 // he appears at the spot `land` (an offset) of the next scene, fading in. `stay`: ms he watches first (a sleeping portal).
 const VANISH_MS = 700;
+const DOT_MS = 1100;
+// A portal (author, 2026-12-08): it hangs higher than him, so it drags him up and he shrinks to a dot that goes into its centre; the one he comes out of
+// shows him as a dot at its centre that drops and grows back to himself. rise: how many sprite px his body centre lies below the portal's (a portal top's arch, the room's portals).
+const DOT = [
+    { transform: "translateY(0) scale(1)", filter: "brightness(1)", opacity: 1 },
+    { transform: "translateY(calc(var(--rise) * 0.35)) scale(0.7)", filter: "brightness(1.8) saturate(0.5)", opacity: 1, offset: 0.4 },
+    { transform: "translateY(var(--rise)) scale(0.05)", filter: "brightness(5) saturate(0)", opacity: 1, offset: 0.92 },
+    { transform: "translateY(var(--rise)) scale(0.02)", filter: "brightness(5) saturate(0)", opacity: 0 },
+];
+function dotAway(inward, rise, done) {
+    if (run.simulation || !pjCanvas.animate) return done();
+    const unit = ui.charWidth / 32;
+    pjCanvas.style.setProperty("--rise", `${-rise * unit}px`);
+    pjCanvas.style.transformOrigin = `${wizardX() + ui.charWidth / 2}px ${ui.headLevel + ui.charHeight / 2}px`;      // the middle of his body
+    pjCanvas.style.opacity = "1";
+    const a = pjCanvas.animate(DOT, { duration: DOT_MS, easing: "ease-in", direction: inward ? "reverse" : "normal", fill: "forwards" });      // the way out is the same keyframes played backwards
+    a.onfinish = () => { a.cancel(); pjCanvas.style.transformOrigin = ""; pjCanvas.style.opacity = inward ? "1" : "0"; done(); };
+}
 // stayAt: he lands on a portal tower's top and starts from where he appears (no walk to his usual place first).
-function walkVanish(door, stay, changeScene, land, onArrive, stayAt = false) {
+// rise: { out, in } for a real portal (the dot), null for a plain door (the fade).
+function walkVanish(door, stay, changeScene, land, onArrive, stayAt = false, rise = null) {
     if (!run.simulation) clearBubble();
     const fade = (to, done) => { if (run.simulation) return done(); pjCanvas.style.transition = `opacity ${VANISH_MS}ms`; pjCanvas.style.opacity = to; setTimeout(() => { pjCanvas.style.transition = ""; done(); }, VANISH_MS); };
-    const vanish = () => fade(0, () => {
+    const out = (done) => rise ? dotAway(false, rise.out, done) : fade(0, done);
+    const into = (done) => rise ? dotAway(true, rise.in, done) : fade(1, done);
+    const vanish = () => out(() => {
         changeScene(); ui.wizardOffset = land;
         if (!run.simulation) drawWizard();
-        fade(1, () => stayAt ? onArrive() : walkWizardTo(0, onArrive));
+        into(() => stayAt ? onArrive() : walkWizardTo(0, onArrive));
     });
     walkWizardTo(door, () => {
         if (stay && !run.simulation && document.hasFocus()) { loop.freezeGame(); loop.every("crossPause", () => { loop.stop("crossPause"); loop.thawGame(); vanish(); }, stay); }

@@ -319,7 +319,8 @@ function portalHop(from, to) {
     if (!p) return null;
     const inRoom = doorOf(PORTAL_ROOM, null, p.top);
     if (inRoom == null) return null;
-    return from === p.top ? { out: PORTAL_TOP_X, land: inRoom, onTop: false } : { out: inRoom, land: PORTAL_TOP_X, onTop: true };
+    // rise: how high the portal hangs above his body centre (sprite px): the top's arch 26, the room's portals 34
+    return from === p.top ? { out: PORTAL_TOP_X, land: inRoom, onTop: false, rise: { out: 26, in: 34 } } : { out: inRoom, land: PORTAL_TOP_X, onTop: true, rise: { out: 34, in: 26 } };
 }
 
 // Steps of travelling: leave the zone, enter a new one and show its legend.
@@ -342,7 +343,7 @@ function changeLocality() {
                 walkVanish(hop.out - 48, 0, () => {
                     showStage();
                     print(`${wizardName()} is entering to the ${zones[state.zone.current].name}, ${pickRandomItem(zones[state.zone.current].legend)}`);
-                }, hop.land - 48, () => { addXP(1); run.previousEvent = "changeLocality"; endEvent(); nextEvent(); }, hop.onTop);
+                }, hop.land - 48, () => { addXP(1); run.previousEvent = "changeLocality"; endEvent(); nextEvent(); }, hop.onTop, hop.rise);
                 break;
             }
             // several scenes lie between the two regions (filling scenes, a bridge): he only sets out now and has left when the last one is behind him (author, 2026-12-07)
@@ -414,7 +415,7 @@ function pickRandomBackgroundForCurrentZone(onArrive, onScene, fromStair = false
     const portal = Object.values(PORTALS).find((p) => (p.base === origin && p.top === randomLocality) || p.top === origin || (origin === PORTAL_ROOM && p.top === randomLocality));
     const spot = (scene, other) => doorOf(scene, null, other) ?? doorOf(scene, null);      // the exit spot that points at `other`, else any exit spot (the portal room marks one in front of each portal)
     const go = () => {
-        if (portal && spot(origin, randomLocality) != null) { const d = spot(origin, randomLocality), at = spot(randomLocality, origin); if (deadEndAt(origin)) sleepingVisit(origin); walkVanish(d - 48, deadEndAt(origin) ? deadEndAt(origin).stay : 0, change, at != null ? at - 48 : 0, onArrive, portal.top === randomLocality); }
+        if (portal && spot(origin, randomLocality) != null) { const d = spot(origin, randomLocality), at = spot(randomLocality, origin); if (deadEndAt(origin)) sleepingVisit(origin); walkVanish(d - 48, deadEndAt(origin) ? deadEndAt(origin).stay : 0, change, at != null ? at - 48 : 0, onArrive, portal.top === randomLocality, portalHop(origin, randomLocality)?.rise ?? null); }
         else if (cross && !(cross.fillingOnly && deadEndAt(origin))) walkAcross(cross.steps, change, cross.passOn ? () => pickRandomBackgroundForCurrentZone(onArrive, onScene, true) : onArrive);
         else if (deadEndAt(origin)) { sleepingVisit(origin); walkDeadEnd(deadEndAt(origin).stop, deadEndAt(origin).stay, change, onArrive); }      // a dead end: out to its end, a stop, and back the way he came
         else walkThroughScene(change, onArrive);
