@@ -353,3 +353,8 @@ Date: 2026-12-06 15:32
 Author's note: develop quest regarding the dog, checknotes
 ```
 
+
+```
+Date: 2026-12-08
+Author's note (from dev): the gravedigger rescuer must be fully implemented by now. Dev needs your design for his sin push: what it is, how long it lasts, how he leaves the sin, the reward, and who it affects. Please decide with the author (options) so dev can build it.
+```
