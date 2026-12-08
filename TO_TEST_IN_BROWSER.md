@@ -152,3 +152,6 @@ Quest X on the map: take a quest that names its place, open the map; the red X s
 - [ ] Etymos break strip v4 (rock cracking, approved as an iteration; a supernova v2 is coming): it plays anchored on him at the last blow, nothing cut at the borders, then your line shows; with no strip the scene just clears.
 - [ ] After the break the bestiary's Etymos entry shows the cracked sprite (etymos_cracked).
 - [ ] A fragment hunt carries its shard bottle (proof_shard_<element>) in the inventory until he reports at the guild.
+
+## Four new borders (2026-12-08)
+- [ ] Walk border_desierto_pradera, border_pantano_tundra, border_pradera_tundra (a road) and border_torre_tundra both ways from their linked scenes; check the mirrored walk and that the travel reaches them.

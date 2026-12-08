@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-08 17:19:48.975269",
+ "saved": "2026-12-08 17:28:04.784049",
  "verdicts": {
   "border_bosque_tundra|el_Bosque3": "move",
   "border_bosque_tundra|la_Tundra2": "move",
@@ -12,6 +12,9 @@
   "border_cueva_mina_w|la_Cueva3": "move",
   "border_cueva_mina_w|la_Mina5": "move",
   "border_cueva_mina_w|mouth_pradera_cueva_under": "move",
+  "border_desierto_pradera|el_Desierto1": "move",
+  "border_desierto_pradera|el_Desierto2": "move",
+  "border_desierto_pradera|la_Pradera2": "move",
   "border_gruta_duenon|el_Duenon1": "move",
   "border_gruta_duenon|el_Duenon2": "move",
   "border_gruta_duenon|la_Gruta2": "move",
@@ -20,6 +23,8 @@
   "border_pantano_pradera|el_Pantano3": "far",
   "border_pantano_pradera|la_Pradera3": "move",
   "border_pantano_pradera|la_playa1": "move",
+  "border_pantano_tundra|el_Pantano5": "move",
+  "border_pantano_tundra|la_Tundra2": "move",
   "border_pradera_dunas|la_Pradera1": "move",
   "border_pradera_dunas|las_Dunas3": "move",
   "border_pradera_dunas|mouth_pradera_cueva": "move",
@@ -30,6 +35,10 @@
   "border_pradera_pantano|la_Pradera1": "move",
   "border_pradera_pantano|la_Pradera6": "move",
   "border_pradera_pantano|stairs_n_ground": "move",
+  "border_pradera_tundra|la_Pradera9": "move",
+  "border_pradera_tundra|la_Tundra1": "move",
+  "border_torre_tundra|la_Torre1": "move",
+  "border_torre_tundra|la_Tundra1": "move",
   "bridge_south|el_Poblado1": "move",
   "bridge_south|el_Poblado2": "move",
   "bridge_south|el_Poblado3": "move",
@@ -164,7 +173,7 @@
   "el_Desierto1|el_Desierto2": "move",
   "el_Desierto1|el_Desierto3": "move",
   "el_Desierto1|el_Desierto4": "move",
-  "el_Desierto1|la_Pradera2": "move",
+  "el_Desierto1|la_Pradera2": "far",
   "el_Desierto1|mouth_desierto_mina": "move",
   "el_Desierto2|el_Desierto3": "move",
   "el_Desierto2|el_Desierto6": "move",
@@ -173,7 +182,7 @@
   "el_Desierto2|el_Poblado3": "move",
   "el_Desierto2|el_Poblado4": "move",
   "el_Desierto2|el_Poblado5": "move",
-  "el_Desierto2|la_Pradera2": "move",
+  "el_Desierto2|la_Pradera2": "far",
   "el_Desierto2|la_Pradera7": "move",
   "el_Desierto3|mouth_desierto_mina": "move",
   "el_Desierto4|el_Desierto5": "move",
@@ -237,7 +246,7 @@
   "el_Pantano3|mouth_pantano_cueva": "move",
   "el_Pantano4|el_Pantano5": "move",
   "el_Pantano5|el_Pantano6": "move",
-  "el_Pantano5|la_Tundra2": "dest",
+  "el_Pantano5|la_Tundra2": "far",
   "el_Pantano5|mouth_pantano_cisterna": "move",
   "el_Pantano6|el_Pantano7": "move",
   "el_Pantano6|la_Tundra3": "dest",
@@ -389,7 +398,7 @@
   "la_Pradera5|la_playa5": "far",
   "la_Pradera6|la_Pradera8": "move",
   "la_Pradera7|la_playa5": "dest",
-  "la_Pradera9|la_Tundra1": "move",
+  "la_Pradera9|la_Tundra1": "far",
   "la_Torre10|la_Torre8": "move",
   "la_Torre10|la_Torre9": "move",
   "la_Torre11|la_Torre13": "move",
@@ -405,7 +414,7 @@
   "la_Torre18|la_Torre21": "move",
   "la_Torre19|la_Torre20": "move",
   "la_Torre19|la_Torre21": "move",
-  "la_Torre1|la_Tundra1": "move",
+  "la_Torre1|la_Tundra1": "far",
   "la_Torre21|la_torre_escalera_5": "move",
   "la_Torre22|la_Torre24": "move",
   "la_Torre23|la_Torre24": "move",
@@ -533,6 +542,10 @@
    89,
    132
   ],
+  "la_Tundra1": [
+   102,
+   107
+  ],
   "mouth_gruta_cueva": [
    103,
    169
@@ -588,8 +601,8 @@
   "border_pantano_tundra": {
    "kind": "border",
    "layer": "ground",
-   "x": 160,
-   "y": 96,
+   "x": 122,
+   "y": 92,
    "note": "guessed place (2026-12-08): move and link in the travel console"
   },
   "border_pradera_dunas": {
@@ -609,8 +622,8 @@
   "border_pradera_tundra": {
    "kind": "border",
    "layer": "ground",
-   "x": 88,
-   "y": 121,
+   "x": 93,
+   "y": 115,
    "note": "guessed place (2026-12-08): move and link in the travel console"
   },
   "border_torre_tundra": {
@@ -1219,6 +1232,8 @@
  "kinds": {},
  "roads": {
   "border_pradera_pantano|la_Pradera6": "road",
+  "border_pradera_tundra|la_Pradera9": "road",
+  "border_pradera_tundra|la_Tundra1": "road",
   "bridge_south|el_Poblado1": "road",
   "bridge_south|el_Poblado2": "road",
   "bridge_south|el_Poblado3": "road",
@@ -1248,7 +1263,6 @@
   "la_Ciudad4|la_Pradera9": "road",
   "la_Ciudad5|la_Pradera9": "road",
   "la_Pradera15|la_Pradera7": "road",
-  "la_Pradera6|la_Pradera8": "road",
-  "la_Pradera9|la_Tundra1": "road"
+  "la_Pradera6|la_Pradera8": "road"
  }
 }
