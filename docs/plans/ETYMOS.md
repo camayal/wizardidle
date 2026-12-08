@@ -153,7 +153,18 @@ Draft (open question 9): the section **does not exist** until the break. After t
     - Type something (or talk first).
 ## Decisions
 
-Pending: the author answers the open questions above one at a time; each answer is recorded here with its date.
+Answered by the author, 2026-12-08 (all 11):
+1. **Six fragments: air, fire, poison, water, ice, gold.** Arcane purple is not a fragment (it is Etymos's own void shell).
+2. **The break is once per wizard.** Each new wizard meets Etymos whole; achievements carry over in the world.
+3. **No reason given.** Etymos is a weird entity from the underworld (Duenon is the underworld taking the world), special by nature.
+4. **The author's line shows in the console at the break and as the header of the bestiary's secret list.**
+5. **Homes:** fire = el_Desierto, poison = el_Pantano, water = la_Playa, ice = la_Tundra, **gold = el_Heidan** (gold is divine power), **air = every other region** (not one of those five).
+6. **A fragment can be met again after it is killed**, as a rare in its home.
+7. **Attacks like rares:** moved by code plus one existing spell of their school; no new attack art.
+8. **"Kill all six" is one life** (a single wizard); each single fragment and the break stay as the plan tags them.
+9. **They appear in the bestiary's existing Secrets list** (src/ui/bestiary.js, with the hydras, stains until met), not a new page.
+10. **Guild:** full pay, the report tells what was inside, then the board can offer fragment hunts with a shard trophy in the fragment's colour.
+11. **Not tied to the Rainbow's spectra:** totally different things.
 
 ## Question for dev (the author pastes it)
 
