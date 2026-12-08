@@ -193,6 +193,7 @@ export const config = {
         findMax: 0.6,              // ...up to this
         searchPatience: 40,        // events of searching after which the quest moves down the queue (when another waits)
         maxDemotions: 3,           // the quest is dropped the 3rd time its search runs out (or at once when it is the only one); never a secret
+        cleanseOrderKills: [3, 5], // placeholder: "Cleanse a cursed place" asks for this many corrupted creatures (min, max)
         huntOrderKills: [3, 5],    // placeholder: "Hunt in my name" (the god's order) asks for this many creatures (min, max)
         pWantedBoost: 1,           // placeholder: the forced fight when the wanted target "turns up" (1 = always that enemy)
         huntGoldMult: 3,           // a hunt (wanted creature, boss, the god's hunt order) also pays gold = hpBase * rGold * this (placeholder, half a parcel); a boss hunt x bossMult

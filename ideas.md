@@ -578,3 +578,5 @@ All scenes are tall now: short art archived in wizardidle-old-ideas/short-scenes
 - 2026-12-08 (dev): second low-effort pass: desert tent stranger as keeper (events.js arriveToRest), clearBubble before sleep, search 'keeps combing' line (quests.js, every 8 searches), map legend/title (scrolls.js, layout.js, index.html), Secrets found in Wizard stats. The achievements 'ignore repeats' note was already true (the others' list is world.achievementHistory, one row per achievement). Left: logs on strangers in the caravan scene.
 
 - 2026-12-08: portal pull retried (dot rises into the portal's centre, rise 26 on the arch, 34 in the room); heights are eyeballed from the art.
+
+- 2026-12-08 (dev): the Cleanse order built (quest kind cleanse in quests.js; 3-5 corrupted kills in a region that has them, then cleanseTaint('order')); the gravedigger taint is complete except its postponed reward. Stats: quest.cleanseKills, quest.cleansed, taint.cleansed.order (shown on the stats pages).

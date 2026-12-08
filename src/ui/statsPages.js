@@ -127,6 +127,8 @@ function questsSection() {
     }
     return section('Quests (done/failed/cancelled)') + line('All', `(${n(done)}/${n(failed)}/${n(cancelled)})`) + rows +
         line('Creatures hunted in your name', n(stats.get('quest.huntKills'))) +
+        line('Corrupted creatures put to rest by your order', n(stats.get('quest.cleanseKills'))) +
+        line('Places cleansed by your order', n(stats.get('quest.cleansed'))) +
         line('Jobs found in books', n(stats.get('quest.offers.book'))) + line('Jobs found on statues', n(stats.get('quest.offers.statue')));
 }
 
@@ -289,6 +291,7 @@ function faithSection() {
         line('Times tainted', n(stats.get('taint.raised'))) +
         line('Cleansed at a shrine', n(stats.get('taint.cleansed.shrine'))) +
         line('Cleansed by a boss', n(stats.get('taint.cleansed.boss'))) +
+        line('Cleansed by your order', n(stats.get('taint.cleansed.order'))) +
         line('Worn off with time', n(stats.get('taint.cleansed.time'))) +
         line('Weakened heals', n(stats.get('taint.healsWeakened'))) +
         line('Corrupted foes met', n(stats.get('taint.corruptedMet'))) +

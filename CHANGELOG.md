@@ -1,5 +1,6 @@
 # Changelog
 
+- The god's order "Cleanse a cursed place" now exists: he goes to a region with corrupted creatures and puts a few of them to rest, and finishing it clears the gravedigger's grave dust too. While he is still tainted those kills give no faith. The Faith scroll shows it with its own icon.
 - Stepping through a portal is now a pull: the portal hangs higher than the wizard, drags him up while he shrinks to a dot that goes into its centre, and at the other portal the dot drops out and grows back into him. It works on a tower's arch and on the Tower's portal room; plain doors keep the fade.
 - On a portal tower's top he now starts exploring from where he appears (the portal or the stairs) instead of first walking to his usual place; the melt away stays a fade out and fade in.
 - A portal now works as a portal: on a tower's top he walks to the arch (not the stairs), melts away like the bosses do and appears at that tower's own portal in the Tower's portal room; coming back he melts away at the portal and appears at the arch.

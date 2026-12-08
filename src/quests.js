@@ -23,6 +23,7 @@ import { printIn, updateHeading, wizardName } from './ui/render.js';
 const print = printIn('quests');      // the console category (Settings: Text in the console)
 import { beliefLevel } from './belief.js';
 import { faithChange } from './faith.js';
+import { cleanseTaint, corruptedOf } from './taint.js';
 import { secondaryScrollHtml } from './ui/scrollCards.js';
 
 const here = () => state.zone.current + state.zone.stage;
@@ -83,6 +84,12 @@ const MAKERS = {
         const [lo, hi] = config.quests.huntOrderKills, need = lo + Math.floor(Math.random() * (hi - lo + 1));
         return base('hunt', giver, `Hunt ${need} creatures of the ${zoneName(z)} in the god's name`, { zone: z, need, count: 0 }, 'xp');
     },
+    cleanse(giver) {      // the god's order "Cleanse a cursed place": corrupted creatures of a region that has them; doing it clears his taint too (author, 2026-12-08)
+        const z = pickRandomItem(ZONES().filter((x) => corruptedOf(x).length).join(','));
+        if (!z) return null;
+        const [lo, hi] = config.quests.cleanseOrderKills, need = lo + Math.floor(Math.random() * (hi - lo + 1));
+        return base('cleanse', giver, `Cleanse the ${zoneName(z)} of ${need} corrupted creatures in the god's name`, { zone: z, need, count: 0 }, 'faith');
+    },
     explore(giver) {
         const all = ZONES().filter((x) => x !== state.zone.current);
         const fresh = all.filter((x) => !knowsZone(x));     // the giver mostly tells of places he has not seen; now and then of one he knows
@@ -128,7 +135,7 @@ const MAKERS = {
 };
 export const KINDS = Object.keys(MAKERS);
 // The little scroll a job shows in the offer bubble and the console (img/story/scroll_<name>): by the kind of quest.
-const SCROLL_OF = { hunt: 'hunt', delivery: 'parcel', explore: 'explore', study: 'study', shrine: 'shrine', pilgrimage: 'shrine', hidden: 'shrine', seek: 'work' };
+const SCROLL_OF = { hunt: 'hunt', cleanse: 'hunt', delivery: 'parcel', explore: 'explore', study: 'study', shrine: 'shrine', pilgrimage: 'shrine', hidden: 'shrine', seek: 'work' };
 export const scrollOf = (q) => (!q ? 'plain' : q.kind === 'wanted' ? (q.target.boss ? 'boss' : 'hunt') : SCROLL_OF[q.kind] || 'plain');
 const MEDUSA_ZONE = 'el_Desierto';       // where Medusa lives (her gaze, and the artefact against it)
 // Secrets (they start from a find, never from a wish or an offer): the prism for the lost colours, a rune's trail, the hidden shrine told by a whisper.
@@ -492,6 +499,8 @@ function turnUp(q) {
     q.cool = config.quests.turnUpCooldown; q.searched = 0;       // the odds start over after each meeting (he may have lost the fight)
     if (q.kind === 'hunt') {
         if (YesOrNot(config.quests.pWantedBoost, 0)) run.forceEnemy = pickRandomItem(Object.keys(enemySprites).filter((s) => /^animalejo\d+$/.test(s)).join(','));
+    } else if (q.kind === 'cleanse') {
+        if (YesOrNot(config.quests.pWantedBoost, 0)) run.forceEnemy = pickRandomItem(corruptedOf(q.target.zone).join(','));
     } else if (q.kind === 'wanted') {
         if (!YesOrNot(config.quests.pWantedBoost, 0)) return 0;
         if (q.target.boss) run.forceBoss = q.target.boss; else run.forceEnemy = q.target.enemy;
@@ -513,6 +522,12 @@ export function onKill(name, boss) {
         q.target.count++;
         stats.count('quest.huntKills');
         if (q.target.count >= q.target.need) complete(q);
+        return;
+    }
+    if (q && q.kind === 'cleanse' && !boss && state.zone.current === q.target.zone && enemySprites[name]?.corrupted) {       // a corrupted creature of the cursed place
+        q.target.count++;
+        stats.count('quest.cleanseKills');
+        if (q.target.count >= q.target.need) { complete(q); cleanseTaint('order'); stats.count('quest.cleansed'); }
         return;
     }
     if (!q || q.kind !== 'wanted' || state.zone.current !== q.target.zone) return;
@@ -778,9 +793,9 @@ export function meetNow(giver, after = 4000) {
 
 // The orders the god can give, each with the level where it unlocks (the story's chapters: II = 30, III = 50, V = 110; docs/plans/for_implementation_faith.md section 14).
 // Only built orders are listed; the buttons carry just a picture (names in the hover text).
-export const ORDER_UNLOCK = { shrine: 0, pilgrimage: 0, hunt: 0, hidden: 30 };
+export const ORDER_UNLOCK = { shrine: 0, pilgrimage: 0, hunt: 0, cleanse: 0, hidden: 30 };
 export const GOD_ORDERS = Object.keys(ORDER_UNLOCK);
-export const ORDER_NAMES = { shrine: 'Pray at a shrine', pilgrimage: 'A pilgrimage', hunt: 'Hunt in my name', hidden: 'Find the hidden shrine' };
+export const ORDER_NAMES = { shrine: 'Pray at a shrine', pilgrimage: 'A pilgrimage', hunt: 'Hunt in my name', cleanse: 'Cleanse a cursed place', hidden: 'Find the hidden shrine' };
 export const orderOpen = (k) => state.player.lvl >= ORDER_UNLOCK[k];       // shown on the Faith scroll
 const orderBarred = (k) => isAtheist() && SHRINE_KINDS.includes(k);        // an atheist keeps the orders that are not worship
 
@@ -890,11 +905,12 @@ const CARD = {
     seek: ['Looking for work', 'Ask at the inn if anyone needs a wizard.'],
     prism: ['The lost colours', 'Find the prism that gathers them.'],
     medusa: ['A shield', 'Find what shields him from her gaze.'],
+    cleanse: ['A place to cleanse', 'Put the corrupted creatures of the place to rest. It is your word that cleanses him of the grave dust too.'],
     hunt: ["A hunt in the god's name",'Hunt the creatures of the region. It was your idea, or so it seemed.'],
     rune: ['A rune trail', 'Follow the trail to its end.'],
 };
 const cardKey = (q) => (q.kind === 'wanted' ? (q.target.boss ? 'boss' : 'rare') : q.kind);
-const PIC = { rare: 'rare', boss: 'boss', delivery: 'parcel', explore: 'visit', study: 'study', shrine: 'shrine', pilgrimage: 'pilgrimage', hidden: 'hidden', seek: 'work', hunt: 'rare', prism: 'prism', medusa: 'medusa', rune: 'rune' };
+const PIC = { rare: 'rare', boss: 'boss', delivery: 'parcel', explore: 'visit', study: 'study', shrine: 'shrine', pilgrimage: 'pilgrimage', hidden: 'hidden', seek: 'work', hunt: 'rare', cleanse: 'rare', prism: 'prism', medusa: 'medusa', rune: 'rune' };
 function infoCard(q) {
     const k = cardKey(q), [title, line] = CARD[k] || ['A quest', q.text];
     return secondaryScrollHtml({ sprite: 'quest_scroll_' + PIC[k], title, text: `${q.text}.<br>${line}` });

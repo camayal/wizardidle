@@ -123,3 +123,4 @@ Quest X on the map: take a quest that names its place, open the map; the red X s
 - [ ] With a quest in hand the exploring lines speak of the quest (hunt, explore, delivery, study, shrine).
 - [ ] Leaving a region over filling scenes or a bridge prints 'sets out to leave the X, bound for the Y' and later 'has left the X behind'.
 - [ ] On a tower top he does not walk to his usual place after appearing (fade out and fade in at the portal and the stairs).
+- [ ] The Cleanse order (Faith scroll): the quest names a region, corrupted creatures turn up there, 3 to 5 kills finish it and print the taint's "cleansed at your word" line when he was tainted (config.quests.cleanseOrderKills).
