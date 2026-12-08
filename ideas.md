@@ -580,3 +580,4 @@ All scenes are tall now: short art archived in wizardidle-old-ideas/short-scenes
 - 2026-12-08: portal pull retried (dot rises into the portal's centre, rise 26 on the arch, 34 in the room); heights are eyeballed from the art.
 
 - 2026-12-08 (dev): the Cleanse order built (quest kind cleanse in quests.js; 3-5 corrupted kills in a region that has them, then cleanseTaint('order')); the gravedigger taint is complete except its postponed reward. Stats: quest.cleanseKills, quest.cleansed, taint.cleansed.order (shown on the stats pages).
+- 2026-12-08 (dev): author asked for wizard status icons (poisoned, tainted...) in the XP box, HUD and open scroll; notes written for dev and artist.

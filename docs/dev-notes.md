@@ -178,3 +178,5 @@ Use:
 The three approaches can coexist. The journal style is the primary narrative direction, while implicit subjects and selective naming provide consistency and clarity.
 ```
 
+
+- Wizard status icons (author, 2026-12-08), TO BUILD: the XP box shows the wizard's statuses (poisoned, tainted by the gravedigger, and later others) as small 20x20 icons. They show on the HUD in the small windows and also when the scroll is open. First collect the statuses that exist in code (taint in src/taint.js, poison in bossEffects.js and the spells, plus any other timed effect), give them one shared list (id, icon, hover text, "is it on now"), then draw it in both places. Icons: the artist has the matching note in docs/art-notes.md; until they land, use a coloured dot stand-in. Stats rule: count each status gained (`status.<id>`) if not already counted.

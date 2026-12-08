@@ -316,3 +316,8 @@ Date: 2026-12-06 15:32
 Author's note: we need minimap for village and city
 ```
 
+
+```
+Date: 2026-12-08
+Author's note (from dev): we need 20x20 status icons for the wizard, shown in the XP box on the HUD and in the open scroll. Draw one per status: poisoned, tainted (the gravedigger's grave dust), and any other timed effect the wizard can suffer (burning, frozen, slowed, weakened, cursed, blinded...). Show a few options first; the author picks. Each must read at 20x20 and stand out on the XP box.
+```
