@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-05 19:08:41.553789",
+ "saved": "2026-12-08 17:19:48.975269",
  "verdicts": {
   "border_bosque_tundra|el_Bosque3": "move",
   "border_bosque_tundra|la_Tundra2": "move",
@@ -564,6 +564,13 @@
    "y": 138,
    "note": ""
   },
+  "border_desierto_pradera": {
+   "kind": "border",
+   "layer": "ground",
+   "x": 192,
+   "y": 166,
+   "note": "guessed place (2026-12-08): move and link in the travel console"
+  },
   "border_gruta_duenon": {
    "kind": "border",
    "layer": "ground",
@@ -578,6 +585,13 @@
    "y": 50,
    "note": ""
   },
+  "border_pantano_tundra": {
+   "kind": "border",
+   "layer": "ground",
+   "x": 160,
+   "y": 96,
+   "note": "guessed place (2026-12-08): move and link in the travel console"
+  },
   "border_pradera_dunas": {
    "kind": "border",
    "layer": "ground",
@@ -591,6 +605,20 @@
    "x": 86,
    "y": 61,
    "note": ""
+  },
+  "border_pradera_tundra": {
+   "kind": "border",
+   "layer": "ground",
+   "x": 88,
+   "y": 121,
+   "note": "guessed place (2026-12-08): move and link in the travel console"
+  },
+  "border_torre_tundra": {
+   "kind": "border",
+   "layer": "ground",
+   "x": 101,
+   "y": 97,
+   "note": "guessed place (2026-12-08): move and link in the travel console"
   },
   "el_Castillo1": {
    "kind": "scene",
@@ -1220,6 +1248,7 @@
   "la_Ciudad4|la_Pradera9": "road",
   "la_Ciudad5|la_Pradera9": "road",
   "la_Pradera15|la_Pradera7": "road",
-  "la_Pradera6|la_Pradera8": "road"
+  "la_Pradera6|la_Pradera8": "road",
+  "la_Pradera9|la_Tundra1": "road"
  }
 }
