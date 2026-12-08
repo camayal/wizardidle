@@ -122,4 +122,4 @@ Quest X on the map: take a quest that names its place, open the map; the red X s
 - [ ] A tower's awake portal: he walks to the arch (x about 108 on the top), melts away, appears at that tower's portal in the portal room; from the room he melts away at a portal and appears at the arch on the top.
 - [ ] With a quest in hand the exploring lines speak of the quest (hunt, explore, delivery, study, shrine).
 - [ ] Leaving a region over filling scenes or a bridge prints 'sets out to leave the X, bound for the Y' and later 'has left the X behind'.
-- [ ] The portal dot: he shrinks into a bright dot at the middle of the arch (and in the room's portal) and grows out of a dot on the other side; the dot sits on the portal's middle (check the height); on a top he does not walk to his usual place after appearing.
+- [ ] On a tower top he does not walk to his usual place after appearing (fade out and fade in at the portal and the stairs).
