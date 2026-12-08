@@ -24,6 +24,7 @@ const print = printIn('quests');      // the console category (Settings: Text in
 import { beliefLevel } from './belief.js';
 import { faithChange } from './faith.js';
 import { cleanseTaint, corruptedOf } from './taint.js';
+import { relicFromQuest } from './relics.js';
 import { secondaryScrollHtml } from './ui/scrollCards.js';
 
 const here = () => state.zone.current + state.zone.stage;
@@ -320,6 +321,7 @@ function complete(q, extra = {}) {
     const who = q.target.boss ? enemyTypes[q.target.boss].name : q.target.enemy ? enemySprites[q.target.enemy].altName : '';
     const tale = doneStory(key, { name: wizardName(), where: zoneName(q.target.huntZone || q.target.zone), who, found: q.target.found, gain: extra.gain });
     print(`<i>${tale || `${wizardName()} has finished his quest (${q.text})`}${got ? ' ' + got : ''}</i>`);
+    relicFromQuest();
     finish(q, 'done');
 }
 

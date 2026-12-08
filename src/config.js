@@ -76,6 +76,13 @@ export const config = {
         healCostFactor: 1.5,                   // a healing touch costs this share of the faith an attack of the same size would (a first number to tune)
         devoutShrine: 0.15, doubterShrine: -0.15,
     },
+    // Relics (src/relics.js): placeholders, tune with the playtests.
+    relics: {
+        steps: 5,                  // a relic raises its stat by this many steps (a statue visit is 2)
+        questChance: 0.25,         // chance a finished quest gives one he does not have yet
+        chestChance: 0.003,        // chance a chest holds one (very, very rare)
+        bossChance: 0.08,          // chance a boss kill drops one (rare)
+    },
     // The gravedigger's taint (src/taint.js): placeholders.
     taint: {
         ms: 900000,                // how long it lasts if nothing clears it sooner (play time)

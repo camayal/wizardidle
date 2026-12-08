@@ -1,5 +1,6 @@
 # Changelog
 
+- Relics: permanent finds that raise one of his stats for good (about two and a half statue visits' worth). A finished quest may give him one he does not have yet, a chest very rarely holds one and a boss rarely drops one. They sit in the Inventory with a short card, and the Stats page counts them by source.
 - The wizard's statuses now show as small icons at the end of his name (and at the start of the bar over the open scroll): tainted, poisoned, turned to stone, charmed, frozen and shaken, each with hover text and only while it lasts. The Stats page counts the times he suffered each.
 - The god's order "Cleanse a cursed place" now exists: he goes to a region with corrupted creatures and puts a few of them to rest, and finishing it clears the gravedigger's grave dust too. While he is still tainted those kills give no faith. The Faith scroll shows it with its own icon.
 - Stepping through a portal is now a pull: the portal hangs higher than the wizard, drags him up while he shrinks to a dot that goes into its centre, and at the other portal the dot drops out and grows back into him. It works on a tower's arch and on the Tower's portal room; plain doors keep the fade.

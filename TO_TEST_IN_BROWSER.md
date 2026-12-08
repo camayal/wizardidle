@@ -125,3 +125,4 @@ Quest X on the map: take a quest that names its place, open the map; the red X s
 - [ ] On a tower top he does not walk to his usual place after appearing (fade out and fade in at the portal and the stairs).
 - [ ] The Cleanse order (Faith scroll): the quest names a region, corrupted creatures turn up there, 3 to 5 kills finish it and print the taint's "cleansed at your word" line when he was tainted (config.quests.cleanseOrderKills).
 - Status icons: taint (dev), a poison-cloud boss, Medusa's gaze: dots appear under the XP box, hover text, also on the bar when a scroll is open; compact/mobile layout too.
+- Relics: raise config.relics chances in the console or play: finish a quest / open chests / kill a boss, a relic line appears, the Inventory shows it with its card, Stats shows a Relics section.

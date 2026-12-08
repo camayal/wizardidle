@@ -19,6 +19,7 @@ import { TOWER_ROOMS, TOWER_STAGE } from '../data/towerFloors.js';
 import { CASTLE_STAGE_PICTURE } from '../data/castleRooms.js';
 import { carried, questsPageHtml } from '../quests.js';
 import { secondaryScrollHtml } from './scrollCards.js';
+import { relics } from '../data/relics.js';
 
 
 // How many different Tower rooms he has stood in (explore.scene.<stage> is counted on every move).
@@ -318,6 +319,16 @@ function faithSection() {
         line('Punishments', n(stats.get('god.hits')));
 }
 
+// Relics found (src/relics.js): the total, by source, and which ones.
+function relicsSection() {
+    if (!stats.get('relic.found')) return '';
+    return section('Relics') +
+        line('Relics found', `${n(stats.get('relic.found'))} of ${n(relics.filter((r) => r.pool !== false).length)}`) +
+        line('Given for quests', n(stats.get('relic.from.quest'))) +
+        line('Found in chests', n(stats.get('relic.from.chest'))) +
+        line('Found among a boss's belongings', n(stats.get('relic.from.boss')));
+}
+
 function achievementsSection() {
     const won = countLogros();
     const total = Object.keys(logro).filter((key) => logro[key].name && !logro[key].planned).length;
@@ -359,7 +370,7 @@ function itemCard(key) {
         const [kind, i] = key.split(':'), a = (kind === 'art' ? state.artefacts || [] : carried())[+i];
         if (!a) return '';
         [name, sprite] = [a.name, a.sprite];
-        text = kind === 'art' ? ARTEFACT_TEXT[a.name] || 'Something he found on his travels.'
+        text = kind === 'art' ? a.text || ARTEFACT_TEXT[a.name] || 'Something he found on his travels.'
             : a.name.includes(': trophy') ? 'The trophy of a boss he hunted. He carries it only until he reports at the hunters\' guild, where it is hung on the trophy wall.'
             : 'The proof of a rare he hunted, kept in a small container. He carries it only until he reports at the hunters\' guild, which pays him for it.';
     }
@@ -388,6 +399,6 @@ export function faithPageHtml() {
 export function statsPageHtml(secondsInGame) {
     return "<div id='stats'><span class='titles' id='titleStats'>Stats</span>" + tidy(
         wizardSection(secondsInGame) + battlesSection() + revivalsSection() + magicSection() + questsSection() + travelsSection() + restSection() +
-        diceSection() + goldSection() + faithTotalsSection() + achievementsSection()) +
+        diceSection() + goldSection() + faithTotalsSection() + relicsSection() + achievementsSection()) +
         '</div>';
 }

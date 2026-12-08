@@ -33,6 +33,7 @@ import { clearMiracles, providenceHit, sanctuaryAbsorb } from './miracles_spells
 import { fixesCloseCall, fixesFightEnd, fixesFightReset, fixesWatchHp } from './fixes.js';
 import { milestone } from './milestones.js';
 import { cleanseTaint, isTainted, taintedEnemy, taintWizard } from './taint.js';
+import { relicFromBoss } from './relics.js';
 import { carryAway, pickRescuer, rescueScene } from './rescuers.js';
 import { clearPrayer, despairCheck, hardened } from './prayers.js';
 
@@ -170,6 +171,7 @@ function defeatEnemy() {
     }
 
     victoryRewards(faithText);
+    if (fight.bossCombat) relicFromBoss();
     onKill(fight.bossCombat ? fight.enemy : fight.enemyAndNumber, fight.bossCombat);     // a wanted quest (src/quests.js); after the reward line so the prints keep their order
     clearFight();
     if (run.crossFightDone) {                  // a fight on a crossing (travel.js): the walk goes on

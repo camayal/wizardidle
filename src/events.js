@@ -36,6 +36,7 @@ import { beliefMoment, isAtheist, isDoubting, shrineChance } from './belief.js';
 import { faithChange } from './faith.js';
 import { ownPrayer } from './milestones.js';
 import { cleanseTaint } from './taint.js';
+import { relicFromChest } from './relics.js';
 import { endFind, nudgeEvent, studyFocus, tickNudge } from './nudge.js';
 import { showFindSpot } from './ui/hotspots.js';
 
@@ -980,7 +981,7 @@ function openLoot() {
     stats.add(`gold.loot.${run.objectToBreak}`, goldBotin);
     stats.count(`loot.container.${run.objectToBreak}`);
     state.player.gold = state.player.gold + goldBotin;
-    if (run.objectToBreak == "chest") { quests.onChest(); secretRoutes.onChest(); }
+    if (run.objectToBreak == "chest") { quests.onChest(); secretRoutes.onChest(); relicFromChest(); }
     if (Number(counterText("loot.container.chest")) > 100) logro.set(logro.logro_botines);
     if (Number(counterText("loot.container.pot")) > 100) logro.set(logro.logro_pots);
     run.previousEvent = "getBotin";
