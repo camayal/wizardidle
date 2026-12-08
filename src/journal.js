@@ -24,6 +24,39 @@ const RULES = [
     [/^ takes the (.+) and continues$/, (m) => pick([`The ${m[1]} goes into the pack.`, `One more ${m[1]} for the road.`])],
     [/^ (?:enters (a|another) battle|finds (a|another|an) enemy|starts (a|another) fight)!$/, (m) => ((m[1] || m[2] || m[3]) == "another")
         ? pick(["Another fight!", "Another enemy blocks the way!"]) : pick(["An enemy blocks the way!", "A fight!"])],
+    // shrines and temples
+    [/^ (?:finds|sees) an? (shrine|temple)$/, (m) => pick([`A ${m[1]} stands by the road.`, `A ${m[1]} rises ahead.`])],
+    [/^ (?:finds|sees) the same shrine(?: again)?$/, () => pick(["The same shrine again.", "The shrine stands where it stood."])],
+    [/^ (?:decides to come back to the shrine|returns to the shrine|wants to spend more time at the temple)$/, () => pick(["Back to the shrine.", "The shrine calls again."])],
+    [/^ (?:finds|sees) (?:a|the same) (shrine|temple)(?: again)? and walks past it without a thought$/, (m) => pick([`The ${m[1]} is passed without a thought.`, `The ${m[1]} goes by unvisited.`])],
+    [/^ (?:finds|sees) (?:a|the same) (shrine|temple)(?: again)? but does not go in, and walks on (\(.*\))$/, (m) => pick([`The ${m[1]} is passed by ${m[2]}.`, `No prayer at the ${m[1]} ${m[2]}.`])],
+    // the road
+    [/^ (?:has seen enough of this place|feels the call of the road|wants to see other lands)$/, () => pick(["The road calls.", "Time to see other lands."])],
+    [/^ comes back from the pier$/, () => pick(["Back from the pier.", "The pier is left behind."])],
+    [/^ (?:walks out on the pier|goes to the end of the pier|wants to see the water from the pier)$/, () => pick(["The pier reaches out over the water.", "The water calls from the end of the pier."])],
+    // statues, runes and books
+    [/^ finds an? ([^!]+) statue$/, (m) => pick([`A ${m[1]} statue stands ahead.`, `A ${m[1]} statue waits by the road.`])],
+    [/^ wants to try to study the ([^!]+) statue again$/, (m) => pick([`The ${m[1]} statue draws a second look.`, `Back to the ${m[1]} statue.`])],
+    [/^ finds (an? |another )(rune|book)$/, (m) => m[1] == "another " ? pick([`Another ${m[2]}.`, `And another ${m[2]} lies there.`]) : pick([`A ${m[2]} lies in the way.`, `A ${m[2]} waits to be read.`])],
+    [/^ leaves the healer's hideaway$/, () => pick(["The healer's hideaway falls behind.", "The hideaway is left behind."])],
+    // inns, camping and rest
+    [/^ enters an inn$/, () => pick(["An inn offers shelter.", "The inn door stands open."])],
+    [/^ (?:is still tired|wants to rest a little more|feels tired|wants to rest|is falling asleep)$/, () => pick(["Weariness sets in.", "A rest is due."])],
+    [/^ *(?:feels good and continues his journey|goes on with his trip|wants to explore a little more|has the energy to go on)$/, () => pick(["Strength enough for the road.", "The road is still waiting."])],
+    [/^ (?:looks for a safe place to rest|hides to rest|falls asleep)$/, () => pick(["A hidden corner for the night.", "Sleep comes under the open sky."])],
+    [/^ (?:sleeps|recovers his strength|rests)( \(.*\))?$/, (m) => pick([`The night passes${m[1] || ""}.`, `A night's rest${m[1] || ""}.`])],
+    [/^ cannot afford a bed, but gets a free drink$/, () => pick(["No gold for a bed, but a drink is offered.", "A free drink for the penniless."])],
+    [/^ (?:feels totally renewed|feels well rested|feels full of energy|regains his health) (\(.*\))$/, (m) => pick([`Strength returns ${m[1]}.`, `A good rest ${m[1]}.`])],
+    [/^ (?:feels slightly renewed|feels poorly rested|has a little more energy|regains some health) (\(.*\))$/, (m) => pick([`A little strength returns ${m[1]}.`, `A thin rest ${m[1]}.`])],
+    [/^ couldn't rest well$/, () => pick(["Sleep does not come easily.", "A restless night."])],
+    // the gaming house
+    [/^ (?:finds a gaming house and enters|wants to play 6-5-4|wants to gamble)$/, () => pick(["The dice house tempts.", "A game of 6-5-4 begins."])],
+    [/^ (?:decides to come back to the gaming house|returns to the dice house|wants to spend more coins at the gaming house)$/, () => pick(["Back to the dice house.", "The dice call again."])],
+    [/^ (?:stays for another round|asks for one more game|orders a drink and plays again)$/, () => pick(["Another round.", "One more game."])],
+    [/^ exits the gaming house$/, () => pick(["Out of the gaming house.", "The dice house falls behind."])],
+    // fights: his spells and heals (the fight-round lines)
+    [/^ (?:cast|attacks with) (.+?)( \(.*)$/s, (m) => pick([`${m[1]} strikes${m[2]}`, `${m[1]} hits${m[2]}`])],
+    [/^ (?:casts a healing spell and restores|casts minor healing|uses restoration) ?(\(.*\))$/, (m) => pick([`A healing light mends ${m[1]}.`, `Wounds close ${m[1]}.`])],
     [/^ performs a <b>critical strike!<\/b>(.*)$/s, (m) => `A <b>critical strike!</b>${m[1]}`],
 ];
 

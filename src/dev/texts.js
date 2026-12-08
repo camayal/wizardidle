@@ -26,6 +26,7 @@ import { beliefLevel } from '../belief.js';
 import { dreamStill, dreamStillOff, sleepInDark, wizardName } from '../ui/render.js';
 import { scrollClose, scrollOpen } from '../ui/scrolls.js';
 import { markup } from '../ui/text.js';
+import { journalize } from '../journal.js';
 import { el } from '../ui/dom.js';
 import { sidePanel } from './panel.js';
 import { clearNoteEditor, setNoteEditor, setNoteSource } from './notes.js';
@@ -233,7 +234,7 @@ function showConsole(item, text) {
     const slots = slotValues();
     const withName = p.withName.checked;
     const lines = text.split(/\r?\n/).filter((l) => l.trim())
-        .map((l) => markup(`${withName ? item.prefix : ''}${l}${item.suffix ? ` ${item.suffix}` : ''}`, slots));
+        .map((l) => journalize(markup(`${withName ? item.prefix : ''}${l}${item.suffix ? ` ${item.suffix}` : ''}`, slots)));      // as the console shows it (src/journal.js)
     el('console').style.visibility = '';
     el('backConsole').style.visibility = '';
     el('console').innerHTML = lines.reverse().join('<br>');
