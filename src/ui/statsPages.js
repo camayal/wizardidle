@@ -87,6 +87,8 @@ function battlesSection() {
         (state.hydraMysteryResolved ? line('Hydras defeated', `${n(stats.get('kill.hydras'))} (${n(stats.get('kill.hydraHeads'))} heads chopped off)`) : '') +
         line('Falls', n(stats.get('death.falls'))) +
         (stats.get('combat.bossFled') ? line('Boss fights run away from', n(stats.get('combat.bossFled'))) : '') +
+        [['poison', 'Times poisoned'], ['stone', 'Times turned to stone'], ['charm', 'Times charmed'], ['frozen', 'Times frozen'], ['shaken', 'Times shaken by quakes']]
+            .map(([id, label]) => (stats.get(`status.${id}`) ? line(label, n(stats.get(`status.${id}`))) : '')).join('') +
         line('Longest flawless streak', combo ? `${n(combo.value)} fights (level ${combo.lvl})` : 0) +
         line('Critical hits', `${attacks ? Math.round(100 * stats.get('combat.critics') / attacks) : 0}% of attacks`);
 }

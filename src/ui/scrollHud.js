@@ -6,6 +6,7 @@
 import { ui } from '../runtime.js';
 import { art } from '../media.js';
 import { el } from './dom.js';
+import { statusIconsHtml } from '../statuses.js';
 import { hasWideScrollColumn, isLandscapeMobile } from './layout.js';
 
 const last = {};
@@ -17,6 +18,7 @@ function build() {
     bar.style.cssText = 'position:absolute;display:none;z-index:160;pointer-events:none;box-sizing:border-box;background:rgba(12,8,6,0.55);' +
         'color:#f5ebd6;text-shadow:1px 1px 0 #000;font-family:munroregular;align-items:center;justify-content:space-around';
     bar.innerHTML = ['hp', 'gold', 'fe'].map((id) => `<span><img data-for="${id}" style="vertical-align:middle;margin-right:.3em"> <span data-v="${id}"></span></span>`).join('');
+    bar.insertAdjacentHTML('beforeend', '<span data-statuses style="display:flex;align-items:center"></span>');
     document.body.appendChild(bar);
 }
 
@@ -48,6 +50,8 @@ function refresh() {
         if (img.src !== icons[id]) img.src = icons[id];
         bar.querySelector(`[data-v="${id}"]`).textContent = last[id];
     }
+    const box = bar.querySelector('[data-statuses]'), html = statusIconsHtml(parseFloat(bar.style.fontSize) || 10);
+    if (box.dataset.html !== html) { box.dataset.html = html; box.innerHTML = html; }
 }
 
 // The bar is up while a scroll is open over a full-heading layout (with the scene viewer below), and gone otherwise.

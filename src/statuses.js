@@ -1,0 +1,32 @@
+// Wizard Idle - the wizard's statuses, one shared list: id, hover text, colour (the stand-in dot until the artist's icon lands),
+// and "is it on now". The XP box (ui/render.js showHeading) and the scroll bar (ui/scrollHud.js) both draw from here.
+// Gains are counted as stats.count("status.<id>") where each status starts (taint.js, bossEffects.js).
+// To add one: a line in `statuses`, and the stats.count where it starts. When an icon exists, put its id in HAS_ICON.
+
+import { fight } from './runtime.js';
+import { isTainted } from './taint.js';
+
+const HAS_ICON = new Set();      // ids whose img/ui/status_<id>.png has been wired (none yet: coloured dots)
+
+export const statuses = [
+    { id: "taint",  text: "Tainted by the gravedigger: heals work weaker",   color: "#6a7a52", on: () => isTainted() },
+    { id: "poison", text: "Poisoned: a little damage each turn",             color: "#7ac040", on: () => fight.poisonTurns > 0 },
+    { id: "stone",  text: "Turned to stone: cannot act",                     color: "#9a9a9a", on: () => fight.stoneTurns > 0 },
+    { id: "charm",  text: "Charmed: skips his attack",                       color: "#d060c0", on: () => Boolean(fight.charmed) },
+    { id: "frozen", text: "Frozen by the blizzard: skips his attack",        color: "#70c8f0", on: () => Boolean(fight.skipAttack) },
+    { id: "shaken", text: "Shaken by the earthquake: his next spell misses", color: "#b08040", on: () => Boolean(fight.missSpell) },
+];
+
+export function activeStatuses() {
+    return statuses.filter((s) => s.on());
+}
+
+// The icons now on, as html, each `px` wide and high (hover text on each). "" when none.
+export function statusIconsHtml(px) {
+    return activeStatuses().map((s) => {
+        const base = `width:${px}px;height:${px}px;margin-right:${Math.round(px / 6)}px;flex:none;box-sizing:border-box;`;
+        return HAS_ICON.has(s.id)
+            ? `<img title="${s.text}" src="img/ui/status_${s.id}.png" style="${base}image-rendering:pixelated">`
+            : `<span title="${s.text}" style="${base}display:inline-block;border-radius:50%;background:${s.color};border:1px solid #000"></span>`;
+    }).join("");
+}

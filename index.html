@@ -262,6 +262,7 @@
 
             #faithCandle { position: absolute; image-rendering: pixelated; pointer-events: none; display: none; }
             #pjName { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }      /* a long name is clipped before it runs under the candle */
+            #statusIcons { position: absolute; display: flex; align-items: center; z-index: 41; pointer-events: auto; }
             #indicadores { color: #1e140a; }
             #indicadores .stat { white-space: nowrap; }
             #xpTrack, #xpFill { position: absolute; top: 0; bottom: 0; }
@@ -691,6 +692,7 @@
                 <div class="left" id="pjName"><span id="pjNameText">_name_</span> <span id="lvl" style="font-size:.55em; opacity:.85">_lvl_</span></div>
                 <img id="faithCandle" alt="">
                 <div id="xpPlate"></div>
+                <div id="statusIcons"></div>
                 <div id="xpbar" class="left" ><div id="XPprogressBar"><div id="xpTrack"><div id="xpFill"></div></div></div></div>
                 <div id="indicadores" class="left">
                     <span class="stat"><img id="hpIcon" class="imgInConsole" src="img/ui/heart.png"/> <span id="hp">_hp_</span></span>

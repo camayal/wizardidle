@@ -47,6 +47,7 @@ export function applyBossEffect(attack) {
         const first = !state.petrifiedOnce;
         state.petrifiedOnce = true;
         stats.count("boss.petrified");
+        stats.count("status.stone");
         print(fx('Bad', `${wizardName()} is turned to stone by Medusa's gaze!`));
         if (first) questSecret('medusa');       // a whisper: there may be a way to shield himself (src/quests.js)
         return true;
@@ -58,18 +59,22 @@ export function applyBossEffect(attack) {
     if (fight.enemy == "lamia" && attack.id == "serpent_gaze" && YesOrNot(b().charmChance, 0)) {
         fight.charmed = true;
         stats.count("boss.effect.charm");
+        stats.count("status.charm");
     }
     if (attack.scene == "blizzard" && YesOrNot(b().blizzardChance, 0)) {
         fight.skipAttack = true;
         stats.count("boss.effect.blizzard");
+        stats.count("status.frozen");
     }
     if (attack.scene == "poison_cloud") {
         fight.poisonTurns = b().poisonTurns;
         stats.count("boss.effect.poison");
+        stats.count("status.poison");
     }
     if (attack.scene == "earthquake" && YesOrNot(b().earthquakeChance, 0)) {
         fight.missSpell = true;
         stats.count("boss.effect.earthquake");
+        stats.count("status.shaken");
     }
     return false;
 }

@@ -26,6 +26,7 @@ import { CAMP_OVERLAY, campShowing } from './camp.js';
 import { showHotspots } from './hotspots.js';
 import { hotspots } from '../data/hotspots.js';
 import { config } from '../config.js';
+import { statusIconsHtml } from '../statuses.js';
 import { prefs, CONSOLE_LINES } from '../prefs.js';
 import { WIZARD_AT_TABLE, hasDiceTable, showDiceTable } from './diceTable.js';
 
@@ -67,6 +68,8 @@ function showHeading() {
     el('fe').innerText = roundNumbertoLetter(state.player.faith);
     const hpPercent = state.player.hp / state.player.hpBase;
     el("hpIcon").src = heartMeter(hpPercent);
+    const box = el('statusIcons'), px = Math.round(parseFloat(box.style.height)) || 20, html = statusIconsHtml(px);      // the wizard's statuses (src/statuses.js)
+    if (box.dataset.html !== html) { box.dataset.html = html; box.innerHTML = html; }
 }
 
 // Heart icon for the enemy's remaining HP (fraction from 0 to 1).

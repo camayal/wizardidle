@@ -581,3 +581,4 @@ All scenes are tall now: short art archived in wizardidle-old-ideas/short-scenes
 
 - 2026-12-08 (dev): the Cleanse order built (quest kind cleanse in quests.js; 3-5 corrupted kills in a region that has them, then cleanseTaint('order')); the gravedigger taint is complete except its postponed reward. Stats: quest.cleanseKills, quest.cleansed, taint.cleansed.order (shown on the stats pages).
 - 2026-12-08 (dev): author asked for wizard status icons (poisoned, tainted...) in the XP box, HUD and open scroll; notes written for dev and artist.
+- 2026-12-08 (dev): wizard status icons built: src/statuses.js is the one list (taint, poison, stone, charm, frozen, shaken), drawn by render.js showHeading under the XP plate and by scrollHud.js; coloured dots until the artist's status_<id>.png land (then add the id to HAS_ICON); stats status.<id>; untested in a browser (no node here).
