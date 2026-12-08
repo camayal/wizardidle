@@ -58,6 +58,8 @@ Author's note: for @artist, el_Duenon7 (future scene, travel map): the sea part 
   - Leaving the scene after the fight needs nothing new (bosses do not leave).
 
 
+## Taverns redesign
+
 ```
 Date: 2026-11-21 19:45
 Author's note: Taverns need to be redesigned by [[wa, the new walk line makes the wizard walk about the tables.

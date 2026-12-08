@@ -70,6 +70,8 @@ We need to develop a nice plot with these sprites: a row of six hooded dark skel
 Please turn this into a plan with options (who they are, where they appear, how they tie into the story and the god, boss or enemy or story characters, what the six colours mean); dev and artist wait for the author's OK.
 ```
 
+## Connector scenes as real scenes
+
 - Connector scenes as real scenes (dev, 2026-11-20; author asked, design open). Done in code: each connector scene is registered (connectorSceneInfo) with its connector, place in the walk and map spot. Still to design before dev builds it:
   1. Events inside a connector scene (enemy, fight, find): chance per scene, and does it stop the walk or can it end it early?
   2. How long a scene lasts (today a plain walk across, about 3 s a scene) and whether he can rest or stop in one.

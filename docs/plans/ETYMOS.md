@@ -45,7 +45,7 @@ The original list: **air, fire, poison, water, ice, gold.** The atlas also has a
 | Fragment | Draft home region | Why |
 |---|---|---|
 | Air | the Tower slopes or the mountain chain | wind, height |
-| Fire | the desert | heat; the Fenix and Rojo are fire elsewhere, so the desert stays free |
+| Fire | the desert | heat (dev to confirm no fire boss already holds the desert) |
 | Poison (toxic) | the swamp | venom, rot |
 | Water | the beach (la_playa) | the sea |
 | Ice | the Tundra | cold; the Rainbow and spectra are there too (see flags) |
