@@ -33,13 +33,12 @@ Author's note: i was thinking in anothe mouth that conect the cave with la_Gruta
 
 - Quests (thinker, 2026-11-24): ENGINE DONE in src/quests.js (queue, route, search, wishes, dev tests); Offers (inn, board, posts), belief-decided suggestions and the Faith scroll Quests section are done too; Secrets starting quests, atheist rules, the Quests page with reorder/cancel, the map path and the quest art are done too (2026-11-24); STILL TO DO: small jobs fading near the last levels, quest targets respecting story movement limits (none exist yet), secrets for the zones with no giver, playtest the slowdown (level 60 took ~22 h instead of ~15 h in a 3-seed sim). The author OK'd building docs/plans/QUESTS.md (Decisions section). First kinds: wanted, explore, study, shrine bounty, pilgrimage, hidden shrine, delivery; ingredients and crafting wait for professions, fishing later. No balance numbers in the plan: use placeholders in config.js and note them for playtests. Art (quest icon, parcel) goes to the artist after the author's OK.
 
-- Quests review (dev, 2026-11-24), read from the code, nothing run. FIXED: postponing a quest after a long search (it was re-picked at once; now demoted, dropped on the 3rd time or when alone, then a wish). STILL OPEN: (2) fixed 2026-11-25: paused quests sort first; (3) done: a named spot is a scene the quest walks to; (4) done 2026-11-25: the giver hands him the parcel, a delivery goes to an inn host or to a stranger waiting on the road (config.quests.pDeliverStranger .5), untested in a browser; (5) dropped by the author 2026-11-25: no cemetery note for an unfinished quest; (6) small jobs fading near the last levels, targets respecting story movement limits, secrets for zones with no giver: not built; (7) no automated quest tests (dev/tests.js has only manual offer buttons): a headless quest simulation would help; (8) split zones (crossing another zone to reach a cut-off stage) unchecked; (9) the 8 new strangers in wizardidle-review/guild/strangers/ await the author; (10) tuning guesses untested in a browser: pStop, studyBoost, stepTime, pKnownPlace, offerKinds, inn bubble spot with no keeper, guild door x, READ_SPOT, info card text positions; offers are rare (pHuman .004, pBoard .03), wishes only fire with an empty queue (pWish .02); hunt XP is flat (xpMult 12) for rare and boss alike; level 60 took ~22 h instead of ~15 h in a 3-seed sim; (11) docs/plans/QUESTS.md still says cap 3; stale CHANGELOG bullet 'Past quests centred and red'; old option files in the review drop can be cleaned.
+- Quests review (dev, 2026-11-24), read from the code, nothing run. FIXED: postponing a quest after a long search (it was re-picked at once; now demoted, dropped on the 3rd time or when alone, then a wish). STILL OPEN: (2) fixed 2026-11-25: paused quests sort first; (3) done: a named spot is a scene the quest walks to; (4) done 2026-11-25: the giver hands him the parcel, a delivery goes to an inn host or to a stranger waiting on the road (config.quests.pDeliverStranger .5), untested in a browser; (5) dropped by the author 2026-11-25: no cemetery note for an unfinished quest; (6) small jobs fading near the last levels, targets respecting story movement limits, secrets for zones with no giver: not built; (7) no automated quest tests (dev/tests.js has only manual offer buttons): a headless quest simulation would help; (8) split zones (crossing another zone to reach a cut-off stage) unchecked; (9) the 8 new strangers in wizardidle-review/guild/strangers/ await the author; (10) tuning guesses untested in a browser: pStop, studyBoost, stepTime, pKnownPlace, offerKinds, inn bubble spot with no keeper, guild door x, READ_SPOT, info card text positions; offers are rare (pHuman .004, pBoard .03), wishes only fire with an empty queue (pWish .02); hunt XP is flat (xpMult 12) for rare and boss alike; level 60 took ~22 h instead of ~15 h in a 3-seed sim; (11) old option files in the review drop can be cleaned.
 - Quests round 2 (author, 2026-11-24), STILL TO BUILD: (a) explore spots: done by eye (17 spots now name a scene in SPOTS); the author checks them in play; spots with no matching scene yet (castle watchtower, city market and fountain, town huts, grotto, tower, forest, swamp walkway, dunes well, tundra ice cave) wait for scenes; (b) delivery rework: DONE in part (stranger waiting in the next scene of a safe zone, parcel only; letters and scrolls, and the populated scenes City, Town, tent, pier, bridges, are still to do); (c) hunt trophy: DONE for the 15 bosses (shown in the quest row while carried to the guild; zone rares have none yet, pieces to be picked; the trophy wall idea is in ideas.md); (d) balance run (the lost detector and a reachability dev test are built; the headless run itself is still to do): a simple headless run of the quest values (offer rates, queue use, XP/gold per quest vs normal play); (e) INVESTIGATE LATER, split zones: a quest aimed at a stage cut off behind another zone's crossing (bridge, mouth): does quest routing (steer/bestOf, one step at a time) walk the right crossings or loop? The headless run should test it. Slowdown goal waits for the story's target time.
 
 - Quest trophies, rules (author, 2026-11-24), for dev when the art lands: etymos hunt = quest given but no trophy, he returns to the guild to report what happened (miniboss hunts may be offered later); hydras = quests only to FIND them, never kill; midas = no kill quest until a story moment; rainbow = quest only offered when the boss is fully formed; fenix = story that it is destroyed and only an egg is left (fire egg trophy). Trophy files img/objects/item_trophy_<creature>.png (suggested).
 
 - Trophy achievement (author, 2026-11-24), TO BUILD: instead of a bestiary page, a multi-level achievement 'bosses hunted' (levels at 1, 5, 10 and so on; the existing achievements are single-level, with art layers frame, picture and a tier seal per data/rarity.js, so levels need a design for seals and odds). Tapping it opens a secondary scroll like the quest info card (data-card / ui.questInfo pattern in quests.js and ui/scrolls.js) showing every trophy he has hung. Needs a persistent list of hunted bosses (state, e.g. state.trophies, set in quests.js complete() when the hunt has a trophy) and the guild trophy-room scene (art asked). Rares: no trophy, a small container per enemy type as proof (art asked); they stay out of this achievement unless the author says otherwise.
-- Capricor trophy: art in img/objects/item_trophy_capricor.png and shown in the quest row; hung over the counter at x=222,y=-5 (author said 'on top of the table', 2026-11-24; the old note follows): the main hut wall (el_poblado_cazadores.png) has no free 32 px spot (wall only 22 px tall, rows 9-30, full of posters). Artist's closest spots: x=222,y=-5 (covers the right poster) or x=179,y=-5 (covers the first poster); or the artist redraws the scene without a poster. Waiting for the author's pick; the hanging also needs state.trophies to carry the capricor (trophyBoss only knows bosses).
 
 ## Next session (dev), 2026-11-25 handoff
 Read first: docs/plans/for_implementation_faith.md (section 13 build order) and docs/plans/HOTSPOTS.md (Decisions at the end). Do not re-read the code; this is where things stand.
@@ -77,11 +76,6 @@ Author's note: i need a play test dev console, i already create x1000, but i wou
 ```
 Date: 2026-11-27 09:50
 Author's note: there are things that are not being control byt the main look, for example dreams, entrance animations. I think we should keep everythign under the same loop right?
-```
-
-```
-Date: 2026-11-27 09:57
-Author's note: we can create a main quest line, that is for thinker, it can be related with the main story never cancellable it can be in another part below Divine orders, can be something called Fate path or something similar. [[wt need to be involved
 ```
 
 ```
@@ -128,19 +122,6 @@ C:\Users\camayal\OneDrive\Documentos\GitHub\wizardidle-review\f0f7756c90f0128c7a
 C:\Users\camayal\OneDrive\Documentos\GitHub\wizardidle-review\d77d1a10823fba1705ae41e1f58b16bc.png
 
 Say [[wa that get inspiration from these to see what we can have, from version d create 3 to 4 drafts
-```
-
-```
-Date: 2026-11-29 09:15
-Author's note: other activities or events to implement are:
-
-The wandering merchant – Appears randomly, selling unusual objects with unknown properties.
-
-The wishing wells  – Make offerings for random blessings, curses, or nothing. outside the castle and in the city
-
-The fairy circle – Enter a magical ring and risk losing time or encountering another realm. Thys may end into a boss fight of another zone if things goes wrong
-
-The mysterious book – Decode passages to discover spells or hidden locations.
 ```
 
 ```

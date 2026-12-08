@@ -3246,3 +3246,27 @@ and for easy track we can add a identifier in the code for secrets
 Date: 2026-12-07 07:06
 Author's note: in inns when the wizard rejects (perhaps also when accepst) quest and he want to sleep the bubble stais there until wizard wakes up
 ```
+
+```
+Date: 2026-11-27 09:57
+Author's note: we can create a main quest line, that is for thinker, it can be related with the main story never cancellable it can be in another part below Divine orders, can be something called Fate path or something similar. [[wt need to be involved
+```
+
+
+```
+Date: 2026-11-29 09:15
+Author's note: other activities or events to implement are:
+
+The wandering merchant – Appears randomly, selling unusual objects with unknown properties.
+
+The wishing wells  – Make offerings for random blessings, curses, or nothing. outside the castle and in the city
+
+The fairy circle – Enter a magical ring and risk losing time or encountering another realm. Thys may end into a boss fight of another zone if things goes wrong
+
+The mysterious book – Decode passages to discover spells or hidden locations.
+```
+
+
+- Capricor trophy: art in img/objects/item_trophy_capricor.png and shown in the quest row; hung over the counter at x=222,y=-5 (author said 'on top of the table', 2026-11-24; the old note follows): the main hut wall (el_poblado_cazadores.png) has no free 32 px spot (wall only 22 px tall, rows 9-30, full of posters). Artist's closest spots: x=222,y=-5 (covers the right poster) or x=179,y=-5 (covers the first poster); or the artist redraws the scene without a poster. Waiting for the author's pick; the hanging also needs state.trophies to carry the capricor (trophyBoss only knows bosses).
+
+(11, part) QUESTS.md cap 3 / stale CHANGELOG bullet: plan already archived, bullet gone.
