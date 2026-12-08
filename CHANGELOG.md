@@ -1,5 +1,6 @@
 # Changelog
 
+- The quest lines in the console now read like the rest: no semicolons, and each one starts with the wizard.
 - The desert tent now has a random stranger standing where the innkeeper would be, so the quest bubble has someone to point at.
 - The inn's quest bubble goes away when he lies down to sleep.
 - A quest search now says now and then that he keeps combing the region, so the loops do not look like a bug.

@@ -178,7 +178,6 @@ Dev panel scenarios 'Portal tower: <place>, awake/asleep' (src/dev/portalWalk.js
 ```
 Date: 2026-12-04 21:33
 Author's note: gravedigger apparetnly is not working well
-statue in the castleneed to be move a little be away from walking line
 ```
 
 ```
@@ -187,22 +186,6 @@ Author's note: top of portal towers he appears in the stairs, then walk left unt
 
 in the portal room, same happens, he vanishes in front of a given portal
 ```
-
-
-```
-Game test
-Wizard: level 205, HP 4603 / 4603, gold 166700, faith 15384
-Zone: Dunes, stage 2
-On the scene: nothing
-Speed x1
-Date: 2026-12-05 06:37
-Author's note: i  would like to switch the purple portal for the blue portal in positions, being the blue (city) in the middle of all of them
-```
-
-
-
-
-
 
 
 ```
@@ -218,12 +201,6 @@ Author's note: nudges need to be more clear and flashy, they are very subtle now
 ```
 
 ```
-Date: 2026-12-05 06:56
-Author's note: is this warning in our console good or bad
-[Violation] Forced reflow while executing JavaScript took 32ms
-```
-
-```
 Date: 2026-12-05 06:59
 Author's note: i think we need to create a battery of god spells, and instead of casting random spells we should cast only those divine spells, including healing, wizard healing will be the same, divine healing different
 ```
@@ -233,13 +210,6 @@ Author's note: i think we need to create a battery of god spells, and instead of
 ```
 Date: 2026-12-05 07:08
 Author's note: ask artist to create some props for filling scenes per habitat were the wizard can use blink, so little obstacles, for example a bounder in the grotto, a lava patch in the magma chamber,  some logs on the road. we need to specify those props are walk obstacles, so when the filling scenes have them  we need to adapt them properly
-```
-
-```
-Date: 2026-12-05 07:09
-Author's note: is this a bad warning in our console?
-
-[Intervention] Images loaded lazily and replaced with placeholders. Load events are deferred. See https://go.microsoft.com/fwlink/?linkid=2048113
 ```
 
 ```
@@ -379,11 +349,6 @@ Date: 2026-12-06 16:29
 Author's note: not sure if i shared it with you but in games or others we need to create a subscene in the right side of the scene that showe a table depending on where the game is going on. and roll there dice.
 
 this is also helpful for tarot
-```
-
-```
-Date: 2026-12-06 19:06
-Author's note: the quest tesxt do not follow the pattern or other console lines, thye include semicolor and some of the do not start with his name
 ```
 
 ```

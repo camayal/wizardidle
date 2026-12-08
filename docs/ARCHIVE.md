@@ -3277,3 +3277,23 @@ Author's note: there are things that are not being control byt the main look, fo
 ```
 
 (answered by dev 2026-12-08: loop.js is the one setInterval with named clocks; entrance and walk animations in ui/render.js run on their own requestAnimationFrame loops and rescuers.js uses real-time setTimeout beats; dreams and entrances are not clocks in loop.js.)
+
+```
+Date: 2026-12-05 06:56
+Author's note: is this warning in our console good or bad
+[Violation] Forced reflow while executing JavaScript took 32ms
+```
+
+```
+Date: 2026-12-05 07:09
+Author's note: is this a bad warning in our console?
+
+[Intervention] Images loaded lazily and replaced with placeholders. Load events are deferred. See https://go.microsoft.com/fwlink/?linkid=2048113
+```
+
+```
+Date: 2026-12-06 19:06
+Author's note: the quest tesxt do not follow the pattern or other console lines, thye include semicolor and some of the do not start with his name
+```
+
+(answered by dev 2026-12-08: both console warnings are harmless browser notices; quest console lines now have no semicolons and start with the wizard's name.)

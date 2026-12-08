@@ -191,3 +191,29 @@ Date: 2026-11-26 09:48
 Author's note: cueva6 needs that the little water has a small wall opening and look like a little cave with the pond inside
 ```
 
+
+Moved from the dev inbox 2026-12-08 (author approved):
+
+```
+Game test
+Wizard: level 205, HP 4603 / 4603, gold 166700, faith 15384
+Zone: Dunes, stage 2
+On the scene: nothing
+Speed x1
+Date: 2026-12-05 06:37
+Author's note: i  would like to switch the purple portal for the blue portal in positions, being the blue (city) in the middle of all of them
+```
+
+
+
+
+
+
+
+
+```
+Date: 2026-12-04 21:33
+Author's note: statue in the castle (el_castillo_estatua) needs to be moved a little away from the walking line (dev check: the wizard stops at sprite x 72-104 and the statue stands at about x 108-150, so it is the scene art)
+```
+
+Dev note on the portal swap: in la_torre_portales (open and sealed, _off and the lit layers) the order is green Forest, amber Heidan, big purple Swamp, palantir, blue City, orange Desert. The purple arch is wider than the blue one, so it is a redraw, not a mirror; the exit spots in src/data/hotspots.js follow once the art is in.
