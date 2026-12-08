@@ -69,12 +69,12 @@ function showHeading() {
     const hpPercent = state.player.hp / state.player.hpBase;
     el("hpIcon").src = heartMeter(hpPercent);
     const box = el('statusIcons'), nm = el('pjName'), u = ui.objectSize / 256;      // the wizard's statuses (src/statuses.js), at the end of his name
-    const px = Math.round(Math.max(8, Math.min(10 * u, nm.offsetHeight * 0.45)));
+    const px = Math.round(Math.max(8, Math.min(13 * u, nm.offsetHeight)));
     const html = statusIconsHtml(px);
     if (box.dataset.html !== html) { box.dataset.html = html; box.innerHTML = html; }
     if (html) {
         const textW = el('pjNameText').offsetWidth + el('lvl').offsetWidth + 6;
-        Object.assign(box.style, { left: `${nm.offsetLeft + Math.min(textW, nm.offsetWidth) + 4}px`, top: `${nm.offsetTop + (nm.offsetHeight - px) / 2}px`, height: `${px}px` });
+        Object.assign(box.style, { left: `${nm.offsetLeft + Math.min(textW, nm.offsetWidth) + 4}px`, top: `${nm.offsetTop + nm.offsetHeight - px}px`, height: `${px}px` });
     }
 }
 
