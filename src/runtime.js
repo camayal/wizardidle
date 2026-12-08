@@ -47,6 +47,7 @@ export const run = {
     pause: undefined,
     offer: undefined,              // gold asked at a shrine
     feGanada: undefined,           // faith just gained, for the message
+    relicPending: null,            // a relic decided but not yet taken: { id, source } (src/relics.js, events.js takeRelic)
     objectToBreak: undefined,      // loot container: pot, chest, barrel...
     objectToStudy: undefined,      // rune or book (or "artefact")
     artefactName: undefined,       // the artefact against Medusa's gaze he just found

@@ -1033,6 +1033,11 @@ function npcBox(npc, squareSideIn = ui.squareSide, headLevelIn = ui.headLevel, c
         const x = ui.findSpot != null ? ui.findSpot * charWidthIn / 32 : squareSideIn * 2;
         return [x, headLevelIn * 1.6, charWidthIn / 3, charHeightIn / 3];
     }
+    // a relic lying on the ground (24x16), centred on where he will take it (ui.findSpot, scene x in sprite px)
+    if (npc.startsWith("prop_relic_")) {
+        const w = charWidthIn * 24 / 32, h = charWidthIn * 16 / 32;
+        return [(ui.findSpot + 10) * charWidthIn / 32 - w / 2, headLevelIn * 1.6 + charWidthIn / 3 - h * 0.85, w, h];
+    }
     // rare items (32x32 with the object in about 20 px): the same size and ground as a book
     if (npc.startsWith("item_")) {
         const book = charWidthIn / 3, size = book * 32 / 20;

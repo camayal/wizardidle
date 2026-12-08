@@ -36,7 +36,7 @@ import { beliefMoment, isAtheist, isDoubting, shrineChance } from './belief.js';
 import { faithChange } from './faith.js';
 import { ownPrayer } from './milestones.js';
 import { cleanseTaint } from './taint.js';
-import { relicFromChest } from './relics.js';
+import { claimRelic, relicFromChest, relicSeenLine } from './relics.js';
 import { endFind, nudgeEvent, studyFocus, tickNudge } from './nudge.js';
 import { showFindSpot } from './ui/hotspots.js';
 
@@ -130,6 +130,20 @@ export function interruptForNudge() {
     return false;
 }
 
+// A relic is waiting (src/relics.js): its picture lies in the scene, he walks to it, takes it, and `then` goes on.
+function takeRelic(then) {
+    ui.findSpot = Math.round(80 + looksRandom() * 90);
+    loadNPC(`prop_relic_${run.relicPending.id}`);
+    print(relicSeenLine());
+    walkWizardTo(ui.findSpot - 66, () => {
+        clearNPC();
+        ui.findSpot = null;
+        claimRelic();
+        playSound("statUp");
+        then();
+    });
+}
+
 // Hand control back to the event picker.
 function nextEvent(){
     loop.every("master", event, masterTime);
@@ -155,6 +169,8 @@ function startWatchdog() {
 function event() {
     loop.stop("master");
     if(run.pause){return}//detect pause command
+    if (run.relicPending && run.simulation) claimRelic();
+    else if (run.relicPending && !fight.enemy) return takeRelic(nextEvent);      // a relic from a quest or a boss: he takes it before the next event
 
     if (run.afterChapterExe){
     afterChapter()//call special events after history
@@ -939,6 +955,7 @@ function getBotin() {
         case 2: openLoot(); break;
         case 3:
             endEvent();
+            if (run.relicPending) return takeRelic(() => walkThroughScene(newStage, nextEvent, 0, true));      // a relic from the chest
             walkThroughScene(newStage, nextEvent, 0, true);  // walks on out of the scene, into the next one (the god may stop it)
     }
 }
