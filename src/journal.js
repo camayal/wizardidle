@@ -57,6 +57,28 @@ const RULES = [
     // fights: his spells and heals (the fight-round lines)
     [/^ (?:cast|attacks with) (.+?)( \(.*)$/s, (m) => pick([`${m[1]} strikes${m[2]}`, `${m[1]} hits${m[2]}`])],
     [/^ (?:casts a healing spell and restores|casts minor healing|uses restoration) ?(\(.*\))$/, (m) => pick([`A healing light mends ${m[1]}.`, `Wounds close ${m[1]}.`])],
+    // studying statues, runes and books (the guided quest wordings are quest lines and stay named)
+    [/^ (?:finds powerful information in the statue|learns new mystical arts from the statue's inscriptions|feels the power of the statue)\. Increases the (<i>.*<\/i>)$/, (m) => pick([`The statue gives up its secret: ${m[1]} rises.`, `Power rises from the statue: ${m[1]} grows.`])],
+    [/^ (?:tries to understand what is written in the statue|reads the glyphs at the base of the statue|observes the statue|interprets the shape of the figure and the material)$/, () => pick(["The glyphs at the statue's base are slowly read...", "The statue is studied in silence..."])],
+    [/^ (?:does not find any pattern|cannot understand the glyphs on the statue|does not know the purpose of the statue)$/, () => pick(["The statue keeps its secret.", "The glyphs make no sense."])],
+    [/^ hears something but nothing happens$/, () => pick(["Something is heard, but nothing happens.", "A sound from the stone, then silence."])],
+    [/^ (?:finds useful information in the|learns new things from the|feels the power of knowledge in the) (rune|book|artefact) and increases the (<i>.*<\/i>)$/, (m) => pick([`The ${m[1]} teaches something new: ${m[2]} rises.`, `Knowledge from the ${m[1]}: ${m[2]} grows.`])],
+    [/^ (?:tries to understand what is written in the|reads the glyphs in the|analyzes the information in the|continues reading the) (rune|book|artefact)$/, (m) => pick([`The ${m[1]} is studied slowly...`, `The ${m[1]} is read once more...`])],
+    [/^ (?:does not find any pattern in the|cannot understand anything in the|does not understand the language in the) (rune|book|artefact)$/, (m) => pick([`The ${m[1]} keeps its secret.`, `The ${m[1]} makes no sense.`])],
+    // shrine offerings and prayers
+    [/^ offers (.+?) (to (?:revere|please|exalt|adore|venerate|idolize|cherish|honor) you)$/, (m) => `An offering of ${m[1]} ${m[2]}.`],
+    [/^ *(?:concentrates on his prayer|prays for greatness|tries to please you|begs for your help) (\(.*\))$/, (m) => pick([`A prayer goes up ${m[1]}.`, `A quiet prayer ${m[1]}.`])],
+    // the hunters' guild and the mysterious healer
+    [/^ walks to the hunters' guild to report$/, () => pick(["The road leads to the hunters' guild.", "On to the hunters' guild to report."])],
+    [/^ enters the hunters' guild$/, () => pick(["The hunters' guild door opens.", "Into the hunters' guild."])],
+    [/^ hangs the trophy on the wall$/, () => pick(["A trophy goes up on the wall.", "One more trophy on the wall."])],
+    [/^ awakens (confused|perplexed|perturbed)$/, (m) => pick([`A ${m[1]} waking.`, `Awake, and ${m[1]}.`])],
+    [/^ is treated by a mysterious healer$/, () => pick(["A mysterious healer tends the wounds.", "Unknown hands tend the wounds."])],
+    [/^ is fully recovered (\(.*\)) and the mysterious guy vanishes$/, (m) => pick([`Fully recovered ${m[1]}, and the mysterious healer is gone.`, `Healed ${m[1]}: the stranger has vanished.`])],
+    // between regions and scenes
+    [/^ sets out to leave the (.+), bound for the (.+)$/, (m) => pick([`The ${m[1]} is left behind, bound for the ${m[2]}.`, `Away from the ${m[1]}, toward the ${m[2]}.`])],
+    [/^ has left the (.+) behind$/, (m) => pick([`The ${m[1]} lies behind.`, `The ${m[1]} is left far behind.`])],
+    [/^ comes to (.+)$/, (m) => pick([`The way leads to ${m[1]}.`, `On to ${m[1]}.`])],
     [/^ performs a <b>critical strike!<\/b>(.*)$/s, (m) => `A <b>critical strike!</b>${m[1]}`],
 ];
 
