@@ -73,7 +73,8 @@ function wizardSection(secondsInGame) {
         line('Level', n(state.player.lvl)) +
         line('Time of existence', hoursText(secondsInGame * 1000)) +
         line('Health points', n(state.player.hpBase)) +
-        line('Attack points', n(state.player.attack));
+        line('Attack points', n(state.player.attack)) +
+        line('Secrets found', `${SECRETS.filter((s) => s.found()).length} of ${SECRETS.length}`);
 }
 
 function battlesSection() {
@@ -173,7 +174,6 @@ function travelsSection() {
         line('Chests that held a secret', n(stats.get('loot.chestSecrets'))) +
         line('Books and runes understood', `${n(stats.get('study.success'))} of ${n(studies)}`) +
         line('Statues studied', n(stats.get('explore.statues'))) +
-        line('Secrets found', `${SECRETS.filter((s) => s.found()).length} of ${SECRETS.length}`) +
         line('Portal towers found', n(stats.get('portal.found'))) +
         line("Midas's orb found", n(stats.get('midas.orbFound'))) +
         line('Palantir linked', n(stats.get('midas.palantirLinked'))) +

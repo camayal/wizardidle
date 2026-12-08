@@ -284,7 +284,7 @@ function layoutMap() {
     const width = parseFloat(scroll.style.width);
     const em = parseFloat(scroll.style.fontSize);
     setStyles("zoneMap", { fontSize: em * 2.5 });
-    setStyles("zoneName", { fontSize: em, width, left: 0 });
+    setStyles("zoneName", { fontSize: em * 1.4, width, left: 0 });      // the author, 2026-12-06: the map name larger
     setStyles("backMapa", { width, left: 0, top: width * 0.1 });
     setStyles("pjMapa", { width: width * 0.044 });      // 11 pixels of the 250 px map
     if (ui.scrollCurrentContent == "map") document.dispatchEvent(new Event("wizardidle:maprefresh"));

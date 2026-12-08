@@ -1,6 +1,10 @@
 # Changelog
 
-- Fixed the crash after a fall in the rescue scene (the dream line was missing an import, so the wizard froze on rescue).
+- The desert tent now has a random stranger standing where the innkeeper would be, so the quest bubble has someone to point at.
+- The inn's quest bubble goes away when he lies down to sleep.
+- A quest search now says now and then that he keeps combing the region, so the loops do not look like a bug.
+- The map scroll: the region name is larger, the legend text is larger, it only lists the marker (area or exact target) that is on the map now, and the quest line has an "Active quest" label.
+- Secrets found moved to the Wizard section of the Stats page.- Fixed the crash after a fall in the rescue scene (the dream line was missing an import, so the wizard froze on rescue).
 - Removed the wheelbarrow-like cart prop from the Village and City filling scenes.
 - The Dunes inn's old man no longer breathes in an idle loop.
 - The "weakens the enemy" line of the silent hand no longer prints the enemy's life number.

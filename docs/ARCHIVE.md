@@ -3211,3 +3211,38 @@ Author's note: weaking enemy in silent hand moment give a werd TEXT - Number, no
 Date: 2026-12-05 08:43
 Author's note: old man in the dunes inn should not have idle animation
 ```
+
+## Dev notes handled 2026-12-08 (second low-effort pass)
+```
+Date: 2026-12-02 21:32
+Author's note: deset quests bubble text is not next to the innkeeper,
+also there are some moments in which the bubble do not disapear, stay there
+```
+```
+Date: 2026-12-05 07:05
+Author's note: when wizar is exploring a place in look for a specific rare, the console should indicate that so player do no think it is a bug that the wizard is walking in loops
+```
+```
+Date: 2026-12-05 07:15
+Author's note: in all wizards achievments, we dont need to repeat each achiements, just ignore them if they are already in the list,
+```
+```
+Date: 2026-12-05 19:20
+Author's note: add perhaps legend in the map below the map and make the text of the region a little bit larger
+```
+```
+Date: 2026-12-06 09:40
+Author's note: map name should be larger and also the legend only need to show what is in the map at the moment, if not exact target, no needed to show
+
+Abefore the Quest we put active quest or something
+```
+```
+Date: 2026-12-07 06:56
+Author's note: we need to  add a secret counter in the Wizard subsection.
+
+and for easy track we can add a identifier in the code for secrets
+```
+```
+Date: 2026-12-07 07:06
+Author's note: in inns when the wizard rejects (perhaps also when accepst) quest and he want to sleep the bubble stais there until wizard wakes up
+```

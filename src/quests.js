@@ -444,6 +444,7 @@ export function eventPick() {
     if (q.phase !== 'search') return 0;
     q.searched++;
     const c = config.quests;
+    if (q.searched % 8 === 4 && q.target.zone && zones[q.target.zone]) print(`<i>${wizardName()} keeps combing the ${zoneName(q.target.zone)} for what his quest asks.</i>`);      // so the loops are not mistaken for a bug (the author, 2026-12-05)
     if (q.searched >= c.searchPatience && !q.secret) {          // it drags on: down the queue; the third time, or when it is the only one, it is dropped (a secret is never dropped)
         q.searched = 0;
         q.demoted = (q.demoted || 0) + 1;

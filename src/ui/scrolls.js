@@ -290,7 +290,7 @@ function placeZoneName() {
 function placeMapLegend() {
     const map = el("backMapa");
     const em = parseFloat(el("scrollText").style.fontSize) || ui.em;
-    el("mapLegend").style.top = `${parseFloat(map.style.top) + (map.clientHeight || map.width * 0.6) + em * 1.75}px`;
+    el("mapLegend").style.top = `${parseFloat(map.style.top) + (map.clientHeight || map.width * 0.6) + em * 2.4}px`;
 }
 function updateMapLegend() {
     const legend = el("mapLegend");
@@ -307,9 +307,15 @@ function updateMapLegend() {
     icon.src = art("map_quest_x");
     icon.alt = "";
     exact.append(icon, document.createTextNode("Exact target"));
-    markers.append(area, exact);
-    legend.append(markers);
+    const showArea = questAreasFor(questAreaZone()).length > 0, showExact = !showArea && questNamesPlace();      // only what the map shows now
+    if (showArea) markers.append(area);
+    if (showExact) markers.append(exact);
+    if (showArea || showExact) legend.append(markers);
     if (state.quest) {
+        const activeLabel = document.createElement("span");
+        activeLabel.className = "mapLegendItem";
+        activeLabel.textContent = "Active quest";
+        legend.append(activeLabel);
         const activeQuest = document.createElement("button");
         activeQuest.className = "mapActiveQuest";
         activeQuest.type = "button";

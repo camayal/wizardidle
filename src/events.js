@@ -757,7 +757,7 @@ function searchInn(){
             else run.multipleEventsCounter = 3;
             break;
         case 3: showBubble(quests.decideOffer() ? 'yes' : 'no'); break;
-        case 4: clearFrontProp(); startEvent(searchInn); sleep(placesWithInn); break;
+        case 4: clearBubble(); clearFrontProp(); startEvent(searchInn); sleep(placesWithInn); break;
         case 5: wakeUp(placesWithInn);
     }
 }
@@ -766,7 +766,7 @@ function searchInn(){
 function arriveToRest(placesWithInn) {
     run.tentDice = false;       // a night in the tent has no dice table
     if (placesWithInn) {
-        enterPlace(`${state.zone.current}_taberna`, state.zone.current == "las_Dunas" ? "viejo" : undefined);     // the Dunes inn keeps the old merchant
+        enterPlace(`${state.zone.current}_taberna`, state.zone.current == "las_Dunas" ? "viejo" : state.zone.current == "el_Desierto" ? pickRandomItem(quests.HUMANS) : undefined);     // the Dunes inn keeps the old merchant; the desert tent has no keeper drawn, so a random stranger stands there (the author, 2026-12-02: the quest bubble needs someone to point at)
         quests.onInn();
         stats.count("inn.rests");
         if (stats.get("inn.rests") >= 250) logro.set(logro.logro_tabernero);
