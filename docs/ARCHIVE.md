@@ -3343,3 +3343,10 @@ Author's note: gravedigger apparetnly is not working well
 ```
 (removed 2026-12-08: the author will investigate the gravedigger himself.)
 - Trophy achievement (author, 2026-11-24), TO BUILD: instead of a bestiary page, a multi-level achievement 'bosses hunted' (levels at 1, 5, 10 and so on; the existing achievements are single-level, with art layers frame, picture and a tier seal per data/rarity.js, so levels need a design for seals and odds). Tapping it opens a secondary scroll like the quest info card (data-card / ui.questInfo pattern in quests.js and ui/scrolls.js) showing every trophy he has hung. Needs a persistent list of hunted bosses (state, e.g. state.trophies, set in quests.js complete() when the hunt has a trophy) and the guild trophy-room scene (art asked). Rares: no trophy, a small container per enemy type as proof (art asked); they stay out of this achievement unless the author says otherwise.
+
+## Thinker inbox, done 2026-12-08: gravedigger sin push
+```
+Date: 2026-12-08
+Author's note (from dev): the gravedigger rescuer must be fully implemented by now. Dev needs your design for his sin push: what it is, how long it lasts, how he leaves the sin, the reward, and who it affects. Please decide with the author (options) so dev can build it.
+```
+Done: the taint is the light form of sin (built 2026-12-04); decisions of 2026-12-08 in plans/for_implementation_faith.md; Cleanse order brief in dev-notes.md.

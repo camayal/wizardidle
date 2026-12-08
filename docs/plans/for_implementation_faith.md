@@ -21,13 +21,8 @@ Steps 1 to 8 (dev, 2026-12-03): the two meters, faith in and out, belief moments
    | Shard of the Divine crosier | Keepsake | One jump to Doubter, once per wizard; only after chapter II |
    | Letter from a fallen wizard | Scroll | From a cemetery wizard (by name) who died faithless and regretted it; a little belief and a story line |
 
-2. **Gravedigger's taint:** built 2026-12-04 (src/taint.js, config.taint). Missing: the Cleanse order (call `cleanseTaint("order")` when it exists).
-   - **Settled (Decisions 2026-12-03):** what it is (a taint), what it does (weaker heals on him, more corrupted foes, no faith for killing them), how he leaves it (shrine, boss kill, time, the Cleanse order). How long and how strong: from playtests only (15 min and half heals are placeholders).
-   - **Decided 2026-12-08:** the taint is the light form of being in sin; the reward is postponed (see Decisions).
-   - **Open, to ask the author one at a time (2026-12-08):**
-     3. *The Cleanse order:* is it the same as the divine order "cleanse a cursed place" (kill corrupted foes), or a separate order? If they are the same, a tainted wizard doing the order earns no faith for those kills.
-     4. *Who it touches:* only the wizard, or also the people around him (camp folk, the cemetery letters)?
-     5. *Light against full sin:* the old in-sin rule in the code also takes a little faith for each kill. Does the light form (the taint) cost that too, or only the full sin?
+2. **Gravedigger's taint:** built 2026-12-04 (src/taint.js, config.taint). Missing: the Cleanse order (sent to dev 2026-12-08).
+   - **Settled (Decisions 2026-12-03 and 2026-12-08):** the taint is the light form of being in sin and touches only the wizard: weaker heals on him, more corrupted foes, no faith for killing them, no faith loss per kill. He leaves it by a shrine, a boss kill, time, or the Cleanse order, which is the same order as "cleanse a cursed place". The reward is postponed. How long and how strong: from playtests only (15 min and half heals are placeholders).
 3. **Achievements:** reaching Devout, and *Repentance* (Atheist back to Believer). Not found in the code; each goes to the author for approval.
 4. **Whispers heard by belief** (not built, dev 2026-12-03): today the secret quests' whispers reach every wizard alike. Planned: a Believer or Devout always hears one, a Doubter sometimes, an Atheist rarely and then as his own thought (*"a thought he can't shake"*); whispers don't move belief. Plus a whispers heard/missed stat.
 5. **Chapter X hand** (not built): while *Lost*, the invisible hand works weaker, and his luck excuses turn bitter (*"luck, again. I need no one"*). Today Lost only counts as Atheist.
@@ -89,3 +84,6 @@ Earlier decisions (2026-11-24 to 12-01) are in the archived text. New ones go he
 - **2026-12-04, pride and the hand (author):** **a win the hand helped still counts as pride.** He doesn't know you helped, so he credits himself: the more you help unseen, the prouder he gets. As built; no code change.
 - **2026-12-08, the taint and sin (author):** **the gravedigger's taint is the light form of being in sin.** So he "leaves sin" the way he leaves the taint: a shrine, a boss kill, time, or the Cleanse order. Today the taint doesn't touch the old `inSin` flag; nothing in the code sets it, and the only code that reads it is combat (no faith for corrupted kills, a faith loss per kill).
 - **2026-12-08, the taint's reward (author):** **postponed.** No reward for now. The options still on the table: better spoils from corrupted foes while tainted, a keepsake from a grave given by the gravedigger, or no reward. Professions and their recipes stay out of this topic until professions are built.
+- **2026-12-08, the Cleanse order (author):** **one order.** "Cleanse a cursed place" (kill corrupted foes there) cleans the place and clears his taint when it is done. While he is tainted, its kills give no faith; being clean again is the reward.
+- **2026-12-08, who the taint touches (author):** **only the wizard.** No effect on rescuers, camp folk, ghosts or cemetery letters.
+- **2026-12-08, light sin and kills (author):** **no faith loss per kill for the taint.** The taint keeps only "no faith for corrupted kills". The faith loss per kill stays with the full, story sin. The taint doesn't set `inSin`.
