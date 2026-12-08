@@ -324,5 +324,3 @@ Author's note: relics are like finding a status but permanent, and their boost i
 9. Wanderer's boots: wanderlust, moves on faster (one worn travel boot with a feather).
 10. Pilgrim's medallion: devotion (a round medallion on a cord, also a belief relic).
 Also two story relics, same two pictures each, quieter and older looking: Shard of the Divine crosier (a broken gold staff tip) and Letter from a fallen wizard (a folded, sealed letter). Dev will wire them when approved; the ids are relic_<name> (e.g. relic_gauntlet), icon_ prefix for the inventory version if the media rules need one: tell dev the final names.
-
-- Four border scenes (author, 2026-12-08): draw them like border_bosque_tundra, 256 x 96, drop in the review drop as border_<from>_<to>.png under places/borders. border_desierto_pradera (Desert left, Prairie right), border_pantano_tundra (Swamp left, Tundra right), border_pradera_tundra (Prairie left, Tundra right; it must be a ROAD, because it is only the way from the Prairie to the tower), border_torre_tundra (Tower left, Tundra right). Dev has registered the slots; wires the art once approved.
