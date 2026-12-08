@@ -262,6 +262,7 @@
 
             #faithCandle { position: absolute; image-rendering: pixelated; pointer-events: none; display: none; }
             #pjName { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }      /* a long name is clipped before it runs under the candle */
+            #statusIcons img, [data-statuses] img { filter: drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff); }      /* the same white edge as the heart, gold and faith icons */
             #statusIcons { position: absolute; display: flex; align-items: center; z-index: 41; pointer-events: auto; }
             #indicadores { color: #1e140a; }
             #indicadores .stat { white-space: nowrap; }
