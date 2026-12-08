@@ -276,7 +276,6 @@ function layoutXPPlate(top, width, u) {
     setStyles("indicadores", { left: 8 * u, top: top + 14 * u, width: width - 16 * u, height: 12 * u, fontSize: 11 * u, lineHeight: `${12 * u}px`,
         display: "flex", alignItems: "center", justifyContent: "space-between" });
     setEach(HEADING_ICONS, { height: 11 * u, width: 11 * u });
-    setStyles("statusIcons", { left: 2 * u, top: top + 29 * u, width: width - 4 * u, height: 20 * u });      // 20x20 status icons just under the plate
 }
 
 // The map is wider than the game square in landscape scrolls, and its labels follow the scroll's text scale.
@@ -480,7 +479,6 @@ function layoutLandscapeMobile(showConsole = false){
     setStyles("indicadores", { left: s * 0.34, top: 0, width: s * 0.66 - pad - toggleW, height: hudH, fontSize: fontPx, lineHeight: hudH,
         display: "flex", alignItems: "center", justifyContent: "space-between", color: "#f5ebd6", textShadow: "1px 1px 0 #000" });
     setEach(HEADING_ICONS, { height: fontPx, width: fontPx });
-    setStyles("statusIcons", { left: pad, top: hudH + 2, width: s - 2 * pad, height: Math.max(14, Math.round(hudH * 1.2)) });
 
     const drawerButton = s * 0.09375 * heightScale(W, H, detectmob());
     const drawerGap = Math.max(2, Math.round(drawerButton * 0.14));

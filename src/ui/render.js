@@ -68,8 +68,14 @@ function showHeading() {
     el('fe').innerText = roundNumbertoLetter(state.player.faith);
     const hpPercent = state.player.hp / state.player.hpBase;
     el("hpIcon").src = heartMeter(hpPercent);
-    const box = el('statusIcons'), px = Math.round(parseFloat(box.style.height)) || 20, html = statusIconsHtml(px);      // the wizard's statuses (src/statuses.js)
+    const box = el('statusIcons'), nm = el('pjName'), u = ui.objectSize / 256;      // the wizard's statuses (src/statuses.js), at the end of his name
+    const px = Math.round(Math.max(12, Math.min(20 * u, nm.offsetHeight * 0.9)));
+    const html = statusIconsHtml(px);
     if (box.dataset.html !== html) { box.dataset.html = html; box.innerHTML = html; }
+    if (html) {
+        const textW = el('pjNameText').offsetWidth + el('lvl').offsetWidth + 6;
+        Object.assign(box.style, { left: `${nm.offsetLeft + Math.min(textW, nm.offsetWidth) + 4}px`, top: `${nm.offsetTop + (nm.offsetHeight - px) / 2}px`, height: `${px}px` });
+    }
 }
 
 // Heart icon for the enemy's remaining HP (fraction from 0 to 1).

@@ -18,7 +18,7 @@ function build() {
     bar.style.cssText = 'position:absolute;display:none;z-index:160;pointer-events:none;box-sizing:border-box;background:rgba(12,8,6,0.55);' +
         'color:#f5ebd6;text-shadow:1px 1px 0 #000;font-family:munroregular;align-items:center;justify-content:space-around';
     bar.innerHTML = ['hp', 'gold', 'fe'].map((id) => `<span><img data-for="${id}" style="vertical-align:middle;margin-right:.3em"> <span data-v="${id}"></span></span>`).join('');
-    bar.insertAdjacentHTML('beforeend', '<span data-statuses style="display:flex;align-items:center"></span>');
+    bar.insertAdjacentHTML('afterbegin', '<span data-statuses style="display:flex;align-items:center"></span>');
     document.body.appendChild(bar);
 }
 
