@@ -320,3 +320,17 @@ Author's note: we need minimap for village and city
 ```
 Date: 2026-12-08
 ```
+
+## Relics: ten permanent-bonus relics (author, 2026-12-08; picked by dev)
+Author's note: relics are like finding a status but permanent, and their boost is bigger than one statue visit (a statue is +2 steps of one stat; a relic is about +5). Each needs TWO pictures: an inventory icon (small, same size as the other inventory/bag icons; check them first) and a scene version (the object lying in the scene or in a chest, same scale rules as the other scene props). We want a nice variety of shapes and materials, and each must hint at the bonus it gives. Show options first as usual: a few hand-made options on ONE relic, the author picks the style, then batch the rest. Names, bonuses (stat names as in the game), and a drawing hint:
+1. Knight's gauntlet: attack chance (an iron glove, dented).
+2. Archmage's rod: magic mastery (a short rod with a glowing crystal tip).
+3. Serpent-scale charm: polymorph mastery (a coiled scale on a cord).
+4. Imp's eye: critical chance (a small red eye gem in a claw setting).
+5. Executioner's whetstone: critical multiplier (a worn grey stone with a notch of red).
+6. Healer's phial: healing chance (a stoppered glass vial, soft green-white glow).
+7. Saint's reliquary: restoration knowledge (a tiny gilded box with a cross or sun).
+8. Miser's purse: avarice, more loot (a fat pouch tied with a coin on the string).
+9. Wanderer's boots: wanderlust, moves on faster (one worn travel boot with a feather).
+10. Pilgrim's medallion: devotion (a round medallion on a cord, also a belief relic).
+Also two story relics, same two pictures each, quieter and older looking: Shard of the Divine crosier (a broken gold staff tip) and Letter from a fallen wizard (a folded, sealed letter). Dev will wire them when approved; the ids are relic_<name> (e.g. relic_gauntlet), icon_ prefix for the inventory version if the media rules need one: tell dev the final names.
