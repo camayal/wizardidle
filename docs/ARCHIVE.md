@@ -3429,3 +3429,30 @@ One pure rewrite step at the top of print(), before the reading-time count and t
 Decisions are in the plan (no memory, chronicler voice, 15 journey/fight patterns, Settings switch on by default).
 Also (any time): game.js ~101 "while the god looked away" should be "while you looked away" (2026-11-25 divine-words decision). Source grammar slips are listed in the plan under "Not part of this plan".
 ```
+
+## Etymos notes moved into docs/plans/ETYMOS.md (thinker, 2026-12-08)
+
+From thinker-notes:
+
+```
+Etymos, the elemental boss: minibosses and a secret bestiary (author, 2026-11-19)
+Reference sprites: ../wizardidle-old-ideas/unorganzed_sprites/Sprites/Tiles Gervais/_explored/enemies/elementals/ (ElementalAir, ElementalEarth, ElementalVoid, ElementalWater: elemental creatures; one of them, the void one, is our current boss Etymos, img/bosses/etymos).
+Idea: develop a plot around it. When the wizard kills Etymos, he is replaced in later encounters by six minibosses, one per colour Etymos has now: air, fire, poison, water, ice, gold. Killing all six at least once gives a very rare achievement; killing each one gives its own achievement too. The minibosses live in a secret section of the bestiary.
+Please turn this into a plan with options (why Etymos breaks into six, where and how often the minibosses appear, their attacks and sprites, the achievement tiers (src/data/rarity.js), how the secret bestiary section shows up); dev and artist wait for the author's OK.
+```
+
+From art-notes (Etymos boss, unorganized_sprites/etymos):
+
+```
+Date: 2026-11-22 13:53
+Author's note: checking other details about etymos boss, i decided to keep the scences (la_escencia) without altearteion, here are some intereting ideas for the animation and destruction of etymos, check pleas in unorganzied_sprites/etymos the new files i put there.
+- elemental boss sprite atlas can be a nice minibosses sprites,   think second row is my favorited, they shows etymos broken rather thatn full.
+- idea of etymos destruction is the concept step by step, creating an animation for that would be nice
+- This is a nice text idea for console, achivement, or other that fit: "The boss was never one being. It was a prison containing six elemental fragments. Defeating it releases them back into the world."
+- I know in the atlas there are two purpules and two green, for this purpos, only arcane and toxic or poison, ignore the plant green like nature.
+```
+
+From dev-notes (quest trophy rules, Etymos clause): etymos hunt = quest given but no trophy, he returns to the guild to report what happened (miniboss hunts may be offered later).
+
+- Tower portals (author, 2026-12-04; skeleton built, off until art): five towers (City, Swamp bridge, Forest by the spring bridge, Desert, Heidan), each a normal base scene and a top scene (tower option B, art with the artist). They start OFF: he walks up, watches, pauses and walks back (dead end). With full Tower access a quest per portal switches it on; a portal always leads to the Tower's portal room (la_Torre22) and he walks to the next one from there; portals are in the travel graph and the optimal path. Built: src/data/portals.js (stage names provisional, ready false), portal routes in data/secretRoutes.js, `activatePortal`/`deadEndAt` in secretRoutes.js (dev panel > Quests > Learn secret route: portal_*), no filling scenes on a portal hop (travelGraph fillingsOnLeg). Author, 2026-12-04: the portal tower is ALWAYS open to him (from the base he can walk on out of the scene or go up and explore the top; the portal stays off for most of the story, shown as the empty arch: art portal_<place>_top_off); only WAKING a portal waits for full Tower access (opensAt, placeholder Midas dead, 140). Stages in (2026-12-04): la_Ciudad6/7, el_Pantano8/9, el_Bosque6/7, el_Desierto6/7, el_Heidan12/13 (base/top) at provisional spots, only linked base-top: the author moves and links them in the travel console (the base also needs its walk door to the top). The portal room is layered (src/portalRoom.js, art la_torre_portales_off/_on_<place>/_on_palantir): each portal and the palantir wake alone. Still open: the quest of each portal; the exact level of 'full Tower access'; real stages for base/top (zones.js, travel graph anchors) and the base-top and room-portal links in the travel console once the art is in; the portal room's five coloured portals showing which are awake.
+(handled 2026-12-08: portal quest built, door glow A wired)

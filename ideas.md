@@ -593,3 +593,4 @@ All scenes are tall now: short art archived in wizardidle-old-ideas/short-scenes
 - 2026-12-08 (dev): quest exploring lines (quests.js exploreLine) repeated: now never the same line twice in a row, a few more variants; the repeat was in the source, not the journal step.
 - 2026-12-08 (dev): the capture moment in the dev notes box now includes the last ten console lines (src/dev/tests.js gameDetails).
 - 2026-12-08 (dev): dice game lines (sixFiveFour.js): name only on the game start, the first roll of a turn, the turn result and the winner; mid-turn lines nameless.
+- 2026-12-08 (dev): tower portal quest = secret quest kind portal (quests.js portalWhisper, pPortalWhisper placeholder 0.05, completes in the top scene via activatePortal); nudge door glow A wired (spellDoorGlow, hotspots.js). Untested in a browser.

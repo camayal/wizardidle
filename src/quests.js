@@ -25,6 +25,8 @@ import { beliefLevel } from './belief.js';
 import { faithChange } from './faith.js';
 import { cleanseTaint, corruptedOf } from './taint.js';
 import { relicFromQuest } from './relics.js';
+import { PORTALS, PORTAL_OPENS_AT } from './data/portals.js';
+import { activatePortal, portalOn } from './secretRoutes.js';
 import { secondaryScrollHtml } from './ui/scrollCards.js';
 
 const here = () => state.zone.current + state.zone.stage;
@@ -136,7 +138,7 @@ const MAKERS = {
 };
 export const KINDS = Object.keys(MAKERS);
 // The little scroll a job shows in the offer bubble and the console (img/story/scroll_<name>): by the kind of quest.
-const SCROLL_OF = { hunt: 'hunt', cleanse: 'hunt', delivery: 'parcel', explore: 'explore', study: 'study', shrine: 'shrine', pilgrimage: 'shrine', hidden: 'shrine', seek: 'work' };
+const SCROLL_OF = { hunt: 'hunt', cleanse: 'hunt', delivery: 'parcel', explore: 'explore', study: 'study', shrine: 'shrine', pilgrimage: 'shrine', hidden: 'shrine', seek: 'work', portal: 'explore' };
 export const scrollOf = (q) => (!q ? 'plain' : q.kind === 'wanted' ? (q.target.boss ? 'boss' : 'hunt') : SCROLL_OF[q.kind] || 'plain');
 const MEDUSA_ZONE = 'el_Desierto';       // where Medusa lives (her gaze, and the artefact against it)
 // Secrets (they start from a find, never from a wish or an offer): the prism for the lost colours, a rune's trail, the hidden shrine told by a whisper.
@@ -145,6 +147,8 @@ const SECRETS = {
     medusa: () => base('medusa', 'whisper', `Find what shields him from Medusa's gaze in the ${zoneName(MEDUSA_ZONE)}`, { zone: MEDUSA_ZONE }, 'faith'),
     rune: (giver, zone) => base('rune', 'whisper', `Follow the rune's trail to the ${zoneName(zone)}`, { zone }, 'study'),
     hidden: () => MAKERS.hidden('whisper'),
+    // A tower portal asleep: walk to the top of its tower and wake it (the quest ends in the top scene; complete() switches the portal on)
+    portal: (giver, id) => { const p = PORTALS[id]; return p && byName[p.top] !== undefined ? base('portal', 'whisper', `Wake ${p.name}`, { zone: p.zone, scene: p.top, portal: id }, 'faith') : null; },
 };
 // An atheist gets and takes no shrine, pilgrimage or hidden-shrine quest (docs/plans/QUESTS.md).
 export const SHRINE_KINDS = ['shrine', 'pilgrimage', 'hidden'];
@@ -203,6 +207,14 @@ function volcanoWhisper() {
     if (Q.hiddenTold || state.zone.current !== HIDDEN_SHRINE_ZONE || isAtheist()) return;
     Q.hiddenTold = true;
     secret('hidden');
+}
+
+// With full access to the Tower the god whispers of the sleeping tower portals, one at a time, until all five are awake.
+function portalWhisper() {
+    const Q = qs();
+    if (state.player.lvl < PORTAL_OPENS_AT || state.quest || (Q.queue || []).some((x) => x.kind === 'portal') || !YesOrNot(config.quests.pPortalWhisper, 0)) return;
+    const asleep = Object.keys(PORTALS).filter((id) => !portalOn(id) && byName[PORTALS[id].top] !== undefined);
+    if (asleep.length && secret('portal', pickRandomItem(asleep.join(',')), 'A whisper tells him that the towers are not monuments.')) stats.count('portal.questsStarted');
 }
 
 // ---- the queue ----
@@ -316,6 +328,7 @@ function reward(q) {
 }
 
 function complete(q, extra = {}) {
+    if (q.kind === 'portal') activatePortal(q.target.portal, 'quest');      // he stands at the top: the portal wakes
     const got = reward(q);
     const key = (q.target.report ? 'guild_' : '') + (q.kind === 'wanted' ? (q.target.boss ? 'boss' : 'rare') : q.kind === 'delivery' && q.target.to === 'stranger' ? 'delivery_stranger' : extra.object ? `study_${extra.object === 'book' && Math.random() < 0.4 ? 'text' : extra.object}` : q.kind);
     const who = q.target.boss ? enemyTypes[q.target.boss].name : q.target.enemy ? enemySprites[q.target.enemy].altName : '';
@@ -444,6 +457,7 @@ export function eventPick() {
     const Qs = qs();
     if (Qs.orderWait > 0) Qs.orderWait--;
     volcanoWhisper();
+    portalWhisper();
     const nt = nudgeTarget();
     if (nt) {
         if (nudgeArrived(nt)) {
@@ -681,7 +695,7 @@ function offerKind(giver) {
 // A giver offers a job: the offer waits for the wizard's answer (decideOffer) while the god may suggest one (suggest).
 // True when something was offered.
 // The console's short line of an offer (author, 2026-12-01): the kind of job and, for a hunt, the creature; the scroll in the bubble holds the details.
-const KIND_LABEL = { delivery: 'Delivery', explore: 'Exploration', study: 'Study', shrine: 'Shrine', pilgrimage: 'Pilgrimage', hidden: 'Hidden shrine', seek: 'Looking for work', medusa: 'Artefact', hunt: 'Hunt' };
+const KIND_LABEL = { delivery: 'Delivery', explore: 'Exploration', study: 'Study', shrine: 'Shrine', pilgrimage: 'Pilgrimage', hidden: 'Hidden shrine', seek: 'Looking for work', medusa: 'Artefact', hunt: 'Hunt', portal: 'Portal' };
 export const briefOf = (q) => q.kind === 'wanted' ? (q.target.boss ? `Boss hunt: ${enemyTypes[q.target.boss].name}` : `Hunt: ${enemySprites[q.target.enemy].altName}`) : KIND_LABEL[q.kind] || q.text;
 
 export function beginOffer(giver) {

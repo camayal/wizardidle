@@ -1,5 +1,6 @@
 # Changelog
 
+- The tower portals can now be woken: once the Tower is open (level 140) the god whispers of a sleeping tower portal and he walks to the top of that tower, where the portal wakes and opens on the Tower; five whispers, one per tower. When he follows a nudge toward a way out, the door now glows gold instead of the usual sparkle.
 - The dice game's lines no longer start with a name each time: the first roll of a turn, the turn's result and the winner name who plays, the rolls in between are told without a name.
 - Dev tools: "Capture moment" in the notes box now also captures the last ten console lines (newest first), so a report says what he was doing.
 - The quest's exploring line no longer repeats the same sentence twice in a row, and the hunt, parcel and study errands have a few more wordings.

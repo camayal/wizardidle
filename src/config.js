@@ -218,6 +218,7 @@ export const config = {
         pInnOffer: 0.3,            // chance the host of an inn he enters has a job
         pBoard: 0.08,              // chance an explore event in the City reads the board
         pChestSecret: 0.03,        // placeholder (not playtested): chance an opened chest also holds a secret, a rune trail
+        pPortalWhisper: 0.05,     // placeholder (not playtested): chance per event that, with the Tower open, the god whispers of a sleeping tower portal
         pRune: 0.01,              // chance a rune he finds starts a secret quest (the rune's trail to another zone)
         pDeliverStranger: 0.5,      // a delivery goes to a stranger waiting on the road instead of an inn host (placeholder)
         pHuman: 0.03,              // chance an explore event in a safe area meets a stranger with a job (was 0.004, very rare; raised 2026-11-25: strangers are the main way to get quests)

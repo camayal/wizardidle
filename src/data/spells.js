@@ -47,6 +47,8 @@ export const spells = {
     spellProvidence_c: {school:"na",frames:6,size:16,gap:0,ms:90,name:"Providence"},
     // The invisible hand and the signs (src/hand.js): effects on the enemy or the wizard, and the herbs (a still shown for ms)
     spellWeaken: {school:"na",frames:6,size:16,gap:0,ms:90,name:"Weakened"},
+    // The nudge door glow (gold rim breathing round the arch, 32 px frames, the door 20 x 27 bottom-centre): a followed nudge toward an exit or a mouth
+    spellDoorGlow: {school:"na",frames:6,size:32,gap:0,ms:160,name:"Door glow"},
     spellGraze: {school:"na",frames:6,size:16,gap:0,ms:90,name:"Graze"},
     spellHerb_a: {school:"na",frames:1,size:16,gap:0,ms:900,name:"Herb"},
     spellHerb_b: {school:"na",frames:1,size:16,gap:0,ms:900,name:"Herb"},

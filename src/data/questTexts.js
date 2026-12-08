@@ -420,6 +420,7 @@ export const DONE_STORIES = {
         "{name} is asked, \"{who}?\" The hunter looks at him for a long moment, then pushes the heavy purse across the counter.",
         "{name} gets his bounty and a name in the ledger while the guild bell rings once for {who} of the {where}.",
     ],
+    portal: ["{name} steps up beside the arch and it answers him: the stone hums, the light wakes, and a way to the Tower stands open.", "{name} lays a hand on the cold arch of the tower and it wakes, a door to the Tower where there was only stone."],
     prism: ["{name} holds the prism up and, for a moment, all the lost colours return."],
     medusa: ["{name} finds what he sought in the {where}: the shield against Medusa's gaze is his."],
     rune: ["{name} follows the rune's trail to its end in the {where} and the glyph glows once and goes dark."],

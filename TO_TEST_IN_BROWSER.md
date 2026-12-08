@@ -139,3 +139,7 @@ Quest X on the map: take a quest that names its place, open the map; the red X s
 - [ ] Dunas2 underground inn.
 - [ ] Healer cabin (src/cabin.js): the four looks.
 - [ ] Journal style (no node on the dev machine, nothing was run): console lines for bag/chest/pot, searching, exploring, walking, shrines, statues, runes/books, fights and critical strikes lose the name and read as a chronicle; also shrines, pier, statues, runes/books, inn and rest, gaming house, spell and heal lines in fights; Settings has no journal switch; the texts mode preview shows the journal wording; the browser console shows no error. In the dev console `(await import('./src/journal.js')).journalMisses()` lists name-led lines no rule matched.
+
+## Portal quest and door glow (2026-12-08)
+- [ ] At level 140+ a whisper starts "Wake the ... portal", he walks to that tower's top and the portal wakes (Tower portal room lights); check all five.
+- [ ] A followed nudge on an exit or a mouth shows the gold door glow over the spot (32px, door at the bottom centre) and not Providence.
