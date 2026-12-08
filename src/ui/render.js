@@ -483,14 +483,28 @@ function walkDeadEnd(stop, stay, changeScene, onArrive) {
 
 // A portal tower's door (author, 2026-12-05): he walks to the door spot, melts away there (only he fades, the scene stays), the scene changes and
 // he appears at the spot `land` (an offset) of the next scene, fading in. `stay`: ms he watches first (a sleeping portal).
-const VANISH_MS = 700;
-function walkVanish(door, stay, changeScene, land, onArrive) {
+const VANISH_MS = 900;
+// The wizard gathers into a bright dot at the middle of the portal (like the portal bosses do) and spreads out of it again on the way back (author, 2026-12-08).
+const DOT = [
+    { transform: "scale(1)", filter: "brightness(1)", opacity: 1 },
+    { transform: "scale(0.55)", filter: "brightness(2.2) saturate(0.4)", opacity: 1, offset: 0.5 },
+    { transform: "scale(0.07)", filter: "brightness(5) saturate(0)", opacity: 1, offset: 0.9 },
+    { transform: "scale(0.03)", filter: "brightness(5) saturate(0)", opacity: 0 },
+];
+function dotAway(inward, done) {
+    if (run.simulation || !pjCanvas.animate) return done();
+    pjCanvas.style.transformOrigin = `${wizardX() + ui.charWidth / 2}px ${ui.headLevel + ui.charHeight / 2}px`;      // the middle of his body, which is the middle of the portal
+    pjCanvas.style.opacity = "1";
+    const a = pjCanvas.animate(inward ? DOT.slice().reverse() : DOT, { duration: VANISH_MS, easing: inward ? "ease-out" : "ease-in", fill: "forwards" });
+    a.onfinish = () => { a.cancel(); pjCanvas.style.transformOrigin = ""; pjCanvas.style.opacity = inward ? "1" : "0"; done(); };
+}
+// stayAt: he lands on a portal tower's top and starts from where he appears (no walk to his usual place first).
+function walkVanish(door, stay, changeScene, land, onArrive, stayAt = false) {
     if (!run.simulation) clearBubble();
-    const fade = (to, done) => { if (run.simulation) return done(); pjCanvas.style.transition = `opacity ${VANISH_MS}ms`; pjCanvas.style.opacity = to; setTimeout(() => { pjCanvas.style.transition = ""; done(); }, VANISH_MS); };
-    const vanish = () => fade(0, () => {
+    const vanish = () => dotAway(false, () => {
         changeScene(); ui.wizardOffset = land;
         if (!run.simulation) drawWizard();
-        fade(1, () => walkWizardTo(0, onArrive));
+        dotAway(true, () => stayAt ? onArrive() : walkWizardTo(0, onArrive));
     });
     walkWizardTo(door, () => {
         if (stay && !run.simulation && document.hasFocus()) { loop.freezeGame(); loop.every("crossPause", () => { loop.stop("crossPause"); loop.thawGame(); vanish(); }, stay); }

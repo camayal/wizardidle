@@ -1,5 +1,6 @@
 # Changelog
 
+- Going through a portal now gathers him into a bright dot at the middle of the portal and spreads him out of it on the other side; on a tower's top he starts exploring from where he appears (the portal or the stairs) instead of first walking to his usual place.
 - A portal now works as a portal: on a tower's top he walks to the arch (not the stairs), melts away like the bosses do and appears at that tower's own portal in the Tower's portal room; coming back he melts away at the portal and appears at the arch.
 - The dev portal tower scenarios now go up the tower (the Forest, Desert and Swamp bases used to leave the zone by chance) and an awake portal's top steps through to the Tower; the grand tour leaves only through portals.
 - The Providence flash that answers a nudge in the scene is three times bigger.
