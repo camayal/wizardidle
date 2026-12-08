@@ -3169,3 +3169,45 @@ Author's note: -
 ```
 
 (done 2026-12-05: tower map names back; portal tops explore only, no fights or finds)
+
+## Dev notes handled 2026-12-08 (fx crash, carretilla prop, weaken number, old man idle)
+```
+Date: 2026-12-05 06:43
+Author's note: found this error
+
+2rescuers.js:144 Uncaught ReferenceError: fx is not defined
+    at fall (rescuers.js:144:16)
+    at rescueScene (rescuers.js:121:5)
+    at Object.fn (combat.js:313:22)
+    at tick (loop.js:117:19)
+```
+```
+Date: 2026-12-05 06:45
+Author's note: carretilla prop in some scenes are ugly it is just stamp in the wall, i think we can remove it as prop
+```
+```
+Game test
+Wizard: level 209, HP 2351 / 4702, gold 288129, faith 40686
+Zone: Tower, stage 22
+On the scene: nothing
+Speed x1
+Date: 2026-12-05 06:48
+Author's note: Uncaught ReferenceError: fx is not defined
+    at fall (rescuers.js:144:16)
+    at rescueScene (rescuers.js:121:5)
+    at Object.fn (combat.js:313:22)
+    at tick (loop.js:117:19)
+```
+```
+Game test
+Wizard: level 212, HP 4776 / 4776, gold 312098, faith 183
+Zone: Town, stage 4
+On the scene: nothing
+Speed x1
+Date: 2026-12-05 06:55
+Author's note: weaking enemy in silent hand moment give a werd TEXT - Number, not sure what is that number i thing enemy health, but that is not elevant here
+```
+```
+Date: 2026-12-05 08:43
+Author's note: old man in the dunes inn should not have idle animation
+```

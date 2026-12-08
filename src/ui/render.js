@@ -1199,7 +1199,7 @@ function playHydraGrow(hydra, fromHeads) {
 
 // Idle of a friendly NPC, done in code (no art): he breathes, the sprite stretching 3% up from
 // his feet and back, every half second, for as long as he is on the scene.
-const IDLE_NPCS = new Set(["viejo"]);
+const IDLE_NPCS = new Set();      // the author, 2026-12-05: the Dunes inn's old man no longer breathes; add a sprite name here to give one back
 const BREATH = 0.03, BREATH_MS = 500;
 function startNpcIdle() {
     if (run.simulation || !IDLE_NPCS.has(state.npc)) return;

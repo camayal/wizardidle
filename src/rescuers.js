@@ -9,7 +9,7 @@ import { pickRandomItem, YesOrNot } from './utils.js';
 import { stats } from './stats.js';
 import { zones } from './data/zones.js';
 import { destinations } from './travelGraph.js';
-import { clearNPC, loadNPC, loadBackground, npcVisit, printIn, showStage, sleepInDark, updateHeading, walkLeftThroughScene, wizardName } from './ui/render.js';
+import { fx, clearNPC, loadNPC, loadBackground, npcVisit, printIn, showStage, sleepInDark, updateHeading, walkLeftThroughScene, wizardName } from './ui/render.js';
 import { pickDream } from './dream.js';
 import { run, ui } from './runtime.js';
 import { hideTableau, showTableau } from './ui/camp.js';

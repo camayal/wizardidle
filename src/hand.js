@@ -61,7 +61,7 @@ export function handWeakenEnemy() {
     updateHeartNPC();
     updateHeading();
     spell("spellWeaken", false, 0, 0, null, true);       // the violet chevrons sink over the enemy
-    print(`${wizardName()} ${isAtheist() ? "sees " : ""}${pickRandomItem(lines("weaken"))} - ${roundNumbertoLetter(fight.enemyHP)}`);
+    print(`${wizardName()} ${isAtheist() ? "sees " : ""}${pickRandomItem(lines("weaken"))}`);
     lucky();
     return true;
 }

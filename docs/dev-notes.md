@@ -333,50 +333,18 @@ Date: 2026-12-05 06:37
 Author's note: i  would like to switch the purple portal for the blue portal in positions, being the blue (city) in the middle of all of them
 ```
 
-```
-Date: 2026-12-05 06:43
-Author's note: found this error
 
-2rescuers.js:144 Uncaught ReferenceError: fx is not defined
-    at fall (rescuers.js:144:16)
-    at rescueScene (rescuers.js:121:5)
-    at Object.fn (combat.js:313:22)
-    at tick (loop.js:117:19)
-```
 
-```
-Date: 2026-12-05 06:45
-Author's note: carretilla prop in some scenes are ugly it is just stamp in the wall, i think we can remove it as prop
-```
 
-```
-Game test
-Wizard: level 209, HP 2351 / 4702, gold 288129, faith 40686
-Zone: Tower, stage 22
-On the scene: nothing
-Speed x1
-Date: 2026-12-05 06:48
-Author's note: Uncaught ReferenceError: fx is not defined
-    at fall (rescuers.js:144:16)
-    at rescueScene (rescuers.js:121:5)
-    at Object.fn (combat.js:313:22)
-    at tick (loop.js:117:19)
-```
+
+
 
 ```
 Date: 2026-12-05 06:53
 Author's note: portal towers scenes are not working as expected, in eed you to create a multiple questions questionary for me so we can identify and fix the problem. mostly is how the wizard is moving, walking and teleporting
 ```
 
-```
-Game test
-Wizard: level 212, HP 4776 / 4776, gold 312098, faith 183
-Zone: Town, stage 4
-On the scene: nothing
-Speed x1
-Date: 2026-12-05 06:55
-Author's note: weaking enemy in silent hand moment give a werd TEXT - Number, not sure what is that number i thing enemy health, but that is not elevant here
-```
+
 
 ```
 Date: 2026-12-05 06:55
@@ -426,10 +394,7 @@ Date: 2026-12-05 07:15
 Author's note: in all wizards achievments, we dont need to repeat each achiements, just ignore them if they are already in the list,
 ```
 
-```
-Date: 2026-12-05 08:43
-Author's note: old man in the dunes inn should not have idle animation
-```
+
 
 ```
 Date: 2026-12-05 08:56
@@ -494,4 +459,157 @@ Date: 2026-12-06 09:40
 Author's note: map name should be larger and also the legend only need to show what is in the map at the moment, if not exact target, no needed to show
 
 Abefore the Quest we put active quest or something
+```
+
+```
+Date: 2026-12-06 13:05
+Author's note: we need to improve the quest executions,  explorations need to show related text with thecurrent quests
+```
+
+```
+Date: 2026-12-06 15:19
+Author's note: priority development: main quest
+```
+
+```
+Date: 2026-12-06 15:19
+Author's note: priority development: main quest
+```
+
+```
+Date: 2026-12-06 15:27
+Author's note: Potential idea:
+
+Rather than change tier by level, make wizard change tier based on the main quest. Player as god could have some influence on push the wizardto follow main quest, even when ateist.
+
+For example when previous quest is done a new button on main quest appears in the actual quest scroll,  it is variable depending on the actual belief, but it will edd in the same thing, I am thiking in a nice multiquest line with perhaps a couple of forks to give some variety.
+
+Enemies can keep scaling with level, but at some point, the wizard can be just overpowered being only, bosses, rares and corrupt challenging because they can keep scaling forever with wizard  level.
+
+this way we can allow peaople that want to see everything to wait to do complete some parts of the main quest, also there is the "indirect farming experience" typical in rpgs.
+
+we can acomodate some areas like castle, duenon and grotto to be elevated level, they start with a multiplayer that reduce with time, so when wizard gets some levels he became okay with those ares. similar heidan, that could be one of the last zones wizard is confortoble entering.
+
+no restrictive enterin, the wizard can enter, but battles can be though even with a simple common enemy.
+
+Send this to thinker for analyses
+```
+
+```
+Date: 2026-12-06 15:31
+Author's note: Fix caravana props, some logs are on top of strangers, remove props
+also talking about props, i need artist to check C:\Users\camayal\OneDrive\Documentos\GitHub\wizardidle-review\ToAddToInspire
+
+and 
+
+C:\Users\camayal\OneDrive\Documentos\GitHub\wizardidle-old-ideas\unorganzed_sprites\Sprites\Tiles Gervais
+
+to extract all possible props we can use, in that way we can avoid some props that are not working wwell (the ones that are too flat).
+```
+
+```
+Date: 2026-12-06 15:32
+Author's note: develop quest regarding the dog, checknotes
+```
+
+```
+Date: 2026-12-06 15:32
+Author's note: we need minimap for village and city
+```
+
+```
+Date: 2026-12-06 16:02
+Author's note: i would like to change the rainbow spells for only multielemental (the special school)
+```
+
+```
+Date: 2026-12-06 16:29
+Author's note: not sure if i shared it with you but in games or others we need to create a subscene in the right side of the scene that showe a table depending on where the game is going on. and roll there dice.
+
+this is also helpful for tarot
+```
+
+```
+Date: 2026-12-06 19:06
+Author's note: the quest tesxt do not follow the pattern or other console lines, thye include semicolor and some of the do not start with his name
+```
+
+```
+Date: 2026-12-06 19:39
+Author's note: consider this console text prooosal and tell me how difficult, challenging and destructive this is
+
+# Console Narrative System
+
+The goal is to make the game console feel more like an expedition chronicle while preserving the existing independent message-generation architecture.
+
+Three complementary approaches:
+
+### 1. Implicit Subject
+Keep third-person narration but remove repetitive references to the wizard's name.
+
+Instead of:
+- "Hazum sees a shrine."
+- "Hazum walks on."
+- "Hazum reaches the Castle."
+
+Use:
+- "Hazum sees a shrine."
+- "Walks on."
+- "Reaches the Castle."
+
+The reader understands that consecutive actions belong to the same character.
+
+### 2. Selective Character Naming
+Use the wizard's name only when it adds context or importance.
+
+- Routine actions: omit the name.
+- Important discoveries and events: optionally include the name.
+- Enemies, NPCs, and other characters: explicitly identify the subject.
+
+This maintains narrative clarity and distinguishes the wizard from other characters.
+
+### 3. Journal / Chronicle Style
+Transform independent system messages into short, literary journal entries.
+
+Instead of:
+- "Hazum takes the bag and finds 568 coins."
+- "Hazum sees another bag."
+- "Hazum is searching..."
+
+Use:
+- "A forgotten bag yields 568 coins."
+- "Another bag lies nearby."
+- "A closer search begins."
+
+**Implementation requirements:**
+- Messages are generated independently by different game systems.
+- Do not introduce message buffering, sequencing dependencies, or shared narrative state.
+- Use a centralized formatting layer inside the existing `print()` function.
+- Recognize existing messages through patterns and transform them into journal-style alternatives.
+- Preserve unmatched messages unchanged.
+- Keep the original message-generation mechanisms functional.
+
+The three approaches can coexist. The journal style is the primary narrative direction, while implicit subjects and selective naming provide consistency and clarity.
+```
+
+```
+Date: 2026-12-07 06:50
+Author's note: when he left a region, sometimes need topass multipl efilling scenes, we need to arrange that to indicate the leaving whe n is really leaving or simple want to leave xxx area
+```
+
+```
+Date: 2026-12-07 06:56
+Author's note: we need to  add a secret counter in the Wizard subsection.
+
+and for easy track we can add a identifier in the code for secrets
+```
+
+```
+Date: 2026-12-07 07:05
+Author's note: we need to balance the xp gained for multiple factors, for example hunting quest usually make wizard to go 2 levels, also  in 3 hours he cnan reach 41 levels. considering that probably we will separate  levels from quest progress we can try to balance this better
+```
+
+```
+Date: 2026-12-07 07:06
+Author's note: in inns when the wizard rejects (perhaps also when accepst) quest and he want to sleep the bubble stais there until wizard wakes up
 ```
