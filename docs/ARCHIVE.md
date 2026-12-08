@@ -3359,3 +3359,64 @@ Author's note (from dev): we need 20x20 status icons for the wizard, shown in th
 
 - Relics (author, 2026-12-08), TO BUILD after the art lands (artist drawing 12 in style C: 10 stat relics + crosier shard + letter, files item_relic_<id>.png and prop_relic_<id>.png; list in art-notes.md): permanent bonus like a status found, larger than a statue visit (about +5 steps of one stat; placeholder). WHERE FOUND (author's answer): (1) quests give them, always one the wizard does not have yet; (2) chests (loot event) very very rarely; (3) bosses, a rare drop. Open for dev to decide with the author later: worn all at once or slots, inventory page, how the scene prop shows. Stats rule applies (relics found per id, from which source).
 - Faith relics (author, 2026-12-08): the psalm is dropped from the relics; the rest (medallion, crosier shard, letter) need ART from the artist before dev wires them.
+
+
+## Cut from dev-notes.md 2026-12-08: console narrative proposal (planned in docs/plans/JOURNAL.md)
+
+```
+Date: 2026-12-06 19:39
+Author's note: consider this console text prooosal and tell me how difficult, challenging and destructive this is
+
+# Console Narrative System
+
+The goal is to make the game console feel more like an expedition chronicle while preserving the existing independent message-generation architecture.
+
+Three complementary approaches:
+
+### 1. Implicit Subject
+Keep third-person narration but remove repetitive references to the wizard's name.
+
+Instead of:
+- "Hazum sees a shrine."
+- "Hazum walks on."
+- "Hazum reaches the Castle."
+
+Use:
+- "Hazum sees a shrine."
+- "Walks on."
+- "Reaches the Castle."
+
+The reader understands that consecutive actions belong to the same character.
+
+### 2. Selective Character Naming
+Use the wizard's name only when it adds context or importance.
+
+- Routine actions: omit the name.
+- Important discoveries and events: optionally include the name.
+- Enemies, NPCs, and other characters: explicitly identify the subject.
+
+This maintains narrative clarity and distinguishes the wizard from other characters.
+
+### 3. Journal / Chronicle Style
+Transform independent system messages into short, literary journal entries.
+
+Instead of:
+- "Hazum takes the bag and finds 568 coins."
+- "Hazum sees another bag."
+- "Hazum is searching..."
+
+Use:
+- "A forgotten bag yields 568 coins."
+- "Another bag lies nearby."
+- "A closer search begins."
+
+**Implementation requirements:**
+- Messages are generated independently by different game systems.
+- Do not introduce message buffering, sequencing dependencies, or shared narrative state.
+- Use a centralized formatting layer inside the existing `print()` function.
+- Recognize existing messages through patterns and transform them into journal-style alternatives.
+- Preserve unmatched messages unchanged.
+- Keep the original message-generation mechanisms functional.
+
+The three approaches can coexist. The journal style is the primary narrative direction, while implicit subjects and selective naming provide consistency and clarity.
+```

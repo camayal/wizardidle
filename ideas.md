@@ -586,3 +586,4 @@ All scenes are tall now: short art archived in wizardidle-old-ideas/short-scenes
 - 2026-12-08 (dev): status icons switched to the author's style A (bare glyphs), copied over the style C files in img/ui.
 - 2026-12-08 (dev): relics decided: ten stat relics (gauntlet, rod, scale charm, imp's eye, whetstone, phial, reliquary, purse, boots, medallion) plus crosier shard and letter; found by quests (one not owned yet), very rarely in chests, rarely from bosses; art style C (glint) being drawn.
 - 2026-12-08 (dev): relics built and shown in the scene (see dev-notes); idea for the author: an achievement for all ten.
+- 2026-12-08 (dev): journal-style console lines planned by thinker (docs/plans/JOURNAL.md), approved by the author; dev builds it next.

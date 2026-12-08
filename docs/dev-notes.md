@@ -121,61 +121,10 @@ this is also helpful for tarot
 ```
 
 ```
-Date: 2026-12-06 19:39
-Author's note: consider this console text prooosal and tell me how difficult, challenging and destructive this is
-
-# Console Narrative System
-
-The goal is to make the game console feel more like an expedition chronicle while preserving the existing independent message-generation architecture.
-
-Three complementary approaches:
-
-### 1. Implicit Subject
-Keep third-person narration but remove repetitive references to the wizard's name.
-
-Instead of:
-- "Hazum sees a shrine."
-- "Hazum walks on."
-- "Hazum reaches the Castle."
-
-Use:
-- "Hazum sees a shrine."
-- "Walks on."
-- "Reaches the Castle."
-
-The reader understands that consecutive actions belong to the same character.
-
-### 2. Selective Character Naming
-Use the wizard's name only when it adds context or importance.
-
-- Routine actions: omit the name.
-- Important discoveries and events: optionally include the name.
-- Enemies, NPCs, and other characters: explicitly identify the subject.
-
-This maintains narrative clarity and distinguishes the wizard from other characters.
-
-### 3. Journal / Chronicle Style
-Transform independent system messages into short, literary journal entries.
-
-Instead of:
-- "Hazum takes the bag and finds 568 coins."
-- "Hazum sees another bag."
-- "Hazum is searching..."
-
-Use:
-- "A forgotten bag yields 568 coins."
-- "Another bag lies nearby."
-- "A closer search begins."
-
-**Implementation requirements:**
-- Messages are generated independently by different game systems.
-- Do not introduce message buffering, sequencing dependencies, or shared narrative state.
-- Use a centralized formatting layer inside the existing `print()` function.
-- Recognize existing messages through patterns and transform them into journal-style alternatives.
-- Preserve unmatched messages unchanged.
-- Keep the original message-generation mechanisms functional.
-
-The three approaches can coexist. The journal style is the primary narrative direction, while implicit subjects and selective naming provide consistency and clarity.
+Date: 2026-12-08
+From thinker: journal style for the console. APPROVED 2026-12-08, build it.
+Plan: docs/plans/JOURNAL.md (the author's 2026-12-06 console proposal is archived).
+One pure rewrite step at the top of print(), before the reading-time count and the divine hold. One line in, one line out, no memory of earlier lines. 15 first-pass patterns with random variants. Unmatched lines pass through unchanged. DEV-only counter of name-led lines that matched no rule. The texts mode preview goes through the same step.
+Decisions are in the plan (no memory, chronicler voice, 15 journey/fight patterns, Settings switch on by default).
+Also (any time): game.js ~101 "while the god looked away" should be "while you looked away" (2026-11-25 divine-words decision). Source grammar slips are listed in the plan under "Not part of this plan".
 ```
-
-
