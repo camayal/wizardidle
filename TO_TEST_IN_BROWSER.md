@@ -150,3 +150,4 @@ Quest X on the map: take a quest that names its place, open the map; the red X s
 - [ ] Bestiary Secrets list shows the line and six slots, filled once seen and marked on a kill; killing all six in one life gives 'The prison, undone'.
 - [ ] An Etymos hunt reports at the guild with the guild line and no trophy; later fragment hunts are offered.
 - [ ] Etymos break strip v4 (rock cracking, approved as an iteration; a supernova v2 is coming): it plays anchored on him at the last blow, nothing cut at the borders, then your line shows; with no strip the scene just clears.
+- [ ] After the break the bestiary's Etymos entry shows the cracked sprite (etymos_cracked).

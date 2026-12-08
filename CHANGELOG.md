@@ -1,5 +1,6 @@
 # Changelog
 
+- Etymos now has his break animation (the rock cracks, a flash, six coloured lights fly off), the six fragments have their sprites, and once he has broken the bestiary shows him cracked.
 - Etymos now breaks: killing him the first time (once per wizard) shows the line that he was a prison for six elemental fragments, and he never comes back. The six (air, fire, poison, water, ice, gold) then turn up as rare enemies, fire in the Desert, poison in the Swamp, water on the Beach, ice in the Tundra, gold in Heidan and air everywhere else, and keep coming back after a kill. They fill the Secrets list of the bestiary, the guild board can offer fragment hunts, and there are eight new achievements (the empty shell, one per fragment, and all six in one life). The breaking animation and the fragment sprites are still with the artist.
 - The tower portals can now be woken: once the Tower is open (level 140) the god whispers of a sleeping tower portal and he walks to the top of that tower, where the portal wakes and opens on the Tower; five whispers, one per tower. When he follows a nudge toward a way out, the door now glows gold instead of the usual sparkle.
 - The dice game's lines no longer start with a name each time: the first roll of a turn, the turn's result and the winner name who plays, the rolls in between are told without a name.
