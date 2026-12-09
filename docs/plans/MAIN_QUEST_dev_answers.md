@@ -26,3 +26,7 @@
 - **Path setting:** nothing calls `setPath`, `setFlag('shrinesClosed' | 'ordersClosed' | 'towerUpper' | 'towerB2')` yet: the chain (Code need 1) does.
 - **Home interiors:** the hut interior shows when a Path C revive rests; the wagon and the shelter have no revive look yet (the shelter is Path B's home).
 - **Still open from the 18 answers:** Q1 main slot and card, Q3 Volcano flag block, Q7 bots, Q8 zone difficulty, Q9 path from personality, Q10 escort, Q12 spared enemies, Q13 story slots, Q14 humanoid tag, Q15 stranger enemy, Q16 rescuer locks and finds, Q17 no true death without a rescuer.
+
+## Author's answer, 2026-12-09: the healer's cabin
+- The healer's cabin works from the first fall, as today. Path B keeps it (revive in the healer's cabin). Paths A and C replace it with their homes (done in code: `homeSpot()`).
+- The rule behind the locked paths: the wizard must not be teleported to a random cabin while he does his quests (cabin.js already keeps it near the path on a quest). Thinker: record it in MAIN_QUEST.md.
