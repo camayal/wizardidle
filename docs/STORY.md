@@ -339,9 +339,9 @@ A slot whose variant is "—" prints nothing. Faith slots are left out where the
 >
 > The curse had come home, in the shape of the boy he spared.
 >
-> {name} took the crown from the dead king's head. It was still warm.
+> {name} took the crown from the dead king's head, still warm.
 >
-> The mages flee the Tower. He sits on the empty throne, wondering what they hid.
+> The mages flee. He sits on the empty throne, wondering what they hid.
 
 - **⟨echo⟩**
   - *normal:* —
@@ -483,7 +483,7 @@ A slot whose variant is "—" prints nothing. Faith slots are left out where the
 
 - **⟨echo⟩**
   - *normal:* —
-  - *echo:* Believe me, I have tried, every time.
+  - *echo:* Believe me, god, I have tried.
 
 ---
 
