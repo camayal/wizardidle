@@ -76,7 +76,7 @@ Plus one rule over everything: **he changes his robe by magic at story moments, 
 - ~~IX to X is long~~ (Decision 21: IX gets its own steps beside the fixed talks).
 - **Fork 1 has no player input** (Decision 3). The 12-06 push button (*Code needs* 1) is the player's only hand on the main quest before II.
 - ~~Robe count~~ (Decision 19: nine robes, one per colour). ~~Returning colours~~ (Decision 24). What is left: cyan's second robe (tiers 18 to 20) is his last and is never left behind, so when does the cyan card get its second line? Assumed: at the final battle, shown in the museum.
-- **Who is escorted** in Protection, and what happens if the escorted one dies (Code needs 9; dev question 10).
+- ~~Who is escorted in Protection, and what happens if the escorted one dies~~ Answered 2026-12-09 (see Decisions: *Protection escorts*).
 
 ## Suggestions
 
@@ -141,6 +141,7 @@ Questions 1 to 29 were answered on 2026-12-09 (see *Decisions*). Not asked yet: 
 | 2026-12-09 | 26. Dueñon in IV | **The staff wakes in Dueñon, then its hunger sends him to the City, the Town and the Desert for the rampage (the kill count)** |
 | 2026-12-09 | 27. Who knows about the rampage | **No one saw. In VIII the seer tells the mob, and the riot becomes the lynching** |
 | 2026-12-09 | 28. The ghost rescuer | **It counts as a rescuer: once a ghost can lift him, Path B's "no rescuer, no true death" protection ends** |
+| 2026-12-09 | Protection escorts | **Who: any road stranger (the same escort quests as the side ones). A fall during a Protection escort fails it (unlike Path A's, where the escorted helps him up); he must then do another escort, the same retry rule as the other two atonements (Penance, Restitution).** Dev note: today a main escort is never lost on a fall (`target.main`), so Fork 3's escorts need a flag that tells them apart from Path A's |
 | 2026-12-09 | 29. How the seer knows | **Through a survivor she found: one stranger lived through the rampage and told her.** A story beat, no new sprite planned |
 
 ## The robes as inventory items (Decisions 14 and 19)
@@ -232,7 +233,7 @@ What dev must build (no order yet; the build order comes after the open question
 6. **Tarot hooks:** in III the quest leads him to the reader's cabin (no rare search), scripted readings (III picks Fork 2, VIII the false omen, IX/X the reveal), all outside today's flavour build.
 7. **Tower at III:** the library on an open floor, A1 entrance fight, A2 underground link in the travel graph, the librarian; Midas met and fleeing; the upper floors sealed until VII.
 8. **The staff's kill count: the rampage** (Decisions 18 and 26). The staff wakes in Dueñon (a step there); then its hunger sends him to the City, the Town and the Desert. Strangers spawn as enemies in City, Town and Desert scenes and fall to one spell; every humanoid kill on the map counts too, except in Heidan and Dueñon. The count ends in the blackout step; he wakes where the last one fell. No one sees it: nothing changes how the City treats him until VIII (Decision 27). One stranger lives (Decision 29): story text only, no spawn or sprite of its own.
-9. **Fork 3 quests:** Penance (visit most of your shrines), Restitution (deliveries and other quests with no reward), **Protection: a new escort quest kind** (someone walks with him from place to place; what if they die is to decide).
+9. **Fork 3 quests:** Penance (visit most of your shrines), Restitution (deliveries and other quests with no reward), **Protection: a new escort quest kind** (someone walks with him from place to place; any road stranger; a fall fails the escort and he must do another, see Decisions: *Protection escorts*).
 10. **The Volcano sealed** in the travel graph until a flag; the Mine wall and the surface mouth as two-state places.
 11. **Libraries** as fixed places with search steps; the sunken library's three scenes; the secret pentagram scroll and the pentagram route to the Tower.
 12. **Midas escapes** at low HP (III to VII) until the shade's subquest is done; then the final kill and his story flag (existing `midasDead` idea).
