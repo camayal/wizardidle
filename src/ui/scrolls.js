@@ -283,7 +283,8 @@ function drawMapMarks(page){
         html += r(2, 3, 1, 1, brown) + r(1, 4, 3, 1, brown) + r(0, 5, 1, 1, brown) + r(4, 5, 1, 1, brown);
         if (portalOn(id)) {
             const c = PORTAL_COLOR[id];
-            html += `<g>${r(2, 1, 1, 1, c) + r(1, 1, 1, 1, c, 0.55) + r(3, 1, 1, 1, c, 0.55) + r(2, 0, 1, 1, c, 0.55) + r(2, 2, 1, 1, c, 0.55)}<animate attributeName="opacity" values="1;0.3;1" dur="1.6s" repeatCount="indefinite"/></g>`;
+            // a bigger flash (author, 2026-12-08, tower B of the review drop): a star 7 px wide and 6 tall, bright core, faded arms and corners
+            html += `<g>${r(2, -2, 1, 5, c, 0.7) + r(0, 0, 5, 1, c, 0.7) + r(1, -1, 3, 3, c, 0.45) + r(2, 0, 1, 1, "#fff") + r(2, -3, 1, 1, c, 0.35) + r(-1, 0, 1, 1, c, 0.35) + r(5, 0, 1, 1, c, 0.35)}<animate attributeName="opacity" values="1;0.35;1" dur="1.6s" repeatCount="indefinite"/></g>`;
         }
     }
     svg.innerHTML = html;

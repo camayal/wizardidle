@@ -28,7 +28,35 @@ const images = {};
 
 function load(name, then) {
     const img = images[name] || (images[name] = Object.assign(new Image(), { src: art(name) }));
-    if (img.complete && img.naturalWidth) then(img); else img.addEventListener("load", () => then(img), { once: true });
+    if (img.complete && img.naturalWidth) then(img); else if (img.complete) then(null); else {
+        img.addEventListener("load", () => then(img), { once: true });
+        img.addEventListener("error", () => then(null), { once: true });       // art not there yet: draw without it
+    }
+}
+
+// The magnified table on the left of the scene (img/places/dice/dice_zoom_<style>.png, 96 x 80) with the big dice (img/objects/d1..d6, 20 x 20)
+// tumbling on it. ZOOM_SPOTS are the dice's rests, from the panel's top-left, in the same order as the small table's five spots.
+const ZOOM = { x: 6, y: 8, w: 96, h: 80 }, BIG = 20;
+const ZOOM_SPOTS = [[9, 14], [38, 14], [67, 14], [22, 42], [54, 42]];
+let target = {};                                         // the faces the flying dice will land on
+
+function paintZoom(ctx, u, frame, mirror) {
+    const mine = style;
+    load(`dice_zoom_${mine}`, (zoom) => {
+        if (style !== mine) return;
+        if (zoom) ctx.drawImage(zoom, ZOOM.x * u, ZOOM.y * u, ZOOM.w * u, ZOOM.h * u);
+        const put = (i, v, dx = 0, dy = 0) => load(`d${v}`, (img) => {
+            if (img && style === mine) ctx.drawImage(img, (ZOOM.x + ZOOM_SPOTS[i][0] + dx) * u, (ZOOM.y + ZOOM_SPOTS[i][1] + dy) * u, BIG * u, BIG * u);
+        });
+        for (const [i, v] of Object.entries(faces)) put(Number(i), v);
+        if (frame < 0) return;
+        const t = frame / FRAMES, left = 1 - (1 - t) * (1 - t);        // slides in, slowing down
+        for (const i of flying) {
+            const from = mirror ? ZOOM.w : -BIG - 6, dx = (from - ZOOM_SPOTS[i][0]) * (1 - left);
+            const hop = Math.abs(Math.sin(t * Math.PI * 3)) * 14 * (1 - t);
+            put(i, t > 0.8 ? target[i] : ((frame + i * 2) % 6) + 1, dx, -hop);
+        }
+    });
 }
 
 // The table, and either the tumbling dice (frame >= 0) or the faces that came up.
@@ -40,6 +68,7 @@ function paint(frame = -1, mirror = false) {
     canvas.height = canvas.offsetHeight;
     if (!style) return;
     const mine = style;
+    paintZoom(canvas.getContext("2d"), ui.charWidth / 32, frame, mirror);
     load(`dice_table_${mine}`, (table) => load(`dice_tumble_${mine}`, (tumble) => load(`dice_faces_${mine}`, (strip) => {
         if (style !== mine) return;
         const ctx = canvas.getContext("2d"), u = ui.charWidth / 32;
@@ -83,6 +112,7 @@ export function throwDice(byWizard, rolled, kept = {}) {
     if (!style) return;
     const mine = ++seq, done = { ...kept, ...rolled };
     faces = { ...kept };
+    target = rolled;
     flying = Object.keys(rolled).map(Number).sort();
     if (run.simulation || !document.hasFocus()) { faces = done; flying = []; return paint(); }
     const start = performance.now();

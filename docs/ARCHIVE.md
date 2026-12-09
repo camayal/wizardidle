@@ -3487,3 +3487,55 @@ From dev-notes (quest trophy rules, Etymos clause): etymos hunt = quest given bu
 
 ## Dev notes cut 2026-12-08 (explore spots all have scenes)
 - Quests round 2 (a): (a) explore spots: done by eye (17 spots now name a scene in SPOTS); the author checks them in play; spots with no matching scene yet (town huts: dropped, the spot is now the hunters' hut (stage el_Poblado6); forest clearing and oldest tree: wired; tundra ice cave: wired (mouth_tundra_hielo, la_Tundra7 to 9)) wait for scenes; 
+
+## Dev notes done 2026-12-08
+```
+Date: 2026-11-22 09:47
+Author's note: i was thinking in anothe mouth that conect the cave with la_Gruta3 to give other access to them, also we need a conector for praire/dunes to the Gruta, my idea with the Gruta, parhaps a big opening
+```
+```
+Date: 2026-11-29 21:33
+Author's note: the portals in the midas tower need to be on little towers in different locations (that facilitate the tranporatation)
+
+I put an inspiration image for [[wa in our review folder: ("C:\Users\camayal\OneDrive\Documentos\GitHub\wizardidle-review\tower portal.jpg"
+
+these need to be locked all the times, and only open whenever the store guides.
+
+those will be normal scenes (base of the tower) and the top of the tower with the portal with an aerial view of the region around. for example one would be in the swamp, the base wil lbe surraounded by typical swamp landscape, but the top will be the cannopies of all those sawmp trees with the see in the far distance
+
+tower must be located in the center of the scene
+```
+```
+Date: 2026-12-04 21:38
+Author's note: top of portal towers he appears in the stairs, then walk left untilr is on top of the portal and vanish similar to bosses vanish.
+
+in the portal room, same happens, he vanishes in front of a given portal
+```
+```
+Date: 2026-12-05 06:53
+Author's note: portal towers scenes are not working as expected, in eed you to create a multiple questions questionary for me so we can identify and fix the problem. mostly is how the wizard is moving, walking and teleporting
+```
+```
+Date: 2026-12-05 08:56
+Author's note: map scroll is not working properly, it is not filling the width of the scroll and the title and subtitle is not keepiing the regualr size of other scrolls. I know map scroll is differnt because it has a zoomable map, but please check this to fix it.
+
+title and subtitle need to be respecting the font size of other scrolls (and obvisly the accesibility option of changing the text sisze) and the map should utilize all the width of the scroll
+```
+```
+Date: 2026-12-05 17:36
+Author's note: for games like dice or tarot, i think when wizard walks to the right to the table, the left side can show a "magnificed version" of the table, and in that we can show the old big dice and also the tarot cards
+```
+```
+Date: 2026-12-06 09:21
+Author's note: when he visit each portal towwer he says something, the first he can say what is this and wonders if still works. he can say the only he new was in the city and he thought it was a monuments.
+
+with each one we can add texk like another one,  this is the ## he has found, he wonders if htere is ome mechanism to use them.
+```
+```
+Date: 2026-12-06 16:29
+Author's note: not sure if i shared it with you but in games or others we need to create a subscene in the right side of the scene that showe a table depending on where the game is going on. and roll there dice.
+
+this is also helpful for tarot
+```
+[] Border scenes (author, 2026-12-08): all linked. Castillo-Pradera, Bosque-Poblado, Desierto-Poblado and Poblado-Pradera are indirect borders through the minimaps, so they get no border scene.
+- Gruta (2026-11-24): the Cave to la_Gruta3 mouth (mouth_gruta_cueva) and the big canyon entrance (mouth_dunas-pradera_gruta, front overlays; ground side joins la_Pradera13 and las_Dunas5, the inside joins la_Gruta1 and 2) are wired; untested in a browser. The author moves the map points in Travel mode if needed.

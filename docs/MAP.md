@@ -56,7 +56,7 @@ Read this before opening any code. Plain JavaScript modules, no build step; the 
 
 ## src/ui/ (drawing and menus)
 
-- diceTable.js: the dice house table and its five dice on propsCanvas (img/places/dice/); the wizard throws from the left, the gambler mirrored.
+- diceTable.js: the dice house table and its five dice on propsCanvas (img/places/dice/); the wizard throws from the left, the gambler mirrored; a magnified table (dice_zoom_<style>) with the big dice d1-d6 tumbling shows on the scene's left.
 - render.js: heading (HP, XP, gold, faith), console, backgrounds, wizard and enemy drawing and idle animation.
 - layout.js: sizes everything from the window, portrait or landscape; the text scale (screen height x browser text size x the player's choice) and the toolbar size come from prefs.js.
 - prefs.js: device preferences (text size, sound) in `wizardidle2:prefs`; settings section at the top of the help scroll (scrolls.js updateHelp).

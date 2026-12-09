@@ -6,20 +6,13 @@ earlier one.
 
 ## Open items from the old play-test list (2026-11-18)
 
-[] Border scenes (author, 2026-12-08): all linked. Castillo-Pradera, Bosque-Poblado, Desierto-Poblado and Poblado-Pradera are indirect borders through the minimaps, so they get no border scene.
-
 
 ## Castle and tower (kept from the connectors section, 2026-11-26)
 
 - Dice house (2026-11-24): the iso round table with five tiny dice is wired in the City and Town houses (src/ui/diceTable.js; the wizard walks to the table and away; the throw is mirrored for the gambler); untested in a browser. The desert tent plays dice too (see the Desert tent item), with a gambler look per house (jugon, jugon_poblado, jugon_desierto). Still open from the author's 11-21 notes: other games (shut the box, sevens).
 
-```
-Date: 2026-11-22 09:47
-Author's note: i was thinking in anothe mouth that conect the cave with la_Gruta3 to give other access to them, also we need a conector for praire/dunes to the Gruta, my idea with the Gruta, parhaps a big opening
-```
 - Dunas2 underground inn is in the game (2026-11-24, untested in a browser; the shop half still waits for the professions vendors, docs/PROFESSIONS.md).
 - Healer cabin on a quest (2026-11-24): done in code and the four looks are wired (src/cabin.js); untested in a browser. Waiting: the quest system must set state.quest. The open-door curanderobg.png is kept for the final battle.
-- Gruta (2026-11-24): the Cave to la_Gruta3 mouth (mouth_gruta_cueva) and the big canyon entrance (mouth_dunas-pradera_gruta, front overlays; ground side joins la_Pradera13 and las_Dunas5, the inside joins la_Gruta1 and 2) are wired; untested in a browser. The author moves the map points in Travel mode if needed.
 
 - Mouth names (2026-11-24): mouths are now mouth_<outside zone>_<inside zone> (pantano_cueva, pradera_cueva, duenon_cueva, playa_mina, dunas_mina, desierto_mina, tundra_volcan, gruta_cueva, pradera_gruta); a mouth reached from two outside zones lists both joined by - (mouth_dunas-pradera_gruta, mouth_playa-pradera_mina). Rename again in connectors.js, travel_graph.py ENTRANCES and the png files if the author prefers other names.
 
@@ -57,66 +50,10 @@ Date: 2026-11-27 09:33
 Author's note (POSTPONED to the week of 2026-12-15, author 2026-12-08): i need a play test dev console, i already create x1000, but i would like to see plots of every important parameter to follow in the right
 ```
 
-```
-Date: 2026-11-29 21:33
-Author's note: the portals in the midas tower need to be on little towers in different locations (that facilitate the tranporatation)
-
-I put an inspiration image for [[wa in our review folder: ("C:\Users\camayal\OneDrive\Documentos\GitHub\wizardidle-review\tower portal.jpg"
-
-these need to be locked all the times, and only open whenever the store guides.
-
-those will be normal scenes (base of the tower) and the top of the tower with the portal with an aerial view of the region around. for example one would be in the swamp, the base wil lbe surraounded by typical swamp landscape, but the top will be the cannopies of all those sawmp trees with the see in the far distance
-
-tower must be located in the center of the scene
-```
 
 Dev check 2026-12-08, by reading: zones el_Castillo, el_Duenon and la_Gruta do pick him (BY_ZONE), the art rescuer_digger.png exists, the taint is wired in combat.js and the scene is src/rescuers.js fall(); nothing found wrong. Needs the author's description (what he sees, which zone) or the Faith > Rescue scene: digger test.
 
-```
-Date: 2026-12-04 21:38
-Author's note: top of portal towers he appears in the stairs, then walk left untilr is on top of the portal and vanish similar to bosses vanish.
-
-in the portal room, same happens, he vanishes in front of a given portal
-```
-
-
-```
-Date: 2026-12-05 06:53
-Author's note: portal towers scenes are not working as expected, in eed you to create a multiple questions questionary for me so we can identify and fix the problem. mostly is how the wizard is moving, walking and teleporting
-```
-
-
-
-```
-Date: 2026-12-05 08:56
-Author's note: map scroll is not working properly, it is not filling the width of the scroll and the title and subtitle is not keepiing the regualr size of other scrolls. I know map scroll is differnt because it has a zoomable map, but please check this to fix it.
-
-title and subtitle need to be respecting the font size of other scrolls (and obvisly the accesibility option of changing the text sisze) and the map should utilize all the width of the scroll
-```
-
-```
-Date: 2026-12-05 17:36
-Author's note: for games like dice or tarot, i think when wizard walks to the right to the table, the left side can show a "magnificed version" of the table, and in that we can show the old big dice and also the tarot cards
-```
-
-
-
-```
-Date: 2026-12-06 09:21
-Author's note: when he visit each portal towwer he says something, the first he can say what is this and wonders if still works. he can say the only he new was in the city and he thought it was a monuments.
-
-with each one we can add texk like another one,  this is the ## he has found, he wonders if htere is ome mechanism to use them.
-```
-
-
-
-```
-Date: 2026-12-06 16:29
-Author's note: not sure if i shared it with you but in games or others we need to create a subscene in the right side of the scene that showe a table depending on where the game is going on. and roll there dice.
-
-this is also helpful for tarot
-```
-
-
 
 - Faith leftovers (own potion for rescuers, Cleanse order, relic leftovers: crosier shard, letter) POSTPONED until 2026-12-21 (author, 2026-12-08). Do not list as todo before then.
+
+- Tarot table (author, 2026-12-05/06): same left-side magnified subscene as dice, with the tarot cards; dice is done (ui/diceTable.js zoom), tarot waits for the tarot game.
