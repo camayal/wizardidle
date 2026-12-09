@@ -36,7 +36,7 @@ function load(name, then) {
 
 // The magnified table on the left of the scene (img/places/dice/dice_zoom_<style>.png, 96 x 80) with the big dice (img/objects/d1..d6, 20 x 20)
 // tumbling on it. ZOOM_SPOTS are the dice's rests, from the panel's top-left, in the same order as the small table's five spots.
-const BACK = 3;                                          // the black backing's margin around the panel
+const BACK = 3;                                          // the black backing's margin to the right of the panel
 const BIG = 20;                                          // the big dice are 20x20
 const ZOOM = { x: 6, y: -26, w: 96, h: 80 };             // y is from the top of the lower 64 rows (the props canvas); -26 puts the panel at row 6 of the 96-row scene
 const ZOOM_SPOTS = [[9, 14], [38, 14], [67, 14], [22, 42], [54, 42]];
@@ -47,8 +47,8 @@ function paintZoom(ctx, u, frame, mirror) {
     const mine = style;
     load(`dice_zoom_${mine}`, (zoom) => {
         if (style !== mine) return;
-        ctx.fillStyle = "#000";                                  // a black backing, so the magnified table does not float in the scene
-        ctx.fillRect((ZOOM.x - BACK) * u, (ZOOM.y - BACK) * u, (ZOOM.w + 2 * BACK) * u, (ZOOM.h + 2 * BACK) * u);
+        ctx.fillStyle = "#000";                                  // a black backing over the scene's full height, from its left edge, so the magnified table does not float
+        ctx.fillRect(0, -32 * u, (ZOOM.x + ZOOM.w + BACK) * u, 96 * u);       // from the scene's left edge and top to its bottom, a margin on the right
         if (zoom) ctx.drawImage(zoom, ZOOM.x * u, ZOOM.y * u, ZOOM.w * u, ZOOM.h * u);
         // the big dice of the table's style (dice_big_<style>_<1-6>, img/places/dice/); the City's are the plain d1..d6 of img/objects/
         const put = (i, v, dx = 0, dy = 0) => load(`dice_big_${mine}_${v}`, (own) => load(`d${v}`, (plain) => {
