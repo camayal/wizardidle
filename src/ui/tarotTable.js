@@ -2,7 +2,7 @@
 // the canvas, its growth to the scene's top and the redraw on resize; this file only paints the cabin's table and panel).
 // Art (all optional while the real files are drawn: a missing picture is replaced by a plain card or nothing):
 //   img/places/tarot/tarot_backdrop (116x96 floor behind the panel), tarot_zoom_cabin (96x80 panel), tarot_table (34x21 on the scene)
-//   img/story/tarot/cards/tarot_card_<id> (24x41 faces, the 78 ids of data/tarot.js), tarot_back (24x41, the same for every card)
+//   img/story/tarot/cards/tarot_card_<id> (24x41 faces, the 78 ids of data/tarot.js), tarot_back_a, _b, _c (24x41: three backs, one is picked at random for each reading)
 // Sizes are the artist's (the cloth is 86x66 at its widest, y 5 to 70): three cards at x 9, 36 and 63 from the panel's left, y 9.
 
 import { art } from '../media.js';
@@ -12,14 +12,15 @@ export const PANEL = { x: 6, y: -26, w: 96, h: 80 };      // from the top of the
 const CARD = { w: 24, h: 41, y: 9, xs: [9, 36, 63] };
 const TABLE = { x: 148, y: 36 };
 
-let spread = [];                 // [{ card, up }] the cards on the cloth, face down until turned
+let spread = [], back = 'a';                 // [{ card, up }] the cards on the cloth, face down until turned
 let repaint = () => {};
 const images = {};
 
+const pickBack = () => 'abc'[Math.floor(Math.random() * 3)];
 export const onRepaint = (fn) => { repaint = fn; };
 
 // Lay the cards out (face down), turn one, or clear the cloth.
-export function layOut(cards) { spread = cards.map((card) => ({ card, up: false })); repaint(); }
+export function layOut(cards) { back = pickBack(); spread = cards.map((card) => ({ card, up: false })); repaint(); }
 export function turn(i) { if (spread[i]) { spread[i].up = true; repaint(); } }
 export function clearSpread() { spread = []; repaint(); }
 
@@ -52,7 +53,7 @@ export function paintTarotZoom(ctx, u) {
         if (panel) ctx.drawImage(panel, PANEL.x * u, PANEL.y * u, PANEL.w * u, PANEL.h * u);
         spread.forEach(({ card, up }, i) => {
             const x = PANEL.x + CARD.xs[i], y = PANEL.y + CARD.y;
-            load(up ? `tarot_card_${card.id}` : 'tarot_back', (img) => {
+            load(up ? `tarot_card_${card.id}` : `tarot_back_${back}`, (img) => {
                 if (img) ctx.drawImage(img, x * u, y * u, CARD.w * u, CARD.h * u);
                 else plainCard(ctx, u, x, y, up, card);
             });
