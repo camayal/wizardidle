@@ -684,6 +684,13 @@ const NEEDS = { wanted: (n) => n.gold * 0.6 + n.strength, shrine: (n) => n.faith
 // Two small starting traits besides the personality, rolled once per wizard (placeholders: the author may change the pool). Each tilts the wishes a little
 // (config.quests.traitWeight of a personality's pull). Saved in `state.quests.traits`; an old save gets its pair the first time it is asked.
 const TRAITS = { bold: { wanted: 1, hunt: 1 }, cautious: { shrine: 1, study: 1 }, thrifty: { delivery: 1, seek: 1 }, generous: { pilgrimage: 1, hidden: 1 }, restless: { explore: 1, seek: 1 }, stubborn: { hunt: 1, study: 1 } };
+// Sparing (Q12, author 2026-12-09): the WIZARD decides, never the god. At the last blow on an enemy flagged `spareable` in data/enemies.js (none yet: the mage hunters
+// of Chapter VII and the strangers of IV will carry it) he may let it go. Pious, generous and cautious spare more; greedy, bold and stubborn less.
+const SPARE = { persona: { pious: 1, greedy: -1 }, trait: { generous: 1, cautious: 1, bold: -1, stubborn: -1 } };
+export function spareChance() {
+    const c = config.spare, t = traits().reduce((s, k) => s + (SPARE.trait[k] || 0), 0);
+    return Math.max(0, Math.min(1, c.base + (SPARE.persona[qs().persona] || 0) * c.persona + t * c.trait));
+}
 export function traits() {
     const q = qs();
     if (!q.traits) { const pool = Object.keys(TRAITS); q.traits = []; while (q.traits.length < 2) { const t = pickRandomItem(pool.join(',')); if (!q.traits.includes(t)) q.traits.push(t); } }

@@ -5,7 +5,7 @@
 import { enemySprites, enemyTypes } from './data/enemies.js';
 import { bossesOf, zones } from './data/zones.js';
 import { npcSpells, spells } from './data/spells.js';
-import { onKill, onFall, secret as questSecret } from './quests.js';
+import { onKill, onFall, secret as questSecret, spareChance } from './quests.js';
 import { breakEtymos, etymosBroken, FRAGMENT_LINE, fragmentKilled, isFragment, pickFragment } from './fragments.js';
 import { isSpectrum, pickSpectrum, reachableBosses, spectrumKilled, spectrumSeen } from './spectra.js';
 import { capitalize, getRandomInt, pickRandomItem, roundNumbertoLetter, YesOrNot } from './utils.js';
@@ -86,10 +86,23 @@ function enemyFalls() {
         getHydra();
     } else if (fight.enemy == "midas" && state.player.lvl < MIDAS_FALLS_AT) {
         midasEscapes();
+    } else if (enemyTypes[fight.enemy]?.spareable && !fight.bossCombat && Math.random() < spareChance()) {
+        enemySpared();
     } else {
         if (fight.enemy == "midas") { setFlag("midasDead"); stats.first("story.midasDead"); }      // the main quest and the Tower's locks read it (src/mainQuest.js)
         defeatEnemy();
     }
+}
+
+// The wizard lets a spareable enemy go (Q12): no kill, no XP, no drop; the fight ends and the road goes on. Never the god's doing.
+function enemySpared() {
+    endEvent();
+    print(`<i>${wizardName()} lowers his staff. ${fight.enemyName} stares at him, then runs.</i>`);
+    stats.count("combat.spared");
+    stats.count(`combat.spared.${fight.enemy}`);
+    clearNPC();
+    clearFight();
+    nextEvent();
 }
 
 // Midas does not die before the story (chapter VII, level 140; author, 2026-11-29): at the final blow he teleports out and the fight ends

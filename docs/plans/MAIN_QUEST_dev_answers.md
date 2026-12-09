@@ -46,7 +46,7 @@
 1. **Chapter I chain (Path A first; the escort part is built):** start the chain at the prologue; enforce the walled zones (City, Town, Castle, Tower) during Chapter I; set `rescuersLocked`; step "reunite a caravaner": make an escort with `target.main`, the camp as target (a scene or zone: `HOMES.wagon`, la_Pradera2 is the placeholder), the asking stranger a road stranger; on done `unlockRescuer('pagan')`, give provisions, `completeStep('A')`; add the steps to mainSteps.js (`fork1.next` becomes `{A, B, C}`).
 2. **Failed main escort:** answered for Path A (a fall = the escorted helps him, see above). Still open for the Protection (Fork 3) escorts: same rule or not.
 3. **Q13 story slots:** done for Chapter I (story.js chapterOneText); step keys for other chapters wait for their texts.
-4. **Q12 spare an enemy** (enemy touch gets a "spared" outcome: hunters, riot meter). **Q15 stranger enemy** (one-spell enemy for City, Town, Desert; reuse NPC art).
+4. **Q12 spare:** built 2026-12-09 as the WIZARD's choice (not the god's touch): `spareable` flag, `spareChance()`; the riot link waits for hunters (thinker must fix Decision 15). **Q15 stranger enemy** (one-spell enemy for City, Town, Desert; reuse NPC art).
 
 **Other todos:** `HOME_SCENES` in src/homes.js needs the author's scene picks (wagon first); link spare scenes el_pantano11 and el_bosque11 in Modes > Travel; map marks for found caravan/hut; Mine wall and surface mouth two-state art; real chain steps per chapter (author texts); thinker to record the healer-cabin rule in MAIN_QUEST.md; achievements still waiting for the author's yes: none besides Safe passage (approved).
 

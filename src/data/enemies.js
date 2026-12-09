@@ -1,6 +1,7 @@
 // Wizard Idle v2 - data module. Content is unchanged from v1 (hand-written by Carlos Alonso Maya Lastra).
 
 // Enemy families and bosses (v1: loose globals at the top of main.js).
+// `spareable:true` (none yet): the wizard may let it go at the last blow (combat.js enemySpared, quests.js spareChance).
 // `max` is how many sprite variants exist in img/ (e.g. el_golem1..el_golem20).
 export const enemyTypes = {
     animalejo: {max:82,name:"creature",hasgold:false},
