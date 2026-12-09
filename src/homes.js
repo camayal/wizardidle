@@ -32,6 +32,10 @@ export function composeHome(kind, scene = HOMES[kind].scene) {
         const c = document.createElement('canvas'); c.width = W; c.height = H;
         const ctx = c.getContext('2d'); ctx.imageSmoothingEnabled = false;
         ctx.drawImage(base, 0, 0, W, H);
+        // Whatever stood on that spot of the plain scene (tree roots, their shadows) must not show under the building: the clear ground of the walk
+        // band (rows 82-93) is laid over rows 71-82 under the prop first.
+        const x0 = Math.max(0, h.x), w = Math.min(prop.width, W - x0);
+        ctx.drawImage(base, x0, 82, w, 11, x0, 71, w, 11);
         ctx.drawImage(prop, h.x, 0);
         const url = await toUrl(c);
         made.set(key, url); loading.delete(key);
