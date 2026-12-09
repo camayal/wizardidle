@@ -34,7 +34,7 @@ function when(value) {
 }
 
 // Streaks that start again (stats.reset): a lifetime sum of them means nothing.
-const PER_WIZARD = new Set(['combat.combo']);
+const PER_WIZARD = new Set(['combat.combo', 'dice.winStreak']);
 
 // `options` is kept for old calls ({ world: true }); every stat reaches the world anyway.
 function stores(name, options) {

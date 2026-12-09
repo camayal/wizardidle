@@ -59,6 +59,7 @@ New idea: one line here, its text in the matching file. Nothing here is a commit
 
 Newest first; keep the last three, cut older ones to the archive.
 
+- 2026-12-09 (dev): board no longer picked next to a portal tower (quests.js giverHere); dice picker (minigames/diceHouse.js) + Sevens (sevensRules.js rules, sevens.js game), 6th die spot in diceTable.js; Shut the box waits for art (add 'box' to READY); sim, belief win-rate check and achievements still open.
 - 2026-12-08 (dev): the dot vanish for portals was tried and dropped (fade out and in stays); a portal vanish animation is for the next session. portal walk fix (run.walkLeaves hook, events.js exploreOn), Providence flash x3 on a nudge (spells.js at.scale), portal hop with vanish at the portal (travel.js portalHop, PORTAL_TOP_X), quest explore lines (quests.exploreLine), leaving-region lines (run.leavingFar in travel.js). Gravedigger note removed (the author investigates). All untested in a browser.
 - 2026-12-08 (dev): portal tower finds now print his first thoughts (src/secretRoutes.js discover); art and thinker notes routed to their inboxes; the two main-quest priority notes became one idea line.
 - 2026-12-08 (dev): quest console lines (questTexts.js DONE_STORIES, GUILD_TELL, LINES) lost their semicolons and start with {name}; this leans the opposite way from the pending console narrative proposal (implicit subject), so redo them if thinker adopts it. Portal-order swap and the castle statue are art, sent to art-notes.

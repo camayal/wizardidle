@@ -1,6 +1,6 @@
 # Games at the dice houses
 
-**Status: ready for dev** (all questions decided by the author, 2026-12-08).
+**Status: picker and Sevens built (2026-12-09); Shut the box waits for art** (all questions decided by the author, 2026-12-08).
 
 Variety for the three dice houses (the City, the Town, the Desert tent): **three dice games**. *Six, five, four* stays, and this plan adds **Sevens** (six dice) and **Shut the box** (six tiles). The card games are abandoned and kept under *Parked*.
 

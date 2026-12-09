@@ -21,7 +21,7 @@ import { clearBubble, cancelWalkOut, fx, clearFrontProp, clearNPC, drawWizard, e
 const print = printIn('journey');      // the console category (Settings: Text in the console)
 import { counterText } from './ui/scrolls.js';
 import { playExit } from './ui/entrances.js';
-import { sixfivefour } from './minigames/sixFiveFour.js';
+import { beginDiceVisit } from './minigames/diceHouse.js';
 import { tarotVisit } from './tarot.js';
 import { artefactFound } from './bossEffects.js';
 import { prismFound } from './spectra.js';
@@ -285,14 +285,14 @@ function exploreEV() {
             if (run.previousEvent == "sixfivefour"){
                 textDice = pickRandomItem("decides to come back to the gaming house, returns to the dice house,wants to spend more coins at the gaming house");
             }else{
-                textDice = pickRandomItem("finds a gaming house and enters,wants to play 6-5-4,wants to gamble");
+                textDice = pickRandomItem("finds a gaming house and enters,wants to try his luck at the dice,wants to gamble");
             }
             print(`${wizardName()} ${textDice}`);
             // the Desert has no dice house: the tent plays host, with the bone table put in for the visit (docs/plans/DESERT_TENT.md)
             run.tentDice = state.zone.current == "el_Desierto";
             enterPlace(run.tentDice ? "el_Desierto_taberna" : `${state.zone.current}_casadados`, GAMBLER[state.zone.current]);
             run.previousEvent = "sixfivefour"
-            startEvent(sixfivefour);       
+            startEvent(beginDiceVisit);
         }else{
             print(`${wizardName()} finds a gaming house but does not have gold to bet`);
             nextEvent();

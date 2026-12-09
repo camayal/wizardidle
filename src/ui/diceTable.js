@@ -23,7 +23,7 @@ export const hasDiceTable = (bg) => !!styleOf(bg);
 
 const TABLE = { x: 148, y: 36, w: 34 };
 export const WIZARD_AT_TABLE = 80;                  // wizardOffset that puts him just left of the table
-const SPOTS = [[8, 2], [15, 2], [22, 2], [11, 6], [19, 6]];     // where the five dice rest, from the table's top-left: back row, then front row
+const SPOTS = [[8, 2], [15, 2], [22, 2], [11, 6], [19, 6], [27, 6]];     // where the dice rest, from the table's top-left: back row, then front row (the sixth is for Sevens and has no tumble row: it just lands)
 const MIRROR = [2, 1, 0, 4, 3];                    // the spot a die lands on when the sheet is flipped over the table's middle
 const CELL = 40, CELL_DX = -14, CELL_DY = -30, FRAMES = 14, FRAME_MS = 100, DIE = 4;
 
@@ -43,6 +43,9 @@ function load(name, then) {
 const BIG = 20;                                          // the big dice are 20x20
 const ZOOM = { x: 6, y: -26, w: 96, h: 80 };             // y is from the top of the lower 64 rows (the props canvas); -26 puts the panel at row 6 of the 96-row scene
 const ZOOM_SPOTS = [[9, 14], [38, 14], [67, 14], [22, 42], [54, 42]];
+const ZOOM_SPOTS_SIX = [[9, 14], [38, 14], [67, 14], [9, 36], [38, 36], [67, 36]];      // Sevens: two rows of three; a seven sits in one column (spot n and n + 3), pushed together
+let six = false;                                         // six dice on the table (Sevens) instead of five
+const zoomSpot = (i) => (six ? ZOOM_SPOTS_SIX : ZOOM_SPOTS)[i];
 let zoomOn = false;                                      // the magnified table shows only while a dice game is on (first throw until he leaves the house; it stays between turns and rounds)
 let target = {};                                         // the faces the flying dice will land on
 
@@ -56,13 +59,13 @@ function paintZoom(ctx, u, frame, mirror) {
         // the big dice of the table's style (dice_big_<style>_<1-6>, img/places/dice/); the City's are the plain d1..d6 of img/objects/
         const put = (i, v, dx = 0, dy = 0) => load(mine === "ciudad" ? `d${v}` : `dice_big_${mine}_${v}`, (own) => load(`d${v}`, (plain) => {
             const img = own || plain;
-            if (img && style === mine) ctx.drawImage(img, (ZOOM.x + ZOOM_SPOTS[i][0] + dx) * u, (ZOOM.y + ZOOM_SPOTS[i][1] + dy) * u, BIG * u, BIG * u);
+            if (img && style === mine) ctx.drawImage(img, (ZOOM.x + zoomSpot(i)[0] + dx) * u, (ZOOM.y + zoomSpot(i)[1] + dy) * u, BIG * u, BIG * u);
         }));
         for (const [i, v] of Object.entries(faces)) put(Number(i), v);
         if (frame < 0) return;
         const t = frame / FRAMES, left = 1 - (1 - t) * (1 - t);        // slides in, slowing down
         for (const i of flying) {
-            const from = mirror ? ZOOM.w : -BIG - 6, dx = (from - ZOOM_SPOTS[i][0]) * (1 - left);
+            const from = mirror ? ZOOM.w : -BIG - 6, dx = (from - zoomSpot(i)[0]) * (1 - left);
             const hop = Math.abs(Math.sin(t * Math.PI * 3)) * 14 * (1 - t);
             put(i, t > 0.8 ? target[i] : ((frame + i * 2) % 6) + 1, dx, -hop);
         }
@@ -102,7 +105,7 @@ function paint(frame = -1, mirror = false) {
         if (frame >= 0) {
             ctx.save();
             if (mirror) { const mid = (TABLE.x + TABLE.w / 2) * u; ctx.translate(mid, 0); ctx.scale(-1, 1); ctx.translate(-mid, 0); }
-            for (const i of flying) ctx.drawImage(tumble, frame * CELL, (mirror ? MIRROR[i] : i) * CELL, CELL, CELL, (TABLE.x + CELL_DX) * u, (TABLE.y + CELL_DY) * u, CELL * u, CELL * u);
+            for (const i of flying) if (i < 5) ctx.drawImage(tumble, frame * CELL, (mirror ? MIRROR[i] : i) * CELL, CELL, CELL, (TABLE.x + CELL_DX) * u, (TABLE.y + CELL_DY) * u, CELL * u, CELL * u);
             ctx.restore();
         }
         for (const [i, v] of Object.entries(faces)) {       // the dice at rest (the banked ones while the others fly)
@@ -115,6 +118,7 @@ function paint(frame = -1, mirror = false) {
 export function showDiceTable(bg) {
     style = styleOf(bg);
     zoomOn = false;
+    six = false;
     faces = {};
     flying = [];
     seq++;
@@ -124,6 +128,19 @@ export function showDiceTable(bg) {
 // Take every die off the table (a new turn).
 export function clearDice() {
     faces = {};
+    flying = [];
+    seq++;
+    paint();
+}
+
+// Five dice (six, five, four) or six (Sevens) on this table; every game says it as it starts.
+export function setDiceCount(n) { six = n === 6; }
+
+// Put dice at rest without a throw ({spot: face}): a seven pushed together, the loose ones beside it.
+export function layDice(rest) {
+    if (!style) return;
+    zoomOn = true;
+    faces = { ...rest };
     flying = [];
     seq++;
     paint();

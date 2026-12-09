@@ -10,7 +10,8 @@ import * as loop from '../loop.js';
 import { endEvent, event, nextEvent, startEvent } from '../events.js';
 import { hopEnemy, hopWizard } from '../combat.js';
 import { spell } from '../spells.js';
-import { clearDice, diceSound, throwDice } from '../ui/diceTable.js';
+import { clearDice, diceSound, setDiceCount, throwDice } from '../ui/diceTable.js';
+import { afterRound, noteResult } from './diceHouse.js';
 import { playSound } from '../audio.js';
 import { leavePlace, printIn, showStage, updateHeading, wizardName } from '../ui/render.js';
 const print = printIn('dice');      // the console category (Settings: Text in the console)
@@ -58,6 +59,7 @@ function sixfivefour(){
 
     
 
+    setDiceCount(5);
     countRounds++
     //set or equal the bet
     state.player.gold = state.player.gold - betForDice;
@@ -246,6 +248,7 @@ function finalScoreSixFiveFour(nameDicePlayer){
                     winnerDice = nameDicePlayer;
                 }
 
+                noteResult('654', winnerDice == gamblingManName ? 'loss' : 'win');
                 stats.count(winnerDice == gamblingManName ? "dice.losses" : "dice.wins");
                 stats.count(`dice.zone.${state.zone.current}.${winnerDice == gamblingManName ? "losses" : "wins"}`);
                 if (winnerDice != gamblingManName) stats.add("gold.dice.won", Math.round(betForDice * 2));
@@ -261,6 +264,7 @@ function finalScoreSixFiveFour(nameDicePlayer){
 
             }else{
                 print(`Nobody won (${cargoFirstPlayer} vs. ${cargo})`)
+                noteResult('654', 'tie');
                 stats.count("dice.ties");
                 stats.count(`dice.zone.${state.zone.current}.ties`);
                 state.player.gold = state.player.gold + betForDice;
@@ -270,20 +274,7 @@ function finalScoreSixFiveFour(nameDicePlayer){
         case 2:
             cargoFirstPlayer = 0;
             resetSixFiveFour()
-            // The author: why walk out and come back in? If he would pick the dice house again,
-            // he stays at the table and plays another round.
-            if (state.player.gold > 0 && Math.random() < config.balance.pDadosAgain) {
-                print(`${wizardName()} ${pickRandomItem("stays for another round,asks for one more game,orders a drink and plays again")}`);
-                stats.count("dice.anotherRound");
-                endEvent();
-                startEvent(sixfivefour);
-                break;
-            }
-            print(`${wizardName()} exits the gaming house`);
-            run.tentDice = false;
-            run.restAtInn = false;      // the gambler stays in his place while the wizard walks out (leavePlace clears him as the scene fades)
-            endEvent();
-            leavePlace(showStage, nextEvent);       // out through the dice house's door
+            afterRound();       // another round at the table, or out through the door (diceHouse.js)
     }
 }
 

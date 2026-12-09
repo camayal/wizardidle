@@ -144,7 +144,14 @@ function diceSection() {
         rows += line(`&nbsp;&nbsp;${zones[z] ? zones[z].name : z}`, `won ${n(r.wins || 0)}, lost ${n(r.losses || 0)}, tied ${n(r.ties || 0)}`);
     }
     return section('Dice houses') + line('Games played', n(stats.get('dice.games'))) +
-        line('Won', n(stats.get('dice.wins'))) + line('Lost', n(stats.get('dice.losses'))) + line('Tied', n(stats.get('dice.ties'))) + rows;
+        line('Won', n(stats.get('dice.wins'))) + line('Lost', n(stats.get('dice.losses'))) + line('Tied', n(stats.get('dice.ties'))) + rows +
+        line('Longest winning run', n(stats.get('dice.streak'))) +
+        line('Visits: City house', n(stats.get('dice.house.city'))) + line('Visits: Town house', n(stats.get('dice.house.poblado'))) + line('Visits: Desert tent', n(stats.get('dice.house.desierto'))) +
+        line('Sevens played', n(stats.get('dice.sevens.played'))) +
+        line('&nbsp;&nbsp;won / lost / tied', `${n(stats.get('dice.sevens.won'))} / ${n(stats.get('dice.sevens.lost'))} / ${n(stats.get('dice.sevens.tied'))}`) +
+        line('&nbsp;&nbsp;three sevens', n(stats.get('dice.sevens.all'))) + line('&nbsp;&nbsp;three sevens on the first roll', n(stats.get('dice.sevens.allFirst'))) +
+        line('&nbsp;&nbsp;games with no seven', n(stats.get('dice.sevens.none'))) +
+        line('&nbsp;&nbsp;kept the high dice on the last roll', `${n(stats.get('dice.sevens.kept'))} (won ${n(stats.get('dice.sevens.keptWon'))})`);
 }
 
 // The old reader of the Forest (src/tarot.js): hidden until her cabin is found.

@@ -675,6 +675,8 @@ export function giverHere() {
     const z = state.zone.current, forced = run.questGiver;
     run.questGiver = '';
     if (forced === 'recipient') return state.quest && state.quest.kind === 'delivery' && state.zone.current === state.quest.target.zone ? 'recipient' : '';
+    const here = z + state.zone.stage;
+    if (Object.values(PORTALS).some((p) => p.base === here || p.top === here)) return '';      // the next scene of a portal base is its top: no board or post up in the tower
     const g = BOARD_ZONES.includes(z) ? 'board' : POST_ZONES().includes(z) ? 'post' : '';
     if (g && forced === g) return g;
     if (!canTake()) return '';
