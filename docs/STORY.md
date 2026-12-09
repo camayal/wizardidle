@@ -64,7 +64,7 @@ Decided by the author on 2026-11-12, one question at a time.
 
 | Where | Sighting |
 |---|---|
-| I (10) | A hooded healer carries him to a cabin he can never find again; he never sees his face (not in the Shaman path, where he wakes at the shaman's hut) |
+| I (10) | A hooded healer carries him to a cabin he can never find again; he never sees his face (only in the Wilderness path; in the Road path he wakes at the caravan camp, in the Shaman path at the shaman's hut) |
 | II (30) | Bandages his arm, smiles as if he already knew your name |
 | 40, 70 | Watches from the forest; leaves bread and bandages |
 | V (110) | "Guilt is a kind of prayer. Who are you praying to now?" |
@@ -159,7 +159,7 @@ A slot whose variant is "—" prints nothing. Faith slots are left out where the
   - *deep:* The dark under the earth
   - *walls:* Every locked door
 - **⟨path⟩** (Fork 1)
-  - *Road:* Every time he falls, a hooded healer carries him to the caravan's fire. No one there ever sees his face.
+  - *Road:* Every time he falls, he wakes by the caravan's fire, under someone else's blanket. The drivers only shrug: he was here at dawn.
   - *Wilderness:* Every time he falls, a hooded healer carries him to a cabin he can never find again. He never sees the healer's face.
   - *Shaman:* Every time he falls, he wakes in the shaman's hut, smoke in his hair. The spirits are not done with him, the shaman says.
 - **⟨echo⟩**
@@ -266,13 +266,13 @@ A slot whose variant is "—" prints nothing. Faith slots are left out where the
 **Console, lvl 100 (event):** {name} masters the staff. Enemies fall faster. · Every death costs him a little faith. He doesn't seem to notice.
 
 ### Chapter V: Repentance (lvl 110)
-*Event: damage bonus and faith loss removed; faith rises again, less than in II. A moral shock. Main quest: the staff's kill count in Dueñon ends in a blackout; whom he wakes among is open (plans/MAIN_QUEST.md, question 18: the author says not necessarily pilgrims). Fork 3, by belief: Penance, Restitution, Protection.*
+*Event: damage bonus and faith loss removed; faith rises again, less than in II. A moral shock. Main quest: the staff's kill count is a rampage through the City, the Town and the Desert: strangers fall to one spell each, and any humanoid outside Heidan and Dueñon counts too. It ends in a blackout; he wakes where the last one fell (plans/MAIN_QUEST.md, decision 18). No pilgrims. Fork 3, by belief: Penance, Restitution, Protection.*
 
-> He woke among the dead of a pilgrim camp, the staff warm in his hand.
+> He woke where the screaming had stopped, the staff warm in his hand.
 >
-> He does not remember the fight. He remembers the silence after it.
+> He does not remember the fight. He remembers the silence after it, and strangers' faces, each felled by a single spell.
 >
-> He buried every one of them ⟨place⟩, and prayed to their gods, not to you. ⟨faith⟩
+> He buried every one of them ⟨place⟩, and prayed for them, not to you. ⟨faith⟩
 >
 > The hooded stranger watched him dig. ⟨echo⟩
 >
@@ -405,7 +405,7 @@ A slot whose variant is "—" prints nothing. Faith slots are left out where the
 **Console, lvl 150–159 (at shrines):** {name} prays at the shrine. Nothing answers.
 
 ### Chapter IX: Vindication (lvl 160)
-*Event: gains faith again, everything back to normal. Depression and questions. Main quest: the healer walks beside him with fixed bubble talks (no reply choices); the tarot is revealed as the underworld's tool.*
+*Event: gains faith again, everything back to normal. Depression and questions. Main quest: the healer walks beside him with fixed bubble talks (no reply choices), and IX has its own steps: errands with the healer, shrines that do not answer; the tarot is revealed as the underworld's tool.*
 
 > He has stopped fighting the way he used to. He walks, he falls, he gets up. ⟨place⟩
 >
@@ -467,7 +467,7 @@ A slot whose variant is "—" prints nothing. Faith slots are left out where the
 **Console, lvl 199 (event, Heidan):** {name} learns where the seer took his staff: Heidan. · He walks to Heidan. He will not leave without it.
 
 ### Chapter XI: The Return of the King (lvl 200)
-*Event: a real battle with the seer, who yields and lives (plans/MAIN_QUEST.md); the Last Escape scroll burns to ash as he takes the staff; from now on {staffName} raises him when he falls (no true death until the final battle). ×2–3 damage, faith icon gone, XP bar full and dark red, more bosses and the Megaboss (the curse), the healer can appear. Always Heidan, faith locked: echo slot only.*
+*Event: before Heidan, the voice from below gives him a ward against the seer's no-heal curse; then a real battle with the seer, who yields and lives (plans/MAIN_QUEST.md); the Last Escape scroll burns to ash as he takes the staff; from now on {staffName} raises him when he falls (no true death until the final battle). ×2–3 damage, faith icon gone, XP bar full and dark red, more bosses and the Megaboss (the curse), the healer can appear. Always Heidan, faith locked: echo slot only.*
 
 > In Heidan, the seer fought him for the staff.
 >
@@ -492,7 +492,7 @@ A slot whose variant is "—" prints nothing. Faith slots are left out where the
 | Moment | Lines |
 |---|---|
 | He falls (any time) | {name} falls, broken, somewhere in the {zone}. |
-| Your touch | A hooded healer lifts him and carries him away. *(then the cabin event, as today; in Chapter I's Shaman path he always wakes at the shaman's hut instead, plans/MAIN_QUEST.md)* |
+| Your touch | A hooded healer lifts him and carries him away. *(then the cabin event, as today; in Chapter I he wakes at the caravan camp in the Road path and at the shaman's hut in the Shaman path instead, plans/MAIN_QUEST.md)* |
 | A rescuer comes | One line per rescuer, in plans/for_implementation_faith.md (caravan, shaman, gravedigger, ghost, potion, alone). |
 | He falls in VI | The staff drags {name} up before he touches the ground. |
 | He falls in X | The Last Escape scroll (see Chapter X). |
