@@ -239,7 +239,9 @@ function restSection() {
         line('Nights camped', n(stats.get('inn.campings'))) +
         (stats.get('revive.cabin') ? line("Woke in the healer's hideaway", n(stats.get('revive.cabin'))) : '') +
         (stats.get('revive.escorted') ? line('Helped up by the one he escorted', n(stats.get('revive.escorted'))) : '') +
-        (stats.get('revive.home') ? line('Woke at his home', n(stats.get('revive.home'))) : '');
+        (stats.get('revive.home') ? line('Woke at his home', n(stats.get('revive.home'))) : '') +
+        (stats.get('home.rests') ? line('Nights at his home', n(stats.get('home.rests'))) : '') +
+        (stats.get('home.buffs') ? line('Hearth buffs gained', n(stats.get('home.buffs'))) : '');
 }
 
 function goldSection() {
@@ -366,6 +368,8 @@ function robesSection() {
         (stats.get('story.robeLines') ? line('Robe memories added', n(stats.get('story.robeLines'))) : '') +
         (stats.get('mainquest.steps') ? line('Main quest steps done', n(stats.get('mainquest.steps'))) : '') +
         ((s => s ? line('Path taken', s) : '')({ A: 'The road (caravan)', B: 'The wilderness (old shelter)', C: 'The shaman' }[state.main && state.main.path])) +
+        ((h => h ? line('His home', h) : '')({ wagon: "The caravan's camp", shelter: 'The old shelter', hut: "The shaman's hut" }[state.main && state.main.home])) +
+        (stats.get('mainquest.hunted') ? line('Hunted for his keep', n(stats.get('mainquest.hunted'))) : '') +
         (stats.get('mainquest.reunited') ? line('Caravaners walked home', n(stats.get('mainquest.reunited'))) : '') +
         (stats.get('mainquest.pushed') ? line('Pushed on by you', n(stats.get('mainquest.pushed'))) : '') +
         (stats.get('story.midasDead') ? line('King Midas dethroned', 'yes') : '');

@@ -1,9 +1,10 @@
 // Wizard Idle - the main quest's homes as pictures (docs/plans/MAIN_QUEST.md): the old shelter (Path B), the shaman's hut (Path C) and the
 // caravan's wagon (Path A, also the wagon under attack). Each is a prop made like the reader's cabin (src/tarotCabin.js): the plain scene plus the
 // prop, one blob url per scene and kind, made once. Props stand BEHIND the walk band (rows 68-92): base on row 70, set at y 0.
-// Nothing calls this yet: the quest steps that show them (chapter I, the rescuers found at random) are still to be built.
+// Chapter I shows them: render.js loadBackground puts the home he has found (mainQuest.js propShown) on its scene (`homeKindAt`).
 // The interiors are backgrounds like the healer's: art('curanderobg_shaman'), art('curanderobg_shelter').
 import { art } from './media.js';
+import { propShown } from './mainQuest.js';
 
 const W = 256, H = 96;
 // prop file, its x in the scene, its door's centre in the prop; `scene` is where the main quest first shows it (a placeholder until the quest is built).
@@ -22,6 +23,8 @@ export const HOME_SCENES = {
     wagonAttack: ['la_pradera2'],
 };
 export const canHome = (kind, scene) => (HOME_SCENES[kind] || []).includes(String(scene).toLowerCase());
+// The home prop that stands in this scene for him now (found in Chapter I), or '' (the plain scene).
+export const homeKindAt = (scene) => ['shelter', 'hut', 'wagon'].find((k) => propShown(k) && String(scene).toLowerCase() === HOMES[k].scene.toLowerCase() && canHome(k, scene)) || '';
 // The door's centre in scene pixels (what a STREET_DOORS entry in ui/render.js needs).
 export const homeDoorX = (kind) => HOMES[kind].x + HOMES[kind].door;
 

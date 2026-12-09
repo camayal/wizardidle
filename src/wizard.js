@@ -16,6 +16,7 @@ import { playSound } from './audio.js';
 import { fx, drawWizard, printIn, updateHeading } from './ui/render.js';
 const print = printIn('achievements');      // the console category (Settings: Text in the console)
 import { art } from './media.js';
+import { homeBuff } from './mainQuest.js';
 
     
 
@@ -142,7 +143,7 @@ function addGold(){
 
 // Add XP (a multiple of the XP per enemy) and level up when it reaches the next level.
 function addXP(specialMultiplier = 1){
-    const xpGained = state.player.xpPerEnemy * specialMultiplier * (1 + selfReliance() * config.belief.selfXp + hardened() * config.prayer.hardenedXp);
+    const xpGained = state.player.xpPerEnemy * specialMultiplier * (1 + selfReliance() * config.belief.selfXp + hardened() * config.prayer.hardenedXp + homeBuff('xp'));
     state.player.xp = (xpGained + state.player.xp);
     updateHeading();
     if(state.player.xp >= state.player.xpNext){

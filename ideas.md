@@ -650,3 +650,5 @@ All scenes are tall now: short art archived in wizardidle-old-ideas/short-scenes
 
 - 2026-12-09 (dev): fixed mainSteps.js (unescaped apostrophes); wrote docs/plans/MAIN_QUEST_STATUS.md, the per-chapter list of what is missing.
 - 2026-12-09 (dev): recorded the Chapter III answers (floor 3 heist; apprentice in the Castle: spell study, Swamp fungus, escort out) and wrote the Chapter I next-session list in MAIN_QUEST_dev_answers.md.
+
+- 2026-12-09 (dev): Chapter I finished: Path B steps bag (hunt 10 in the Forest) and shelter (reach el_Bosque2), Path C steps hut (reach el_Pantano3, map mark) and materials (hunt 8 in the Swamp, unlocks the shaman); step goals `at` and `hunt`, `finish` block (prop, mark, home, say); homes picture in render.js via homes.js homeKindAt; home rest + hearth buff (config.home, events.js wakeUp, wizard.js addXP, combat.js damageEnemy); Chapter I scroll opens from Fork 1 (story.js openChapterOne), lvl10 entry removed; stats home.*, mainquest.hunted. Left: author's HOME_SCENES picks, provisions (eating system), map mark art, spare scenes.

@@ -19,6 +19,7 @@ const FLASH = { w: 15, h: 15, dx: 0.5, dy: -3, twinkle: true };      // its midd
 const KINDS = [
     // the old reader's cabin once he has found it (src/tarot.js)
     { owns: (key) => key === 'tarot_cabin', resolve: () => ({ point: config.tarot.scene, sprites: [CABIN] }) },
+    { owns: (key) => key.startsWith('home_'), resolve: (key) => ({ point: key.split('@')[1], sprites: [CAMP] }) },      // the old shelter (Path B)
     { owns: (key) => key.startsWith('rescuer_'), resolve: (key) => ({ point: key.split('@')[1], sprites: [CAMP] }) },
     { owns: (key) => key.startsWith('portal_') && !!SECRET_ROUTES[key],
       resolve(key) {

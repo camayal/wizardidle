@@ -30,7 +30,7 @@ import { etymosBroken, FRAGMENT_LINE, fragmentsHere } from './fragments.js';
 import { PORTALS, PORTAL_OPENS_AT } from './data/portals.js';
 import { activatePortal, portalOn } from './secretRoutes.js';
 import { secondaryScrollHtml } from './ui/scrollCards.js';
-import { flag, mainStep, pushText, completeStep, wallsClosed, mainTick, mainProgress, hasGoal } from './mainQuest.js';
+import { flag, mainStep, pushText, completeStep, wallsClosed, mainTick, mainProgress, hasGoal, mainKill } from './mainQuest.js';
 
 const here = () => state.zone.current + state.zone.stage;
 const zoneName = (z) => zones[z].name;
@@ -464,7 +464,8 @@ const nudgeArrived = (t) => (t.scene ? here() === t.scene : state.zone.current =
 function mainTarget() {
     if (state.quest || byName[here()] === undefined) return null;
     const s = mainStep();
-    const zs = s && (s.enter ? [s.enter] : s.kills ? config.rampage.zones : null);
+    if (s && s.at) return here() === s.at ? null : { scene: s.at };       // a place to find: walk to its scene
+    const zs = s && (s.enter ? [s.enter] : s.hunt ? s.hunt.zones : s.kills ? config.rampage.zones : null);
     if (!zs || zs.includes(state.zone.current)) return null;
     let best = null, bestCost = Infinity;
     for (const z of zs) { const c = costTo({ target: { zone: z } }); if (c < bestCost) { best = z; bestCost = c; } }
@@ -586,6 +587,7 @@ function turnUp(q) {
 
 // What happened in the game: the quest may be done.
 export function onKill(name, boss) {
+    mainKill();       // a hunt goal of the main quest (Chapter I's Paths B and C)
     const q = state.quest;
     if (q && q.kind === 'hunt' && !boss && state.zone.current === q.target.zone && /^animalejo/.test(name || '')) {       // a creature of the god's hunt
         q.target.count++;

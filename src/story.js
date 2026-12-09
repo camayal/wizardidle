@@ -44,12 +44,6 @@ const chapter = {
             // story text only, no event
         }
     },
-    lvl10:{
-        text: () => chapterOneText(),
-        event: function(){
-            // story text only, no event
-        }
-    },
     lvl30:{
         text:'<span class="titles" id="historyTitle">Chapter II</span>~~DEVOTION~~<br>',
         event: function(){
@@ -276,6 +270,16 @@ function openHistory(){
     }
 }
 
+// Chapter I's scroll opens when Fork 1 is decided (src/mainQuest.js completeStep), not at a level: the text names his path. The game waits until it is closed.
+function openChapterOne(){
+    if (run.simulation) return;
+    stats.count("story.chapterOne");
+    run.storyDream = "chapter";
+    run.pause = true;
+    chapterQueue.push({ text: () => chapterOneText() });
+    if (chapterQueue.length == 1) showNextChapter();
+}
+
 // Open the scroll for the first queued chapter, once the scene has loaded (the Prologue comes as
 // the game starts), closing whatever scroll is open first.
 function showNextChapter(){
@@ -331,5 +335,6 @@ export {
     afterChapter,
     chapter,
     chapterRead,
+    openChapterOne,
     openHistory,
 };

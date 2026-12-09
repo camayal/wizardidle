@@ -36,7 +36,7 @@ import { milestone } from './milestones.js';
 import { cleanseTaint, isTainted, taintedEnemy, taintWizard } from './taint.js';
 import { relicFromBoss } from './relics.js';
 import { carryAway, goHome, pickRescuer, rescueScene } from './rescuers.js';
-import { flag, setFlag, zoneHardness } from './mainQuest.js';
+import { flag, setFlag, zoneHardness, homeBuff } from './mainQuest.js';
 import { clearPrayer, despairCheck, hardened } from './prayers.js';
 
 
@@ -565,6 +565,7 @@ function hopEnemy() {
 
 // Take damage off the enemy, never below 0.
 function damageEnemy(damage) {
+    damage *= 1 + homeBuff('dmg');       // the hearth buff (src/mainQuest.js)
     stats.max("combat.biggestHit", Math.round(damage));
     stats.add("combat.damageDealt", Math.round(Math.min(damage, Math.max(0, fight.enemyHP))));
     if (fight.enemyHP - damage < 0) {

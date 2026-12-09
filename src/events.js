@@ -34,7 +34,7 @@ import * as secretRoutes from './secretRoutes.js';
 import { isPortalTop } from './secretRoutes.js';
 import { connectorsBetween, destinations, moves } from './travelGraph.js';
 import { gateDoors, towerStairFloor } from './data/connectors.js';
-import { homeSpot } from './mainQuest.js';
+import { homeSpot, homeKind, atHome, homeName, startHomeBuff } from './mainQuest.js';
 import { beliefMoment, isAtheist, isDoubting, shrineChance } from './belief.js';
 import { faithChange } from './faith.js';
 import { ownPrayer } from './milestones.js';
@@ -400,6 +400,7 @@ function reviveEV(){
         const cabin = home || run.cabin || cabinSpot();       // chosen when he was taken in; near his path on a quest (src/cabin.js)
         run.cabin = null;
         stats.count(home ? "revive.home" : "revive.cabin");
+        if (home && homeKind()) startHomeBuff();       // woke at a home he has made: the hearth buff
         const randomLocality = cabin.zone;
         state.zone.current = randomLocality;
         state.zone.stage = cabin.stage;
@@ -802,7 +803,9 @@ function arriveToRest(placesWithInn) {
         print(`${wizardName()} enters an inn`);
     } else {
         const textCamping = "looks for a safe place to rest,hides to rest,falls asleep";
-        print(`${wizardName()} ${pickRandomItem(textCamping)}`);
+        run.restAtHome = atHome();       // camping in the land of his home: he goes back to it (a full rest and the hearth buff, wakeUp)
+        if (run.restAtHome) { print(`${wizardName()} goes back to ${homeName()} to rest`); stats.count("home.rests"); }
+        else print(`${wizardName()} ${pickRandomItem(textCamping)}`);
         stats.count("inn.campings");
     }
 }
@@ -865,7 +868,9 @@ function sleep(placesWithInn) {
 // Recover HP (all of it after a paid bed) and go back to the road.
 function wakeUp(placesWithInn) {
     let rested, textRecover;
-    if (placesWithInn && run.restAtInn) {
+    const atHomeNow = !placesWithInn && run.restAtHome;
+    run.restAtHome = false;
+    if ((placesWithInn && run.restAtInn) || atHomeNow) {
         rested = state.player.hpBase - state.player.hp;
     } else {
         rested = (state.player.hpBase - state.player.hp) / getRandomInt(1, 5);
@@ -883,6 +888,7 @@ function wakeUp(placesWithInn) {
     updateHeading();
     if (!placesWithInn) clearNPC();       // at an inn whoever is inside (the old merchant) stays until the scene fades (leavePlace)
     print(`${wizardName()} ${pickRandomItem(textRecover)} (${ui.healIcon}${roundNumbertoLetter(rested)})`);
+    if (atHomeNow) { startHomeBuff(); print(`<i>The warmth of ${homeName()} stays with him: he feels stronger for a while</i>`); }
     run.restAtInn = false;
     ownPrayer();
     endEvent();

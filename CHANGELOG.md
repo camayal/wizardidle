@@ -1,5 +1,7 @@
 # Changelog
 
+- Chapter I is finished. The wilderness path now has two steps: hunt in the Forest for his food, then find the old shelter (Forest scene 2), which stands there from then on and becomes his home. The shaman path has the hut (Swamp scene 3) found first, with a mark on the map, then eight Swamp creatures hunted for the shaman's keep before he becomes a rescuer and the hut his home. The road path's camp is his home once the caravaner is back. The chapter's scroll opens when his path is decided, not at a level.
+- A home gives a better rest: camping anywhere in the land of his home (Pradera, Forest or Swamp) sends him back to it for a full night's rest, and waking there (or waking at his home after a fall) gives a hearth buff for twenty minutes: 15% more XP and 15% harder blows. The Stats page shows his home, nights spent there, buffs gained and what he hunted.
 - The main quest now pulls him toward its goal when no errand is on: to Dueñon for the staff's awakening, and to the nearest of the City, Town and Desert for the rampage. Errands still come first.
 - Chapter II is a real step now: the shrines and the god's orders stay shut from the start of his exile, and open when Chapter II begins. His first prayer at a shrine ends the chapter and opens Chapter III.
 

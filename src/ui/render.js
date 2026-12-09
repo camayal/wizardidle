@@ -24,6 +24,7 @@ import { arrivalScene, connectorSceneInfo, headLevelShare } from '../data/connec
 import { markup } from './text.js';
 import { showTrophyWall } from './trophyWall.js';
 import { CAMP_OVERLAY, campShowing } from './camp.js';
+import { homeKindAt, homeArt, composeHome } from '../homes.js';
 import { showHotspots } from './hotspots.js';
 import { hotspots } from '../data/hotspots.js';
 import { config } from '../config.js';
@@ -125,13 +126,15 @@ function loadBackground(back, mirror = false) {
     if (isFilling(back) && !fillingArt(back)) { composeFilling(back).then(() => loadBackground(back, mirror)); return; }      // a filling scene is made from its parts first
     if (isPortalRoom(back) && !portalRoomMade(back)) { composePortalRoom(back).then(() => loadBackground(back, mirror)); return; }      // the portal room is made from its layers first (src/portalRoom.js)
     if (isCabinScene(back) && !cabinMade(back)) { composeCabin(back).then(() => loadBackground(back, mirror)); return; }      // the old reader's cabin is put on its Forest scene first (src/tarotCabin.js)
+    const homeKind = homeKindAt(back);
+    if (homeKind && homeArt(homeKind, back) === undefined) { composeHome(homeKind, back).then(() => loadBackground(back, mirror)); return; }      // the home he found stands in its scene (src/homes.js)
     clearBubble();                  // a new scene never keeps the last one's bubble
     trace(`scene ${back} mirror=${mirror} zone=${state.zone.current}${state.zone.stage} offset=${ui.wizardOffset} facing=${ui.facing} overlay=${overlays.has(back.toLowerCase())}`);
     placeDivine();
     showHotspots(back);             // its clickable spots (a new scene visit)
     // the old background stays until the new image has loaded (no flash of the page behind)
     const file = back.toLowerCase(), made = fillingArt(file);
-    const picture = made ? made.url : roomArt(file) || cabinArt(file) || art(file);
+    const picture = made ? made.url : roomArt(file) || cabinArt(file) || (homeKind && homeArt(homeKind, file)) || art(file);
     withImage("background", picture, () => {
         // drawn from the bottom: an interior (96 rows) leaves black above
         esceneCanvas.style.background = `url('${picture}') no-repeat bottom / 100% auto #000`;

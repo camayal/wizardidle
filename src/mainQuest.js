@@ -31,6 +31,21 @@ export function wallsClosed(zone) {
 const HOME_SPOT = { A: { zone: 'la_Pradera', stage: 2, home: 'wagon', rescuer: 'pagan' }, C: { zone: 'el_Pantano', stage: 3, home: 'hut', rescuer: 'shaman' } };
 export const homeSpot = () => HOME_SPOT[mainPath()] || null;
 
+// The home he has made (Chapter I's convergence): 'wagon' (A, the caravan's camp), 'shelter' (B, the old shelter in the Forest), 'hut' (C, the shaman's hut);
+// '' until the path's last step is done. Camping in the zone of his home is a full rest and gives the hearth buff (events.js wakeUp).
+// `props` are the homes whose picture shows in their scene (src/homes.js homeKindAt), added the moment he finds them.
+const HOME_ZONE = { wagon: 'la_Pradera', shelter: 'el_Bosque', hut: 'el_Pantano' };
+export const homeKind = () => main().home || '';
+export function setHome(kind) { main().home = kind; stats.count(`home.made.${kind}`); }
+export const showProp = (kind) => { const p = main().props || (main().props = []); if (!p.includes(kind)) p.push(kind); };
+export const propShown = (kind) => (main().props || []).includes(kind);
+export const atHome = () => !!homeKind() && state.zone.current === HOME_ZONE[homeKind()];
+export const homeName = () => ({ wagon: "the caravan's camp", shelter: 'the old shelter', hut: "the shaman's hut" }[homeKind()] || 'home');
+// The hearth buff: after a night at home, for config.home.buffMin minutes of real time, more XP and harder blows (config.home xp and dmg shares).
+export function startHomeBuff() { main().buffUntil = Date.now() + config.home.buffMin * 60000; stats.count('home.buffs'); }
+export const homeBuffLeft = () => Math.max(0, (main().buffUntil || 0) - Date.now());
+export const homeBuff = (what) => homeBuffLeft() > 0 ? config.home[what] : 0;
+
 // True death rule (decision 25): while the caravan and the shaman are locked and no ghost of the cemetery can lift him, nobody can revive him,
 // so he is never left soft dead or killed for good while away (away.js). The ghost ends the protection (decision 28). The digger is bound to a zone and does not count.
 export function noRescuerAtAll() {
@@ -56,6 +71,9 @@ import { config } from './config.js';
 import { printIn } from './ui/render.js';
 const print = (t) => printIn('quests')(t);      // looked up on use: render.js and this file import each other
 import { unlockRescuer } from './rescuers.js';
+import { openChapterOne } from './story.js';
+import { wizardName } from './ui/render.js';
+const markOnMap = (key) => { const m = state.marks || (state.marks = []); if (!m.includes(key)) m.push(key); };
 
 export const mainStep = () => (main().step && MAIN_STEPS[main().step]) ? { id: main().step, ...MAIN_STEPS[main().step] } : null;
 export function startMain(id = FIRST_STEP) {
@@ -72,6 +90,7 @@ function openStep(id) {
     (s.on || []).forEach((f) => setFlag(f, true));
     (s.off || []).forEach((f) => setFlag(f, false));
     if (s.kills) main().base = stats.get(s.kills.stat) || 0;
+    main().count = 0;
     if (s.say) print(`<i>${s.say}</i>`);
     stats.count(`mainquest.step.${id}`);
     if (s.auto) completeStep();
@@ -79,16 +98,24 @@ function openStep(id) {
 // What a goal asks (kill counts): { have, need } or null. The need is a placeholder in config.js.
 export function mainProgress() {
     const s = mainStep();
+    if (s && s.hunt) return { have: Math.min(main().count || 0, s.hunt.n), need: s.hunt.n };
     if (!s || !s.kills) return null;
     return { have: Math.max(0, (stats.get(s.kills.stat) || 0) - (main().base || 0)), need: config.rampage.count };
 }
-export const hasGoal = (s) => !!(s.escort || s.enter || s.kills || s.shrine);      // a step with a goal has no push button
+export const hasGoal = (s) => !!(s.escort || s.enter || s.at || s.hunt || s.kills || s.shrine);      // a step with a goal has no push button
 // Called on each scene step (quests.js onStep): a step with a goal finishes itself when the goal is met.
 export function mainTick() {
     const s = mainStep();
     if (!s) return;
     if (s.enter && state.zone.current === s.enter) completeStep();
+    else if (s.at && state.zone.current + state.zone.stage === s.at) completeStep();
+    else if (s.hunt) { if ((main().count || 0) >= s.hunt.n) completeStep(); }
     else if (s.kills) { const p = mainProgress(); if (p.have >= p.need) completeStep(); }
+}
+// A kill (quests.js onKill): a hunt goal counts it when he stands in one of its zones.
+export function mainKill() {
+    const s = mainStep();
+    if (s && s.hunt && s.hunt.zones.includes(state.zone.current)) { main().count = (main().count || 0) + 1; stats.count('mainquest.hunted'); mainTick(); }
 }
 // Fork 1 is decided by his personality, no player sign (decision 3): greedy takes the road (A, the caravan), curious the wilderness (B, the old shelter),
 // pious the shaman (C). The pairing is a placeholder (the author's call). Read straight from state.quests: no import of quests.js (it imports this file).
@@ -98,8 +125,15 @@ export const pathFromPersona = () => PERSONA_PATH[state.quests && state.quests.p
 export function completeStep(pick) {
     const cur = mainStep();
     if (!cur) return false;
-    if (cur.fork == 'persona' && !main().path) { setPath(pick || pathFromPersona()); setFlag('rescuersLocked'); stats.count(`mainquest.path.${main().path}`); }
+    if (cur.fork == 'persona' && !main().path) { setPath(pick || pathFromPersona()); setFlag('rescuersLocked'); stats.count(`mainquest.path.${main().path}`); openChapterOne(); }
     main().done.push(cur.id);
+    const d = cur.finish;       // what finishing gives: a picture in its scene, a mark on the map, a home, a console line
+    if (d) {
+        if (d.prop) showProp(d.prop);
+        if (d.mark) markOnMap(d.mark);
+        if (d.home) setHome(d.home);
+        if (d.say) print(`<i>${d.say.replace('{name}', wizardName())}</i>`);
+    }
     if (cur.unlock) unlockRescuer(cur.unlock);
     stats.count('mainquest.steps');
     stats.max('mainquest.furthest', main().done.length);

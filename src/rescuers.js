@@ -79,7 +79,7 @@ export function unlockRescuer(kind) {
     if (unlockedRescuers()[kind]) return;
     unlockedRescuers()[kind] = true;
     stats.count(`rescuer.unlocked.${kind}`);
-    (state.marks = state.marks || []).push(`rescuer_${kind}@${state.zone.current}${state.zone.stage}`);      // the map remembers where they are (src/mapMarks.js)
+    if (!(state.marks || []).some((k) => k.startsWith(`rescuer_${kind}@`))) (state.marks = state.marks || []).push(`rescuer_${kind}@${state.zone.current}${state.zone.stage}`);      // the map remembers where they are (src/mapMarks.js)
 }
 // Called on each explore event: with a path chosen, a locked rescuer may turn up. Console only; the gold he gives opens the rescuer.
 export function rescuerFind() {
