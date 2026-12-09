@@ -324,3 +324,5 @@ Author's note: relics are like finding a status but permanent, and their boost i
 Also two story relics, same two pictures each, quieter and older looking: Shard of the Divine crosier (a broken gold staff tip) and Letter from a fallen wizard (a folded, sealed letter). Dev will wire them when approved; the ids are relic_<name> (e.g. relic_gauntlet), icon_ prefix for the inventory version if the media rules need one: tell dev the final names.
 
 - el_bosque8 (firefly clearing) is a night scene: redo it as a day/night pair when day and night exist (author, 2026-12-08).
+
+- 2026-12-08 art: big dice for the other two tables. Poblado = wood, Desierto = bone (the City keeps the current d1..d6). 20x20 each, six per style, named dice_big_poblado_1..6 and dice_big_desierto_1..6 in img/places/dice/; code already picks them up and falls back to the plain dice until they exist.
