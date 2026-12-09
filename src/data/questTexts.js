@@ -432,7 +432,7 @@ export const SPOTS = {
     el_Castillo: [["the old watchtower still gives a view of the whole valley", "the old watchtower, with a view over the whole valley", 10]],
     la_Ciudad: [["the market square is well worth a morning", "the market square, loud and bright", 8], ["the fountain in the middle is a nice place to rest", "the fountain in the middle, where he rests a while", 9]],
     la_Pradera: [["there is a quiet hill with a view of everything", "the quiet hill, with a view of the whole prairie", 9], ["a stream there runs clear and cold", "a clear cold stream, where he drinks", 10]],
-    el_Poblado: [["the round huts are a pretty sight at dusk", "the round huts, glowing at dusk"], ["they brew a good cider at the end of the road", "the cider house at the end of the road", 3]],
+    el_Poblado: [["the hunters' hut at the edge of the village is worth a look", "the hunters' hut, its walls hung with horns", 6], ["they brew a good cider at the end of the road", "the cider house at the end of the road", 3]],
     la_Cueva: [["there is a cavern where the walls glitter", "the glittering cavern", 5], ["the echo in the deep chamber is worth hearing", "the deep chamber, with its long echo", 2]],
     la_Gruta: [["a hall of crystals hangs from the roof", "the hall of crystals", 6], ["the underground pool is perfectly still", "the still underground pool", 7]],
     el_Bosque: [["a clearing there is full of fireflies at night", "the clearing of fireflies"], ["the oldest tree is as wide as a hut", "the oldest tree, as wide as a hut"]],
