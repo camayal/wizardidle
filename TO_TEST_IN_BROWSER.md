@@ -155,4 +155,3 @@ Quest X on the map: take a quest that names its place, open the map; the red X s
 
 ## Four new borders (2026-12-08)
 - [ ] Walk border_desierto_pradera, border_pantano_tundra, border_pradera_tundra (a road) and border_torre_tundra both ways from their linked scenes; check the mirrored walk and that the travel reaches them.
-- Travel console (2026-12-08): a link to a spot on another map (a castle room, a Tower floor) is a green dotted line from the spot to a label with the other spot and its map, on both maps (src/dev/travel.js draw()). Untested in a browser.
