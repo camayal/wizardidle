@@ -38,6 +38,7 @@ Read this before opening any code. Plain JavaScript modules, no build step; the 
 - data/overlays.js: the scenes that have a front layer (img/places/overlays/overlay_<scene>.png, drawn on overlayCanvas over the wizard and sprites).
 - dev/travel.js: dev mode (Modes > Travel): the map of a layer with the cheapest paths from a clicked scene (green move, yellow destination, red too far).  Shift-click a second scene to set a manual verdict for the pair (saved in data/travel.json, applied by travelGraph.js).
 - dev/areas.js: dev mode (Modes > Areas): draw normalized polygons over any world-map layer, give each area a name, drag nodes to refine them, right-click to remove one, and save directly to src/data/areas.js through the local server.
+- mapMarks.js: what he has discovered, drawn on the world map (`state.marks`): kinds of mark (portal towers with their flash once awake) and the pictures to stack at each spot; add a kind there for any new map object.
 - achievements.js: unlocking and listing achievements.
 - away.js: time away (plan archived as completed_AWAY): settles away time / 108 on load (faith, gold, levels, soft dead, permadeath and the poem) and reloads a long-hidden page. awayMath.js: its formulas; data/awayTexts.js: its texts; numbers in config.away.
 - stats.js: counters, totals and records (`stats.count/add/max/min`), play time. Read by achievements and stats pages.

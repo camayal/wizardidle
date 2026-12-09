@@ -25,9 +25,7 @@ import { alertScroll } from './scrollCards.js';
 import { art } from '../media.js';
 import { connectorSceneInfo } from '../data/connectors.js';
 import { pointSpot } from '../travelGraph.js';
-import { SECRET_ROUTES } from '../data/secretRoutes.js';
-import { PORTAL_COLOR } from '../data/portals.js';
-import { portalOn } from '../secretRoutes.js';
+import { resolveMark } from '../mapMarks.js';
 import { fillingSpot } from '../fillingScenes.js';
 import { ROOM_AT, floorOfLayer } from '../data/towerFloors.js';
 import { castleFloorOfLayer } from '../data/castleFloors.js';
@@ -252,8 +250,8 @@ function drawQuestPath(page){
     svg.innerHTML = html;
 }
 
-// His discoveries on the map (state.marks): a tiny tower for each portal tower he has seen, drawn at its base's spot; once the portal is awake a
-// spark in its colour twinkles on top. Pixel art drawn here in rects until the artist's map_mark_tower picture replaces it.
+// His discoveries on the map (state.marks): every mark is a stack of pictures standing on a spot of the map (src/mapMarks.js says which
+// and where: a portal tower, with its flash on top once the portal is awake).
 function drawMapMarks(page){
     let svg = el("mapMarks");
     if (!svg) {
@@ -269,23 +267,9 @@ function drawMapMarks(page){
     const px = 1 / 250;      // one pixel of the 250 px map
     let html = "";
     for (const key of state.marks || []) {
-        const id = key.replace("portal_", ""), spot = pointSpot(SECRET_ROUTES[key].base);
+        const mark = resolveMark(key), spot = mark && pointSpot(mark.point);
         if (!spot || LAYER_PAGE[spot.layer] != page) continue;
-        // a tiny tower of 5 x 6 px in the map's own brown ink, standing on the spot; an open portal puts a cross on top, its colour fading out from the middle:
-        //   |      the cross (portal colour)
-        //  -+-
-        //   |
-        //   0      the tower (brown)
-        //  000
-        // 0   0
-        const x = spot.x - 2 * px, y = spot.y - 5 * px, brown = "#5a3a22";
-        const r = (dx, dy, wd, ht, fill, op) => `<rect x="${x + dx * px}" y="${y + dy * px}" width="${wd * px}" height="${ht * px}" fill="${fill}"${op ? ` opacity="${op}"` : ""}/>`;
-        html += r(2, 3, 1, 1, brown) + r(1, 4, 3, 1, brown) + r(0, 5, 1, 1, brown) + r(4, 5, 1, 1, brown);
-        if (portalOn(id)) {
-            const c = PORTAL_COLOR[id];
-            // a bigger flash (author, 2026-12-08, tower B of the review drop): a star 7 px wide and 6 tall, bright core, faded arms and corners
-            html += `<g>${r(2, -2, 1, 5, c, 0.7) + r(0, 0, 5, 1, c, 0.7) + r(1, -1, 3, 3, c, 0.45) + r(2, 0, 1, 1, "#fff") + r(2, -3, 1, 1, c, 0.35) + r(-1, 0, 1, 1, c, 0.35) + r(5, 0, 1, 1, c, 0.35)}<animate attributeName="opacity" values="1;0.35;1" dur="1.6s" repeatCount="indefinite"/></g>`;
-        }
+        for (const s of mark.sprites) html += `<image href="${art(s.art)}" x="${spot.x + (s.dx - s.w / 2) * px}" y="${spot.y + (s.dy - s.h) * px}" width="${s.w * px}" height="${s.h * px}" style="image-rendering:pixelated">${s.twinkle ? '<animate attributeName="opacity" values="1;0.4;1" dur="1.6s" repeatCount="indefinite"/>' : ""}</image>`;
     }
     svg.innerHTML = html;
 }

@@ -613,3 +613,4 @@ All scenes are tall now: short art archived in wizardidle-old-ideas/short-scenes
 - 2026-12-08 (dev): the eleven new explore scenes now have their own travel-map dot, a few px from the neighbour they used to share, each linked to that neighbour as a 'move' verdict in travel.json; the author moves and relinks them in the console.
 - 2026-12-08 (dev): ice cave wired: mouth_tundra_hielo (ENTRANCES + GROUND_TWINS in travel_graph.py, mouthDoors, inside alias to la_tundra6 in media.js), stages la_Tundra7-9, quest spot. Guessed positions for the author to move.
 - 2026-12-08 (dev): dice zoom panel (diceTable.js paintZoom, art dice_zoom_<style>, big dice d1-d6) and a larger portal flash on the map marks (scrolls.js); tarot to reuse the panel later.
+- 2026-12-08 (dev): map marks generalized (src/mapMarks.js kinds, drawn by scrolls.js); artist's map_mark_tower and map_flash_<portal> wired, replacing the rect-drawn tower.
