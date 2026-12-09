@@ -248,7 +248,7 @@ export const config = {
     // Fixed rules of the world.
     // The old reader's cabin in the Forest (src/tarot.js, docs/plans/TAROT.md). Every number is a placeholder: no playtest yet.
     tarot: {
-        scene: 'el_Bosque9',       // the Forest scene where her door stands (an explore scene; move it here)
+        scene: 'el_Bosque10',      // the Forest scene where her door stands: her clearing, reached from el_Bosque1
         pFind: 0.012,              // chance per Forest explore event that the path to her cabin turns up (until found)
         pKnock: 0.5,              // once found: chance per explore event in her scene that he knocks, when the cooldown has passed
         cooldownLevels: 4,         // levels he must gain between two readings (her chimney smoke is off meanwhile)

@@ -173,14 +173,14 @@ const scenarios = [
         setup() { return towerWalk('random', true); },
     },
     {
-        name: "Tarot: find the old reader's cabin (Forest scene 9)",
+        name: "Tarot: find the old reader's cabin (her clearing, Forest scene 10)",
         check: 'Level 30 in the Forest, cabin not found yet. The next explore finds it (find chance 100%): a console line about smoke and a card over a door, the map gets a mark in the Forest, the achievement "The cabin in the woods" and the Stats page section "The old reader". Leave and come back to the scene: the cabin stands there, with smoke.',
         setup() {
             setLevel(30);
             state.player.gold = Math.max(state.player.gold, 5000);
             state.tarot = { found: false, lastLvl: -99 };
             state.marks = (state.marks || []).filter((m) => m !== 'tarot_cabin');
-            moveTo('el_Bosque'); state.zone.stage = 9;
+            moveTo('el_Bosque'); state.zone.stage = 10;
             override('tarot', { pFind: 1 });
             override('baseStats', { pBotin: 0, pChangeZone: 0 });
             return { event: EVENT.explore };
@@ -188,13 +188,13 @@ const scenarios = [
     },
     {
         name: "Tarot: a reading at the old reader's (cabin found, she opens)",
-        check: 'Level 30, cabin found, in the Forest scene 9 with 5000 gold. The next explore he knocks (100%): the stop at her door, the candlelit cabin, the old woman, the fee, three face-down cards on the magnified panel (a random back), each turned with one reading line, her closing line, and he leaves; the smoke goes out in the scene (cooldown 4 levels). Check the Stats page, the achievement "Crossed her palm", and the console lines read well.',
+        check: 'Level 30, cabin found, in the her clearing, Forest scene 10 with 5000 gold. The next explore he knocks (100%): the stop at her door, the candlelit cabin, the old woman, the fee, three face-down cards on the magnified panel (a random back), each turned with one reading line, her closing line, and he leaves; the smoke goes out in the scene (cooldown 4 levels). Check the Stats page, the achievement "Crossed her palm", and the console lines read well.',
         setup() {
             setLevel(30);
             state.player.gold = Math.max(state.player.gold, 5000);
             state.tarot = { found: true, lastLvl: -99 };
             if (!(state.marks || []).includes('tarot_cabin')) (state.marks = state.marks || []).push('tarot_cabin');
-            moveTo('el_Bosque'); state.zone.stage = 9;
+            moveTo('el_Bosque'); state.zone.stage = 10;
             override('tarot', { pKnock: 1 });
             override('baseStats', { pBotin: 0, pChangeZone: 0 });
             return { event: EVENT.explore };
