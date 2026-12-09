@@ -64,7 +64,7 @@
 - Rescuer `escorted` (rescuers.js; divine.js escortedHelps): a fall during the main escort = the stranger helps him up, no cabin, no faith cost (share 0), no roseAlone belief penalty (combat.js).
 
 **Waiting on the artist (review drop `wizardidle-review`; the author approves in Art mode):**
-- **Citizens (author approved the first 10, 2026-12-09):** WIRED as ciudadano1..10 (max 10; marketwife, milkmaid, elder, innkeeper, shepherdess, gardener, sweeper, flowergirl, watchman, miller); the two-hand fixes (elder 3, flowergirl 8, watchman 9) are copied. The artist made 10 MORE, in the review drop, awaiting the author's approval in Art mode: laundress, noblewoman, potter, weaver, baker, butcher, scribe, fisherman, carpenter, crier (three men share a head shape; the watchman's hands are small at 1x). When approved: copy `citizens/citizen_<trade>.png` to img/enemies/ciudadano/ciudadano11..20.png in that order, set max:20, add rows 11..20 in data/enemies.js (type melee, rare false); then cut the art-notes item to the archive.
+- **Citizens: DONE 2026-12-09.** All 20 approved and wired as ciudadano1..20 (max 20). Only the art-notes item is left to cut to the archive (done in the same commit if present).
 - **Riot torch B approved** (mob torch, 16x24; `ui/faith/riot/torch_b_unlit.png`, `torch_b_lit.png`, strip `anim_riot_torch_lit.png` 4 frames of 16x24, ~120 ms): file it in `img/ui/faith/` only when the Crown tab and the riot meter are built (Chapter VII); torches are 4 slots for the riot meter. Leave the artist's torch note until then.
 
 **Next (main quest todos, in order):**
