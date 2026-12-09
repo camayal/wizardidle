@@ -173,7 +173,7 @@ const scenarios = [
         setup() { return towerWalk('random', true); },
     },
     {
-        name: 'Tarot: find the old reader's cabin (Forest scene 9)',
+        name: "Tarot: find the old reader's cabin (Forest scene 9)",
         check: 'Level 30 in the Forest, cabin not found yet. The next explore finds it (find chance 100%): a console line about smoke and a card over a door, the map gets a mark in the Forest, the achievement "The cabin in the woods" and the Stats page section "The old reader". Leave and come back to the scene: the cabin stands there, with smoke.',
         setup() {
             setLevel(30);
@@ -187,7 +187,7 @@ const scenarios = [
         },
     },
     {
-        name: 'Tarot: a reading at the old reader's (cabin found, she opens)',
+        name: "Tarot: a reading at the old reader's (cabin found, she opens)",
         check: 'Level 30, cabin found, in the Forest scene 9 with 5000 gold. The next explore he knocks (100%): the stop at her door, the candlelit cabin, the old woman, the fee, three face-down cards on the magnified panel (a random back), each turned with one reading line, her closing line, and he leaves; the smoke goes out in the scene (cooldown 4 levels). Check the Stats page, the achievement "Crossed her palm", and the console lines read well.',
         setup() {
             setLevel(30);
