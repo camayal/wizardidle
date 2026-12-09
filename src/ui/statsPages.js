@@ -17,7 +17,7 @@ import { config } from '../config.js';
 import { art } from '../media.js';
 import { TOWER_ROOMS, TOWER_STAGE } from '../data/towerFloors.js';
 import { CASTLE_STAGE_PICTURE } from '../data/castleRooms.js';
-import { carried, questsPageHtml } from '../quests.js';
+import { carried, questsPageHtml, traits } from '../quests.js';
 import { secondaryScrollHtml } from './scrollCards.js';
 import { relics } from '../data/relics.js';
 
@@ -72,6 +72,7 @@ function wizardSection(secondsInGame) {
     return "<br><span class='subtitles'>Wizard</span><br>" +
         line('Name', state.player.name) +
         line('Level', n(state.player.lvl)) +
+        line('Nature', [state.quests && state.quests.persona, ...traits()].filter(Boolean).join(', ')) +
         line('Time of existence', hoursText(secondsInGame * 1000)) +
         line('Health points', n(state.player.hpBase)) +
         line('Attack points', n(state.player.attack)) +

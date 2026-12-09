@@ -1,5 +1,7 @@
 # Changelog
 
+- The Stats page's Wizard section has a Nature line with his personality and his two starting traits.
+
 - Each wizard now starts with two small random traits besides his personality (bold, cautious, thrifty, generous, restless or stubborn). They give his own wishes a gentle push toward some kinds of errands (a bold one wants hunts and wanted posters, a cautious one shrines and study...). They don't change his Fork 1 path.
 
 - Playtest bots can now walk the main quest: the simulation option `story=1` starts the chain and finishes a step every 20 steps (`storyEvery` changes that), so later chapters can be reached in a run. Dev tool only.
