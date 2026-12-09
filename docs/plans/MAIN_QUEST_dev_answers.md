@@ -1,0 +1,20 @@
+# Main quest: dev's answers to the 18 questions (2026-12-09, from the code, nothing built)
+
+1. `state.quest` is one slot (id, kind, target, phase); `cancel` clears it. A chain needs its own slot `state.main` and its own card (not cancellable); side quests and orders stay as they are.
+2. Below level 140 Midas "escapes" at the last blow (combat.js `midasEscapes`, stat `kill.midasEscaped`); from MIDAS_FALLS_AT he dies like a boss. No flag set, no scroll opened: a `midasDead` flag is new.
+3. Not yet. The graph is data/travel.json links; a flag filter in `travelGraph.moves/destinations` plus one new link entry is small and touches no other route.
+4. Yes. cabin.js decides where the cabin stands; reviveEV (events.js) and `pickRescuer` (rescuers.js) take a fixed place with a few lines. `composeHome` (homes.js) already draws the shelter, hut and wagon scenes.
+5. Shrines are gated by belief (`isAtheist`), orders by belief level; a story flag check is a one-line add in each. Rescuers are by ZONE today (BY_ZONE), all available from level 1, no locks.
+6. TOWER_ROOMS has library, pentagram, torture, crypt, throne room, dungeons, portals (sealed one too). No floor is locked by a flag today; the upper floors need a gate.
+7. Not yet. bots.js only plays the god; a chain needs a bot step per quest kind.
+8. Enemies scale with the zone's data and the wizard level; no per-zone difficulty number. A multiplier per zone is one new field.
+9. `state.quests` keeps `personality` (a number tilting greedy, pious, curious). Three traits can pick a path; the staff of the choice is a new rule.
+10. Delivery exists (parcel to an inn or a stranger, quests.js). No escort: a companion that walks with him is new (steer, bubbles).
+11. Item slots show a 2-em icon, 3.5-em box; the card takes `{sprite, name, text}`, text per wizard. A second line is just more text (giveRobe needs the duplicate guard changed for Decision 24).
+12. No. The enemy touch only weakens (`handWeakenEnemy`) or hurts; "spared" needs a new outcome.
+13. The chapter table in story.js is keyed by level; new slots and step keys are new code, and the I texts have to be replaced by hand.
+14. No humanoid tag; enemies have families (data/enemies.js). A `humanoid` flag per family is a small table.
+15. No special one-spell enemy. There are NPCs/townsfolk art for quests, reusable; a "stranger" enemy is new (zones enemies list + a hit point of 1).
+16. Not today. Rescuers have no lock state: `unlocked` flags in `state` plus an encounter event (walk-in find) are new.
+17. With no rescuer (`pickRescuer` returns null) he gets up alone after the dark; today a dead wizard with no rescuer lies until his death rolls, so the new rule must clamp that.
+18. Yes: card text is free HTML; two lines is a list in the item, shown together.
