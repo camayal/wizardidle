@@ -605,3 +605,4 @@ All scenes are tall now: short art archived in wizardidle-old-ideas/short-scenes
 - 2026-12-08 (dev): tower explore spot (top of the tower) removed from quests SPOTS (author: the Tower is already heavily used by quests). 10 explore spots still wait for scenes.
 - 2026-12-08 (dev): map scroll page now scrolls vertically on short screens (CSS overflow-y auto, picture box keeps touch-action none; mapZoom local() adds scrollTop).
 - 2026-12-08 (dev): map portal marks redrawn as a tiny brown pixel tower with a faded portal-colour cross on top when open.
+- 2026-12-08 (dev): travel console node shapes about 40% smaller (circle, square, triangle, diamond, rings, numbers) and the click radius 8 to 5 map px, so crowded scenes are easier to select.

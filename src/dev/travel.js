@@ -170,19 +170,19 @@ function draw() {
         ctx.fillStyle = isSrc ? '#fff' : k ? COLORS[k] : kind === 'future' ? FUTURE : scene ? '#ddd' : '#9be';
         ctx.beginPath();
         const teleport = names[i].some((n) => TELEPORTS.has(n));
-        if (teleport) { ctx.fillStyle = isSrc ? '#fff' : k ? COLORS[k] : '#c58bff'; diamond(ctx, X, Y, 11); }      // diamond: a teleporting scene (portal tower, portal room, pentagram)
-        else if (kind === 'border') tri(ctx, X, Y, 10);                         // triangle: a border (one static scene, both ways)
-        else if (scene || kind === 'future') ctx.arc(X, Y, 8, 0, 7);       // round: a scene or a future scene
-        else ctx.rect(X - 7, Y - 7, 14, 14);                          // square: a connector
+        if (teleport) { ctx.fillStyle = isSrc ? '#fff' : k ? COLORS[k] : '#c58bff'; diamond(ctx, X, Y, 7); }      // diamond: a teleporting scene (portal tower, portal room, pentagram)
+        else if (kind === 'border') tri(ctx, X, Y, 6.5);                         // triangle: a border (one static scene, both ways)
+        else if (scene || kind === 'future') ctx.arc(X, Y, 5, 0, 7);       // round: a scene or a future scene
+        else ctx.rect(X - 4.5, Y - 4.5, 9, 9);                          // square: a connector
         ctx.fill();
-        ctx.lineWidth = 4; ctx.strokeStyle = '#fff'; ctx.stroke();                  // a white halo, then a black ring: seen on any map
-        ctx.lineWidth = 2; ctx.strokeStyle = isTgt ? '#f0f' : '#000'; ctx.stroke();
-        if (isTgt) { ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(X, Y, 12, 0, 7); ctx.stroke(); }
-        if (isSrc) { ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(X, Y, 3, 0, 7); ctx.fill(); }      // a black dot marks the source
+        ctx.lineWidth = 3; ctx.strokeStyle = '#fff'; ctx.stroke();                  // a white halo, then a black ring: seen on any map
+        ctx.lineWidth = 1.5; ctx.strokeStyle = isTgt ? '#f0f' : '#000'; ctx.stroke();
+        if (isTgt) { ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(X, Y, 9, 0, 7); ctx.stroke(); }
+        if (isSrc) { ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(X, Y, 2, 0, 7); ctx.fill(); }      // a black dot marks the source
         if (showNums) {
         const n = Object.keys(overrides).filter((key) => key.split('|').some((s) => names[i].includes(s))).length;   // manual links of this spot: 0 = not done yet
-        ctx.font = 'bold 12px sans-serif'; ctx.textBaseline = 'middle'; ctx.lineWidth = 3; ctx.strokeStyle = '#fff'; ctx.fillStyle = n ? '#000' : '#c00';
-        ctx.strokeText(n, X + 11, Y - 9); ctx.fillText(n, X + 11, Y - 9);
+        ctx.font = 'bold 10px sans-serif'; ctx.textBaseline = 'middle'; ctx.lineWidth = 3; ctx.strokeStyle = '#fff'; ctx.fillStyle = n ? '#000' : '#c00';
+        ctx.strokeText(n, X + 8, Y - 7); ctx.fillText(n, X + 8, Y - 7);
         }
         ctx.globalAlpha = 1;
     });
@@ -190,13 +190,13 @@ function draw() {
         if (d.layer !== layer || name in byName) continue;
         ctx.fillStyle = d.kind === 'future' ? FUTURE : '#9be'; ctx.strokeStyle = '#000'; ctx.lineWidth = 2; ctx.setLineDash([3, 2]);      // dashed: new, not in the graph yet
         ctx.beginPath();
-        if (d.kind === 'border') tri(ctx, d.x * ZOOM, d.y * ZOOM, 9); else if (d.kind === 'future') ctx.arc(d.x * ZOOM, d.y * ZOOM, 7, 0, 7); else ctx.rect(d.x * ZOOM - 6, d.y * ZOOM - 6, 12, 12);
+        if (d.kind === 'border') tri(ctx, d.x * ZOOM, d.y * ZOOM, 6); else if (d.kind === 'future') ctx.arc(d.x * ZOOM, d.y * ZOOM, 4.5, 0, 7); else ctx.rect(d.x * ZOOM - 4, d.y * ZOOM - 4, 8, 8);
         ctx.fill(); ctx.stroke(); ctx.setLineDash([]);
     }
     if (checking) for (const i of lost()) {      // isolated spots: a thick red ring
         const [x, y] = pos(i);
         if (g.nodes[i][0] !== layer) continue;
-        ctx.strokeStyle = '#e00'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(x * ZOOM, y * ZOOM, 15, 0, 7); ctx.stroke();
+        ctx.strokeStyle = '#e00'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(x * ZOOM, y * ZOOM, 10, 0, 7); ctx.stroke();
     }
     const count = (k) => Object.values(kinds).filter((v) => v === k).length;
     // The filling scenes each link needs (the number the route's cost counts: travelGraph fillingsOnLeg), at the middle of every link of the source
@@ -277,7 +277,7 @@ async function post(url, body, what) {
 function nearest(ev) {
     const r = p.canvas.getBoundingClientRect();
     const x = (ev.clientX - r.left) * p.canvas.width / r.width / ZOOM, y = (ev.clientY - r.top) * p.canvas.height / r.height / ZOOM;
-    let best = -1, bd = 8;
+    let best = -1, bd = 5;
     g.nodes.forEach(([l], i) => {
         const d = Math.hypot(pos(i)[0] - x, pos(i)[1] - y);
         if (l === layer && d < bd && names[i].length) { best = i; bd = d; }
