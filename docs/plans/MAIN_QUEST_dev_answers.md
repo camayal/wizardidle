@@ -51,3 +51,6 @@
 - **Q17 DONE 2026-12-09 (`noRescuerAtAll()` in mainQuest.js, used by away.js; the fight fall already gets up alone). Old text: no true death without a rescuer:** with no rescuer `pickRescuer` returns null and he gets up alone after the dark; check what a dead wizard does and clamp (Path B: healer carries him).
 
 **Other todos:** `HOME_SCENES` in src/homes.js needs the author's scene picks (wagon first); link spare scenes el_pantano11 and el_bosque11 in Modes > Travel; map marks for found caravan/hut; Mine wall and surface mouth two-state art; real chain steps per chapter (author texts); Fork 1 pick, step goals; thinker to record the healer-cabin rule in MAIN_QUEST.md.
+
+## Author's answer, 2026-12-09: who is escorted in Protection
+- Any stranger on the road. The main-quest escorts are the same escort quests as the side ones (quests.js kind `escort`, the asking stranger walks behind him). Still open: what a failed main-quest escort does (a main escort has `target.main` and is not lost on a fall yet).
