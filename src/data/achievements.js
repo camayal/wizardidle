@@ -32,6 +32,7 @@ export const achievements = {
     logro_runas: {name:"logro_runas", title:"Someone is throwing rocks", description:"Runemaster. Find 1000 runes to study."},
     logro_tabernero: {name:"logro_tabernero", title:"B&B: beer and bed", description:"Spend some time at the inn. Visit an inn 250 times."},
     logro_tarotfound: {name:"logro_tarotfound", title:"The cabin in the woods", description:"Smoke between the trees. Find the old reader's cabin."},
+    logro_escort: {name:"logro_escort", title:"Safe passage", description:"See a traveller safely to the end of the road."},
     logro_sevensall: {name:"logro_sevensall", title:"Seven seven seven", description:"Roll three sevens with the very first throw of Sevens."},
     logro_mythicalseven: {name:"logro_mythicalseven", title:"Mythical seven", description:"Roll three dice of one number and three of the other that make seven, all in the very first throw of Sevens."},
     logro_shutbox: {name:"logro_shutbox", title:"Perfect shut box!", description:"Leave no tile open. Shut every tile of the box."},

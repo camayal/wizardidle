@@ -235,7 +235,7 @@ export const config = {
             inn:   { rare: 3, boss: 1, delivery: 4, escort: 1, explore: 2, study: 1 },
             oldman: { artefact: 8, rare: 1, boss: 1, delivery: 2, explore: 1, study: 1 },     // the Dunes inn's old man; artefact only counts while an artefact job exists
             board: { rare: 4, boss: 2, delivery: 2, escort: 1, explore: 2, study: 1, shrine: 1 },
-            human: { rare: 2, boss: 1, delivery: 3, escort: 1, explore: 3, study: 2, shrine: 1 },
+            human: { rare: 2, boss: 1, delivery: 3, escort: 3, explore: 3, study: 2, shrine: 1 },
             post:  { rare: 3, boss: 1 },       // hunts only
             book:  { explore: 3, rare: 2, boss: 1, shrine: 1 },     // a margin note in a studied book
             statue: { shrine: 3, pilgrimage: 1, explore: 2, boss: 1 },     // a line carved on a studied statue

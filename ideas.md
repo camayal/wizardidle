@@ -61,6 +61,7 @@ New idea: one line here, its text in the matching file. Nothing here is a commit
 
 Newest first; keep the last three, cut older ones to the archive.
 
+- 2026-12-09 (dev): escort follow-up: the stranger who asks is the one who walks behind him, code hop (like entrances walk), human weight 3, achievement logro_escort (uncommon, placeholder, icon asked of art). Walk strips no longer needed.
 - 2026-12-09 (dev): main quest Q10 escort: quest kind escort (quests.js, arrival, lost on a fall unless target.main, offered weight 1), drawn behind him in render.js drawEscort (walk, blink bursts, portal via the wizard canvas, hidden while fight.enemy). Open for the author: a MAIN quest escort that fails (asked, not built). Untested.
 - 2026-12-09 (dev): starting traits: quests.js TRAITS/traits()/pull(), two per wizard in state.quests.traits, config.quests.traitWeight 0.5; pool and effects are placeholders. Not shown anywhere yet (a Stats/card line is an option). Untested.
 - 2026-12-09 (dev): main quest Q7 done: sim bot option story=1 (bots.js) steps the main quest chain. Next: Q10, Q12, Q13, Q15. Untested.

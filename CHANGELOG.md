@@ -1,5 +1,7 @@
 # Changelog
 
+- Escorts are for the strangers on the road: the stranger who walks in and asks for help is the one who then walks behind him (strangers ask for escorts three times as often as an inn or a board does). The traveller walks with the same little hop the strangers and enemies use to arrive, made in code, so every stranger can be escorted with no new art. New achievement: Safe passage, for finishing an escort.
+
 - The traveller of an escort is drawn walking behind him, on the side he came from; when he stops they stand behind him, when a fight starts they hide until it is over, and a Blink or a portal takes them along. They are a still picture of a road stranger for now (a walking strip is for the artist). The Stats page counts the times they hid.
 - A new kind of errand: escort. Inns, boards and travellers may ask him to walk a traveller to a safe place; it is done on arrival and lost if he falls on the way. For now the traveller is only in the quest text and card: the drawing of them walking behind him comes next. The Stats page counts escorts with the other quests.
 

@@ -14,6 +14,7 @@ import { doneStory, GUILD_TELL, huntStory, LINES, pickFrom, REWARD_STORIES, SPOT
 import { enemySprites, enemyTypes } from './data/enemies.js';
 import { config } from './config.js';
 import { state } from './state.js';
+import { logro } from './achievements.js';
 import { stats } from './stats.js';
 import { run, ui } from './runtime.js';
 import { pickRandomItem, YesOrNot } from './utils.js';
@@ -136,7 +137,7 @@ const MAKERS = {
     escort(giver) {
         const z = pickRandomItem(SAFE_ZONES.filter((x) => x !== state.zone.current && hasStages(x)).join(','));
         if (!z) return null;
-        const who = pickRandomItem(HUMANS);
+        const who = giver === 'human' && HUMANS.split(',').includes(state.npc) ? state.npc : pickRandomItem(HUMANS);       // the stranger who asks walks with him himself
         return base('escort', giver, `Escort a traveller to the ${zoneName(z)}`, { zone: z, who }, 'gold');
     },
     // Looking for work: he only goes to the inns to ask (the board and the posts he finds by chance on his way, never on purpose).
@@ -346,6 +347,7 @@ function complete(q, extra = {}) {
     print(`<i>${tale || `${wizardName()} has finished his quest (${q.text})`}${got ? ' ' + got : ''}</i>`);
     if (q.target.boss === 'etymos' && q.target.report) print(`<i>At the guild he tells what the boss held: ${lc(FRAGMENT_LINE)} The hunters write it down in silence.</i>`);       // the Etymos report (no trophy, docs/plans/ETYMOS.md)
     relicFromQuest();
+    if (q.kind === 'escort') logro.set(logro.logro_escort);
     finish(q, 'done');
 }
 

@@ -233,7 +233,7 @@ function whenSceneReady(ready) {
 // Draw the wizard; his sprite changes with the level (img/lvl<N>.png, every 10 levels).
 // The traveller he escorts (quest kind 'escort', docs/plans/MAIN_QUEST.md): drawn on the wizard's own canvas a few sprite px behind him (the side he came from),
 // so everything that happens to the wizard's canvas happens to them too: the fade, the portal's dot, the Blink bursts. Hidden while a fight is on (they hide
-// until it is over) or he lies fallen. `off` moves them as the wizard moves (the walk draws them at his offset); a still for now (img/story/stranger_*.png).
+// until it is over) or he lies fallen. The walk is the same code step as the strangers' and enemies' arrival (entrances.js pose 'walk': a hop of 2 sprite px), no strip. `off` moves them as the wizard moves (the walk draws them at his offset); a still for now (img/story/stranger_*.png).
 const ESCORT_GAP = 18;
 const escortWho = () => (state.quest && state.quest.kind === 'escort' && !fight.enemy && !fight.pjDead && !run.simulation) ? state.quest.target.who : '';
 function escortSpot(dir, off = ui.wizardOffset || 0) { return ui.squareSide + (off - (dir || 1) * ESCORT_GAP) * ui.charWidth / 32; }
@@ -619,7 +619,7 @@ function walkWizardTo(target, onArrive, stepPx = WALK_STEP) {
         withImage("pj", art(`anim_walk${tier}`), (img) => {
             const ctx = pixelContext(pjCanvas), x = wizardX();
             ctx.clearRect(0, 0, pjCanvas.width, pjCanvas.height);
-            drawEscort(ctx, dir, frame % 2 ? 0.5 : 0, k >= 1 && k < BLINK_FRAMES - 1);      // the traveller blinks with him
+            drawEscort(ctx, dir, Math.abs(Math.sin(performance.now() / 90)) * 2, k >= 1 && k < BLINK_FRAMES - 1);      // the traveller blinks with him
             if (!(k >= 1 && k < BLINK_FRAMES - 1)) {      // hidden by the burst from its frame 1 until he re-forms
                 ctx.save();
                 if (dir < 0) { ctx.translate(x + ui.charWidth, ui.headLevel); ctx.scale(-1, 1); } else ctx.translate(x, ui.headLevel);
