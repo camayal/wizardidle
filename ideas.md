@@ -614,3 +614,4 @@ All scenes are tall now: short art archived in wizardidle-old-ideas/short-scenes
 - 2026-12-08 (dev): ice cave wired: mouth_tundra_hielo (ENTRANCES + GROUND_TWINS in travel_graph.py, mouthDoors, inside alias to la_tundra6 in media.js), stages la_Tundra7-9, quest spot. Guessed positions for the author to move.
 - 2026-12-08 (dev): dice zoom panel (diceTable.js paintZoom, art dice_zoom_<style>, big dice d1-d6) and a larger portal flash on the map marks (scrolls.js); tarot to reuse the panel later.
 - 2026-12-08 (dev): map marks generalized (src/mapMarks.js kinds, drawn by scrolls.js); artist's map_mark_tower and map_flash_<portal> wired, replacing the rect-drawn tower.
+- 2026-12-08 (author idea, for thinker): new enemies per Tower room, e.g. small critters (animalejos) in the Cisterna, 'pillos' (rogues) in the cells, etc; thinker lists ideas per room for the author to approve, then artist/dev.
