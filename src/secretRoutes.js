@@ -55,6 +55,7 @@ export function activatePortal(id, how = 'quest') {
     stats.count(`portal.activated.${id}`);
     stats.first('portal.first');
     print(`<i>${SECRET_ROUTES[key].name} wakes: its portal now opens on the Tower.</i>`);
+    discover(SECRET_ROUTES[key].base, true);      // an awake portal is a known tower: it is on the map
     return true;
 }
 // A switched-off portal's top is a dead end (he walks up, watches, pauses and walks back): the Tower's dungeon pattern, until the portal wakes.
@@ -62,13 +63,14 @@ const offTops = Object.fromEntries(Object.entries(SECRET_ROUTES).filter(([, r]) 
 export const isPortalTop = (stage) => Object.values(SECRET_ROUTES).some(r => r.portal && r.top === stage);      // a portal tower's top: only for travelling and looking, no fights, chests or finds
 export const deadEndAt = (stage) => deadEnds[stage] || (offTops[stage] && !knows(offTops[stage]) ? { stop: 100, stay: 3000 } : undefined);
 // Map marks: seeing a portal tower's base or top puts a tiny tower on his map (state.marks), for good.
-export function discover(stage) {
+export function discover(stage, quiet = false) {      // quiet: no thoughts (a portal woken before he saw its tower, e.g. a dev test, still marks it)
     const hit = Object.entries(SECRET_ROUTES).find(([, r]) => r.portal && (r.base === stage || r.top === stage));
     if (!hit || (state.marks || []).includes(hit[0])) return;
     (state.marks = state.marks || []).push(hit[0]);
     stats.count('portal.found');
     stats.first('portal.firstFound');
     print(`<i>He marks ${SECRET_ROUTES[hit[0]].name.replace(' portal', ' tower')} on his map.</i>`);
+    if (quiet) return;
     const n = state.marks.length, first = n == 1;
     const thought = hit[0] == 'portal_ciudad' ? 'It is the one he knew, and he had always taken it for a monument.' : first ? 'What is this? He wonders if it still works.' : '';
     const count = !first ? `That makes ${ORDINALS[n - 1] || n + 'th'} tower like it, and he wonders if some mechanism uses them.` : '';
