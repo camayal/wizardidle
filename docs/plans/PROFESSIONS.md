@@ -194,7 +194,7 @@ Vendors live where there's no reagent: the **City**, the **Town**, and the inn o
 | **Herbalist** | City | Alchemy trainer | Mushroom, herb, potions | Potions, mushroom, herb | potions shop front (`dg_town932.gif`), townsfolk (`dg_people32.gif`) |
 | **Jeweller** | Town | Enchanting trainer | Gem, rings | Rings, gems | magic or jewellery shop front |
 | **Scribe** | City (until chapter VII), then the Town | Writing trainer | Essence, scrolls | Scrolls, essence | books shop front, *Rumors* scroll (`townactions.gif`) |
-| **Tavern keeper** | Inns (City, Town, Desert) | Buys drink; host of the inn (the card games moved to the dice houses: plans/GAMES.md) | Alcohol (the best price) | A bed (exists), food | inn interior tiles (`L2_*`), food (`dg_food32.gif`) |
+| **Tavern keeper** | Inns (City, Town, Desert) | Buys drink; host of the inn (no card game: abandoned, parked in plans/GAMES.md) | Alcohol (the best price) | A bed (exists), food | inn interior tiles (`L2_*`), food (`dg_food32.gif`) |
 | **Fence** | City, at night or at random | Buys anything, at 30%, no questions asked | Everything | Nothing | rogue sprites (`el_Pillo`, `la_Pilla`) |
 
 Notes:
