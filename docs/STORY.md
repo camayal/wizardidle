@@ -268,9 +268,9 @@ A slot whose variant is "—" prints nothing. Faith slots are left out where the
 ### Chapter V: Repentance (lvl 110)
 *Event: damage bonus and faith loss removed; faith rises again, less than in II. A moral shock. Main quest: the staff's kill count is a rampage through the City, the Town and the Desert: strangers fall to one spell each, and any humanoid outside Heidan and Dueñon counts too. It ends in a blackout; he wakes where the last one fell (plans/MAIN_QUEST.md, decision 18). No pilgrims. Fork 3, by belief: Penance, Restitution, Protection.*
 
-> He woke where the screaming had stopped, the staff warm in his hand.
+> He woke where the screaming stopped, the staff warm in his hand.
 >
-> He does not remember the fight. He remembers the silence after it, and strangers' faces, each felled by a single spell.
+> He does not remember the fight. Only the silence after it, and strangers' faces.
 >
 > He buried every one of them ⟨place⟩, and prayed for them, not to you. ⟨faith⟩
 >
