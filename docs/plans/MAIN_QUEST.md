@@ -137,6 +137,7 @@ Questions 1 to 29 were answered on 2026-12-09 (see *Decisions*). Not asked yet: 
 | 2026-12-09 | Home buff icon | **The campfire, approved** (review drop: ui/home/home_buff_b.png) |
 | 2026-12-09 | 24. Returning robe colours | **The ritual makes that colour again as a NEW robe; that colour's inventory card gets a second story line.** Old robes are still never worn again. Named: grey (tiers 2 and 10), purple (6 and 12 to 14), cyan (4 and 18 to 20); assumed the same for brown, green, white and cream |
 | 2026-12-09 | 25. No rescuer at all | **No true death while he has no rescuer** (Path B until he finds one) |
+| 2026-12-09 | Path A's task | **Chapter I Path A is no longer "help a caravan cross dangerous territory": he helps a lost caravaner reunite with his caravan** (an escort quest, the same kind as Protection's: the stranger walks behind him to where the caravan camps; the quest.js kind `escort`). Fighting what attacks the supplies, the provisions and directions, the caravan as rescuer and the home stay as written |
 | 2026-12-09 | 26. Dueñon in IV | **The staff wakes in Dueñon, then its hunger sends him to the City, the Town and the Desert for the rampage (the kill count)** |
 | 2026-12-09 | 27. Who knows about the rampage | **No one saw. In VIII the seer tells the mob, and the riot becomes the lynching** |
 | 2026-12-09 | 28. The ghost rescuer | **It counts as a rescuer: once a ghost can lift him, Path B's "no rescuer, no true death" protection ends** |
@@ -165,6 +166,7 @@ Tags: **wired** (drawn and in the game), **exists** (drawn, maybe not wired), **
 | All | Tier sprites lvl0 to 200, fallen, dead, hands-down | exists | remapped to quest steps (Decision 14); check the staff in each tier against the story staff |
 | All | Map marks: home (caravan, shelter, hut), libraries, sealed Volcano entrances | new | match the existing mapMarks.js pictures |
 | I-A | Caravan folk, mule, camp overlay | exists | rescuer art |
+| I-A | Lost caravaner (a road stranger, escorted back to the camp) | reuse | any `stranger_*` sprite, walks with the code hop (no strip) |
 | I-A | Supply wagon under attack | new | prop over open scenes, also used as a moving home |
 | I-A, later | The caravan parked (random find for non-A wizards) | reuse | caravan folk, mule and camp overlay set down in any scene (Decision 17) |
 | I-B | Sleeping bag | exists | |

@@ -31,26 +31,22 @@
 - The healer's cabin works from the first fall, as today. Path B keeps it (revive in the healer's cabin). Paths A and C replace it with their homes (done in code: `homeSpot()`).
 - The rule behind the locked paths: the wizard must not be teleported to a random cabin while he does his quests (cabin.js already keeps it near the path on a quest). Thinker: record it in MAIN_QUEST.md.
 
-## Next session (2026-12-09): where dev stopped
+## Next session (2026-12-09, updated at the end of the day): where dev stopped
 
-**Built so far (all committed on dev-repo, none run in a browser; checks are in TO_TEST_IN_BROWSER.md):**
-- Q1 main quest slot and card (`state.main.step/done`, `src/data/mainSteps.js` placeholder prologue + fork1, card above Errands, push button).
-- Q2 `midasDead` flag; Q4 revive home for Path A (caravan) and C (shaman); Q5 flags `shrinesClosed`, `ordersClosed`; Q6 flags `towerUpper`, `towerB2`; Q18 robe second lines.
-- Q3 flag `volcanoSealed`; Q16 flag `rescuersLocked`, `unlockRescuer`, `rescuerFind` (placeholders in config.rescuer).
-- All flags live in `state.main.flags` (src/mainQuest.js header lists them). Nothing sets them yet: the chain does.
+**Built (all committed on dev-repo, none run in a browser; checks are in TO_TEST_IN_BROWSER.md):**
+- Slot and card (`state.main.step/done`, `src/data/mainSteps.js`: only `prologue` and `fork1`), push button, flags in `state.main.flags` (list in src/mainQuest.js header): midasDead, shrinesClosed, ordersClosed, towerUpper, towerB2, volcanoSealed, rescuersLocked, zoneHard. Nothing sets them yet: the chain does.
+- Fork 1 (Q9): finishing `fork1` sets `state.main.path` from his personality (greedy A, curious B, pious C, placeholder pairing), `pathFromPersona()`. Q4 homes/revive, Q16 rescuer locks and random finds, Q17 `noRescuerAtAll()` (away.js), Q8 `zoneHardness()` (Dueñon x2 fading to level 150, flag zoneHard), Q14 `humanoid` tag and stat `kill.humanoids`, Q7 bot option `story=1`, starting traits (quests.js TRAITS, Nature line on Stats).
+- Escort (Q10): quest kind `escort` (quests.js): the stranger who asks walks behind him (render.js drawEscort, code hop, hidden while fight.enemy, Blink and portal go along), done on arrival in the target zone, lost if he falls (not when `target.main`), achievement Safe passage (icon asked of art), stat quest.escort.fled.
 
-**Questions left, with what each needs:**
-- **Q7 DONE 2026-12-09 (bots.js option story=1; needs real steps in mainSteps.js to go further than fork1). Old text:** `src/dev/bots.js` only plays the god; add a bot step per chain step (`completeStep`) so playtests reach later chapters.
-- **Q8 DONE 2026-12-09 (zoneHardness() in mainQuest.js, flag zoneHard, hardMult/hardUntil on el_Duenon in zones.js; Castle, Grotto, Heidan still to mark). Old text:** enemies scale with level only; add a per-zone multiplier field (zones.js) that fades as he levels (Dueñon first; Castle, Dueñon, Grotto, Heidan), never a locked entry.
-- **Q9 DONE 2026-12-09 (pathFromPersona() in mainQuest.js, step field `fork:'persona'`; pairing greedy A, curious B, pious C is my placeholder). Old text:** `state.quests.persona` (greedy, pious, curious) can pick Fork 1 (A, B, C); needs the pick rule and `setPath`.
-- **Q10 escort:** delivery exists (quests.js); a companion walking beside him is new (steer, bubbles). Also IX healer companion.
-- **Q12 spare an enemy:** the enemy touch only weakens (`handWeakenEnemy`) or hurts; add a "spared" outcome (hunters, riot meter).
-- **Q13 story slots:** story.js is keyed by level; add a `⟨path⟩` slot and step keys; the I texts need replacing by hand.
-- **Q14 humanoid tag:** DONE 2026-12-09: `humanoid:true` on ten families in data/enemies.js (orcs, ogres, demons left out: author may add), stat `kill.humanoids` skips Heidan and Dueñon (combat.js).
-- **Q15 stranger enemy:** a one-spell enemy for City, Town and Desert; reuse NPC art.
-- **Q17 DONE 2026-12-09 (`noRescuerAtAll()` in mainQuest.js, used by away.js; the fight fall already gets up alone). Old text: no true death without a rescuer:** with no rescuer `pickRescuer` returns null and he gets up alone after the dark; check what a dead wizard does and clamp (Path B: healer carries him).
+**Author's change, 2026-12-09:** Chapter I Path A is no longer "help a caravan cross dangerous territory": it is **helping a lost caravaner reunite with his caravan**, an escort quest (a road stranger walks behind him to where the caravan camps). Recorded in MAIN_QUEST.md (Decisions table, art table) and the author's Main Quest Structure.txt in the review drop. Fighting what attacks the supplies, the provisions and directions, the caravan as rescuer and the home stay.
 
-**Other todos:** `HOME_SCENES` in src/homes.js needs the author's scene picks (wagon first); link spare scenes el_pantano11 and el_bosque11 in Modes > Travel; map marks for found caravan/hut; Mine wall and surface mouth two-state art; real chain steps per chapter (author texts); Fork 1 pick, step goals; thinker to record the healer-cabin rule in MAIN_QUEST.md.
+**Next (in this order):**
+1. **Chapter I chain (Path A first):** start the chain at the prologue; enforce the walled zones (City, Town, Castle, Tower) during Chapter I; set `rescuersLocked`; step "reunite a caravaner": make an escort with `target.main`, the camp as target (a scene or zone: `HOMES.wagon`, la_Pradera2 is the placeholder), the asking stranger a road stranger; on done `unlockRescuer('pagan')`, give provisions, `completeStep('A')`; add the steps to mainSteps.js (`fork1.next` becomes `{A, B, C}`).
+2. **Open question for the author:** what a failed MAIN escort does (retry at the last inn / cannot fail, the traveller rejoins after the dark / opens a branch). Until answered a main escort is not lost on a fall.
+3. **Q13 story slots** (`⟨path⟩` slot in story.js, step keys; the I texts need replacing by hand).
+4. **Q12 spare an enemy** (enemy touch gets a "spared" outcome: hunters, riot meter). **Q15 stranger enemy** (one-spell enemy for City, Town, Desert; reuse NPC art).
+
+**Other todos:** `HOME_SCENES` in src/homes.js needs the author's scene picks (wagon first); link spare scenes el_pantano11 and el_bosque11 in Modes > Travel; map marks for found caravan/hut; Mine wall and surface mouth two-state art; real chain steps per chapter (author texts); thinker to record the healer-cabin rule in MAIN_QUEST.md; achievements still waiting for the author's yes: none besides Safe passage (approved).
 
 ## Author's answer, 2026-12-09: who is escorted in Protection
 - Any stranger on the road. The main-quest escorts are the same escort quests as the side ones (quests.js kind `escort`, the asking stranger walks behind him). Still open: what a failed main-quest escort does (a main escort has `target.main` and is not lost on a fall yet).
