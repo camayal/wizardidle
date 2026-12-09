@@ -57,8 +57,8 @@ function zoomAt(next, px, py) {
 }
 
 function local(e) {
-    const r = el('scrollText').getBoundingClientRect();
-    return { x: e.clientX - r.left, y: e.clientY - r.top };
+    const view = el('scrollText'), r = view.getBoundingClientRect();
+    return { x: e.clientX - r.left + view.scrollLeft, y: e.clientY - r.top + view.scrollTop };      // content pixels: the page can be scrolled on a short screen
 }
 
 function startGesture() {

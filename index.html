@@ -419,7 +419,9 @@
             #mapZoomBox, #mapZoomInner { position: absolute; left: 0; top: 0; }
             #mapZoomInner { transform-origin: 0 0; }
             #mapZoomBox { overflow: hidden; }
-            #scrollText[data-page="map"] { overflow: hidden; touch-action: none; }
+            /* on a short screen the text under the picture (region name, legend, active quest) scrolls up and down; only the picture itself is dragged (touch-action none there) */
+            #scrollText[data-page="map"] { overflow-x: hidden; overflow-y: auto; touch-action: pan-y; }
+            #mapZoomBox { touch-action: none; }
 
             /* console text effects (candidates, shown by Dev > Console > Text effects); each lasts under 2.5 s and ends as plain text */
             .fx { display: inline-block; width: 100%; }

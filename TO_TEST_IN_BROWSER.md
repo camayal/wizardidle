@@ -155,3 +155,4 @@ Quest X on the map: take a quest that names its place, open the map; the red X s
 
 ## Four new borders (2026-12-08)
 - [ ] Walk border_desierto_pradera, border_pantano_tundra, border_pradera_tundra (a road) and border_torre_tundra both ways from their linked scenes; check the mirrored walk and that the travel reaches them.
+- [ ] Map scroll on a short screen (2026-12-08): the region name, legend and active quest under the picture scroll up and down (mouse wheel outside the picture, finger drag outside it); zoom and drag on the picture still work, also after scrolling the page (src/ui/mapZoom.js, index.html).
