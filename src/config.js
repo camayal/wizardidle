@@ -124,7 +124,7 @@ export const config = {
         strikeFinishShare: 0.3,    // Wrath strike: below this share of its life an enemy dies outright (a boss loses this share of its max life)
         smiteBonus: 1.5,           // a Smite hits this much harder than a plain touch
     },
-    rampage: { pCitizen: 0.5, zones: ['la_Ciudad', 'el_Poblado', 'el_Desierto'] },      // while the story flag `rampage` is on, this share of the fights in these zones is a citizen (placeholder)
+    rampage: { count: 20, pCitizen: 0.5, zones: ['la_Ciudad', 'el_Poblado', 'el_Desierto'] },      // while the story flag `rampage` is on, this share of the fights in these zones is a citizen (placeholder)
     spare: { base: 0.2, persona: 0.2, trait: 0.1 },      // the wizard spares a `spareable` enemy (hunters, strangers) at the last blow: chance = base, + persona (pious) or - (greedy), +/- trait (src/quests.js spareChance); placeholders
     hand: {
         costFe: 2,                 // each touch costs this many prayers' worth of faith (calculateFe)

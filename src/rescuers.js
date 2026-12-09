@@ -76,7 +76,10 @@ const NAMES = { pagan: "a pagan caravan parked beside the road", shaman: "a sham
 export const rescuerLocked = (kind) => flag("rescuersLocked") && (kind == "pagan" || kind == "shaman") && !unlockedRescuers()[kind];
 const unlockedRescuers = () => (state.main && (state.main.rescuers = state.main.rescuers || {})) || {};
 export function unlockRescuer(kind) {
-    if (!unlockedRescuers()[kind]) { unlockedRescuers()[kind] = true; stats.count(`rescuer.unlocked.${kind}`); }
+    if (unlockedRescuers()[kind]) return;
+    unlockedRescuers()[kind] = true;
+    stats.count(`rescuer.unlocked.${kind}`);
+    (state.marks = state.marks || []).push(`rescuer_${kind}@${state.zone.current}${state.zone.stage}`);      // the map remembers where they are (src/mapMarks.js)
 }
 // Called on each explore event: with a path chosen, a locked rescuer may turn up. Console only; the gold he gives opens the rescuer.
 export function rescuerFind() {

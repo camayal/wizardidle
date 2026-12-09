@@ -8,7 +8,7 @@
 //   rampage        the staff's rampage (Chapter IV): citizens turn up as enemies, one hit point each, in the City, Town and Desert (combat.js)
 //   volcanoSealed  the Volcano's stages are never offered (travelGraph.js) until the story clears it
 //   towerUpper     the Tower's floors 4 to 7 and the throne room are open, whatever his level  towerB2  Basement 2 is open (data/towerFloors.js)
-// Nothing sets the path or the closing/opening flags yet: the chain that does is still to be built.
+// The chain (src/data/mainSteps.js) sets the path (Fork 1) and, from Chapter IV on, the rampage and zoneHard flags; the other flags are still to be set by their chapters.
 import { state, world } from './state.js';
 import { zones } from './data/zones.js';
 
@@ -52,13 +52,42 @@ export function zoneHardness(zone = state.zone.current) {
 import { MAIN_STEPS, FIRST_STEP } from './data/mainSteps.js';
 import { beliefLevel } from './belief.js';
 import { stats } from './stats.js';
+import { config } from './config.js';
+import { printIn } from './ui/render.js';
+const print = (t) => printIn('quests')(t);      // looked up on use: render.js and this file import each other
+import { unlockRescuer } from './rescuers.js';
 
 export const mainStep = () => (main().step && MAIN_STEPS[main().step]) ? { id: main().step, ...MAIN_STEPS[main().step] } : null;
 export function startMain(id = FIRST_STEP) {
     if (main().step || main().done.length) return false;
-    main().step = id;
+    openStep(id);
     stats.count('mainquest.started');
     return true;
+}
+// A step opens: it becomes current, sets its flags, says its line and notes where its kill count starts.
+function openStep(id) {
+    main().step = id;
+    const s = MAIN_STEPS[id];
+    if (!s) return;
+    (s.on || []).forEach((f) => setFlag(f, true));
+    (s.off || []).forEach((f) => setFlag(f, false));
+    if (s.kills) main().base = stats.get(s.kills.stat) || 0;
+    if (s.say) print(`<i>${s.say}</i>`);
+    stats.count(`mainquest.step.${id}`);
+    if (s.auto) completeStep();
+}
+// What a goal asks (kill counts): { have, need } or null. The need is a placeholder in config.js.
+export function mainProgress() {
+    const s = mainStep();
+    if (!s || !s.kills) return null;
+    return { have: Math.max(0, (stats.get(s.kills.stat) || 0) - (main().base || 0)), need: config.rampage.count };
+}
+// Called on each scene step (quests.js onStep): a step with a goal finishes itself when the goal is met.
+export function mainTick() {
+    const s = mainStep();
+    if (!s) return;
+    if (s.enter && state.zone.current === s.enter) completeStep();
+    else if (s.kills) { const p = mainProgress(); if (p.have >= p.need) completeStep(); }
 }
 // Fork 1 is decided by his personality, no player sign (decision 3): greedy takes the road (A, the caravan), curious the wilderness (B, the old shelter),
 // pious the shaman (C). The pairing is a placeholder (the author's call). Read straight from state.quests: no import of quests.js (it imports this file).
@@ -70,16 +99,19 @@ export function completeStep(pick) {
     if (!cur) return false;
     if (cur.fork == 'persona' && !main().path) { setPath(pick || pathFromPersona()); setFlag('rescuersLocked'); stats.count(`mainquest.path.${main().path}`); }
     main().done.push(cur.id);
-    main().step = typeof cur.next === 'object' ? (cur.next[pick || main().path] || '') : (cur.next || '');
+    if (cur.unlock) unlockRescuer(cur.unlock);
     stats.count('mainquest.steps');
     stats.max('mainquest.furthest', main().done.length);
+    const next = typeof cur.next === 'object' ? (cur.next[pick || main().path] || '') : (cur.next || '');
+    if (next) openStep(next); else main().step = '';
     return true;
 }
 // The push button's words change with his belief; the result is the same (author, 2026-12-06).
 const PUSH = { devout: 'Lead him on', believer: 'Nudge him on', doubter: 'Push him on', atheist: 'Drag him on' };
 export const pushText = () => PUSH[beliefLevel()] || PUSH.believer;
 export function pushStep() {
-    if (mainStep() && mainStep().escort) return false;      // an escort step ends only when the escort is done
+    const s = mainStep();
+    if (s && (s.escort || s.enter || s.kills)) return false;      // a step with a goal ends when the goal is met (escort: when the escort is done)
     if (!completeStep()) return false;
     stats.count('mainquest.pushed');
     return true;

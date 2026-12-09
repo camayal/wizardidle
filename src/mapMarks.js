@@ -11,11 +11,15 @@ import { portalOn } from './secretRoutes.js';
 
 const TOWER = { art: 'map_mark_tower', w: 7, h: 10, dx: 0.5, dy: 1 };
 const CABIN = { art: 'map_mark_cabin', w: 7, h: 10, dx: 0.5, dy: 1 };
+// the caravan's camp and the shaman's hut once he has helped them: `rescuer_<kind>@<scene>`; the cabin picture stands in until the artist draws them
+const CAMP = { ...CABIN };
+
 const FLASH = { w: 15, h: 15, dx: 0.5, dy: -3, twinkle: true };      // its middle sits 2 px above the tower's top-centre (drawn at spot -7, -18); dx .5 keeps odd sizes on whole pixels
 
 const KINDS = [
     // the old reader's cabin once he has found it (src/tarot.js)
     { owns: (key) => key === 'tarot_cabin', resolve: () => ({ point: config.tarot.scene, sprites: [CABIN] }) },
+    { owns: (key) => key.startsWith('rescuer_'), resolve: (key) => ({ point: key.split('@')[1], sprites: [CAMP] }) },
     { owns: (key) => key.startsWith('portal_') && !!SECRET_ROUTES[key],
       resolve(key) {
           const id = key.replace('portal_', '');

@@ -1,5 +1,8 @@
 # Changelog
 
+- The main quest now runs past Chapter I. Steps can have a goal that finishes them: walking into a zone, or a number of kills. Paths B and C have their first step (the old shelter in the Forest, the shaman's hut in the Swamp; the hut unlocks the shaman), then placeholder steps for Chapters II and III lead to Chapter IV: the staff wakes when he reaches Dueñon (the zone turns hard), its hunger turns the City, Town and Desert fights into citizens until 20 have fallen (the card counts them), then the light goes out and Chapter V opens where he wakes. The card shows no push button on a step with a goal.
+- When he helps the caravan or the shaman (the road path, the hut, or a chance find), the map now keeps a mark where they stand (the cabin picture stands in until the artist draws one).
+
 - In Chapter I's road path, if he falls while walking the lost caravaner home, the stranger helps him up: when your touch lifts him there is no hooded healer and no cabin, he wakes where he fell with the stranger beside him, and when nobody touches him the stranger gets him up at no faith cost. The escort is not lost. He believes the stranger did it, so his belief in you does not drop that time. The Stats page counts the times the stranger helped him.
 
 - During Chapter I of the main quest the City, the Town, the Castle and the Tower are shut to him: no road leads into them and no errand, escort or delivery names them. They open again when the chapter's steps end. The walls need no flag: they follow the step he is on.

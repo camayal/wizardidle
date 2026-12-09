@@ -4,6 +4,8 @@ The one notes file: new improvements, bugs, and the author's talk with dev. Note
 author's comment (technical details only when a moment was captured). A later note on the same test replaces an
 earlier one.
 
+- Provisions (author, 2026-12-09): the end of the Path A escort only prints "bread and directions"; no item is given. Placeholder on purpose: decide what it is when the eating system is developed.
+
 ## Open items from the old play-test list (2026-11-18)
 
 

@@ -30,8 +30,7 @@ import { etymosBroken, FRAGMENT_LINE, fragmentsHere } from './fragments.js';
 import { PORTALS, PORTAL_OPENS_AT } from './data/portals.js';
 import { activatePortal, portalOn } from './secretRoutes.js';
 import { secondaryScrollHtml } from './ui/scrollCards.js';
-import { flag, mainStep, pushText, completeStep, wallsClosed } from './mainQuest.js';
-import { unlockRescuer } from './rescuers.js';
+import { flag, mainStep, pushText, completeStep, wallsClosed, mainTick, mainProgress } from './mainQuest.js';
 
 const here = () => state.zone.current + state.zone.stage;
 const zoneName = (z) => zones[z].name;
@@ -415,6 +414,7 @@ const stepsFrom = (origin) => [...moves(origin), ...destinations(origin)];
 // path touches each once); past that he is lost: stat quest.lost, the quest is dropped.
 export function onStep() {
     ensureMainEscort();
+    mainTick();
     const q = state.quest;
     if (!q || q.phase !== 'travel') return;
     q.walked = (q.walked || 0) + 1;
@@ -437,8 +437,7 @@ function ensureMainEscort() {
     print(`<i>A stranger on the road has lost his caravan. ${wizardName()} will take him back to the camp.</i>`);
 }
 function mainEscortDone() {
-    unlockRescuer('pagan');
-    completeStep('A');
+    completeStep('A');      // the step unlocks the caravan (data/mainSteps.js)
     stats.count('mainquest.reunited');
     print(`<i>The caravan takes ${wizardName()} in, with bread and directions. They will lift him if he falls.</i>`);
 }
@@ -1016,8 +1015,9 @@ function trophyCard(b) {
 function mainCardHtml() {
     const s = mainStep();
     if (!s) return '';
-    return `<br><span class='subtitles'>${s.chapter}</span><br><div class='questRow'><div class='questText'><b>${s.title}</b><br>${s.text}<br><small>${s.whisper}</small></div>` +
-        (s.escort ? '' : `<button class='orderBtn' data-quest='main:push' title='${pushText()}'>${pushText()}</button>`) + `</div>`;
+    const p = mainProgress();
+    return `<br><span class='subtitles'>${s.chapter}</span><br><div class='questRow'><div class='questText'><b>${s.title}</b><br>${s.text}${p ? `<br>${p.have} of ${p.need}` : ''}<br><small>${s.whisper}</small></div>` +
+        (s.escort || s.enter || s.kills ? '' : `<button class='orderBtn' data-quest='main:push' title='${pushText()}'>${pushText()}</button>`) + `</div>`;
 }
 export function scrollHtml() {
     const Q = qs(), q = state.quest;
