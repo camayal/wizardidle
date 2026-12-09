@@ -116,7 +116,6 @@ const PORTAL_TOPS = Object.fromEntries(Object.entries(PORTALS).map(([id, p]) => 
 const FILE_OF = { la_torre1: 'la_torre_exterior' };
 for (const [room, stage] of Object.entries(TOWER_STAGE)) FILE_OF[stage.toLowerCase()] = room;      // the Tower's rooms are numbered stages (la_Torre2...), the picture has the room's name
 for (const [stage, room] of Object.entries(CASTLE_STAGE_PICTURE)) FILE_OF[stage.toLowerCase()] = room;      // the Castle's new rooms are numbered stages (el_Castillo6...), the picture has the room's name (data/castleRooms.js)
-FILE_OF.el_poblado6 = 'el_poblado_cazadores_fuera';      // the Town's sixth stage is the hunters' hut seen from outside (an explore spot of the quests)
 FILE_OF.el_castillo_escalera_cima = 'el_castillo_escalera_este';      // the watchtower's climb crosses the east stair's picture twice (data/connectors.js, stairScenes)
 for (const f of ['g', '1', '2', '3', '4', '5', '6', 'b1']) FILE_OF[`la_torre_escalera_${f}`] = 'la_torre_escalera';      // one stair picture for every floor (B2 has its own: the stair ends there)
 

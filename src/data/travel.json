@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-08 18:47:12.535743",
+ "saved": "2026-12-08 19:13:23.492644",
  "verdicts": {
   "border_bosque_tundra|el_Bosque3": "move",
   "border_bosque_tundra|la_Tundra2": "move",
@@ -317,6 +317,8 @@
   "la_Ciudad5|la_Pradera9": "move",
   "la_Ciudad5|la_Tundra1": "far",
   "la_Ciudad6|la_Ciudad7": "move",
+  "la_Ciudad8|la_Tundra1": "far",
+  "la_Ciudad9|la_Tundra1": "far",
   "la_Cueva1|la_Cueva2": "far",
   "la_Cueva1|la_Cueva4": "move",
   "la_Cueva1|la_Mina1": "far",

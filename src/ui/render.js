@@ -854,7 +854,7 @@ function dreamStillOff() {
 // in the art: the desert's tent, the Town's open doorways, the City's saloon doors (beer poster) and the door by
 // the dice sign.
 const STREET_DOORS = {
-    el_poblado_cazadores: ["el_poblado_cazadores_fuera", 128],     // the guild's hut: its own stage, not one of the Town's
+    el_poblado_cazadores: ["el_Poblado6", 128],     // the guild's hut seen from outside: the Town's sixth stage (an explore spot of the quests too)
     el_poblado_taberna: ["el_Poblado4", 120], el_poblado_casadados: ["el_Poblado5", 119],
     la_ciudad_taberna: ["la_Ciudad4", 52], la_ciudad_casadados: ["la_Ciudad1", 149],
     las_dunas_taberna: ["las_Dunas2", 243],         // the stone arch at the right edge of las_dunas2 (x about 243): the underground inn

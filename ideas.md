@@ -608,3 +608,4 @@ All scenes are tall now: short art archived in wizardidle-old-ideas/short-scenes
 - 2026-12-08 (dev): travel console node shapes about 40% smaller (circle, square, triangle, diamond, rings, numbers) and the click radius 8 to 5 map px, so crowded scenes are easier to select.
 - 2026-12-08 (dev): six explore scenes wired (zones.js entries sharing a neighbour's map spot, quests SPOTS scene numbers). Waiting: poblado6, bosque8/9 and tundra6 (artist polishing, plus two wells, ice cave mouth and 3 scenes).
 - 2026-12-08 (dev): round-huts spot dropped (el_poblado6 art ignored); the Town got stage el_Poblado6 = the hunters' hut outside (media.js alias), quest spot points at it.
+- 2026-12-08 (dev): the hunters' hut outside is now simply el_Poblado6 (img/places/el_poblado/el_poblado6.png, renamed from el_poblado_cazadores_fuera); STREET_DOORS points the guild visit at it, the media alias is gone: one name for the stage, the street and the quest spot.
