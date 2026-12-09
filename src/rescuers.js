@@ -48,10 +48,15 @@ function storyRescuer() {
     return null;
 }
 
+// The stranger of Chapter I's main escort (Path A) is with him: if he falls, the escorted is the one who helps him up (author, 2026-12-09).
+export const mainEscortOn = () => !!state.quest && state.quest.kind === "escort" && !!state.quest.target.main;
+const ESCORTED = { who: "escorted", share: 0.5, hp: 0.6, text: "The stranger he was escorting kneels beside him and helps him up" };
+
 // { who, share, text } of the rescuer, or null when he gets up alone.
 export function pickRescuer() {
     const story = storyRescuer();
     if (story) return story;
+    if (mainEscortOn()) return { ...ESCORTED };
     const dead = world.cemetery.filter((w) => w.name);
     if (dead.length && YesOrNot(config.rescuer.ghostChance, 0)) {
         const ghost = dead[Math.floor(Math.random() * dead.length)];
@@ -192,4 +197,4 @@ const STORY_OF = {
     escape: { who: "escape", share: 0, hp: 1, text: "The Last Escape heals him" },
     reforged: { who: "reforged", share: 0, hp: 0.5, text: `${world.staffName || 'Orrovan'} drags him up, burning` },
 };
-export const rescuerOf = (kind) => kind == "ghost" ? { who: "ghost", share: 0, hp: 0.25, text: "A ghost lifts him up" } : STORY_OF[kind] || { who: kind, ...RESCUERS[kind] };
+export const rescuerOf = (kind) => kind == "escorted" ? { ...ESCORTED } : kind == "ghost" ? { who: "ghost", share: 0, hp: 0.25, text: "A ghost lifts him up" } : STORY_OF[kind] || { who: kind, ...RESCUERS[kind] };

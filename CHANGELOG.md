@@ -1,5 +1,7 @@
 # Changelog
 
+- In Chapter I's road path, if he falls while walking the lost caravaner home, the stranger helps him up: when your touch lifts him there is no hooded healer and no cabin, he wakes where he fell with the stranger beside him, and when nobody touches him the stranger gets him up with a smaller faith cost. The escort is not lost. The Stats page counts the times the stranger helped him.
+
 - During Chapter I of the main quest the City, the Town, the Castle and the Tower are shut to him: no road leads into them and no errand, escort or delivery names them. They open again when the chapter's steps end. The walls need no flag: they follow the step he is on.
 
 - A new enemy for the staff's rampage: the citizen. While the story's rampage flag is on, half the fights in the City, the Town and the Desert are against a citizen, who falls to a single hit and counts with the humans he has defeated. It uses a road stranger's picture for now, until the artist's 20 citizens arrive. Nothing turns the flag on yet (Chapter IV's steps will), so play is unchanged. The Stats page counts the citizens struck down.

@@ -6,7 +6,8 @@ import { stat, state } from './state.js';
 import { stats } from './stats.js';
 import { fight, run, ui } from './runtime.js';
 import * as loop from './loop.js';
-import { reviveEV, startEvent } from './events.js';
+import { endEvent, nextEvent, reviveEV, startEvent } from './events.js';
+import { mainEscortOn } from './rescuers.js';
 import { getSpell, spell } from './spells.js';
 import { playSound } from './audio.js';
 import { logro } from './achievements.js';
@@ -70,7 +71,18 @@ function reviveByTouch() {
     const atheist = isAtheist();      // winning him back: his free revive is worth double (belief and faith)
     faithChange(Math.round(calculateFe() * config.faith.reviveFe * (atheist ? 2 : 1)), "revive");
     beliefMoment(atheist ? "reviveAtheist" : "revive");
-    const toCabin = () => enterPlace((run.cabin = cabinSpot()).bg, "healer_hooded", () => startEvent(reviveEV), true);   // he wakes up there, with the hooded healer (the god in disguise; art by the artist)
+    // Chapter I's main escort is with him: no hooded healer and no cabin, the stranger he was escorting helps him up where he fell (src/rescuers.js)
+    const escortedHelps = () => {
+        stats.count("revive.escorted");
+        endEvent();
+        spell("spellHeal_8", true);
+        playSound("heal");
+        printDivine(`${wizardName()} wakes with the stranger he was escorting kneeling beside him, who helps him to his feet`);
+        run.disablePjBtn = false;
+        updateHeading();
+        nextEvent();
+    };
+    const toCabin = mainEscortOn() ? escortedHelps : () => enterPlace((run.cabin = cabinSpot()).bg, "healer_hooded", () => startEvent(reviveEV), true);   // he wakes up there, with the hooded healer (the god in disguise; art by the artist)
     if (run.simulation || !document.hasFocus()) return toCabin();
     loop.freezeGame();                          // nothing moves on while the rings play
     loop.every("reviveRings", () => {

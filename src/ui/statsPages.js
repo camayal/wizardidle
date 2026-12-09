@@ -238,6 +238,7 @@ function restSection() {
         zonesRested.map(([key, value]) => line(`&nbsp;&nbsp;${(zones[key.slice(9)] || {}).name || key.slice(9)}`, n(value))).join('') +
         line('Nights camped', n(stats.get('inn.campings'))) +
         (stats.get('revive.cabin') ? line("Woke in the healer's hideaway", n(stats.get('revive.cabin'))) : '') +
+        (stats.get('revive.escorted') ? line('Helped up by the one he escorted', n(stats.get('revive.escorted'))) : '') +
         (stats.get('revive.home') ? line('Woke at his home', n(stats.get('revive.home'))) : '');
 }
 
