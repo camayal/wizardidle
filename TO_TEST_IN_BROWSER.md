@@ -173,3 +173,4 @@ Quest X on the map: take a quest that names its place, open the map; the red X s
 - Shelter outside (2026-12-09): homes.js lays clear ground under every home prop so no tree roots or shadows show below it; checked on el_Bosque2 in a still, check in the browser.
 
 - Main quest rules (2026-12-09): in the console `(await import('./src/mainQuest.js')).setPath('C')`, then let him fall: he should wake in the Swamp (el_Pantano3) with the shaman. `setFlag('shrinesClosed')` makes shrines vanish; `setFlag('towerUpper')` and `setFlag('towerB2')` open those Tower floors at any level. `composeHome('wagon','la_Pradera3')` should return ''.
+- Main quest card (2026-12-09): console `(await import('./src/mainQuest.js')).startMain()`; open the Faith scroll: a card 'Prologue: The Whisper' above Errands with a push button. Pushing shows 'A place to survive', pushing again removes the card. Stats page shows The story.

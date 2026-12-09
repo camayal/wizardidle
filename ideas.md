@@ -10,6 +10,7 @@ The index of Wizard Idle v2: where the project stands, one line per idea, and th
 
 ## Where we are
 
+- Main quest slot (2026-12-09): state.main.step/done, src/data/mainSteps.js (placeholder prologue + fork1), card above Errands in quests.js, push button in scrolls.js; startMain/completeStep/pushStep in mainQuest.js. Next: real steps per chapter, the Fork 1 pick, the step goals.
 - Main quest rules (2026-12-09): src/mainQuest.js (path + flags in state.main); revive home for paths A and C, shrine/order closing flags, midasDead, Tower flags towerUpper/towerB2, robe second lines, HOME_SCENES whitelist; todos in docs/plans/MAIN_QUEST_dev_answers.md.
 - **Branch:** `dev-repo` (v2 work). `main` is the live site, so merge only when playable.
 - **Released:** 2.2.0 live since 2026-11-18 (animations, arrivals, boss attacks, belief, bestiary, cemetery, XP bar; 2.1.0 on 2026-11-12: cleanup and speed). **Now:** stage 3b; stats, playtest tools and the faith rebalance are built (faith and belief balanced in sims, 2026-12-04). **Next:** release 2.3: the author tests TO_TEST_IN_BROWSER.md, dev fixes, then merges to main. **After:** the story chapters III–XI, then professions.
