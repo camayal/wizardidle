@@ -1,6 +1,6 @@
 // Wizard Idle - the dice houses' game picker (docs/plans/GAMES.md): which game a visit plays, another round (the same game after a
 // win, a different one after a loss), the end of a visit and the results every game reports (streak, house visits).
-// Games: "654" (six, five, four), "sevens"; "box" (shut the box) joins when its art is approved (add it to READY).
+// Games: "654" (six, five, four), "sevens", "box" (shut the box).
 
 import { config } from '../config.js';
 import { state } from '../state.js';
@@ -12,18 +12,20 @@ import { hideDiceZoom } from '../ui/diceTable.js';
 import { leavePlace, printIn, showStage, wizardName } from '../ui/render.js';
 import { sixfivefour } from './sixFiveFour.js';
 import { sevens } from './sevens.js';
+import { shutBox } from './shutBox.js';
 const print = printIn('dice');
 
 // The house of each zone, what its table offers and its favourite (the City has every table; the Town and the tent add one each).
 const HOUSE = { la_Ciudad: 'city', el_Poblado: 'poblado', el_Desierto: 'desierto' };
 const MENU = { city: ['654', 'sevens', 'box'], poblado: ['654', 'box'], desierto: ['654', 'sevens'] };
 const FAVOURITE = { city: '654', poblado: 'box', desierto: 'sevens' };
-const READY = ['654', 'sevens'];      // built so far
+const READY = ['654', 'sevens', 'box'];      // built so far
 const DOOR = {
     '654': ['The gambler throws five dice onto the table. Six, five, four tonight.', 'The gambler shakes the five dice: six, five, four.'],
+    box: ['The gambler sets a wooden box on the table and opens its six tiles. Shut the box tonight.', 'A box with six tiles, one to six: the gambler calls for shut the box.'],
     sevens: ['The gambler rattles a cup of six dice. Sevens tonight.', 'Six dice in a cup: the gambler calls for sevens.'],
 };
-const START = { '654': () => sixfivefour(), sevens: () => sevens() };
+const START = { '654': () => sixfivefour(), sevens: () => sevens(), box: () => shutBox() };
 
 export const houseOf = () => HOUSE[state.zone.current] || 'city';
 

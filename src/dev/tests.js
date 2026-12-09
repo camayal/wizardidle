@@ -297,6 +297,28 @@ const scenarios = [
         },
     },
     {
+        name: 'Dice: Shut the box (Town)',
+        check: 'Plays Shut the box at the wooden table: the box with six tiles on the zoom panel, shut tiles flip as he rolls (two dice, then one once the open tiles add up to 6 or less), a tiny box with matching pixels on the small table, the gambler plays careful; fewest left open wins and the bet is paid; the panel is gone once he walks out.',
+        setup() {
+            moveTo('el_Poblado');
+            override('balance', { pDados: 1, pDadosAgain: 0, diceForce: 'box' });
+            override('baseStats', { pBotin: 0 });
+            state.player.gold = Math.max(state.player.gold, 1000);
+            return { event: EVENT.explore };
+        },
+    },
+    {
+        name: 'Dice: Shut the box (City)',
+        check: 'Shut the box at the red table (sharp gambler); same checks as the Town: tiles flip, tiny box matches, result paid, panel gone on leaving.',
+        setup() {
+            moveTo('la_Ciudad');
+            override('balance', { pDados: 1, pDadosAgain: 0, diceForce: 'box' });
+            override('baseStats', { pBotin: 0 });
+            state.player.gold = Math.max(state.player.gold, 1000);
+            return { event: EVENT.explore };
+        },
+    },
+    {
         name: 'Dice: Sevens (City)',
         check: 'Plays Sevens at the red table: six big dice, each seven pushed together in one column, the sixth die rests on the small table too; the gambler plays sharp; the result is paid; the zoom panel is gone once he walks out.',
         setup() {

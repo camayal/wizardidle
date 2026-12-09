@@ -151,7 +151,10 @@ function diceSection() {
         line('&nbsp;&nbsp;won / lost / tied', `${n(stats.get('dice.sevens.won'))} / ${n(stats.get('dice.sevens.lost'))} / ${n(stats.get('dice.sevens.tied'))}`) +
         line('&nbsp;&nbsp;three sevens', n(stats.get('dice.sevens.all'))) + line('&nbsp;&nbsp;three sevens on the first roll', n(stats.get('dice.sevens.allFirst'))) +
         line('&nbsp;&nbsp;games with no seven', n(stats.get('dice.sevens.none'))) +
-        line('&nbsp;&nbsp;kept the high dice on the last roll', `${n(stats.get('dice.sevens.kept'))} (won ${n(stats.get('dice.sevens.keptWon'))})`);
+        line('&nbsp;&nbsp;kept the high dice on the last roll', `${n(stats.get('dice.sevens.kept'))} (won ${n(stats.get('dice.sevens.keptWon'))})`) +
+        line('Shut the box played', n(stats.get('dice.box.played'))) +
+        line('&nbsp;&nbsp;won / lost / tied', `${n(stats.get('dice.box.won'))} / ${n(stats.get('dice.box.lost'))} / ${n(stats.get('dice.box.tied'))}`) +
+        line('&nbsp;&nbsp;boxes shut', n(stats.get('dice.box.shut'))) + line('&nbsp;&nbsp;fewest tiles left open', n(stats.get('dice.box.best')));
 }
 
 // The old reader of the Forest (src/tarot.js): hidden until her cabin is found.

@@ -46,6 +46,9 @@ const ZOOM_SPOTS = [[9, 14], [38, 14], [67, 14], [22, 42], [54, 42]];
 const ZOOM_SPOTS_SIX = [[9, 14], [38, 14], [67, 14], [9, 36], [38, 36], [67, 36]];      // Sevens: two rows of three; a seven sits in one column (spot n and n + 3), pushed together
 let six = false;                                         // six dice on the table (Sevens) instead of five
 const zoomSpot = (i) => (six ? ZOOM_SPOTS_SIX : ZOOM_SPOTS)[i];
+let boxOpen = null;                                      // Shut the box: the open tiles (1-6) while that game is on, else null
+const BOX = { x: 14, y: 9, tile: 4, step: 10, tileY: 4 };      // the box on the zoom panel, and its tile slots inside the box (x = 4 + (n - 1) * 10)
+const TINY = { x: 4, y: 3 };                             // the tiny box on the small table
 let zoomOn = false;                                      // the magnified table shows only while a dice game is on (first throw until he leaves the house; it stays between turns and rounds)
 let target = {};                                         // the faces the flying dice will land on
 
@@ -57,6 +60,10 @@ function paintZoom(ctx, u, frame, mirror) {
         if (floor) ctx.drawImage(floor, 0, -32 * u, floor.naturalWidth * u, floor.naturalHeight * u);
         if (zoom) ctx.drawImage(zoom, ZOOM.x * u, ZOOM.y * u, ZOOM.w * u, ZOOM.h * u);
         // the big dice of the table's style (dice_big_<style>_<1-6>, img/places/dice/); the City's are the plain d1..d6 of img/objects/
+        if (boxOpen) {
+            load(`dice_box_${mine}`, (box) => { if (box && style === mine) ctx.drawImage(box, (ZOOM.x + BOX.x) * u, (ZOOM.y + BOX.y) * u, box.naturalWidth * u, box.naturalHeight * u); });
+            for (let n = 1; n <= 6; n++) load(`dice_tile_${mine}_${n}_${boxOpen.includes(n) ? 'open' : 'shut'}`, (tile) => { if (tile && style === mine) ctx.drawImage(tile, (ZOOM.x + BOX.x + BOX.tile + (n - 1) * BOX.step) * u, (ZOOM.y + BOX.y + BOX.tileY) * u, tile.naturalWidth * u, tile.naturalHeight * u); });
+        }
         const put = (i, v, dx = 0, dy = 0) => load(mine === "ciudad" ? `d${v}` : `dice_big_${mine}_${v}`, (own) => load(`d${v}`, (plain) => {
             const img = own || plain;
             if (img && style === mine) ctx.drawImage(img, (ZOOM.x + zoomSpot(i)[0] + dx) * u, (ZOOM.y + zoomSpot(i)[1] + dy) * u, BIG * u, BIG * u);
@@ -108,6 +115,11 @@ function paint(frame = -1, mirror = false) {
             for (const i of flying) if (i < 5) ctx.drawImage(tumble, frame * CELL, (mirror ? MIRROR[i] : i) * CELL, CELL, CELL, (TABLE.x + CELL_DX) * u, (TABLE.y + CELL_DY) * u, CELL * u, CELL * u);
             ctx.restore();
         }
+        if (boxOpen) load(`dice_tiny_${mine}`, (tiny) => {      // the tiny box lying on the table: its six pixels (row 2, x 1-6) are the tiles, light open, dark shut
+            if (!tiny || style !== mine) return;
+            ctx.drawImage(tiny, TINY.x * u, TINY.y * u, tiny.naturalWidth * u, tiny.naturalHeight * u);
+            for (let n = 1; n <= 6; n++) ctx.drawImage(tiny, boxOpen.includes(n) ? 1 : 3, 2, 1, 1, (TINY.x + n) * u, (TINY.y + 2) * u, u, u);      // the sprite is drawn with 3 and 5 shut: 1 is an open pixel, 3 a shut one
+        });
         for (const [i, v] of Object.entries(faces)) {       // the dice at rest (the banked ones while the others fly)
             ctx.drawImage(strip, (v - 1) * DIE, 0, DIE, DIE, (TABLE.x + SPOTS[i][0]) * u, (TABLE.y + SPOTS[i][1]) * u, DIE * u, DIE * u);
         }
@@ -134,10 +146,13 @@ export function clearDice() {
 }
 
 // Five dice (six, five, four) or six (Sevens) on this table; every game says it as it starts.
-export function setDiceCount(n) { six = n === 6; }
+export function setDiceCount(n) { six = n === 6; boxOpen = null; }
+
+// Shut the box: show the box with these tiles open (null takes it away). Its dice use the zoom's spots 3 and 4 and the table's spots 3 and 4.
+export function setBox(open) { boxOpen = open ? [...open] : null; if (open) zoomOn = true; paint(); }
 
 // The game is over: the magnified table goes (it comes back with the next throw).
-export function hideDiceZoom() { zoomOn = false; faces = {}; flying = []; seq++; paint(); }
+export function hideDiceZoom() { zoomOn = false; boxOpen = null; faces = {}; flying = []; seq++; paint(); }
 
 // Put dice at rest without a throw ({spot: face}): a seven pushed together, the loose ones beside it.
 export function layDice(rest) {

@@ -9,7 +9,7 @@ earlier one.
 
 ## Castle and tower (kept from the connectors section, 2026-11-26)
 
-- Dice house (2026-11-24): the iso round table with five tiny dice is wired in the City and Town houses (src/ui/diceTable.js; the wizard walks to the table and away; the throw is mirrored for the gambler); untested in a browser. The desert tent plays dice too (see the Desert tent item), with a gambler look per house (jugon, jugon_poblado, jugon_desierto). Dice games (docs/plans/GAMES.md): the picker and Sevens are built (2026-12-09, untested in a browser); Shut the box waits for the artist's box and tiles; the sim, the achievements and the Sevens bonus numbers are open.
+- Dice house (2026-11-24): the iso round table with five tiny dice is wired in the City and Town houses (src/ui/diceTable.js; the wizard walks to the table and away; the throw is mirrored for the gambler); untested in a browser. The desert tent plays dice too (see the Desert tent item), with a gambler look per house (jugon, jugon_poblado, jugon_desierto). Dice games (docs/plans/GAMES.md): the picker, Sevens and Shut the box are built (2026-12-09, untested in a browser; the Shut the box rules were never run, no node here); the sim, the achievements and the bonus numbers (sevensBonus, boxBonus) are open.
 
 - Dunas2 underground inn is in the game (2026-11-24, untested in a browser; the shop half still waits for the professions vendors, docs/PROFESSIONS.md).
 - Healer cabin on a quest (2026-11-24): done in code and the four looks are wired (src/cabin.js); untested in a browser. Waiting: the quest system must set state.quest. The open-door curanderobg.png is kept for the final battle.

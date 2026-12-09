@@ -97,6 +97,8 @@
 
 ## Unreleased
 
+- Dice houses: Shut the box. A wooden box with six tiles sits on the magnified table; shut tiles flip as the dice are rolled, and a tiny box on the small table shows the same tiles. Fewest tiles left open wins, and shutting every tile wins at once with a bonus. The City and the Town offer it (the Town's favourite); a doubter, a believer and an atheist pick their tiles differently. The stats page counts games, results, boxes shut and the fewest tiles left open.
+
 - Hunts: while the hunter is still outside the zone where his prey lives, the console says he is bound for that zone instead of claiming to search for the creature where he stands (the guide no longer looks for arcangels in the Desert).
 
 - Map: the Swamp bridge is redrawn east-west across the north-south creek (it used to lie along the water). Same picture on the aboveground map, which is identical to the ground one today.
