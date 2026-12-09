@@ -37,7 +37,10 @@ const secretLinks = () => activeIds().flatMap((id) => SECRET_ROUTES[id].links);
 // Stages a route's links end in or opens: the story locks do not shut them.
 const secretEnds = () => new Set([...secretLinks().flat(), ...activeIds().flatMap((id) => SECRET_ROUTES[id].opens || [])]);
 // Manual links (travel.json) touching a point of a route that is not active do not exist for the game.
-const hiddenPoints = () => new Set(Object.keys(SECRET_ROUTES).filter((id) => !active(id)).flatMap((id) => SECRET_ROUTES[id].points || []));
+// Places that exist for the game only once he has found them (the old reader's clearing, src/tarot.js: state.tarot.found); the travel console shows them all (showAll).
+const FOUND_ONLY = { el_Bosque10: () => !!(state.tarot && state.tarot.found) };
+const hiddenStages = () => showAll ? [] : Object.keys(FOUND_ONLY).filter((n) => !FOUND_ONLY[n]());
+const hiddenPoints = () => new Set([...Object.keys(SECRET_ROUTES).filter((id) => !active(id)).flatMap((id) => SECRET_ROUTES[id].points || []), ...hiddenStages()]);
 const hiddenKey = (k, hidden) => hidden.size > 0 && k.split('|').some((x) => hidden.has(x));
 function setSecretsShown(on) { showAll = !!on; rebuild(); }
 
@@ -88,7 +91,7 @@ function nodeOf(spot) {
 
 let cacheLvl = -1, cacheRoutes = '';                  // the level the cache was made at: the story locks change with it
 function from(src) {
-    const known = activeIds().join();
+    const known = `${activeIds().join()}|${hiddenStages().join()}`;
     if (known !== cacheRoutes) { cacheRoutes = known; rebuild(); }           // a new wizard or a route learned
     if (cacheLvl !== state.player.lvl) { cache.clear(); cacheLvl = state.player.lvl; }
     if (cache.has(src)) return cache.get(src);
