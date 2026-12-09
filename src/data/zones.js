@@ -221,6 +221,9 @@ export const places = {
     la_Tundra3: {zone:"la_Tundra",x:0.62,y:0.42,moves:"la_Tundra2,la_Tundra4,la_Tundra5",destinations:"el_Bosque4,el_Bosque5,el_Castillo1,el_Castillo2,el_Castillo3,el_Castillo4,el_Castillo5"},
     la_Tundra4: {zone:"la_Tundra",x:0.596,y:0.452,moves:"la_Tundra2,la_Tundra3,la_Tundra5",destinations:"el_Bosque4,el_Bosque5,el_Poblado1,el_Poblado7,el_Poblado6,el_Poblado2,el_Poblado3,el_Poblado4,el_Poblado5"},
     la_Tundra5: {zone:"la_Tundra",x:0.588,y:0.484,moves:"la_Tundra2,la_Tundra3,la_Tundra4",destinations:"el_Bosque3,el_Bosque4,el_Bosque5,el_Poblado1,el_Poblado7,el_Poblado6,el_Poblado2,el_Poblado3,el_Poblado4,el_Poblado5"},
+    la_Tundra7: {zone:"la_Tundra",x:0.572,y:0.368,moves:"la_Tundra8,la_Tundra9",destinations:""},      // the ice cave (author, 2026-12-08): reached through mouth_tundra_hielo, whose inside half is la_tundra6's art
+    la_Tundra8: {zone:"la_Tundra",x:0.584,y:0.384,moves:"la_Tundra7,la_Tundra9",destinations:""},
+    la_Tundra9: {zone:"la_Tundra",x:0.596,y:0.368,moves:"la_Tundra7,la_Tundra8",destinations:""},
     la_playa1: {zone:"la_playa",x:0.928,y:0.156,moves:"",destinations:""},
     la_playa2: {zone:"la_playa",x:0.9,y:0.324,moves:"",destinations:""},
     la_playa3: {zone:"la_playa",x:0.936,y:0.464,moves:"",destinations:""},

@@ -1,5 +1,6 @@
 # Changelog
 
+- The Tundra has an ice cave: a mouth in a snowy hill leads into a blue cave, and three more cave scenes (a frozen waterfall, a hall with a mammoth in the wall, a snowy hole in the roof). The Forest's firefly clearing and oldest tree, and a well each in the Town and the City, are new scenes too, and the hunters' hut can be seen from outside as a Town scene.
 - Six new scenes: the City's market square and fountain, two Grotto scenes (crystal hall, still pool), the Swamp's hidden walkway and the Dunes' dry well. Quests that send him to those places now complete only when he stands in the right scene.
 - The travel tool's circles, squares and triangles are smaller, so crowded scenes are easier to select.
 - Four more border scenes are in the game and linked on the map: Desert-Prairie, Swamp-Tundra, Prairie-Tundra (a dirt road with a signpost toward the tower) and Tower-Tundra.

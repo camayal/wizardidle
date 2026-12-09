@@ -438,7 +438,7 @@ export const SPOTS = {
     el_Bosque: [["a clearing there is full of fireflies at night", "the clearing of fireflies", 8], ["the oldest tree is as wide as a hut", "the oldest tree, as wide as a hut", 9]],
     el_Pantano: [["the lilies bloom at night and glow", "the glowing lilies", 2], ["there is a hidden walkway that keeps your boots dry", "the hidden walkway over the bog", 10]],
     las_Dunas: [["the ridge at sunset is a sight", "the high ridge, golden at sunset", 1], ["there is a dry well where the old man stops", "the dry well, with a story of its own", 6]],
-    la_Tundra: [["there are lights in the sky some nights", "the lights in the sky, dancing in green", 5], ["an ice cave glows blue at noon", "the ice cave, blue as the sea"]],
+    la_Tundra: [["there are lights in the sky some nights", "the lights in the sky, dancing in green", 5], ["an ice cave glows blue at noon", "the ice cave, blue as the sea", 7]],
     el_Volcan: [["the lava falls glow at night, a sight to see", "the lava falls, glowing in the dark", 5]],
     el_Desierto: [["there is an oasis half a day in", "the oasis, cool and green", 1], ["the ruins at dusk are worth the walk", "the ruins, long shadows in the dusk", 4]],
     el_Heidan: [["the floating isles hang over the mist", "the floating isles above the mist", 9]],

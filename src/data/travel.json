@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-08 19:13:23.492644",
+ "saved": "2026-12-08 19:21:57.165034",
  "verdicts": {
   "border_bosque_tundra|el_Bosque3": "move",
   "border_bosque_tundra|la_Tundra2": "move",
@@ -389,6 +389,7 @@
   "la_Pradera13|la_Pradera4": "move",
   "la_Pradera13|las_Dunas2": "move",
   "la_Pradera13|las_Dunas5": "far",
+  "la_Pradera13|las_Dunas6": "far",
   "la_Pradera13|mouth_dunas-pradera_gruta": "move",
   "la_Pradera15|la_Pradera5": "move",
   "la_Pradera15|la_Pradera7": "move",
@@ -402,6 +403,7 @@
   "la_Pradera3|mouth_playa-pradera_mina": "move",
   "la_Pradera4|la_Pradera9": "dest",
   "la_Pradera4|las_Dunas5": "far",
+  "la_Pradera4|las_Dunas6": "far",
   "la_Pradera4|pier": "move",
   "la_Pradera5|la_playa2": "move",
   "la_Pradera5|la_playa3": "move",
@@ -463,11 +465,18 @@
   "la_Tundra1|la_Tundra2": "move",
   "la_Tundra2|la_Tundra4": "move",
   "la_Tundra2|la_Tundra5": "move",
+  "la_Tundra2|mouth_tundra_hielo": "move",
   "la_Tundra2|mouth_tundra_volcan": "move",
   "la_Tundra2|pier": "far",
   "la_Tundra3|la_Tundra4": "move",
   "la_Tundra3|la_Tundra5": "move",
   "la_Tundra4|la_Tundra5": "move",
+  "la_Tundra7|la_Tundra8": "move",
+  "la_Tundra7|la_Tundra9": "move",
+  "la_Tundra7|mouth_tundra_hielo_under": "move",
+  "la_Tundra8|la_Tundra9": "move",
+  "la_Tundra8|mouth_tundra_hielo_under": "move",
+  "la_Tundra9|mouth_tundra_hielo_under": "move",
   "la_playa1|la_playa2": "move",
   "la_playa1|mouth_playa-pradera_mina": "move",
   "la_playa2|la_playa3": "move",
@@ -503,6 +512,7 @@
   "mouth_pantano_cueva|mouth_pantano_cueva_under": "move",
   "mouth_playa-pradera_mina|mouth_playa-pradera_mina_under": "move",
   "mouth_pradera_cueva|mouth_pradera_cueva_under": "move",
+  "mouth_tundra_hielo|mouth_tundra_hielo_under": "move",
   "mouth_tundra_volcan|mouth_tundra_volcan_under": "move",
   "mouth_volcan_mina|mouth_volcan_mina_under": "move",
   "stairs_N|stairs_n_ground": "move",
@@ -533,6 +543,10 @@
   "el_Heidan13": [
    38,
    88
+  ],
+  "el_Pantano10": [
+   134,
+   67
   ],
   "el_Pantano8": [
    169,
