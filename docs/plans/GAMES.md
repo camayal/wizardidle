@@ -9,7 +9,7 @@ Variety for the three dice houses (the City, the Town, the Desert tent): **two d
 | Topic | Decision |
 |---|---|
 | How many games | **2 dice + 2 card games at the dice houses** (author, 2026-12-08) |
-| The tarot | **Stays a reading by the old woman in the Forest, not a game.** No gambling with the tarot deck (author, 2026-12-08) |
+| The tarot | **Stays a reading by the old woman in the Forest, not a game** (author, 2026-12-08). Whether the card games borrow its deck is question 2 |
 | Who plays | **The wizard plays on his own, the player watches**, as in 6-5-4 (author, 2026-12-08) |
 | The old card-game idea | **Replaced by this plan.** The 1-6 tavern cards from the old sprite sheet are kept. The game moves from the tavern keeper to the gambler at the dice house. The empty `cardCombat()` stub in combat.js is not where these games go: they are minigames like 6-5-4 |
 | New dice game | *Open (question 1).* Proposed: Shut the box, 6 tiles |
@@ -143,7 +143,7 @@ Per wizard and per world, and hidden while zero (statsPages rule). **The names s
 | `cards.brag.raised`, `cards.brag.folded` | his raises / gambler folds to them |
 | `cards.brag.bluffWon` | the gambler folded while the wizard held only a high card |
 | `dice.streak`, `cards.streak` (max) | longest winning run |
-| `games.house.<house>` | visits per house (city, poblado, desierto), if no such count exists yet |
+| `dice.house.<house>` | visits per house (city, poblado, desierto), if no such count exists yet |
 
 ## Achievements (drafts, each for the author's approval)
 
