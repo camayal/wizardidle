@@ -33,6 +33,7 @@ New idea: one line here, its text in the matching file. Nothing here is a commit
 - Quest achievements and stats (draft, waits for the author) → [docs/plans/QUEST_ACHIEVEMENTS.md](docs/plans/QUEST_ACHIEVEMENTS.md)
 - Filling scenes between fixed places (built for 14 regions; variants open) → [docs/plans/SCENES.md](docs/plans/SCENES.md)
 - The story script, every scroll → [docs/STORY.md](docs/STORY.md) (review page in `artefacts_tests/`)
+- Main quest, the fate path: chapters by quest step, three forks, the kingship, robes as inventory items (16 answers in, new questions open) → [docs/plans/MAIN_QUEST.md](docs/plans/MAIN_QUEST.md)
 
 **Story** → [docs/ideas/story.md](docs/ideas/story.md)
 - Finish chapters III–XI and the final battle (the 2018 arc, the "in sin" switch)
@@ -47,9 +48,7 @@ New idea: one line here, its text in the matching file. Nothing here is a commit
 - The old creature list · new races and statues with art ready (nagas, salamanders, yaktaurs…)
 
 **Other** → [docs/ideas/extras.md](docs/ideas/extras.md)
-- Fate path: an uncancellable main quest line below Divine orders, tied to the story (for thinker, author 2026-11-27)
 - Wandering events: wandering merchant (odd items), wishing wells (castle, city), fairy circle (lose time or another realm's boss), mysterious book (spells, hidden places) (author 2026-11-29)
-- Main quest: author's priority development (2026-12-06); tiers by main quest instead of level is in the thinker's inbox
 - The 13 placeholder achievements · real offline mode · background notifications · levelling pace (XP per enemy)
 - Unused sprites (card game, town, shops, boss crowns) · pixel-art UI tiles · ideas from the v1 code comments · what's already built
 

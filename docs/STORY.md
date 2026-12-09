@@ -22,18 +22,21 @@ Decided by the author on 2026-11-12, one question at a time.
 | The staff | **One staff that changes**, made by the dead: cracked (60), seems sacred (90), shows its makers in the lava (130), carried off by the seer (149), reforged at 200 under its true name, `{staffName}`: a random name made in the first game and kept in every loop. |
 | Prophecy reveal | **In pieces:** III, the red rune (128), Midas at VII; the seer gives the last line at XI. |
 | Deaths in play | **Falls, not deaths:** he lies injured, almost dead (a new sprite on the ground, still to find or draw). Your touch sends the hooded healer; otherwise a rescuer (plans/for_implementation_faith.md). Rarely nobody comes: a **true death**, and his soul waits in purgatory until the end of days. |
-| True death rule | **Always possible while you can click to revive him.** Where the story takes that click away, the story protects him: the corrupt staff (VI), the scripted escape (VIII), the Last Escape scroll (X, plans/for_implementation_faith.md), the reforged staff (XI until the final battle). |
+| True death rule | **Always possible while you can click to revive him,** except before Chapter I's fork is done (2026-12-09, plans/MAIN_QUEST.md: the caravan and the shaman are locked until then). Where the story takes that click away, the story protects him: the corrupt staff (VI), the scripted escape (VIII), the Last Escape scroll (X, plans/for_implementation_faith.md), the reforged staff (XI until the final battle). |
 | V vs IX | **V is a moral shock** (guilt for the harm he did). **IX is depression and questions:** why didn't you protect me? X answers it. |
-| The seer | **Guards the staff in Heidan** and gives it up at XI. **She sees the loops:** in echo games she counts your rewinds. |
+| The seer | **Guards the staff in Heidan.** At XI she fights him for it, yields (she lives) and gives the last line (2026-12-09, plans/MAIN_QUEST.md). **She sees the loops:** in echo games she counts your rewinds; that is her own curse, she remembers every time jump. |
 | The Tower at 139 | **The corrupt staff drags him there**, hungry for a king. |
 | Your shrine | **He destroys it in X.** After breaking with you he walks back to the shrine he found in II and breaks it with his bare hands; the candle goes out. Animated. From then on it stays broken (and the museum shows it broken). |
-| Self-crowning (XI) | **A dark irony:** by crowning himself he bends his own road and calls the curse on himself (harder XI). |
+| Self-crowning (XI) | **A dark irony:** he has worn Midas's crown and its curse since VII; by crowning himself in ash he bends his own road and makes the curse his forever (harder XI; 2026-12-09, plans/MAIN_QUEST.md). |
 | Ending: you win | **You unmake his soul.** The game ends, a museum, then a new wizard: for a god time is nothing, so a new game is you going back in time. The cemetery shows his name **reversed and struck through**. |
 | Ending: he wins | **He becomes the Omni and engulfs the universe** to make a new one. The save becomes a **black museum, blocked forever**: chapter scrolls, snapshots of each chapter's moment, stats, map. |
 | Echoes | **Small echoes, only after an erasure:** a different Prologue and a few déjà vu lines. Never after a true death or the kill button. |
 | Final battle | The souls of erased wizards help him, **one by one** (plans/ERASURE.md); the museum's final snapshot shows them. |
 | Length | **Short scrolls + console beats.** |
 | Variable phrases | **Each scroll changes a little with the moment:** one phrase by the wizard's belief level, one by the place he is in, and one déjà vu line in echo games (see *How the variables work*). |
+| Chapter triggers | **Main quest steps, not levels** (2026-12-09, plans/MAIN_QUEST.md). The levels in this script are the old triggers, kept only as a rough guide; the console beats become quest steps. |
+| Midas's crown | **He takes it at VII and inherits its curse** (2026-12-09): the mages hunt him everywhere but the City and the Tower, and the riot climbs until the lynching. |
+| The tarot reader | **The old card reader of the Forest (plans/TAROT.md) is the underworld's mouth** (2026-12-09): her reading picks III's path, her false omen sends him into the lynching, and IX reveals her. |
 
 **Small choices made while writing** (change any freely): the wizard is "he", as the code already prints; Midas's last words.
 
@@ -61,7 +64,7 @@ Decided by the author on 2026-11-12, one question at a time.
 
 | Where | Sighting |
 |---|---|
-| I (10) | A hooded healer carries him to a cabin he can never find again; he never sees his face |
+| I (10) | A hooded healer carries him to a cabin he can never find again; he never sees his face (not in the Shaman path, where he wakes at the shaman's hut) |
 | II (30) | Bandages his arm, smiles as if he already knew your name |
 | 40, 70 | Watches from the forest; leaves bread and bandages |
 | V (110) | "Guilt is a kind of prayer. Who are you praying to now?" |
@@ -84,6 +87,7 @@ Each scroll has a fixed text with at most three slots, filled when the scroll op
 |---|---|---|
 | `{name}` | `wizardName()` | |
 | `{zone}` | the current zone's display name | |
+| **⟨path⟩** | the Fork 1 path of Chapter I (plans/MAIN_QUEST.md); Chapter I only | Road · Wilderness · Shaman |
 | `{shrineZone}` | the zone where he found your shrine in Chapter II (saved then, `state.story.shrineZone`) | |
 | `{staffName}` | the staff's true name: a random name made once, in the first game of the world, and kept in every loop (`world.staffName`) | |
 | **⟨place⟩** | the current zone's **scenery** (a new field in `src/data/zones.js`) | 6, below |
@@ -106,6 +110,8 @@ A slot whose variant is "—" prints nothing. Faith slots are left out where the
 ---
 
 ## The chapters
+
+*Since 2026-12-09 every chapter and console beat opens by a main quest step, not by level (plans/MAIN_QUEST.md). The levels below are the old triggers, kept as a rough guide.*
 
 ### Prologue: The Beginning (lvl 1)
 *He always starts in the City; faith is 0. No slots.*
@@ -141,9 +147,7 @@ A slot whose variant is "—" prints nothing. Faith slots are left out where the
 >
 > He talks to you at night. Small things. The cold. The slimes. Why Midas read the sentence himself, and never once looked at him.
 >
-> Every time he falls, a hooded healer carries him to a cabin he can never find again.
->
-> He never sees the healer's face. ⟨echo⟩
+> ⟨path⟩ ⟨echo⟩
 >
 > ⟨faith⟩
 
@@ -154,9 +158,13 @@ A slot whose variant is "—" prints nothing. Faith slots are left out where the
   - *hot:* The burning sand
   - *deep:* The dark under the earth
   - *walls:* Every locked door
+- **⟨path⟩** (Fork 1)
+  - *Road:* Every time he falls, a hooded healer carries him to the caravan's fire. No one there ever sees his face.
+  - *Wilderness:* Every time he falls, a hooded healer carries him to a cabin he can never find again. He never sees the healer's face.
+  - *Shaman:* Every time he falls, he wakes in the shaman's hut, smoke in his hair. The spirits are not done with him, the shaman says.
 - **⟨echo⟩**
   - *normal:* —
-  - *echo:* The healer always pauses at the door, as if he has done this before.
+  - *echo:* Some nights he wakes sure he has walked this road before.
 - **⟨faith⟩**
   - *Devout:* He thanks you anyway, every night, for things he cannot name.
   - *Believer:* He has started to wonder.
@@ -164,7 +172,7 @@ A slot whose variant is "—" prints nothing. Faith slots are left out where the
   - *Atheist:* He has decided that no one is. He is wrong.
 
 ### Chapter II: Devotion (lvl 30)
-*Event (exists): the altar, faith ×2, the Divine crosier. Its console line already changes with the divine touches used. Art needed: your own shrine (the god's, half-forgotten), and a hooded stranger sprite that is clearly different from the ordinary hooded figures.*
+*Main quest: visiting the shrine ends the chapter; a belief goal is only a bonus. Event (exists): the altar, faith ×2, the Divine crosier. Its console line already changes with the divine touches used. Art needed: your own shrine (the god's, half-forgotten), and a hooded stranger sprite that is clearly different from the ordinary hooded figures.*
 
 > He found your shrine ⟨place⟩, in a land of a hundred gods where no one remembers your name.
 >
@@ -195,7 +203,7 @@ A slot whose variant is "—" prints nothing. Faith slots are left out where the
 **Console, lvl 40:** A hooded man watches {name} from the edge of the {zone}. · When {name} looks again, he is gone.
 
 ### Chapter III: Knowledge (lvl 50)
-*Event: faith multiplier halves. (Professions plan: the second trade opens here.)*
+*Event: faith multiplier halves. (Professions plan: the second trade opens here.) Main quest: Fork 2, picked by a tarot reading: A, the Tower library (Midas seen, he escapes; the upper floors stay sealed); B, the seer's old apprentice. The scroll still needs one path phrase.*
 
 > ⟨faith⟩
 >
@@ -258,7 +266,7 @@ A slot whose variant is "—" prints nothing. Faith slots are left out where the
 **Console, lvl 100 (event):** {name} masters the staff. Enemies fall faster. · Every death costs him a little faith. He doesn't seem to notice.
 
 ### Chapter V: Repentance (lvl 110)
-*Event: damage bonus and faith loss removed; faith rises again, less than in II. A moral shock.*
+*Event: damage bonus and faith loss removed; faith rises again, less than in II. A moral shock. Main quest: the staff's kill count in Dueñon ends in a blackout; whom he wakes among is open (plans/MAIN_QUEST.md, question 18: the author says not necessarily pilgrims). Fork 3, by belief: Penance, Restitution, Protection.*
 
 > He woke among the dead of a pilgrim camp, the staff warm in his hand.
 >
@@ -321,7 +329,7 @@ A slot whose variant is "—" prints nothing. Faith slots are left out where the
 **Console, lvl 139 (event, tower):** The staff pulls {name} through ash and stone. · He stands in Midas's Tower. The doors seal. · The staff is hungry for a king. · Sorceresses see his face and flee, whispering a verse.
 
 ### Chapter VII: The Ascent (lvl 140)
-*Event: Midas is dead and gone for good (he never returns; the Tower has no boss from now on). No mages in the City or the Tower until the lynching. Always the Tower; faith is falling: echo slot only.*
+*Event: Midas is dead and gone for good (he never returns; the Tower has no boss from now on). He wears Midas's crown and its curse: mage hunters everywhere but the City and the Tower, a riot that only climbs (plans/MAIN_QUEST.md). No mages in the City or the Tower until the lynching. Always the Tower; faith is falling: echo slot only.*
 
 > Midas fell on the steps of his own throne. ⟨echo⟩
 >
@@ -331,14 +339,16 @@ A slot whose variant is "—" prints nothing. Faith slots are left out where the
 >
 > The curse had come home, in the shape of the boy he spared.
 >
-> The mages are fleeing the Tower. {name} sits below an empty throne, wondering what else they hid.
+> {name} took the crown from the dead king's head. It was still warm.
+>
+> The mages flee the Tower. He sits on the empty throne, wondering what they hid.
 
 - **⟨echo⟩**
   - *normal:* —
   - *echo:* "I dream of these steps," he said. "Every time."
 
 ### Chapter VIII, Part I: Overthrow (lvl 149)
-*Event: the lynching, wherever he is. The seer's curse (no healing), only battles, no loot. After it the mages return: the Tower is full of mages again.*
+*Event: the lynching, linear (plans/MAIN_QUEST.md): the false tarot omen, the torture chamber, seven places, the seer at one of the last three. The seer's curse (no healing, no rest), only battles, no loot; he always falls in the end, so Part II always follows and the staff is always taken. After it the mages return: the Tower is full of mages again.*
 
 > They came at dawn, ⟨place⟩: every mage who fled the Tower, and a sorceress with a seer's red eyes.
 >
@@ -395,7 +405,7 @@ A slot whose variant is "—" prints nothing. Faith slots are left out where the
 **Console, lvl 150–159 (at shrines):** {name} prays at the shrine. Nothing answers.
 
 ### Chapter IX: Vindication (lvl 160)
-*Event: gains faith again, everything back to normal. Depression and questions.*
+*Event: gains faith again, everything back to normal. Depression and questions. Main quest: the healer walks beside him with fixed bubble talks (no reply choices); the tarot is revealed as the underworld's tool.*
 
 > He has stopped fighting the way he used to. He walks, he falls, he gets up. ⟨place⟩
 >
@@ -457,15 +467,15 @@ A slot whose variant is "—" prints nothing. Faith slots are left out where the
 **Console, lvl 199 (event, Heidan):** {name} learns where the seer took his staff: Heidan. · He walks to Heidan. He will not leave without it.
 
 ### Chapter XI: The Return of the King (lvl 200)
-*Event: the Last Escape scroll burns to ash as he takes the staff; from now on {staffName} raises him when he falls (no true death until the final battle). ×2–3 damage, faith icon gone, XP bar full and dark red, more bosses and the Megaboss (the curse), the healer can appear. Always Heidan, faith locked: echo slot only.*
+*Event: a real battle with the seer, who yields and lives (plans/MAIN_QUEST.md); the Last Escape scroll burns to ash as he takes the staff; from now on {staffName} raises him when he falls (no true death until the final battle). ×2–3 damage, faith icon gone, XP bar full and dark red, more bosses and the Megaboss (the curse), the healer can appear. Always Heidan, faith locked: echo slot only.*
 
-> The seer was waiting in Heidan, the staff across her knees.
+> In Heidan, the seer fought him for the staff.
 >
-> "I wrote you," she said. "I cannot unwrite you. ⟨echo⟩" She told him its true name: {staffName}. He had heard it before, in the voice from below.
+> She fell to her knees at last. "I wrote you," she said. "I cannot unwrite you. ⟨echo⟩" She told him its true name: {staffName}. He had heard it before, in the voice from below.
 >
 > He reforged it in his own blood and set a crown of ash on his head.
 >
-> "Take the crown and you take the curse," she warned. He put it on anyway.
+> "Midas lent you his curse," she said. "This crown makes it yours forever." He put it on anyway.
 >
 > *…and rise as the Omni.*
 >
@@ -473,7 +483,7 @@ A slot whose variant is "—" prints nothing. Faith slots are left out where the
 
 - **⟨echo⟩**
   - *normal:* —
-  - *echo:* Believe me, god, I have tried.
+  - *echo:* Believe me, I have tried, every time.
 
 ---
 
@@ -482,14 +492,14 @@ A slot whose variant is "—" prints nothing. Faith slots are left out where the
 | Moment | Lines |
 |---|---|
 | He falls (any time) | {name} falls, broken, somewhere in the {zone}. |
-| Your touch | A hooded healer lifts him and carries him away. *(then the cabin event, as today)* |
+| Your touch | A hooded healer lifts him and carries him away. *(then the cabin event, as today; in Chapter I's Shaman path he always wakes at the shaman's hut instead, plans/MAIN_QUEST.md)* |
 | A rescuer comes | One line per rescuer, in plans/for_implementation_faith.md (caravan, shaman, gravedigger, ghost, potion, alone). |
 | He falls in VI | The staff drags {name} up before he touches the ground. |
 | He falls in X | The Last Escape scroll (see Chapter X). |
 | He falls in XI | {staffName} drags {name} up, burning. · He does not thank it. |
 
 ### True death (rare: nobody comes)
-*Only where you could have revived him: never in VI, VIII, X or XI (see the true death rule). Skull sprite, cemetery record with the cause, back to the name screen (plans/for_implementation_faith.md). A regular cemetery death, not an erasure: no echo slot.*
+*Only where you could have revived him: never before Chapter I's fork is done, never in VI, VIII, X or XI (see the true death rule). Skull sprite, cemetery record with the cause, back to the name screen (plans/for_implementation_faith.md). A regular cemetery death, not an erasure: no echo slot.*
 
 > No one came.
 >
@@ -561,7 +571,7 @@ A slot whose variant is "—" prints nothing. Faith slots are left out where the
 - ~~**Fix the chapter keys**~~ (done 2026-11-17: IX `lvl160`, X `lvl190`, `lvl199`, XI `lvl200`).
 - **Scroll slots:** each chapter's `text` becomes a template with `⟨place⟩`, `⟨faith⟩` and `⟨echo⟩` keys and a small table of variants, filled by one function when the scroll opens (`{name}`, `{zone}`, `{loop}` too). Zones get a `scenery` field (open, wild, cold, hot, deep, walls); faith uses the belief level from plans/for_implementation_faith.md 3.1.
 - **Snapshot the filled text:** the museum shows each scroll as it was read, so store the filled text (not the template) with the chapter's snapshot.
-- **Console beats** (40, 60, 70, 80, 100, 120, 128, 129, 139, 150–159, 170, 190, 199) go in a separate `beats` table keyed by level, so chapters stay readable.
+- **Console beats** (40, 60, 70, 80, 100, 120, 128, 129, 139, 150–159, 170, 190, 199) go in a separate `beats` table, so chapters stay readable. Since 2026-12-09 they are keyed by main quest step, not level (plans/MAIN_QUEST.md).
 - **Echo slots** read `world.erasures.length > 0` and `world.loop` (plans/ERASURE.md). Never triggered by a true death or the kill button.
 - **Falls:** the skull (`muerto.png`, found by name through `src/media.js`) is kept for a true death; a fall needs a new sprite of the wizard lying injured.
 - **Snapshots for the museums:** at each chapter save a small record (zone, background, NPC, level, key stats, the filled scroll text), not an image, so the save stays small. The final battle's snapshot includes the souls.

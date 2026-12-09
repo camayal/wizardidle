@@ -1,6 +1,6 @@
 # Tarot plan: the old reader's cabin
 
-The author chose tarot as the next build, before the story (2026-12-08). **Scope today (author):** a simple fortune reading, its art, stats and build steps. **Only one person reads the tarot: an old woman who lives in a hidden cabin in the Forest.** That keeps the visits rare and the spoilers few. The cards show on the same left-side zoom panel as the dice. **It is not a game:** no win, no payout, no game effect; the reading is flavour. Reading the future, omens and story links wait until the story is done (see *Later*).
+The author chose tarot as the next build, before the story (2026-12-08). **Scope today (author):** a simple fortune reading, its art, stats and build steps. **Only one person reads the tarot: an old woman who lives in a hidden cabin in the Forest.** That keeps the visits rare and the spoilers few. The cards show on the same left-side zoom panel as the dice. **It is not a game:** no win, no payout, no game effect; the reading is flavour. Reading the future, omens and story links wait until the story is done (see *Later*). **Reopened 2026-12-09 by the main quest** (plans/MAIN_QUEST.md): the flavour build stays as it is, and the main quest adds scripted story readings (see *Story readings*).
 
 **Starting point:** the author's standalone module `wizardidle-review/src/tarot.js` (written outside the team, no game imports). Today we take its deck, its card themes and its art paths; its story spread is parked. **No number here is final:** the fee, the find chance and the cooldown wait for playtests.
 
@@ -18,6 +18,7 @@ Decided by the author on 2026-12-08.
 | Panel layout | **Keep the 96×80 panel; three cards side by side on its cloth.** The artist sizes the cards to fit three exactly on the cloth (see *Artist needs*); the module's 63 px height is not binding |
 | Console icons and tiny faces | **None.** Card icons are impossible at text size: the console shows the reading text only. The scene table shows a few generic dummy tiny cards (one dummy for all), not the 78 faces |
 | Deck | **All 78 cards:** the module's 62 plus the 16 court cards (page, knight, queen, king of each suit; files like `wands_page`) |
+| Story role (2026-12-09, reopened by plans/MAIN_QUEST.md) | **Scripted readings in III, VIII and IX/X; she is the underworld's mouth.** The flavour readings above stay flavour; the story readings are separate main quest steps |
 
 ## The module: what today's build takes
 
@@ -28,7 +29,7 @@ Decided by the author on 2026-12-08.
 
 ## The old reader
 
-- **Who:** an old woman who has lived alone in the Forest longer than anyone remembers. Not a mage, not a sorceress, never called a "seer": the seers belong to the story (the red wax mark, the sorceress who wrote the prophecy), and mages leave from VII to 149. She is just old, and good with cards.
+- **Who:** an old woman who has lived alone in the Forest longer than anyone remembers. Not a mage, not a sorceress, never called a "seer": the seers belong to the story (the red wax mark, the sorceress who wrote the prophecy), and mages leave from VII to 149. To the player she is just old, and good with cards. **In the story she is the underworld's mouth** (decided 2026-12-09): nothing in her flavour readings shows it, and only IX reveals it.
 - **Her manner:** few words, dry, medieval. She takes her fee before the cards.
 - **One reader in the world** means one set of art, no per-house styles.
 
@@ -54,6 +55,20 @@ The wizard goes on his own; the player watches.
 6. **He leaves.** The panel closes, the scene fades back to the Forest, the smoke goes out and the cooldown starts.
 
 **Belief:** none. A reading never moves belief (faith plan: only your acts win an Atheist back).
+
+## Story readings (main quest, decided 2026-12-09)
+
+Three scripted readings, outside the flavour build, written with plans/MAIN_QUEST.md. Not built yet; texts to write.
+
+| Chapter | Reading | What it does |
+|---|---|---|
+| III | **The fork reading.** The quest leads him to her cabin (no rare search needed this once) | picks Fork 2: A, the Tower library; B, the seer's old apprentice |
+| VIII | **The false omen.** She sends him where the mob will find him | opens the lynching; the player cannot see the lie yet |
+| IX/X | **The reveal.** The cards show what she serves | the tarot is revealed as the underworld's tool; leads into "We would never have watched" (STORY.md X) |
+
+- The rules of *The reading* still hold (fee, three cards, text-only lines, third person, "god" avoided) unless a story reading needs a fixed card.
+- **Never spoil early:** each story reading speaks only of its own chapter.
+- The *Later* ideas (story faces, the Hermit with your face, the touch on a face-down card) are the natural tools for these readings.
 
 ## Stats (dev adds these, dotted names)
 
@@ -127,14 +142,14 @@ Every stat counts **per wizard and per world**; lines stay hidden while zero (st
 - **Chapter card swap** to match the script: VII the Tower, VIII-I the Hanged Man, VIII-II Death, X the Star reversed, the World after XI.
 - **Your touch on a face-down card** (faith): change it; a story card "will not turn", which foreshadows the final battle. Off in VII, X and XI. **The first thing to bring back:** today the reading is watch-only, and this is the cheapest way to give the player a part.
 - **Game effects from a reading** (suits leaning on crit, loot, heals, quest odds), with idle never punished.
-- **Who she is:** does she know his name before he says it (careful: the stranger already "smiled as if he knew your name" in II, so this beat would blur her with the healer)? Does she know the hooded stranger (who watches from the Forest at 40 and 70)? Is she the seer's teacher, or the seer's opposite? To decide with the story.
+- **Who she is:** *decided 2026-12-09: the underworld's mouth.* Still open: does she know his name before he says it (careful: the stranger already "smiled as if he knew your name" in II, so this beat would blur her with the healer)? Does she know the hooded stranger (who watches from the Forest at 40 and 70)? Is she the seer's teacher, or the seer's opposite? To decide with the story.
 - **Story beats:** the seer turns the World at XI; he tears the Hermit in X; she shuts her door after the lynching; the black museum shows his last card; story faces (the Star with the candle out, the Hermit with your face). An echo line after an erasure only.
 - **Card games** in the dice houses or taverns, and the Tower games in the king's time (author's note, 2026-11-27).
 
 ## Gaps and contradictions found (report)
 
 1. **Two cabins in the Forest.** The healer's cabin is your cabin, *never found again*; the reader's cabin is found and remembered. They must look different (see *The cabin*), and no text should let the player think the reader's cabin is the healer's.
-2. **The staff after the lynching:** in STORY.md only VIII part II (*on death during the lynching*) has the seer carry the staff away, and XI needs it in Heidan. If he survives to 150 without falling, nothing takes the staff.
+2. **The staff after the lynching:** in STORY.md only VIII part II (*on death during the lynching*) has the seer carry the staff away, and XI needs it in Heidan. If he survives to 150 without falling, nothing takes the staff. *Fixed by the main quest (2026-12-09): under her curse he always falls, so the staff is always taken.*
 3. **"Seer" is used three ways in STORY.md** (the seers' red wax mark, the red-eyed sorceress who wrote the prophecy, the seer of Heidan); it reads as one person but never says so.
 4. **Another card game is already planned:** `docs/ideas/extras.md` (1–6 playing cards against tavern NPCs, the `cardCombat()` stub) and `PROFESSIONS.md` (the tavern keeper hosts "later, the card game"). The reading does not replace it; those lines stay until the author decides.
 5. **The module's "78 cards" was 62;** the court cards are now added by this plan.
@@ -143,4 +158,4 @@ Every stat counts **per wizard and per world**; lines stay hidden while zero (st
 
 ## Open questions
 
-None block today's build. Later questions come with the story (see *Later*).
+None block today's build. The story readings' texts and their cards come with the main quest (see *Story readings*); the rest with the story (see *Later*).
