@@ -18,6 +18,7 @@ import { travelOverrides, travelRoads } from './data/travelOverrides.js';
 import { portalScene, towerLocked, TOWER_STAGE } from './data/towerFloors.js';
 import { isCastleRoom } from './data/castleRooms.js';
 import { state } from './state.js';
+import { wallsClosed } from './mainQuest.js';
 import { SECRET_ROUTES } from './data/secretRoutes.js';
 
 // Manual verdicts of a pair of stages (see data/travel.json); the dev tools edit this object.
@@ -233,7 +234,7 @@ function pointSpot(name) {
 // The stages he may go to in another zone, from the manual links; none linked yet: the old typed list.
 function destinations(stage) {
     const z = places[stage].zone, list = linked(stage).filter(n => places[n].zone !== z);
-    return (list.length ? list : oldList(stage, 'destinations')).filter((n) => !sealed(n));
+    return (list.length ? list : oldList(stage, 'destinations')).filter((n) => !sealed(n) && !wallsClosed(places[n].zone));
 }
 
 // The stages he may walk to inside his zone, from the manual links; none linked yet: the old typed list.

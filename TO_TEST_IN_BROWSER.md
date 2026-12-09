@@ -184,3 +184,4 @@ Quest X on the map: take a quest that names its place, open the map; the red X s
 - Chapter I scroll (2026-12-09): reach level 10 (or run the chapter from the console): the scroll shows place, path and faith lines instead of an empty page.
 - Sparing (2026-12-09): in the console set `enemyTypes.el_pillo.spareable = true` (import data/enemies.js) and fight rogues: sometimes the wizard lets one go (console line, no XP), Stats shows 'Enemies he spared'.
 - Citizens (2026-12-09): console `(await import('./src/mainQuest.js')).setFlag('rampage')`, walk the City, Town or Desert: about half the fights are a citizen (a stranger picture, 1 HP), Stats shows 'Citizens struck down'.
+- Chapter I walls (2026-12-09): with the Path A step 'A lost caravaner' on (setPath('A') then push the prologue and fork), the map offers no walk to the City, Town, Castle or Tower, and errands never name them; after the escort is done they open again.

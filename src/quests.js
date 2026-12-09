@@ -30,7 +30,7 @@ import { etymosBroken, FRAGMENT_LINE, fragmentsHere } from './fragments.js';
 import { PORTALS, PORTAL_OPENS_AT } from './data/portals.js';
 import { activatePortal, portalOn } from './secretRoutes.js';
 import { secondaryScrollHtml } from './ui/scrollCards.js';
-import { flag, mainStep, pushText, completeStep } from './mainQuest.js';
+import { flag, mainStep, pushText, completeStep, wallsClosed } from './mainQuest.js';
 import { unlockRescuer } from './rescuers.js';
 
 const here = () => state.zone.current + state.zone.stage;
@@ -39,7 +39,7 @@ export const qs = () => (state.quests = state.quests || { queue: [], log: [], pe
 
 // ---- the places a quest can name ----
 
-const hasStages = (z) => byName[`${z}1`] !== undefined;
+const hasStages = (z) => byName[`${z}1`] !== undefined && !wallsClosed(z);      // a zone the story keeps shut (Chapter I walls) is never named by an errand
 const stagesOf = (z) => Object.keys(places).filter((n) => places[n].zone === z && byName[n] !== undefined);
 const ZONES = () => Object.keys(zones).filter(hasStages);
 const SHRINE_ZONES = () => ZONES().filter((z) => places[`${z}_altar`]);
