@@ -73,3 +73,17 @@
 3. Chapter IV steps: set flag `rampage` after the Dueñon wake, clear it at V (the chain), blackout, V wake; Chapter I steps for Paths B and C (author texts needed); real steps per chapter in mainSteps.js.
 4. Still from the 18 answers: Q3 Volcano flag block set by the chain, Q5 shrines/orders closed by the chain, Q6 Tower floors gate by flag (set by the chain), Q7 bots per quest kind, Q11 item card second line (robe duplicate guard).
 5. Other todos: HOME_SCENES picks (wagon first), spare scenes el_pantano11 and el_bosque11, map marks for found caravan/hut, Mine wall and surface mouth two-state art, bots to play the Path A escort (`story=1`).
+
+## NEXT SESSION (written 2026-12-09, the author clears the context): finish Chapter I, nothing left pending
+
+Goal: Chapter I complete, no stand-ins. Read docs/plans/MAIN_QUEST_STATUS.md first. Chapter I todos, in order:
+1. **Paths B and C real tasks.** Today `shelter` and `hut` end by walking into the Forest or Swamp. Design each as a task like Path A's (ask the author with options, or take the author's Main Quest Structure.txt in the review drop if it says), with its scroll/card text; Path C's step unlocks the shaman, Path B has no rescuer (finds one later at random).
+2. **Home buff** (campfire icon `rescuer_campfire` in ui/camp.js exists, approved): rest at the home gives a buff; what it gives needs the author's answer (options). Stats and map mark for home are part of it.
+3. **Revive looks** for the wagon (Path A) and the shelter (Path B); the hut interior is done (src/homes.js composeHome).
+4. **Home scenes:** `HOME_SCENES` (src/homes.js) needs the author's picks, wagon first; the author picks by eye with Art mode or composeHome.
+5. **Spare scenes** el_pantano11 and el_bosque11: the author links them in Modes > Travel; put something in them (a camp for the wagon, the shelter?).
+6. **Map marks:** art for the found caravan and the hut (cabin picture is the stand-in in src/mapMarks.js CAMP): ask the artist.
+7. **Chapter I's scroll text** exists (story.js chapterOneText); open it by the step, not by level 10 (the story.js lvl10 entry still triggers by level).
+8. **Provisions:** parked by the author until the eating system; leave it, it is in dev-notes.
+9. Bots (`story=1`) pass B and C steps; add a test line to TO_TEST_IN_BROWSER.md for each new thing.
+Not for Chapter I: Chapters II to V gaps are in MAIN_QUEST_STATUS.md (the author's decisions for III are in MAIN_QUEST.md Decisions: heist = Tower floor 3 Library, Fork 2 B = the apprentice hiding in the Castle).

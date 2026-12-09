@@ -142,6 +142,7 @@ Questions 1 to 29 were answered on 2026-12-09 (see *Decisions*). Not asked yet: 
 | 2026-12-09 | 27. Who knows about the rampage | **No one saw. In VIII the seer tells the mob, and the riot becomes the lynching** |
 | 2026-12-09 | 28. The ghost rescuer | **It counts as a rescuer: once a ghost can lift him, Path B's "no rescuer, no true death" protection ends** |
 | 2026-12-09 | Protection escorts | **Who: any road stranger (the same escort quests as the side ones). A fall during a Protection escort fails it (unlike Path A's, where the escorted helps him up); he must then do another escort, the same retry rule as the other two atonements (Penance, Restitution).** Dev note: today a main escort is never lost on a fall (`target.main`), so Fork 3's escorts need a flag that tells them apart from Path A's |
+| 2026-12-09 | Chapter III details | **The heist library is the Tower's floor 3 Library (floor 5's Grand library is close by at that moment). Fork 2 B, the apprentice: any mage or sorceress, hiding in the Castle. Task chain: help her by killing some enemies there to finish a spell study, then fetch a fungus from the Swamp, then escort her out of the Castle.** |
 | 2026-12-09 | 29. How the seer knows | **Through a survivor she found: one stranger lived through the rampage and told her.** A story beat, no new sprite planned |
 
 ## The robes as inventory items (Decisions 14 and 19)

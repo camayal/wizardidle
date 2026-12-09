@@ -649,3 +649,4 @@ All scenes are tall now: short art archived in wizardidle-old-ideas/short-scenes
 - 2026-12-09 (dev): main quest steering (quests.js mainTarget, used by mode() and steer() only while no errand is on); Chapter II real (step `devotion`, goal `shrine` finished in onShrine; shrinesClosed/ordersClosed set in the prologue, cleared when II opens; mainQuest.js hasGoal). Chapter III stays a pushed-on card until Fork 2 (scripted tarot reading, Tower library) is built.
 
 - 2026-12-09 (dev): fixed mainSteps.js (unescaped apostrophes); wrote docs/plans/MAIN_QUEST_STATUS.md, the per-chapter list of what is missing.
+- 2026-12-09 (dev): recorded the Chapter III answers (floor 3 heist; apprentice in the Castle: spell study, Swamp fungus, escort out) and wrote the Chapter I next-session list in MAIN_QUEST_dev_answers.md.
