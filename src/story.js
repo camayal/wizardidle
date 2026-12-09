@@ -10,6 +10,8 @@ import { clearNPC, drawWizard, loadBackground, loadNPC, printIn, showStage, wiza
 const print = printIn('journey');      // the console category (Settings: Text in the console)
 import { counterText, scrollClose, scrollOpen } from './ui/scrolls.js';
 import { el } from './ui/dom.js';
+import { beliefLevel } from './belief.js';
+import { mainPath } from './mainQuest.js';
 
 //////////////////////////////////////////////////////////
 //██╗  ██╗██╗███████╗████████╗ ██████╗ ██████╗ ██╗   ██╗//
@@ -22,6 +24,19 @@ import { el } from './ui/dom.js';
 // The story: one entry per level that has a chapter or a story event.
 
 // text "NA" means the level only runs an event, without showing a chapter scroll.
+// Chapter I (docs/STORY.md): <place> by where he stands, <path> by Fork 1, <faith> by his belief. <echo> (a repeated loop) waits for the loops.
+const PLACE = { open: ['la_Pradera'], wild: ['el_Bosque', 'el_Pantano'], cold: ['la_Tundra'], hot: ['el_Desierto', 'las_Dunas'], deep: ['la_Mina', 'la_Cueva', 'la_Gruta'], walls: ['la_Ciudad', 'el_Poblado', 'el_Castillo', 'la_Torre'] };
+const PLACE_TEXT = { open: 'The open road', wild: 'The forest mud', cold: 'The frozen waste', hot: 'The burning sand', deep: 'The dark under the earth', walls: 'Every locked door' };
+const PATH_TEXT = { A: "Every time he falls, he wakes by the caravan's fire, under someone else's blanket. The drivers only shrug: he was here at dawn.", B: "Every time he falls, a hooded healer carries him to a cabin he can never find again. He never sees the healer's face.", C: "Every time he falls, he wakes in the shaman's hut, smoke in his hair. The spirits are not done with him, the shaman says." };
+const FAITH_TEXT = { devout: 'He thanks you anyway, every night, for things he cannot name.', believer: 'He has started to wonder.', doubter: 'He has started to wonder if anyone is there at all.', atheist: 'He has decided that no one is. He is wrong.' };
+function chapterOneText() {
+    const kind = Object.keys(PLACE).find((k) => PLACE[k].includes(state.zone.current)) || 'open';
+    return '<span class="titles" id="historyTitle">Chapter I</span>~~THE EXILE~~<br>' +
+        `${PLACE_TEXT[kind]} has taught him what the Tower never did: hunger, fear, the weight of a staff swung in anger.<br><br>` +
+        'He talks to you at night. Small things. The cold. The slimes. Why Midas read the sentence himself, and never once looked at him.<br><br>' +
+        `${PATH_TEXT[mainPath()] || PATH_TEXT.B}<br><br>${FAITH_TEXT[beliefLevel()] || FAITH_TEXT.believer}<br>`;
+}
+
 const chapter = {
     lvl1:{
         text:'<span class="titles" id="historyTitle">Prologue</span>~~THE BEGINNING~~<br>',
@@ -30,7 +45,7 @@ const chapter = {
         }
     },
     lvl10:{
-        text:'<span class="titles" id="historyTitle">Chapter I</span>~~~~<br>',
+        text: () => chapterOneText(),
         event: function(){
             // story text only, no event
         }
@@ -288,7 +303,7 @@ function chapterRead(){
 // Write the current chapter's text into the scroll once it has opened.
 function updateHistory(){
    el("scrollBackCenter").removeEventListener("transitionend", updateHistory)
-   el('innerTextScroll').innerHTML= shownChapter.text;
+   el('innerTextScroll').innerHTML= typeof shownChapter.text == 'function' ? shownChapter.text() : shownChapter.text;
    el("innerTextScroll").style.display = "block";
    el("historyTitle").style.fontSize = `${ui.em * 2.5}px`;
    el("historyTitle").style.lineHeight = `${ui.em * 2.5}px`;

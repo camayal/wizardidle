@@ -1,5 +1,7 @@
 # Changelog
 
+- The Chapter I scroll (level 10) now has its text from STORY.md: the first line names where he stands (the open road, the forest mud, the frozen waste...), the fall line follows his Fork 1 path (the caravan's fire, the hooded healer or the shaman's hut) and the last line follows his belief. The repeated-loop line waits for the loops.
+
 - The main quest now runs from the first day: every wizard starts at the prologue (a card with a push button above the errands). Path A (the road) has its first real step: a stranger who lost his caravan walks behind him to the camp in the Prairie. Reaching it opens the caravan as a rescuer and moves the chain on; the card has no push button on this step, and a fall does not lose it. Finishing Fork 1 now also locks the caravan and the shaman until he helps them. The Stats page counts caravaners walked home.
 
 - Escorts are for the strangers on the road: the stranger who walks in and asks for help is the one who then walks behind him (strangers ask for escorts three times as often as an inn or a board does). The traveller walks with the same little hop the strangers and enemies use to arrive, made in code, so every stranger can be escorted with no new art. New achievement: Safe passage, for finishing an escort.

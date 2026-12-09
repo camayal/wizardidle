@@ -181,3 +181,4 @@ Quest X on the map: take a quest that names its place, open the map; the red X s
 - Main quest: push through the prologue and fork1; Stats shows 'Path taken' matching his personality.
 - Escort: take an escort errand; the traveller walks behind him, hides when a fight starts, comes back after; Blink (walk_obstacle scene) and a portal take them along; falling loses the quest.
 - Main quest Path A (2026-12-09): new wizard shows the Prologue card; push twice (path from personality). Console `(await import('./src/mainQuest.js')).setPath('A')` before the second push to force A: card 'A lost caravaner' with no button, an escort errand appears, the stranger walks behind him to la_Pradera2, arrival finishes it and the card goes.
+- Chapter I scroll (2026-12-09): reach level 10 (or run the chapter from the console): the scroll shows place, path and faith lines instead of an empty page.
