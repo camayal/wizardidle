@@ -3,6 +3,8 @@
 // Flags are plain names set by story steps; the game reads them where the story changes a rule:
 //   midasDead      Midas died in a fight (combat.js)
 //   shrinesClosed  every shrine turns him away (belief.js shrineChance, quests.js)   ordersClosed  the god's orders are barred (quests.js)
+//   rescuersLocked the caravan and the shaman only revive once unlocked (Path A or C done, or found at random and paid; rescuers.js)
+//   volcanoSealed  the Volcano's stages are never offered (travelGraph.js) until the story clears it
 //   towerUpper     the Tower's floors 4 to 7 and the throne room are open, whatever his level  towerB2  Basement 2 is open (data/towerFloors.js)
 // Nothing sets the path or the closing/opening flags yet: the chain that does is still to be built.
 import { state } from './state.js';

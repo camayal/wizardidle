@@ -11,7 +11,7 @@ import { zones } from './data/zones.js';
 import { destinations } from './travelGraph.js';
 import { fx, clearNPC, loadNPC, loadBackground, npcVisit, printIn, showStage, sleepInDark, updateHeading, walkLeftThroughScene, wizardName } from './ui/render.js';
 import { pickDream } from './dream.js';
-import { homeSpot } from './mainQuest.js';
+import { homeSpot, flag, mainPath } from './mainQuest.js';
 import { run, ui } from './runtime.js';
 import { hideTableau, showTableau } from './ui/camp.js';
 import { markup } from './ui/text.js';
@@ -59,7 +59,36 @@ export function pickRescuer() {
     }
     const home = homeSpot();        // Path A: always the caravan, Path C: always the shaman (src/mainQuest.js)
     const kind = home ? home.rescuer : BY_ZONE[state.zone.current];
+    if (kind && !home && rescuerLocked(kind)) return null;      // the story keeps them locked until he helped them
     return kind ? { who: kind, ...RESCUERS[kind] } : null;
+}
+
+// ---- the caravan and the shaman start locked in the main quest (flag `rescuersLocked`) ----
+// Path A done unlocks the caravan, Path C done the shaman (the chain calls `unlockRescuer`); a wizard who did not take that path can still meet
+// them by chance, once Fork 1 has a path: the caravan parked in an open scene, the shaman's hut in the Swamp. He helps them with gold and they revive him from then on.
+const FIND_ZONES = { pagan: CAMP_ZONES, shaman: new Set(["el_Pantano"]) };
+const NAMES = { pagan: "a pagan caravan parked beside the road", shaman: "a shaman's hut half hidden in the reeds" };
+export const rescuerLocked = (kind) => flag("rescuersLocked") && (kind == "pagan" || kind == "shaman") && !unlockedRescuers()[kind];
+const unlockedRescuers = () => (state.main && (state.main.rescuers = state.main.rescuers || {})) || {};
+export function unlockRescuer(kind) {
+    if (!unlockedRescuers()[kind]) { unlockedRescuers()[kind] = true; stats.count(`rescuer.unlocked.${kind}`); }
+}
+// Called on each explore event: with a path chosen, a locked rescuer may turn up. Console only; the gold he gives opens the rescuer.
+export function rescuerFind() {
+    if (!flag("rescuersLocked") || !mainPath() || run.towerWalk) return false;
+    for (const kind of ["pagan", "shaman"]) {
+        if (!rescuerLocked(kind) || !FIND_ZONES[kind].has(state.zone.current) || Math.random() >= config.rescuer.pFind) continue;
+        const cost = Math.max(config.rescuer.findMin, Math.round(state.player.gold * config.rescuer.findShare));
+        stats.count(`rescuer.met.${kind}`);
+        if (state.player.gold < cost) { print(`<i>${wizardName()} comes upon ${NAMES[kind]}, but has nothing to give them</i>`); return false; }
+        state.player.gold -= cost;
+        stats.add("gold.givenToRescuers", cost);
+        updateHeading();
+        unlockRescuer(kind);
+        print(`<i>${wizardName()} comes upon ${NAMES[kind]} and helps them with ${cost} gold. They will take him in if he falls</i>`);
+        return true;
+    }
+    return false;
 }
 
 // Path A and C: the revive lands at the caravan's camp or the shaman's hut. False when the path has no such home.

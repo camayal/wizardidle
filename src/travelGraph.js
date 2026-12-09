@@ -163,7 +163,10 @@ function linkMap() {
 // The Tower's story locks (towerFloors.js): a room the story keeps shut is never offered, and the portal room shows only the look the
 // story has reached (portalScene). Both read the wizard's level, like the story.
 const PORTAL_LOOKS = [TOWER_STAGE.la_torre_portales, TOWER_STAGE.la_torre_portales_sellado];
-const shut = (n) => !secretEnds().has(n) && towerLocked(n, state.player.lvl, state.main && state.main.flags) || (PORTAL_LOOKS.includes(n) && n !== portalScene(state.player.lvl));
+// Places the main quest seals by a story flag (src/mainQuest.js): the Volcano while `volcanoSealed` is on (the Mine's wall and the surface mouth stay
+// shut until the story clears it). Off by default, so the Volcano is open until the story seals it.
+const sealed = (n) => !!(places[n] && places[n].zone === 'el_Volcan' && state.main && state.main.flags && state.main.flags.volcanoSealed);
+const shut = (n) => sealed(n) || !secretEnds().has(n) && towerLocked(n, state.player.lvl, state.main && state.main.flags) || (PORTAL_LOOKS.includes(n) && n !== portalScene(state.player.lvl));
 
 function linked(stage) {
     const nb = linkMap();
@@ -230,13 +233,13 @@ function pointSpot(name) {
 // The stages he may go to in another zone, from the manual links; none linked yet: the old typed list.
 function destinations(stage) {
     const z = places[stage].zone, list = linked(stage).filter(n => places[n].zone !== z);
-    return list.length ? list : oldList(stage, 'destinations');
+    return (list.length ? list : oldList(stage, 'destinations')).filter((n) => !sealed(n));
 }
 
 // The stages he may walk to inside his zone, from the manual links; none linked yet: the old typed list.
 function moves(stage) {
     const z = places[stage].zone, list = linked(stage).filter(n => places[n].zone === z);
-    return list.length ? list : oldList(stage, 'moves');
+    return (list.length ? list : oldList(stage, 'moves')).filter((n) => !sealed(n));
 }
 
 // The typed strings of zones.js (kept for stages not linked yet); a new stage with none borrows its zone's first stage.

@@ -116,6 +116,9 @@ function revivalsSection() {
     return section('Getting back up') +
         line('By your touch', n(stats.get('god.touches'))) +
         line('Alone', n(stats.get('revive.alone'))) +
+        (stats.get('rescuer.unlocked.pagan') ? line('Caravan helped', n(stats.get('rescuer.unlocked.pagan'))) : '') +
+        (stats.get('rescuer.unlocked.shaman') ? line('Shaman helped', n(stats.get('rescuer.unlocked.shaman'))) : '') +
+        (stats.get('gold.givenToRescuers') ? line('Gold given to rescuers', n(stats.get('gold.givenToRescuers'))) : '') +
         (by.length ? line('By a rescuer', n(by.reduce((sum, [, value]) => sum + value, 0))) + rows : '');
 }
 

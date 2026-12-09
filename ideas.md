@@ -10,6 +10,7 @@ The index of Wizard Idle v2: where the project stands, one line per idea, and th
 
 ## Where we are
 
+- Q3 and Q16 (2026-12-09): flag volcanoSealed hides el_Volcan from travelGraph (moves/destinations/linked); flag rescuersLocked + state.main.rescuers + rescuerFind() (config.rescuer.pFind/findShare/findMin placeholders). The underground passage into the Tower already works as a secret route (data/secretRoutes.js). Todo: map marks for the found caravan/hut, the Mine wall and surface mouth two-state art.
 - Main quest slot (2026-12-09): state.main.step/done, src/data/mainSteps.js (placeholder prologue + fork1), card above Errands in quests.js, push button in scrolls.js; startMain/completeStep/pushStep in mainQuest.js. Next: real steps per chapter, the Fork 1 pick, the step goals.
 - Main quest rules (2026-12-09): src/mainQuest.js (path + flags in state.main); revive home for paths A and C, shrine/order closing flags, midasDead, Tower flags towerUpper/towerB2, robe second lines, HOME_SCENES whitelist; todos in docs/plans/MAIN_QUEST_dev_answers.md.
 - **Branch:** `dev-repo` (v2 work). `main` is the live site, so merge only when playable.

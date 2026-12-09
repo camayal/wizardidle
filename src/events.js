@@ -23,6 +23,7 @@ import { counterText } from './ui/scrolls.js';
 import { playExit } from './ui/entrances.js';
 import { beginDiceVisit, enterDiceHouse } from './minigames/diceHouse.js';
 import { tarotVisit } from './tarot.js';
+import { rescuerFind } from './rescuers.js';
 import { artefactFound } from './bossEffects.js';
 import { prismFound } from './spectra.js';
 import { cabinSpot } from './cabin.js';
@@ -271,6 +272,7 @@ function exploreEV() {
         startEvent(changeLocality);
         return;
     }
+    rescuerFind();      // a locked rescuer turns up (main quest, src/rescuers.js): a console beat
     if (tarotVisit()) return;       // the old reader's cabin in the Forest: finds it (rare), or knocks at her door (src/tarot.js)
     //Evalue if booty or not
     let textDice;

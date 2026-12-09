@@ -94,6 +94,8 @@ export const config = {
         ghostChance: 0.05,         // a fallen wizard's ghost lifts him up, if the cemetery has any
         shamanShare: 0.03,         // the shaman asks reagents or gold (reagents wait for the professions): this share of his gold (placeholder)
         thanksShare: 0.05,         // the wizard leaves the pagan caravan this share of his gold when it has saved him (placeholder, at least 1 when he has any)
+        pFind: 0.03,               // per explore event, with the rescuers locked (main quest): he meets the caravan or the shaman's hut (placeholder, playtest)
+        findShare: 0.1, findMin: 20,    // what helping them costs: this share of his gold, at least findMin (placeholders)
         atheistMs: 60000,          // an Atheist is rescued sooner (the others wait selfrevivetime, 2 minutes)
     },
     milestone: {
