@@ -3541,3 +3541,8 @@ this is also helpful for tarot
 - Gruta (2026-11-24): the Cave to la_Gruta3 mouth (mouth_gruta_cueva) and the big canyon entrance (mouth_dunas-pradera_gruta, front overlays; ground side joins la_Pradera13 and las_Dunas5, the inside joins la_Gruta1 and 2) are wired; untested in a browser. The author moves the map points in Travel mode if needed.
 
 Dev note on the portal swap: in la_torre_portales (open and sealed, _off and the lit layers) the order is green Forest, amber Heidan, big purple Swamp, palantir, blue City, orange Desert. The purple arch is wider than the blue one, so it is a redraw, not a mirror; the exit spots in src/data/hotspots.js follow once the art is in.
+- 2026-12-08 art: big dice for the other two tables. Poblado = wood, Desierto = bone (the City keeps the current d1..d6). 20x20 each, six per style, named dice_big_poblado_1..6 and dice_big_desierto_1..6 in img/places/dice/; code already picks them up and falls back to the plain dice until they exist.
+
+## Big dice recolors: poblado wood, desierto bone (artist, 2026-12-08) - awaiting author
+review/dice_big/dice_big_poblado_1..6.png (wood, burnt pips) and dice_big_desierto_1..6.png (bone, brown pips): 20x20, 1 frame, recolors of img/objects/d1..d6 (same pips/outline). On approval dev copies them to img/places/dice/ under the same names. Contact sheet: review/dice_big/dice_big_contact.png.
+
