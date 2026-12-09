@@ -151,6 +151,8 @@ function defeatEnemy() {
         stats.count("kill.enemies", 1, { world: true });
         stats.count(`kill.sprite.${fight.enemyAndNumber}`);
     }
+    // humanoids count for the staff's rampage (MAIN_QUEST decisions 18 and 26), except in Heidan and Dueñon
+    if (enemyTypes[fight.enemy]?.humanoid && state.zone.current !== "el_Heidan" && state.zone.current !== "el_Duenon") stats.count("kill.humanoids");
     stats.count("combat.combo");
     updateLongestCombo();
     recordWin(rounds);

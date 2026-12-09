@@ -46,7 +46,7 @@
 - **Q10 escort:** delivery exists (quests.js); a companion walking beside him is new (steer, bubbles). Also IX healer companion.
 - **Q12 spare an enemy:** the enemy touch only weakens (`handWeakenEnemy`) or hurts; add a "spared" outcome (hunters, riot meter).
 - **Q13 story slots:** story.js is keyed by level; add a `⟨path⟩` slot and step keys; the I texts need replacing by hand.
-- **Q14 humanoid tag:** add a `humanoid` flag per enemy family (data/enemies.js), except Heidan and Dueñon, for the rampage kill count.
+- **Q14 humanoid tag:** DONE 2026-12-09: `humanoid:true` on ten families in data/enemies.js (orcs, ogres, demons left out: author may add), stat `kill.humanoids` skips Heidan and Dueñon (combat.js).
 - **Q15 stranger enemy:** a one-spell enemy for City, Town and Desert; reuse NPC art.
 - **Q17 no true death without a rescuer:** with no rescuer `pickRescuer` returns null and he gets up alone after the dark; check what a dead wizard does and clamp (Path B: healer carries him).
 
