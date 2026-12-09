@@ -13,7 +13,7 @@ import { endEvent, nextEvent, startEvent } from './events.js';
 import { enterPlace, leavePlace, printIn, showStage, updateHeading, wizardName } from './ui/render.js';
 import { CABIN_BG, clearSpread, layOut, turn } from './ui/tarotTable.js';
 import { showTarotZoom } from './ui/diceTable.js';
-import { DECK, deal3, readingLine } from './data/tarot.js';
+import { DECK, closingLine, deal3, readingLine } from './data/tarot.js';
 const print = printIn('journey');      // the console category (Settings: Text in the console)
 
 let hand = [];                // the three cards of this reading
@@ -76,7 +76,7 @@ function reading() {
         if (card.suit === 'major') stats.count('tarot.majors');
         stats.first(`tarot.first.${card.id}`);
     } else if (step === 7) {
-        print(`<i>"That is all the cards will say,"</i> she tells him, <i>and gathers them up</i>`);
+        print(`<i>${closingLine(hand)}</i> She gathers the cards up.`);
         stats.count('tarot.readings');
         own().lastLvl = state.player.lvl;
         logro.set(logro.logro_tarotfirst);

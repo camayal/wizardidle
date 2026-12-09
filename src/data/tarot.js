@@ -51,6 +51,25 @@ export function deal3(random = Math.random) {
     return hand;
 }
 
-// What she says as a card turns: third person about the wizard, medieval and dry, about the card and never the story. `place` is 0, 1 or 2.
-const OPENERS = ['Behind him: ', 'Beside him: ', 'Before him: '];
-export const readingLine = (card, place) => `${OPENERS[place]}<b>${card.name}</b>, she mutters. ${card.theme.charAt(0).toUpperCase()}${card.theme.slice(1)}.`;
+// What she says as a card turns: third person about the wizard, medieval and dry, about the card and never the story. `place` is 0, 1 or 2
+// (behind him, beside him, before him); the opener, the way she says it and the closing change from reading to reading.
+const pick = (list, random) => list[Math.floor(random() * list.length)];
+const OPENERS = [
+    ['Behind him: ', 'What lies behind him: ', 'The road he has walked: ', 'She turns the first card slowly. '],
+    ['Beside him: ', 'What walks with him now: ', 'The card at his side: ', 'The second card, she taps twice. '],
+    ['Before him: ', 'What waits on his road: ', 'The last card, and the one she likes least to turn: ', 'She holds the third card a moment. '],
+];
+const SAYS = ['she mutters', 'she murmurs', 'she says, low', 'she says, and sniffs', 'she tells the candle'];
+const cap = (text) => text.charAt(0).toUpperCase() + text.slice(1);
+// The suit cards read as "<rank> in matters of <suit>": a beginning in matters of feeling and connection.
+const about = (card) => card.suit === 'major' || /^(a young|a rider|a steady|a ruler)/.test(card.theme) ? card.theme : card.theme.replace(' of ', ' in matters of ');
+export const readingLine = (card, place, random = Math.random) => `${pick(OPENERS[place], random)}<b>${card.name}</b>, ${pick(SAYS, random)}. ${cap(about(card))}.`;
+
+// Her last word, by how many great cards (major arcana) came up among the three.
+const CLOSINGS = [
+    ['Small things, mostly. A road is made of small things.', 'Nothing grand today. Be glad of it.', 'Plain cards. Plain days are no bad thing.'],
+    ['One great card among them. Mind it.', 'A single great card. It will not be the last he sees of it.', 'Only one of the great ones. Enough, for most.'],
+    ['Two of the great ones at once. The cards are not idle with this one.', 'Two great cards. She does not say what she thinks of that.'],
+    ['Three great cards together. She has seen that only a few times in her long life.', 'All three of the great ones. She is quiet for a long while.'],
+];
+export const closingLine = (hand, random = Math.random) => pick(CLOSINGS[hand.filter((c) => c.suit === 'major').length], random);
