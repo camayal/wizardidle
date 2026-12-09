@@ -1,6 +1,7 @@
 # Changelog
 
 - The dice houses have a second game, Sevens: six dice, any two that add up to seven are set aside, the most sevens wins and loose dice break a tie. The City has it, so does the desert tent; each house's gambler plays it his own way. A visit now picks its game, favours the house's own, stays on a game after a win and tries another after a loss. The stats page counts Sevens games, house visits and the longest winning run.
+- The magnified dice table now disappears as the wizard leaves the dice house.
 - Fixed a notice board or wanted post appearing at the top of a portal tower: nothing is posted in a tower now.
 - An old woman who reads the tarot lives in a hidden cabin in the Forest. A rare search finds the path to it (it then shows on the map); after that he knocks at her door once in a while, pays a fee and watches her turn three cards on the magnified table, each with a short reading line in the console. It is only fortune telling: nothing changes in the game. The cards, the cabin and the table use plain stand-ins until the art is drawn. Two achievements and a new section on the Stats page come with it.
 - The dice sound changes with the table: a lower wooden knock in the poblado's dice house, a sharper bone click in the desert, the usual roll in the City. The wood and bone houses also have their own big dice on the magnified table.

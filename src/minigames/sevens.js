@@ -53,11 +53,19 @@ function turnBeats(name, who, turn, byWizard) {
     return beats;
 }
 
+// Dev tests (config.balance.sevensRig): dice that always show the same faces in turn.
+const RIGS = { allFirst: [6, 1, 5, 2, 4, 3], tie: [1] };
+function rigged() {
+    const faces = RIGS[run.diceTest.rig];
+    let i = 0;
+    return faces ? () => (faces[i++ % faces.length] - 1) / 6 + 0.01 : null;
+}
+
 // Start a game of Sevens: place the bet, play both turns up front with the rules, then show them one beat per tick.
 function sevens() {
     setDiceCount(6);
     clearDice();
-    const habit = HABIT[state.zone.current] || 'sharp', level = beliefLevel(), rng = Math.random;
+    const habit = HABIT[state.zone.current] || 'sharp', level = beliefLevel(), rng = rigged() || Math.random;
     const bet = getRandomInt(state.player.gold * 0.1, state.player.gold * 0.5);
     playSound('coins');
     state.player.gold -= bet;
@@ -69,7 +77,7 @@ function sevens() {
     print(`${wizardName()} sits down for sevens with a bet of ${ui.goldIcon}${roundNumbertoLetter(bet)}`);
 
     const mine = playTurn(rng, (s) => wizardKeeps(level, s));
-    const theirs = mine.allFirst ? null : playTurn(rng, (s) => gamblerKeeps(habit, s, mine, rng));
+    const theirs = mine.allFirst ? null : playTurn(rng, (s) => gamblerKeeps(habit, s, mine, Math.random));
     const beats = [...turnBeats(`${wizardName()} `, 'wizard', mine, true), ...(theirs ? turnBeats(GAMBLER, 'gambler', theirs, false) : [])];
     let step = 0;
     loop.stop('event');

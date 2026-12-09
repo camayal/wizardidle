@@ -297,6 +297,83 @@ const scenarios = [
         },
     },
     {
+        name: 'Dice: Sevens (City)',
+        check: 'Plays Sevens at the red table: six big dice, each seven pushed together in one column, the sixth die rests on the small table too; the gambler plays sharp; the result is paid; the zoom panel is gone once he walks out.',
+        setup() {
+            moveTo('la_Ciudad');
+            override('balance', { pDados: 1, pDadosAgain: 0, diceForce: 'sevens' });
+            override('baseStats', { pBotin: 0 });
+            state.player.gold = Math.max(state.player.gold, 1000);
+            return { event: EVENT.explore };
+        },
+    },
+    {
+        name: 'Dice: Sevens (desert tent)',
+        check: 'Sevens at the bone table (bold gambler: he always rerolls on the last roll); the zoom panel is gone once he walks out.',
+        setup() {
+            moveTo('el_Desierto');
+            override('balance', { pDados: 1, pDadosAgain: 0, diceForce: 'sevens' });
+            override('baseStats', { pBotin: 0 });
+            state.player.gold = Math.max(state.player.gold, 1000);
+            return { event: EVENT.explore };
+        },
+    },
+    {
+        name: 'Dice: Sevens all round (City)',
+        check: 'Three sevens on his first roll: the game ends at once, the gambler does not roll, the bet pays a bonus; the zoom panel is gone once he walks out.',
+        setup() {
+            moveTo('la_Ciudad');
+            override('balance', { pDados: 1, pDadosAgain: 0, diceForce: 'sevens', sevensRig: 'allFirst' });
+            override('baseStats', { pBotin: 0 });
+            state.player.gold = Math.max(state.player.gold, 1000);
+            return { event: EVENT.explore };
+        },
+    },
+    {
+        name: 'Dice: Sevens tie (City)',
+        check: 'Nobody finds a seven, equal loose dice: nobody wins and the bet comes back; the zoom panel is gone once he walks out.',
+        setup() {
+            moveTo('la_Ciudad');
+            override('balance', { pDados: 1, pDadosAgain: 0, diceForce: 'sevens', sevensRig: 'tie' });
+            override('baseStats', { pBotin: 0 });
+            state.player.gold = Math.max(state.player.gold, 1000);
+            return { event: EVENT.explore };
+        },
+    },
+    {
+        name: 'Dice: 6-5-4 forced (City)',
+        check: 'The picker says six, five, four at the door and the five-dice game plays (five dice on the panel, not six); the zoom panel is gone once he walks out.',
+        setup() {
+            moveTo('la_Ciudad');
+            override('balance', { pDados: 1, pDadosAgain: 0, diceForce: '654' });
+            override('baseStats', { pBotin: 0 });
+            state.player.gold = Math.max(state.player.gold, 1000);
+            return { event: EVENT.explore };
+        },
+    },
+    {
+        name: 'Dice: 6-5-4 forced (desert tent)',
+        check: 'Six, five, four at the bone table; the zoom panel is gone once he walks out.',
+        setup() {
+            moveTo('el_Desierto');
+            override('balance', { pDados: 1, pDadosAgain: 0, diceForce: '654' });
+            override('baseStats', { pBotin: 0 });
+            state.player.gold = Math.max(state.player.gold, 1000);
+            return { event: EVENT.explore };
+        },
+    },
+    {
+        name: 'Dice: another round (City)',
+        check: 'The door line names a game; after a win he stays at the table with the same game, after a loss he asks for a different one "for a change of luck" (the panel stays between rounds and goes when he finally leaves). Five dice for 6-5-4, six for Sevens in the same visit.',
+        setup() {
+            moveTo('la_Ciudad');
+            override('balance', { pDados: 1, pDadosAgain: 0.8 });
+            override('baseStats', { pBotin: 0 });
+            state.player.gold = Math.max(state.player.gold, 5000);
+            return { event: EVENT.explore };
+        },
+    },
+    {
         name: 'Level 210 fight',
         check: 'The fight works and the wizard sprite shows (v1 crashed attacking at level 210+).',
         setup() { setLevel(210); return { event: normalEnemy() }; },

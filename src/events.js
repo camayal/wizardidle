@@ -21,7 +21,7 @@ import { clearBubble, cancelWalkOut, fx, clearFrontProp, clearNPC, drawWizard, e
 const print = printIn('journey');      // the console category (Settings: Text in the console)
 import { counterText } from './ui/scrolls.js';
 import { playExit } from './ui/entrances.js';
-import { beginDiceVisit } from './minigames/diceHouse.js';
+import { beginDiceVisit, enterDiceHouse } from './minigames/diceHouse.js';
 import { tarotVisit } from './tarot.js';
 import { artefactFound } from './bossEffects.js';
 import { prismFound } from './spectra.js';
@@ -292,6 +292,7 @@ function exploreEV() {
             run.tentDice = state.zone.current == "el_Desierto";
             enterPlace(run.tentDice ? "el_Desierto_taberna" : `${state.zone.current}_casadados`, GAMBLER[state.zone.current]);
             run.previousEvent = "sixfivefour"
+            enterDiceHouse();
             startEvent(beginDiceVisit);
         }else{
             print(`${wizardName()} finds a gaming house but does not have gold to bet`);

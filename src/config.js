@@ -286,6 +286,8 @@ export const config = {
         zoneStayMax: 40,           //   and after this many the next event takes him to another zone
         blinkLevel: 1,             // placeholder, level from which the wizard Blinks past a walk_obstacle (the author's notes say about 100; 1 so it can be seen while testing)
         pPier: 0.08,              // placeholder, chance an exploring wizard near the pier walks out on it (not playtested)
+        diceForce: '',             // dev tests only: '654' or 'sevens' makes every visit play that game
+        sevensRig: '',             // dev tests only: 'allFirst' (three sevens on his first roll) or 'tie' (nobody ever finds a seven)
         diceFavourite: 2,          // a dice house's favourite game weighs this many times the others when a visit picks its game (placeholder, docs/plans/GAMES.md)
         sevensBonus: 0.5,          // Sevens: three sevens on the first roll pays this share of the bet on top of the pot (placeholder, waits for the sim)
         pDadosAgain: 0.35,         // after a dice game, chance he stays for another round (gold left)

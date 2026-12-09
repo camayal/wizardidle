@@ -136,6 +136,9 @@ export function clearDice() {
 // Five dice (six, five, four) or six (Sevens) on this table; every game says it as it starts.
 export function setDiceCount(n) { six = n === 6; }
 
+// The game is over: the magnified table goes (it comes back with the next throw).
+export function hideDiceZoom() { zoomOn = false; faces = {}; flying = []; seq++; paint(); }
+
 // Put dice at rest without a throw ({spot: face}): a seven pushed together, the loose ones beside it.
 export function layDice(rest) {
     if (!style) return;
