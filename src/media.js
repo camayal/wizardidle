@@ -63,7 +63,7 @@ export function artFolder(name) {
     if (/^curanderobg/.test(name)) return 'places/curandero';     // the healer's cabin backgrounds
     if (/^overlay_/.test(name)) return 'places/overlays';      // front layer of a scene (data/overlays.js)
     if (/^dice_(table|tumble|faces|zoom|big|backdrop)_/.test(name)) return 'places/dice';     // the dice house's table and its dice (ui/diceTable.js)
-    if (/^tarot_(backdrop|zoom|table)/.test(name)) return 'places/tarot';     // the old reader's table and panel (ui/tarotTable.js)
+    if (/^tarot_(backdrop|zoom|table|dummy)/.test(name)) return 'places/tarot';     // the old reader's table and panel (ui/tarotTable.js)
     if (/^tarot_(card|back)/.test(name)) return 'story/tarot/cards';     // the 78 faces (tarot_card_<id>) and the one back
     if (/^border_/.test(name)) return 'places/borders';     // border scenes: a static scene joining two regions (data/connectors.js)
     if (/^(bridge|gate|mouth|ladder|pier|stairs)_/.test(name)) return 'places/connectors';     // the connector scenes (bridges, castle gate, cave and mine mouths, ladders, pier, stairs)

@@ -1,7 +1,7 @@
 // Wizard Idle - the old reader's table: the magnified cloth with three cards, drawn on the props canvas by diceTable.js (it owns
 // the canvas, its growth to the scene's top and the redraw on resize; this file only paints the cabin's table and panel).
 // Art (all optional while the real files are drawn: a missing picture is replaced by a plain card or nothing):
-//   img/places/tarot/tarot_backdrop (116x96 floor behind the panel), tarot_zoom_cabin (96x80 panel), tarot_table (34x21 on the scene)
+//   img/places/tarot/tarot_backdrop (116x96 floor behind the panel), tarot_zoom_cabin (96x80 panel), tarot_table (34x21 on the scene), tarot_dummy and tarot_dummy_up (4x6, the generic card laid on the small table)
 //   img/story/tarot/cards/tarot_card_<id> (24x41 faces, the 78 ids of data/tarot.js), tarot_back_a, _b, _c (24x41: three backs, one is picked at random for each reading)
 // Sizes are the artist's (the cloth is 86x66 at its widest, y 5 to 70): three cards at x 9, 36 and 63 from the panel's left, y 9.
 
@@ -61,7 +61,18 @@ export function paintTarotZoom(ctx, u) {
     }));
 }
 
-// The small table on the scene (a few dummy cards come with its art).
+// The small table on the scene: its own picture (tarot_table, no cards on it), and the dummy cards as separate objects laid on it as she
+// deals, like the dice: one generic 4x6 card (tarot_dummy, face down; tarot_dummy_up once turned), the same for all 78. SPOTS are from the
+// table's top-left, in the order of the three cards on the cloth.
+const DUMMY = { w: 4, h: 6 }, SPOTS = [[7, 7], [15, 8], [23, 7]];
 export function paintTarotTable(ctx, u) {
-    load('tarot_table', (table) => { if (table) ctx.drawImage(table, TABLE.x * u, TABLE.y * u, table.naturalWidth * u, table.naturalHeight * u); });
+    load('tarot_table', (table) => {
+        if (table) ctx.drawImage(table, TABLE.x * u, TABLE.y * u, table.naturalWidth * u, table.naturalHeight * u);
+        spread.forEach(({ up }, i) => load(up ? 'tarot_dummy_up' : 'tarot_dummy', (img) => {
+            const x = (TABLE.x + SPOTS[i][0]) * u, y = (TABLE.y + SPOTS[i][1]) * u;
+            if (img) return ctx.drawImage(img, x, y, DUMMY.w * u, DUMMY.h * u);
+            ctx.fillStyle = up ? '#e8dcb8' : '#3a2a5a';        // plain stand-ins until the dummy is drawn
+            ctx.fillRect(x, y, DUMMY.w * u, DUMMY.h * u);
+        }));
+    });
 }
