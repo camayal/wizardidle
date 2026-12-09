@@ -479,7 +479,7 @@ export const hotspots = {
             "w": 24,
             "h": 27,
             "kind": "exit",
-            "to": "la_Ciudad7",
+            "to": "el_Pantano9",
             "label": ""
         },
         {
@@ -488,7 +488,7 @@ export const hotspots = {
             "w": 31,
             "h": 32,
             "kind": "exit",
-            "to": "el_Pantano9",
+            "to": "la_Ciudad7",
             "label": ""
         },
         {

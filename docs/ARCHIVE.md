@@ -3539,3 +3539,5 @@ this is also helpful for tarot
 ```
 [] Border scenes (author, 2026-12-08): all linked. Castillo-Pradera, Bosque-Poblado, Desierto-Poblado and Poblado-Pradera are indirect borders through the minimaps, so they get no border scene.
 - Gruta (2026-11-24): the Cave to la_Gruta3 mouth (mouth_gruta_cueva) and the big canyon entrance (mouth_dunas-pradera_gruta, front overlays; ground side joins la_Pradera13 and las_Dunas5, the inside joins la_Gruta1 and 2) are wired; untested in a browser. The author moves the map points in Travel mode if needed.
+
+Dev note on the portal swap: in la_torre_portales (open and sealed, _off and the lit layers) the order is green Forest, amber Heidan, big purple Swamp, palantir, blue City, orange Desert. The purple arch is wider than the blue one, so it is a redraw, not a mirror; the exit spots in src/data/hotspots.js follow once the art is in.

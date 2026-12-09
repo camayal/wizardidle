@@ -206,8 +206,6 @@ Date: 2026-12-04 21:33
 Author's note: statue in the castle (el_castillo_estatua) needs to be moved a little away from the walking line (dev check: the wizard stops at sprite x 72-104 and the statue stands at about x 108-150, so it is the scene art)
 ```
 
-Dev note on the portal swap: in la_torre_portales (open and sealed, _off and the lit layers) the order is green Forest, amber Heidan, big purple Swamp, palantir, blue City, orange Desert. The purple arch is wider than the blue one, so it is a redraw, not a mirror; the exit spots in src/data/hotspots.js follow once the art is in.
-
 Moved from the dev inbox 2026-12-08 (author approved):
 
 ```

@@ -1,6 +1,7 @@
 # Changelog
 
 - On the world map, a portal tower he has found is now a drawn tower, and once its portal is awake a big twinkling flash in the portal's colour sits on top of it. Other things he discovers can be added to the map the same way later.
+- In the Tower's portal room the big central arch is now the City's blue portal and the Swamp's purple one takes the narrower spot; each portal's exit moved with it.
 - While he plays dice, a magnified table (red lacquer, wood or bone, drawn per house) shows on the left of the scene, and the big dice tumble onto it as they are thrown. On the world map, a woken portal tower now flashes with a larger, brighter star.
 - The Tundra has an ice cave: a mouth in a snowy hill leads into a blue cave, and three more cave scenes (a frozen waterfall, a hall with a mammoth in the wall, a snowy hole in the roof). The Forest's firefly clearing and oldest tree, and a well each in the Town and the City, are new scenes too, and the hunters' hut can be seen from outside as a Town scene.
 - Six new scenes: the City's market square and fountain, two Grotto scenes (crystal hall, still pool), the Swamp's hidden walkway and the Dunes' dry well. Quests that send him to those places now complete only when he stands in the right scene.
