@@ -64,7 +64,7 @@
 - Rescuer `escorted` (rescuers.js; divine.js escortedHelps): a fall during the main escort = the stranger helps him up, no cabin, no faith cost (share 0), no roseAlone belief penalty (combat.js).
 
 **Waiting on the artist (review drop `wizardidle-review`; the author approves in Art mode):**
-- **Citizens: DONE 2026-12-09.** All 20 approved and wired as ciudadano1..20 (max 20). Only the art-notes item is left to cut to the archive (done in the same commit if present).
+- **Citizens: DONE 2026-12-09.** All 30 approved and wired as ciudadano1..30 (max 30). Only the art-notes item is left to cut to the archive (done in the same commit if present).
 - **Riot torch B approved** (mob torch, 16x24; `ui/faith/riot/torch_b_unlit.png`, `torch_b_lit.png`, strip `anim_riot_torch_lit.png` 4 frames of 16x24, ~120 ms): file it in `img/ui/faith/` only when the Crown tab and the riot meter are built (Chapter VII); torches are 4 slots for the riot meter. Leave the artist's torch note until then.
 
 **Next (main quest todos, in order):**

@@ -4,7 +4,7 @@
 
 - During Chapter I of the main quest the City, the Town, the Castle and the Tower are shut to him: no road leads into them and no errand, escort or delivery names them. They open again when the chapter's steps end. The walls need no flag: they follow the step he is on.
 
-- A new enemy for the staff's rampage: the citizen. While the story's rampage flag is on, half the fights in the City, the Town and the Desert are against a citizen, who falls to a single hit and counts with the humans he has defeated. It has twenty different citizens, drawn by the artist (a market wife, a milkmaid, an elder, an innkeeper, a baker, a crier...). Nothing turns the flag on yet (Chapter IV's steps will), so play is unchanged. The Stats page counts the citizens struck down.
+- A new enemy for the staff's rampage: the citizen. While the story's rampage flag is on, half the fights in the City, the Town and the Desert are against a citizen, who falls to a single hit and counts with the humans he has defeated. It has thirty different citizens, drawn by the artist (a market wife, a milkmaid, an elder, an innkeeper, a baker, a crier...). Nothing turns the flag on yet (Chapter IV's steps will), so play is unchanged. The Stats page counts the citizens struck down.
 
 - The wizard can now spare an enemy by himself: at the last blow on an enemy marked spareable he may let it go (no kill, no XP, no drop). The chance comes from his nature (the pious, generous and cautious spare more; the greedy, bold and stubborn less). It is never the god's choice. Nobody is marked spareable yet: the mage hunters of Chapter VII and the strangers will be. The Stats page counts the ones he spared.
 
