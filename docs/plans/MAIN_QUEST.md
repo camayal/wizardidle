@@ -235,6 +235,7 @@ What dev must build (no order yet; the build order comes after the open question
 10. Is there a delivery quest kind today? Could a quest have someone walk beside him from place to place (an escort), using the companion idea of IX?
 11. What size are the Inventory page icons, and can an item's card hold a short narration text per wizard?
 12. Can the enemy touch let an enemy leave unkilled (counted as spared), or only weaken it?
+13. STORY.md's Chapter I scroll now has a `⟨path⟩` slot (Road, Wilderness, Shaman) and new I, VII and XI texts. Can story.js and the texts mode take a new slot key, and do the I texts already in story.js need replacing by hand?
 
 ## Follow-ups (not done in this pass)
 
