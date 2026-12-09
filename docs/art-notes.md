@@ -324,3 +324,10 @@ Author's note: relics are like finding a status but permanent, and their boost i
 9. Wanderer's boots: wanderlust, moves on faster (one worn travel boot with a feather).
 10. Pilgrim's medallion: devotion (a round medallion on a cord, also a belief relic).
 Also two story relics, same two pictures each, quieter and older looking: Shard of the Divine crosier (a broken gold staff tip) and Letter from a fallen wizard (a folded, sealed letter). Dev will wire them when approved; the ids are relic_<name> (e.g. relic_gauntlet), icon_ prefix for the inventory version if the media rules need one: tell dev the final names.
+
+- Explore scenes, author's verdicts (2026-12-08), for artist. Fine as they are: la_ciudad8, la_ciudad9, la_gruta6, la_gruta7, el_pantano10 (looks like the bridge, but it stays), las_dunas6 (perfect). To do:
+  - el_bosque8: remnants of trunks float on the left; clean them. Keep a note: this scene will change when day and night exist (night version of the clearing later).
+  - el_bosque9: the grass is different from the other Forest scenes (match it) and the big tree overlaps other trees; polish both (also the hard-edged neighbour shadows you noted).
+  - Two more wells, NOT related to the quest (only las_dunas6 is): one in the Town (el_poblado7) and one in the City (la_ciudad10), in the style of las_dunas6's well but each fitting its zone.
+  - la_tundra6 (the ice cave) is nice but its entrance is not natural, and the cave needs an EXTERIOR mouth: draw the outside mouth of the ice cave as a connector pair like the other mouths (mouth_tundra_<inside>, plus its _under inside half; look at the names in img/places/connectors, e.g. mouth_tundra_volcan) and make the entrance natural. Also draw 3 scenes of the ice cave for variety in the Tundra (la_tundra7, la_tundra8, la_tundra9, different from each other and from la_tundra6), all 256 x 96.
+  Drop everything in the review drop; keep the previous versions of the two Forest scenes in old-ideas as iterations.
