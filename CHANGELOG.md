@@ -1,5 +1,7 @@
 # Changelog
 
+- The main quest now runs from the first day: every wizard starts at the prologue (a card with a push button above the errands). Path A (the road) has its first real step: a stranger who lost his caravan walks behind him to the camp in the Prairie. Reaching it opens the caravan as a rescuer and moves the chain on; the card has no push button on this step, and a fall does not lose it. Finishing Fork 1 now also locks the caravan and the shaman until he helps them. The Stats page counts caravaners walked home.
+
 - Escorts are for the strangers on the road: the stranger who walks in and asks for help is the one who then walks behind him (strangers ask for escorts three times as often as an inn or a board does). The traveller walks with the same little hop the strangers and enemies use to arrive, made in code, so every stranger can be escorted with no new art. New achievement: Safe passage, for finishing an escort.
 
 - The traveller of an escort is drawn walking behind him, on the side he came from; when he stops they stand behind him, when a fight starts they hide until it is over, and a Blink or a portal takes them along. They are a still picture of a road stranger for now (a walking strip is for the artist). The Stats page counts the times they hid.

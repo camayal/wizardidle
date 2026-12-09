@@ -30,7 +30,8 @@ import { etymosBroken, FRAGMENT_LINE, fragmentsHere } from './fragments.js';
 import { PORTALS, PORTAL_OPENS_AT } from './data/portals.js';
 import { activatePortal, portalOn } from './secretRoutes.js';
 import { secondaryScrollHtml } from './ui/scrollCards.js';
-import { flag, mainStep, pushText } from './mainQuest.js';
+import { flag, mainStep, pushText, completeStep } from './mainQuest.js';
+import { unlockRescuer } from './rescuers.js';
 
 const here = () => state.zone.current + state.zone.stage;
 const zoneName = (z) => zones[z].name;
@@ -349,6 +350,7 @@ function complete(q, extra = {}) {
     relicFromQuest();
     if (q.kind === 'escort') logro.set(logro.logro_escort);
     finish(q, 'done');
+    if (q.target.main) mainEscortDone();
 }
 
 // Does the quest's text name the place (everything but the prism's hunt)? Without an area, only named quests get an X.
@@ -412,6 +414,7 @@ const stepsFrom = (origin) => [...moves(origin), ...destinations(origin)];
 // The lost detector (author): on the road a quest may walk no more scenes than there are stages in the whole graph (the longest
 // path touches each once); past that he is lost: stat quest.lost, the quest is dropped.
 export function onStep() {
+    ensureMainEscort();
     const q = state.quest;
     if (!q || q.phase !== 'travel') return;
     q.walked = (q.walked || 0) + 1;
@@ -419,6 +422,25 @@ export function onStep() {
     print(`<i>${wizardName()} has lost his way and drops his quest (${q.text}).</i>`);
     finish(q, 'lost');
     if (!state.quest) wish(true);
+}
+
+// Chapter I, Path A (docs/plans/MAIN_QUEST.md): the step `reunite` is an escort errand with `target.main`: a road stranger walks behind him to the caravan's camp
+// (placeholder la_Pradera2). Made when the step is current and none is on or waiting (so a lost or cancelled one comes back); never cancellable by the god
+// in effect. Done: the caravan is unlocked as a rescuer and the chain goes on.
+function ensureMainEscort() {
+    const s = mainStep();
+    if (!s || s.id !== 'reunite' || [state.quest, ...qs().queue].some((x) => x && x.target.main)) return;
+    const who = pickRandomItem(HUMANS);
+    const q = base('escort', 'main', 'Walk a lost caravaner back to his caravan', { zone: 'la_Pradera', scene: 'la_Pradera2', who, main: true }, 'gold');
+    offer(q, { secret: true });
+    stats.count('mainquest.escortStarted');
+    print(`<i>A stranger on the road has lost his caravan. ${wizardName()} will take him back to the camp.</i>`);
+}
+function mainEscortDone() {
+    unlockRescuer('pagan');
+    completeStep('A');
+    stats.count('mainquest.reunited');
+    print(`<i>The caravan takes ${wizardName()} in, with bread and directions. They will lift him if he falls.</i>`);
 }
 
 // Every stage that can be walked to from `start` (moves and destinations): for the dev reachability check.
@@ -988,7 +1010,7 @@ function mainCardHtml() {
     const s = mainStep();
     if (!s) return '';
     return `<br><span class='subtitles'>${s.chapter}</span><br><div class='questRow'><div class='questText'><b>${s.title}</b><br>${s.text}<br><small>${s.whisper}</small></div>` +
-        `<button class='orderBtn' data-quest='main:push' title='${pushText()}'>${pushText()}</button></div>`;
+        (s.escort ? '' : `<button class='orderBtn' data-quest='main:push' title='${pushText()}'>${pushText()}</button>`) + `</div>`;
 }
 export function scrollHtml() {
     const Q = qs(), q = state.quest;

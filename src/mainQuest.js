@@ -59,9 +59,9 @@ export const pathFromPersona = () => PERSONA_PATH[state.quests && state.quests.p
 export function completeStep(pick) {
     const cur = mainStep();
     if (!cur) return false;
-    if (cur.fork == 'persona' && !main().path) { setPath(pick || pathFromPersona()); stats.count(`mainquest.path.${main().path}`); }
+    if (cur.fork == 'persona' && !main().path) { setPath(pick || pathFromPersona()); setFlag('rescuersLocked'); stats.count(`mainquest.path.${main().path}`); }
     main().done.push(cur.id);
-    main().step = typeof cur.next === 'object' ? (cur.next[pick] || '') : (cur.next || '');
+    main().step = typeof cur.next === 'object' ? (cur.next[pick || main().path] || '') : (cur.next || '');
     stats.count('mainquest.steps');
     stats.max('mainquest.furthest', main().done.length);
     return true;
@@ -70,6 +70,7 @@ export function completeStep(pick) {
 const PUSH = { devout: 'Lead him on', believer: 'Nudge him on', doubter: 'Push him on', atheist: 'Drag him on' };
 export const pushText = () => PUSH[beliefLevel()] || PUSH.believer;
 export function pushStep() {
+    if (mainStep() && mainStep().escort) return false;      // an escort step ends only when the escort is done
     if (!completeStep()) return false;
     stats.count('mainquest.pushed');
     return true;
