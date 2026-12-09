@@ -351,6 +351,7 @@ export function exploreLine() {
     const prey = t.boss && enemyTypes[t.boss] ? enemyTypes[t.boss].name : t.enemy && enemySprites[t.enemy] ? enemySprites[t.enemy].altName : '';
     const by = {
         wanted: t.report ? [` walks on through the ${here} with the proof of the hunt in his bag, bound for the hunters' guild`, ` keeps the hunt's proof close and goes on through the ${here}, to report at the guild`, ` carries the proof of the hunt across the ${here}, the guild is not far`, ` crosses the ${here} with his trophy, thinking of the guild`]
+            : goal && t.zone !== state.zone.current ? [` goes on through the ${here}, bound for the ${goal}, where ${prey} is said to lurk`, ` crosses the ${here} on the hunt for ${prey}, who dwells in the ${goal}`, ` leaves the ${here} behind, the trail of ${prey} leads to the ${goal}`]
             : [` goes on through the ${here}, watching for ${t.boss ? 'any trace of ' : 'the '}${prey}`, ` keeps his eyes open in the ${here} for ${prey}, as the hunt asks`, ` searches the ${here} for tracks of ${prey}`],
         explore: [` goes on through the ${here}, looking for ${goal ? 'the way to the ' + goal : 'the place he was told of'}`, ` follows his errand through the ${here}${goal ? ', towards the ' + goal : ''}`],
         delivery: [` walks on through the ${here}, careful with the parcel${goal ? ' meant for the ' + goal : ''}`, ` keeps the parcel dry and goes on through the ${here}`, ` crosses the ${here} with the parcel under his arm`],

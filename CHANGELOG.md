@@ -97,6 +97,8 @@
 
 ## Unreleased
 
+- Hunts: while the hunter is still outside the zone where his prey lives, the console says he is bound for that zone instead of claiming to search for the creature where he stands (the guide no longer looks for arcangels in the Desert).
+
 - Map: the Swamp bridge is redrawn east-west across the north-south creek (it used to lie along the water). Same picture on the aboveground map, which is identical to the ground one today.
 
 - The zoomed map's edges are softly blurred instead of a straight cut.
