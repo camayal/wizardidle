@@ -46,8 +46,8 @@ let target = {};                                         // the faces the flying
 
 function paintZoom(ctx, u, frame, mirror) {
     const mine = style;
-    // the floor behind the panel (116 x 96, from the scene's top-left corner); the City and the poblado dice houses share one floor
-    load(`dice_backdrop_${mine === "desierto" ? mine : "poblado"}`, (floor) => load(`dice_zoom_${mine}`, (zoom) => {
+    // the floor behind the panel (116 x 96, from the scene's top-left corner)
+    load(`dice_backdrop_${mine}`, (floor) => load(`dice_zoom_${mine}`, (zoom) => {
         if (style !== mine) return;
         if (floor) ctx.drawImage(floor, 0, -32 * u, floor.naturalWidth * u, floor.naturalHeight * u);
         if (zoom) ctx.drawImage(zoom, ZOOM.x * u, ZOOM.y * u, ZOOM.w * u, ZOOM.h * u);
