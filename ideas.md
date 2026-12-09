@@ -61,6 +61,7 @@ New idea: one line here, its text in the matching file. Nothing here is a commit
 
 Newest first; keep the last three, cut older ones to the archive.
 
+- 2026-12-09 (dev): main quest Q7 done: sim bot option story=1 (bots.js) steps the main quest chain. Next: Q10, Q12, Q13, Q15. Untested.
 - 2026-12-09 (dev): main quest Q9 done: finishing fork1 sets state.main.path from state.quests.persona (greedy A, curious B, pious C, placeholder pairing), stat mainquest.path.X, Stats line. Next: Q7 bots. Untested.
 - 2026-12-09 (dev): main quest Q8 done: mainQuest.zoneHardness() scales enemy HP and hits in zones with hardMult/hardUntil (Dueñon 2 / 150, placeholders) while flag zoneHard is on. Next: Q7, Q9. Untested.
 - 2026-12-09 (dev): main quest Q17 done: mainQuest.noRescuerAtAll() makes away.js treat him as protected (no soft dead, no permadeath) while rescuers are locked and no ghost exists. Next: Q8, Q7, Q9. Untested.

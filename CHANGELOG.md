@@ -1,5 +1,7 @@
 # Changelog
 
+- Playtest bots can now walk the main quest: the simulation option `story=1` starts the chain and finishes a step every 20 steps (`storyEvery` changes that), so later chapters can be reached in a run. Dev tool only.
+
 - The main quest's first fork now picks his path by himself, from his personality: the greedy take the road (the caravan), the curious the wilderness (the old shelter), the pious the shaman. It happens when the chapter I step is finished; the Stats page shows the path taken. The pairing is a placeholder for the author to change.
 
 - Zones can now be tougher than their level says: while the story's `zoneHard` flag is on, a zone marked hard (Dueñon, to start) makes enemies hit and hold up to double, and the extra fades away as he levels. He is never locked out. Off until the story turns it on, so nothing changes in play yet; the numbers are placeholders.
