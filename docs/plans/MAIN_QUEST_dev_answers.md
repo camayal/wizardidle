@@ -30,3 +30,24 @@
 ## Author's answer, 2026-12-09: the healer's cabin
 - The healer's cabin works from the first fall, as today. Path B keeps it (revive in the healer's cabin). Paths A and C replace it with their homes (done in code: `homeSpot()`).
 - The rule behind the locked paths: the wizard must not be teleported to a random cabin while he does his quests (cabin.js already keeps it near the path on a quest). Thinker: record it in MAIN_QUEST.md.
+
+## Next session (2026-12-09): where dev stopped
+
+**Built so far (all committed on dev-repo, none run in a browser; checks are in TO_TEST_IN_BROWSER.md):**
+- Q1 main quest slot and card (`state.main.step/done`, `src/data/mainSteps.js` placeholder prologue + fork1, card above Errands, push button).
+- Q2 `midasDead` flag; Q4 revive home for Path A (caravan) and C (shaman); Q5 flags `shrinesClosed`, `ordersClosed`; Q6 flags `towerUpper`, `towerB2`; Q18 robe second lines.
+- Q3 flag `volcanoSealed`; Q16 flag `rescuersLocked`, `unlockRescuer`, `rescuerFind` (placeholders in config.rescuer).
+- All flags live in `state.main.flags` (src/mainQuest.js header lists them). Nothing sets them yet: the chain does.
+
+**Questions left, with what each needs:**
+- **Q7 bots:** `src/dev/bots.js` only plays the god; add a bot step per chain step (`completeStep`) so playtests reach later chapters.
+- **Q8 zone difficulty:** enemies scale with level only; add a per-zone multiplier field (zones.js) that fades as he levels (Dueñon first; Castle, Dueñon, Grotto, Heidan), never a locked entry.
+- **Q9 path from personality:** `state.quests.persona` (greedy, pious, curious) can pick Fork 1 (A, B, C); needs the pick rule and `setPath`.
+- **Q10 escort:** delivery exists (quests.js); a companion walking beside him is new (steer, bubbles). Also IX healer companion.
+- **Q12 spare an enemy:** the enemy touch only weakens (`handWeakenEnemy`) or hurts; add a "spared" outcome (hunters, riot meter).
+- **Q13 story slots:** story.js is keyed by level; add a `⟨path⟩` slot and step keys; the I texts need replacing by hand.
+- **Q14 humanoid tag:** add a `humanoid` flag per enemy family (data/enemies.js), except Heidan and Dueñon, for the rampage kill count.
+- **Q15 stranger enemy:** a one-spell enemy for City, Town and Desert; reuse NPC art.
+- **Q17 no true death without a rescuer:** with no rescuer `pickRescuer` returns null and he gets up alone after the dark; check what a dead wizard does and clamp (Path B: healer carries him).
+
+**Other todos:** `HOME_SCENES` in src/homes.js needs the author's scene picks (wagon first); link spare scenes el_pantano11 and el_bosque11 in Modes > Travel; map marks for found caravan/hut; Mine wall and surface mouth two-state art; real chain steps per chapter (author texts); Fork 1 pick, step goals; thinker to record the healer-cabin rule in MAIN_QUEST.md.
