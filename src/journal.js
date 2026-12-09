@@ -50,7 +50,7 @@ const RULES = [
     [/^ (?:feels slightly renewed|feels poorly rested|has a little more energy|regains some health) (\(.*\))$/, (m) => pick([`A little strength returns ${m[1]}.`, `A thin rest ${m[1]}.`])],
     [/^ couldn't rest well$/, () => pick(["Sleep does not come easily.", "A restless night."])],
     // the gaming house
-    [/^ (?:finds a gaming house and enters|wants to play 6-5-4|wants to gamble)$/, () => pick(["The dice house tempts.", "A game of 6-5-4 begins."])],
+    [/^ (?:finds a gaming house and enters|wants to try his luck at the dice|wants to gamble)$/, () => pick(["The dice house tempts.", "The dice are in the cup."])],
     [/^ (?:decides to come back to the gaming house|returns to the dice house|wants to spend more coins at the gaming house)$/, () => pick(["Back to the dice house.", "The dice call again."])],
     [/^ (?:stays for another round|asks for one more game|orders a drink and plays again)$/, () => pick(["Another round.", "One more game."])],
     [/^ exits the gaming house$/, () => pick(["Out of the gaming house.", "The dice house falls behind."])],

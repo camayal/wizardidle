@@ -3549,3 +3549,19 @@ review/dice_big/dice_big_poblado_1..6.png (wood, burnt pips) and dice_big_desier
 - Tarot table (author, 2026-12-05/06): same left-side magnified subscene as dice, with the tarot cards; dice is done (ui/diceTable.js zoom), tarot waits for the tarot game.
 
 - 2026-12-09 (dev-notes, dice house): "other games (shut the box, sevens): docs/plans/GAMES.md is decided and ready for dev" -> picker and Sevens built; Shut the box left in dev-notes line.
+
+- 2026-12-09 (dev-notes, handled): trophies rules line (trophies and proofs are built) and the portal-top notice board game test (fixed in quests.js giverHere)
+- Quest trophies, rules (author, 2026-11-24), for dev when the art lands: etymos = see docs/plans/ETYMOS.md (waits for the author's OK); hydras = quests only to FIND them, never kill; midas = no kill quest until a story moment; rainbow = quest only offered when the boss is fully formed; fenix = story that it is destroyed and only an egg is left (fire egg trophy). Trophy files img/objects/item_trophy_<creature>.png (suggested).
+```
+Game test
+Wizard: level 202, HP 4529 / 4529, gold 4848, faith 16043
+Zone: City, stage 7
+On the scene: prop_notice_board
+Speed x1
+Console (newest first):
+  Hazum looks over the notices pinned on the board
+  Hazum sees the notice board and walks up to it
+  The road goes on...
+Date: 2026-12-08 20:52
+Author's note: this is so bad, not sure is it is an error because a dev scenario but this wizard was reading a board in tht top of the tower,
+```
