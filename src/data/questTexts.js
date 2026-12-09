@@ -435,7 +435,6 @@ export const SPOTS = {
     el_Poblado: [["the round huts are a pretty sight at dusk", "the round huts, glowing at dusk"], ["they brew a good cider at the end of the road", "the cider house at the end of the road", 3]],
     la_Cueva: [["there is a cavern where the walls glitter", "the glittering cavern", 5], ["the echo in the deep chamber is worth hearing", "the deep chamber, with its long echo", 2]],
     la_Gruta: [["a hall of crystals hangs from the roof", "the hall of crystals"], ["the underground pool is perfectly still", "the still underground pool"]],
-    la_Torre: [["from the top you can see the whole coast", "the top of the tower, with the whole coast below"]],
     el_Bosque: [["a clearing there is full of fireflies at night", "the clearing of fireflies"], ["the oldest tree is as wide as a hut", "the oldest tree, as wide as a hut"]],
     el_Pantano: [["the lilies bloom at night and glow", "the glowing lilies", 2], ["there is a hidden walkway that keeps your boots dry", "the hidden walkway over the bog"]],
     las_Dunas: [["the ridge at sunset is a sight", "the high ridge, golden at sunset", 1], ["there is a dry well where the old man stops", "the dry well, with a story of its own"]],

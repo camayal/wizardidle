@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-08 17:28:04.784049",
+ "saved": "2026-12-08 18:47:12.535743",
  "verdicts": {
   "border_bosque_tundra|el_Bosque3": "move",
   "border_bosque_tundra|la_Tundra2": "move",
@@ -593,8 +593,8 @@
   "border_pantano_pradera": {
    "kind": "border",
    "layer": "ground",
-   "x": 203,
-   "y": 50,
+   "x": 196,
+   "y": 59,
    "note": ""
   },
   "border_pantano_tundra": {

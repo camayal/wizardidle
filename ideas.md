@@ -602,3 +602,4 @@ All scenes are tall now: short art archived in wizardidle-old-ideas/short-scenes
 - 2026-12-08 (dev): travel console marks spots that link to another map (dotted ring + target layer). Dev-notes: music item to sound-notes, quests and faith leftovers postponed to 12-21.
 - 2026-12-08 (dev): travel console now draws a link to a spot on another map as a green dotted line plus a label (replaces the first ring idea). Tent keeper note dropped. Explore spots without a scene: listed to the author to choose between mapping to existing scenes or drawing new ones.
 - 2026-12-08 (dev): the travel console markers for links to another map (ring, then green dotted line) were tried and reverted at the author's word; the console is as before. Idea left: ask how he wants those links shown.
+- 2026-12-08 (dev): tower explore spot (top of the tower) removed from quests SPOTS (author: the Tower is already heavily used by quests). 10 explore spots still wait for scenes.
