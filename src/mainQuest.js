@@ -51,10 +51,15 @@ export function startMain(id = FIRST_STEP) {
     stats.count('mainquest.started');
     return true;
 }
+// Fork 1 is decided by his personality, no player sign (decision 3): greedy takes the road (A, the caravan), curious the wilderness (B, the old shelter),
+// pious the shaman (C). The pairing is a placeholder (the author's call). Read straight from state.quests: no import of quests.js (it imports this file).
+const PERSONA_PATH = { greedy: 'A', curious: 'B', pious: 'C' };
+export const pathFromPersona = () => PERSONA_PATH[state.quests && state.quests.persona] || 'B';
 // A step is done: the next one follows (`pick` names the branch when the step forks), or the chain ends.
 export function completeStep(pick) {
     const cur = mainStep();
     if (!cur) return false;
+    if (cur.fork == 'persona' && !main().path) { setPath(pick || pathFromPersona()); stats.count(`mainquest.path.${main().path}`); }
     main().done.push(cur.id);
     main().step = typeof cur.next === 'object' ? (cur.next[pick] || '') : (cur.next || '');
     stats.count('mainquest.steps');

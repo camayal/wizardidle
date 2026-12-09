@@ -360,6 +360,7 @@ function robesSection() {
     return section('The story') + (stats.get('story.robes') ? line('Robes kept', n(stats.get('story.robes'))) : '') +
         (stats.get('story.robeLines') ? line('Robe memories added', n(stats.get('story.robeLines'))) : '') +
         (stats.get('mainquest.steps') ? line('Main quest steps done', n(stats.get('mainquest.steps'))) : '') +
+        ((s => s ? line('Path taken', s) : '')({ A: 'The road (caravan)', B: 'The wilderness (old shelter)', C: 'The shaman' }[state.main && state.main.path])) +
         (stats.get('mainquest.pushed') ? line('Pushed on by you', n(stats.get('mainquest.pushed'))) : '') +
         (stats.get('story.midasDead') ? line('King Midas dethroned', 'yes') : '');
 }

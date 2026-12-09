@@ -178,3 +178,4 @@ Quest X on the map: take a quest that names its place, open the map; the red X s
 - Stats: Battles shows 'Humans and the like defeated' after killing a warrior, wizard, rogue, dwarf, elf... outside Heidan and Dueñon.
 - Away: with flag rescuersLocked set (dev console) and an empty cemetery, a long absence leaves him neither soft dead nor dead.
 - Set flag zoneHard (state.main.flags) and fight in Dueñon at a low level: enemies tougher; at level 150 back to normal.
+- Main quest: push through the prologue and fork1; Stats shows 'Path taken' matching his personality.
