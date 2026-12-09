@@ -36,8 +36,8 @@ Plus one rule over everything: **each chapter has one step where he changes his 
 
 1. **What opens a chapter.** STORY.md opens every chapter and console beat by level (10, 30, 50 ... 200; beats at 40, 60, 70, 80, 100, 120, 128, 129, 139, 149, 170, 190, 199). The author's structure, his 12-06 note and the "fate path" all make chapters quest-driven, with tiers following the quest. Everything below depends on this (Question 1).
 2. **Chapter II belief goal versus the faith plan.** The faith sims show an idle wizard becoming an Atheist (at about level 52) and staying one, and the author decided that only your acts win him back. "Reach a belief level, or gain belief points" would stop an idle player at II forever. That breaks the faith plan's first rule: idle is never punished, and Shepherd and Silent Guardian are equally good games (Question 2).
-3. **Shrines off until Chapter II.** In the belief sims, shrine entries are the main source of belief and skipped shrines the main loss. Turning shrines off for levels 1 to 30 changes the measured balance; the belief sims must run again. The divine order buttons are already built and live from the start.
-4. **Rescuers gated by Fork 1.** The caravan (with its relocation) and the shaman are built and come from the start. If they become rewards, early falls have fewer rescuers, and **a true death is "nobody came"**, so early true deaths get more likely. That needs a rule and a re-run (Question 4).
+3. **Shrines off until Chapter II.** In the belief sims, shrine entries are the main source of belief and skipped shrines the main loss. Turning shrines off for levels 1 to 30 changes the measured balance; the belief sims must run again. The divine order buttons are already built and, as far as the plans say, live from the start (to confirm: dev question 5).
+4. **Rescuers gated by Fork 1.** The caravan (with its relocation) and the shaman are built and, as far as the plans say, come from the start (to confirm: dev question 5). If they become rewards, early falls have fewer rescuers, and **a true death is "nobody came"**, so early true deaths get more likely. That needs a rule and a re-run (Question 4).
 5. **Tarot.** TAROT.md decided flavour only: no game effect, no story spoilers, the reader "just old", and "who she is" parked. The main quest makes her pick Fork 2, give a false omen in VIII and a reveal in IX and X. That reopens TAROT.md's decisions; it is not a silent change (Question 5).
 6. **The Tower in III versus VII.** STORY.md has the corrupt staff drag him into the Tower at 139, its doors sealing, as the dramatic return. If Path A has the exile break into the Tower archive at III, VII is his second entry. Both can work (the heist in III makes the return a homecoming), but the Tower locks (floors 4 to 6 at 139, floor 7, the B2 vault) and the A2 passage must be decided together (Question 7).
 7. **King at VII versus the crown of ash at XI.** STORY.md: self-crowning at XI is the moment he bends his own road and calls the curse on himself. The author: he is king from VII, and the mages' "forever war" reads like the curse at work. The tier art already gives him a crown at 140 (Question 6).
@@ -94,7 +94,7 @@ Asked one at a time, in this order; each answer goes in Decisions.
 1. **What opens a chapter?** Quest with level floors (Recommended: keeps STORY.md's beats and lets no wizard run ahead or stall) · Quest only, levels drop (the 12-06 note) · Level as today, quests are colour · Type something.
 2. **Chapter II and an Atheist.** The shrine visit ends the chapter, the belief goal becomes a bonus reward (Recommended: idle never blocked, active play rewarded) · Belief goal counted from where he starts, with a timeout · As written, a minimum belief · Type something.
 3. **Who decides a fork?** You for Fork 1 with an auto-pick, the tarot for 2, his belief for 3 (Recommended: agency without blocking idle, and the deciders tell the story) · Always him, by personality · Always you · Type something.
-4. **Caravan and shaman as Fork 1 rewards.** Locked until Path A or C (or paid later), and no true death until Fork 1 is done (Recommended: the reward stays visible and no early wizard dies of a lock) · Locked, nothing else changed, re-sim · Open from the start as today, the path makes them better · Type something.
+4. **Caravan and shaman as Fork 1 rewards.** Locked until Path A or C (or paid later), and no true death until Fork 1 is done, which reopens STORY.md's true death rule (Recommended: the reward stays visible and no early wizard dies of a lock) · Locked, nothing else changed, re-sim · Open from the start as today, the path makes them better · Type something.
 5. **The tarot's role.** Reopen TAROT.md: today's build stays flavour, the main quest adds scripted readings (III, VIII, IX/X) and she is the underworld's mouth (Recommended: one twist ties the staff, the omen and "We would never have watched") · Keep tarot flavour only, Fork 2 picked another way · Type something.
 6. **King at VII and the curse.** He takes Midas's crown and its curse at VII; the crown of ash at XI makes it his forever (Recommended: uses the riot and the 140 crown, keeps the verse) · He rules uncrowned at VII, the riot is plain revenge, the curse waits for XI · Type something.
 7. **The Tower at III.** Path A stays in the Tower; Midas can be met but escapes, the upper floors stay sealed, A2's passage opens only the vault's floor (Recommended: the heist makes VII a homecoming) · The archive moves to the City library (art reused in VI and X) · Type something.
@@ -194,6 +194,7 @@ What dev must build (no order yet; the build order comes after the Decisions):
 14. **The healer as companion** in IX with bubble talks and the player's answers (Question 16).
 15. **X and XI:** the hymn book, the shrine walk (exists in STORY.md notes), the Last Escape, the ward, the seer at Heidan.
 16. **Stats per step and path** (`mainquest.*`), achievements per path for the author's approval, and the playtest bots advancing the chain.
+17. **Zone difficulty** that starts high and fades as he levels (Dueñon for IV; the 12-06 note: Castle, Dueñon, Grotto, Heidan), never a locked entry.
 
 **Questions for dev** (the author pastes them):
 
@@ -204,6 +205,7 @@ What dev must build (no order yet; the build order comes after the Decisions):
 5. Can shrines and the divine order buttons be switched off by a story flag, and are the caravan and shaman rescuers available from the first level today?
 6. Do the Tower rooms (TOWER_ROOMS) already include a library, a throne room, a torture chamber or a pentagram room? Which floors are locked now and by what?
 7. Can the sim bots advance a quest chain, so later chapters can be balanced in playtests?
+8. Do enemies scale only with the wizard's level, or can a zone carry its own difficulty?
 
 ## Follow-ups (not done in this review)
 
