@@ -350,6 +350,11 @@ function relicsSection() {
         line("Found among a boss's belongings", n(stats.get('relic.from.boss')));
 }
 
+function robesSection() {
+    if (!stats.get('story.robes')) return '';
+    return section('Robes') + line('Robes kept', n(stats.get('story.robes')));
+}
+
 function achievementsSection() {
     const won = countLogros();
     const total = Object.keys(logro).filter((key) => logro[key].name && !logro[key].planned).length;
@@ -420,6 +425,6 @@ export function faithPageHtml() {
 export function statsPageHtml(secondsInGame) {
     return "<div id='stats'><span class='titles' id='titleStats'>Stats</span>" + tidy(
         wizardSection(secondsInGame) + battlesSection() + revivalsSection() + magicSection() + questsSection() + travelsSection() + restSection() +
-        diceSection() + tarotSection() + goldSection() + faithTotalsSection() + relicsSection() + achievementsSection()) +
+        diceSection() + tarotSection() + goldSection() + faithTotalsSection() + relicsSection() + robesSection() + achievementsSection()) +
         '</div>';
 }

@@ -1,6 +1,6 @@
 # Main quest plan: the fate path
 
-The author's main quest line (`wizardidle-review/Main Quest Structure.txt`, 2026-12-09), reviewed by the thinker against STORY.md, the faith plan, TAROT.md and the author's earlier notes: "Fate path: an uncancellable main quest line below Divine orders" (ideas.md, 2026-11-27) and "tiers by main quest instead of level" (thinker-notes, 2026-12-06, now archived; its push button and zone difficulty live in *Code needs* 1 and 19). The author answered the sixteen review questions on 2026-12-09 (see *Decisions*); new questions those answers raised are under *Open questions*. It is a plan, not code. **No number here is final:** kill counts, belief goals, buff lengths and riot speed come from playtests.
+The author's main quest line (`wizardidle-review/Main Quest Structure.txt`, 2026-12-09), reviewed by the thinker against STORY.md, the faith plan, TAROT.md and the author's earlier notes: "Fate path: an uncancellable main quest line below Divine orders" (ideas.md, 2026-11-27) and "tiers by main quest instead of level" (thinker-notes, 2026-12-06, now archived; its push button and zone difficulty live in *Code needs* 1 and 19). The author answered the sixteen review questions on 2026-12-09, then questions 17 to 23 the same day (see *Decisions*); new questions those answers raised are under *Open questions*. It is a plan, not code. **No number here is final:** kill counts, belief goals, buff lengths and riot speed come from playtests.
 
 ## The structure as written (short)
 
@@ -10,8 +10,8 @@ The author's main quest line (`wizardidle-review/Main Quest Structure.txt`, 2026
 | I: The Exile | **Fork 1** (Road / Wilderness / Shaman), picked by his personality | survive; walled zones avoided; ends with a **home** (better rest, home buff) |
 | II: Devotion | linear | find a shrine, pray, offer; shrines and divine orders open here; visiting the shrine ends the chapter, a belief goal is a bonus |
 | III: Knowledge | **Fork 2**, picked by a tarot reading | A: the Tower library (nested A1 entrance fight / A2 underground) with a librarian guardian; Midas met, escapes; B: the seer's old apprentice |
-| IV: The Forbidden | linear | the cracked staff's power, in a hard zone (Dueñon), a kill count to feed the staff |
-| V: Repentance | **Fork 3**, picked by belief (assumed) | three atonements: Penance, Restitution, Protection; ends with the red rune and the map to the sealed Volcano |
+| IV: The Forbidden | linear | the cracked staff's power, in a hard zone (Dueñon), a kill count to feed the staff: a rampage in the City, Town and Desert (Decision 18; Dueñon's place in IV is Question 26) |
+| V: Repentance | **Fork 3**, picked by belief (Decision 23) | three atonements: Penance, Restitution, Protection; ends with the red rune and the map to the sealed Volcano |
 | VI: Corruption | linear | the Volcano; a long hunt for the staff's origins (City library, a sunken library under Dueñon); secret pentagram scroll; the staff drinks the Volcano |
 | VII: The Ascent | linear | Midas always escapes until a castle spectre's subquest; Midas dies; he takes Midas's crown and its curse and rules the **Magocracy of Uium**: Tower quests, artefacts, portals open one by one, mage hunters everywhere but the City and the Tower, a riot meter (the author's 4 torches), king activities in a Crown tab of the Faith scroll, human melee turns friendly |
 | VIII: Overthrow | linear | false tarot omen; riot full; torture chambers; seven places; the seer first seen; the curse; the mob; the staff taken |
@@ -20,7 +20,7 @@ The author's main quest line (`wizardidle-review/Main Quest Structure.txt`, 2026
 | XI: The Return of the King | linear | a secret to block a curse; Heidan; a real battle with the seer; the staff back; the crown of ash |
 | Final battle | as STORY.md | |
 
-Plus one rule over everything: **each chapter has one step where he changes his robe, by magic, not by finding robes.** Each robe he has worn becomes an inventory item that carries its story (Decision 14).
+Plus one rule over everything: **he changes his robe by magic at story moments, never by finding robes.** There is one robe per distinct colour (nine); where tiers share a colour he does not change robe at that chapter. Each robe he has worn becomes an inventory keepsake that carries its story and is never worn again (Decisions 14 and 19; the earlier "one robe step per chapter" is superseded).
 
 ## What works (keep)
 

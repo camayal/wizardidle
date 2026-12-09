@@ -1,5 +1,6 @@
 # Changelog
 
+- The main quest's robes and the home icon are in the game files: nine robe icons (one per robe colour; tiers that share a colour share the robe) and the campfire icon for the home buff. A robe will go to the inventory at its story moment, kept as a keepsake; the Stats page shows a Robes section once he keeps one. The story moments and the home itself come with the main quest.
 - The dice houses have a second game, Sevens: six dice, any two that add up to seven are set aside, the most sevens wins and loose dice break a tie. The City has it, so does the desert tent; each house's gambler plays it his own way. A visit now picks its game, favours the house's own, stays on a game after a win and tries another after a loss. The stats page counts Sevens games, house visits and the longest winning run.
 - New achievement: Sevens all round, for rolling three sevens with the first throw of Sevens.
 - The magnified dice table now disappears as the wizard leaves the dice house.
