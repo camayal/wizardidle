@@ -1,5 +1,7 @@
 # Changelog
 
+- Each wizard now starts with two small random traits besides his personality (bold, cautious, thrifty, generous, restless or stubborn). They give his own wishes a gentle push toward some kinds of errands (a bold one wants hunts and wanted posters, a cautious one shrines and study...). They don't change his Fork 1 path.
+
 - Playtest bots can now walk the main quest: the simulation option `story=1` starts the chain and finishes a step every 20 steps (`storyEvery` changes that), so later chapters can be reached in a run. Dev tool only.
 
 - The main quest's first fork now picks his path by himself, from his personality: the greedy take the road (the caravan), the curious the wilderness (the old shelter), the pious the shaman. It happens when the chapter I step is finished; the Stats page shows the path taken. The pairing is a placeholder for the author to change.

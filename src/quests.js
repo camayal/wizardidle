@@ -645,12 +645,25 @@ const TILT = { greedy: { wanted: 1, delivery: 1, seek: 1 }, pious: { shrine: 1, 
 const NEEDS = { wanted: (n) => n.gold * 0.6 + n.strength, shrine: (n) => n.faith, pilgrimage: (n) => n.faith * 0.6, hidden: (n) => n.faith * 0.3,
     explore: () => 0.4, study: () => 0.35, delivery: (n) => n.gold * 0.7, seek: (n) => 0.3 + n.gold * 0.3, hunt: (n) => n.strength };
 
+// Two small starting traits besides the personality, rolled once per wizard (placeholders: the author may change the pool). Each tilts the wishes a little
+// (config.quests.traitWeight of a personality's pull). Saved in `state.quests.traits`; an old save gets its pair the first time it is asked.
+const TRAITS = { bold: { wanted: 1, hunt: 1 }, cautious: { shrine: 1, study: 1 }, thrifty: { delivery: 1, seek: 1 }, generous: { pilgrimage: 1, hidden: 1 }, restless: { explore: 1, seek: 1 }, stubborn: { hunt: 1, study: 1 } };
+export function traits() {
+    const q = qs();
+    if (!q.traits) { const pool = Object.keys(TRAITS); q.traits = []; while (q.traits.length < 2) { const t = pickRandomItem(pool.join(',')); if (!q.traits.includes(t)) q.traits.push(t); } }
+    return q.traits;
+}
+// How strongly his nature pulls toward a kind of quest: personality 1, each trait traitWeight.
+function pull(kind) {
+    return (TILT[qs().persona]?.[kind] || 0) + traits().reduce((s, t) => s + (TRAITS[t][kind] || 0) * config.quests.traitWeight, 0);
+}
+
 export function wishKind() {
-    const n = needs(), c = config.quests, tilt = TILT[qs().persona] || {};
+    const n = needs(), c = config.quests;
     let best = '', bestScore = -1;
     for (const k of KINDS) {
         if (k === 'delivery' && smallJobs() <= 0) continue;
-        const s = NEEDS[k](n) + (tilt[k] ? c.personality * 0.2 : 0) + Math.random() * c.needNoise;
+        const s = NEEDS[k](n) + pull(k) * c.personality * 0.2 + Math.random() * c.needNoise;
         if (s > bestScore) { best = k; bestScore = s; }
     }
     return best;
@@ -766,8 +779,7 @@ export function suggest(hint) {
 
 // Does the quest suit what he lacks and his nature? (his own judgement, with a little noise)
 function suits(q) {
-    const tilt = TILT[qs().persona] || {};
-    return NEEDS[q.kind](needs()) + (tilt[q.kind] ? config.quests.personality * 0.2 : 0) + Math.random() * config.quests.needNoise >= config.quests.acceptLine;
+    return NEEDS[q.kind](needs()) + pull(q.kind) * config.quests.personality * 0.2 + Math.random() * config.quests.needNoise >= config.quests.acceptLine;
 }
 
 // The wizard answers the waiting offer: by the god's suggestion if his belief makes him listen, otherwise by his own mind.

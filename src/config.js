@@ -213,6 +213,7 @@ export const config = {
         logMax: 20,                // finished quests kept in the log
         xpMult: 12,                // reward: XP = xpPerEnemy * this
         pilgrimageShrines: 3,      // zones to pray in
+        traitWeight: 0.5,          // a starting trait's pull next to a personality's 1 (quests.js TRAITS)
         personality: 1.5,          // how much a personality (greedy, pious, curious) tilts the wish scores
         needNoise: 0.25,           // randomness added to each wish score, so he is not predictable
         acceptLine: 0.5,           // an offer he judges alone (no suggestion): taken when its score reaches this
