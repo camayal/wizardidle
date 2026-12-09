@@ -62,7 +62,7 @@ export function artFolder(name) {
     if ((m = /^(bosque|desierto|dunas|pantano|tundra|poblado|ciudad|playa|duenon|volcan|cueva|gruta|mina|heidan)_(floor|prop)_/.exec(name))) return `places/filling/${FILLING_FOLDER[m[1]]}`;      // the other regions' filling art     // filling scene floors and props, one folder per region (data/filling.js)
     if (/^curanderobg/.test(name)) return 'places/curandero';     // the healer's cabin backgrounds
     if (/^overlay_/.test(name)) return 'places/overlays';      // front layer of a scene (data/overlays.js)
-    if (/^dice_(table|tumble|faces|zoom|big)_/.test(name)) return 'places/dice';     // the dice house's table and its dice (ui/diceTable.js)
+    if (/^dice_(table|tumble|faces|zoom|big|backdrop)_/.test(name)) return 'places/dice';     // the dice house's table and its dice (ui/diceTable.js)
     if (/^border_/.test(name)) return 'places/borders';     // border scenes: a static scene joining two regions (data/connectors.js)
     if (/^(bridge|gate|mouth|ladder|pier|stairs)_/.test(name)) return 'places/connectors';     // the connector scenes (bridges, castle gate, cave and mine mouths, ladders, pier, stairs)
     if (/^fx_/.test(name)) return 'effects/fx';
