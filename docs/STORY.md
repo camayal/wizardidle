@@ -22,7 +22,7 @@ Decided by the author on 2026-11-12, one question at a time.
 | The staff | **One staff that changes**, made by the dead: cracked (60), seems sacred (90), shows its makers in the lava (130), carried off by the seer (149), reforged at 200 under its true name, `{staffName}`: a random name made in the first game and kept in every loop. |
 | Prophecy reveal | **In pieces:** III, the red rune (128), Midas at VII; the seer gives the last line at XI. |
 | Deaths in play | **Falls, not deaths:** he lies injured, almost dead (a new sprite on the ground, still to find or draw). Your touch sends the hooded healer; otherwise a rescuer (plans/for_implementation_faith.md). Rarely nobody comes: a **true death**, and his soul waits in purgatory until the end of days. |
-| True death rule | **Always possible while you can click to revive him,** except before Chapter I's fork is done (2026-12-09, plans/MAIN_QUEST.md: the caravan and the shaman are locked until then). Where the story takes that click away, the story protects him: the corrupt staff (VI), the scripted escape (VIII), the Last Escape scroll (X, plans/for_implementation_faith.md), the reforged staff (XI until the final battle). |
+| True death rule | **Always possible while you can click to revive him,** except before Chapter I's fork is done (2026-12-09, plans/MAIN_QUEST.md: the caravan and the shaman are locked until then) and while he has no rescuer at all (Path B until he finds one, plans/MAIN_QUEST.md decision 25). Where the story takes that click away, the story protects him: the corrupt staff (VI), the scripted escape (VIII), the Last Escape scroll (X, plans/for_implementation_faith.md), the reforged staff (XI until the final battle). |
 | V vs IX | **V is a moral shock** (guilt for the harm he did). **IX is depression and questions:** why didn't you protect me? X answers it. |
 | The seer | **Guards the staff in Heidan.** At XI she fights him for it, yields (she lives) and gives the last line (2026-12-09, plans/MAIN_QUEST.md). **She sees the loops:** in echo games she counts your rewinds; that is her own curse, she remembers every time jump. |
 | The Tower at 139 | **The corrupt staff drags him there**, hungry for a king. |
@@ -94,7 +94,7 @@ Each scroll has a fixed text with at most three slots, filled when the scroll op
 | **⟨faith⟩** | the **belief level** at that moment (plans/for_implementation_faith.md 3.1) | Devout · Believer · Doubter · Atheist |
 | **⟨echo⟩** | `world.erasures.length > 0` (plans/ERASURE.md) | *normal* · *echo*; `{loop}` = `world.loop` |
 
-A slot whose variant is "—" prints nothing. Faith slots are left out where the story locks faith (VII, X, XI); place slots where the place is fixed (VI Volcano, VII Tower, XI Heidan).
+A slot whose variant is "—" prints nothing. Faith slots are left out where the story locks faith (VII, X, XI); place slots where the place is fixed (IV Dueñon, VI Volcano, VII Tower, XI Heidan).
 
 **Sceneries** (16 zones in 6 groups):
 
@@ -233,9 +233,9 @@ A slot whose variant is "—" prints nothing. Faith slots are left out where the
 **Console, lvl 80 (event):** The cracked staff splits in {name}'s hands. · Something inside it is glowing.
 
 ### Chapter IV: The Forbidden (lvl 90)
-*Event: the staff seems sacred.*
+*Event: the staff seems sacred. It wakes in Dueñon, the hard zone; then its hunger sends him to the City, the Town and the Desert for the rampage of V (plans/MAIN_QUEST.md, decision 26). Always Dueñon (a deep zone): no place slot.*
 
-> The staff woke tonight, ⟨place⟩.
+> The staff woke tonight, deep underground, lighting the stone like a lantern.
 >
 > Light ran through the cracks like blood through veins, and the wood healed itself in his hands. It feels sacred. ⟨faith⟩
 >
@@ -247,13 +247,6 @@ A slot whose variant is "—" prints nothing. Faith slots are left out where the
 >
 > You watch him dream, and for the first time, you are afraid.
 
-- **⟨place⟩**
-  - *open:* under an open sky
-  - *wild:* among the dripping trees
-  - *cold:* in the blue cold of the night
-  - *hot:* in a heat that never leaves the sand
-  - *deep:* deep underground, lighting the stone like a lantern
-  - *walls:* behind the walls of the {zone}
 - **⟨faith⟩**
   - *Devout:* He weeps, because it feels like you.
   - *Believer:* It feels like you.
@@ -348,7 +341,7 @@ A slot whose variant is "—" prints nothing. Faith slots are left out where the
   - *echo:* "I dream of these steps," he said. "Every time."
 
 ### Chapter VIII, Part I: Overthrow (lvl 149)
-*Event: the lynching, linear (plans/MAIN_QUEST.md): the false tarot omen, the torture chamber, seven places, the seer at one of the last three. The seer's curse (no healing, no rest), only battles, no loot; he always falls in the end, so Part II always follows and the staff is always taken. After it the mages return: the Tower is full of mages again.*
+*Event: the lynching, linear (plans/MAIN_QUEST.md): the false tarot omen; no one saw the rampage of IV and V until the seer tells the mob, and the riot becomes the lynching (decision 27); the torture chamber, seven places, the seer at one of the last three. The seer's curse (no healing, no rest), only battles, no loot; he always falls in the end, so Part II always follows and the staff is always taken. After it the mages return: the Tower is full of mages again.*
 
 > They came at dawn, ⟨place⟩: every mage who fled the Tower, and a sorceress with a seer's red eyes.
 >
@@ -499,7 +492,7 @@ A slot whose variant is "—" prints nothing. Faith slots are left out where the
 | He falls in XI | {staffName} drags {name} up, burning. · He does not thank it. |
 
 ### True death (rare: nobody comes)
-*Only where you could have revived him: never before Chapter I's fork is done, never in VI, VIII, X or XI (see the true death rule). Skull sprite, cemetery record with the cause, back to the name screen (plans/for_implementation_faith.md). A regular cemetery death, not an erasure: no echo slot.*
+*Only where you could have revived him: never before Chapter I's fork is done, never while he has no rescuer at all (Path B until he finds one), never in VI, VIII, X or XI (see the true death rule). Skull sprite, cemetery record with the cause, back to the name screen (plans/for_implementation_faith.md). A regular cemetery death, not an erasure: no echo slot.*
 
 > No one came.
 >
