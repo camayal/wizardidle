@@ -1,5 +1,7 @@
 # Changelog
 
+- The main quest has its own slot and card. On the Faith scroll, above the errands, a card shows the chapter, the step and its whisper, with a button that pushes him to the next step (its words change with his belief). It cannot be forgotten or cancelled. It only appears once the story starts it; only the first two steps exist so far.
+
 - The main quest has its first rules in the code: a saved path (caravan, shelter or shaman) and story flags. They are not set by anything yet, but the game already obeys them: a revive by the god's touch lands at the caravan camp (Path A) or the shaman's hut (Path C) instead of the healer's cabin, a story flag can shut the shrines and the god's orders, King Midas's death is remembered, and the Tower's upper floors and Basement 2 can be opened by the story whatever the level. A robe card can take a second line when an old colour returns. The props of the homes now only appear in scenes picked for them, so a big wagon no longer lands on a plain meadow.
 
 - The main quest's Chapter I pictures are in the game files: the old shelter, the shaman's hut and the caravan's wagon (home and under attack), each standing behind the walk line, plus the inside rooms of the shelter and the hut. Two spare scenes came with them: a hollow-tree hut in the Swamp and a lean-to in the Forest. They don't show up in play yet: the story steps that use them come with the main quest.

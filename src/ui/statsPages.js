@@ -352,9 +352,11 @@ function relicsSection() {
 }
 
 function robesSection() {
-    if (!stats.get('story.robes') && !stats.get('story.midasDead')) return '';
+    if (!stats.get('story.robes') && !stats.get('story.midasDead') && !stats.get('mainquest.started')) return '';
     return section('The story') + (stats.get('story.robes') ? line('Robes kept', n(stats.get('story.robes'))) : '') +
         (stats.get('story.robeLines') ? line('Robe memories added', n(stats.get('story.robeLines'))) : '') +
+        (stats.get('mainquest.steps') ? line('Main quest steps done', n(stats.get('mainquest.steps'))) : '') +
+        (stats.get('mainquest.pushed') ? line('Pushed on by you', n(stats.get('mainquest.pushed'))) : '') +
         (stats.get('story.midasDead') ? line('King Midas dethroned', 'yes') : '');
 }
 

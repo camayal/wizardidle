@@ -29,7 +29,7 @@ import { etymosBroken, FRAGMENT_LINE, fragmentsHere } from './fragments.js';
 import { PORTALS, PORTAL_OPENS_AT } from './data/portals.js';
 import { activatePortal, portalOn } from './secretRoutes.js';
 import { secondaryScrollHtml } from './ui/scrollCards.js';
-import { flag } from './mainQuest.js';
+import { flag, mainStep, pushText } from './mainQuest.js';
 
 const here = () => state.zone.current + state.zone.stage;
 const zoneName = (z) => zones[z].name;
@@ -955,6 +955,13 @@ function trophyCard(b) {
     return secondaryScrollHtml({ sprite: `item_trophy_${b}`, title: `Trophy: ${name}`,
         text: i ? `Hung at level ${i.lvl}, age ${i.age}.<br>${i.text}.<br>Given by ${i.giver}.` : 'Hung on the wall of the hunters.' });
 }
+// The main quest's own card above the errands: chapter, title, text and the push button. No drop button: it cannot be forgotten.
+function mainCardHtml() {
+    const s = mainStep();
+    if (!s) return '';
+    return `<br><span class='subtitles'>${s.chapter}</span><br><div class='questRow'><div class='questText'><b>${s.title}</b><br>${s.text}<br><small>${s.whisper}</small></div>` +
+        `<button class='orderBtn' data-quest='main:push' title='${pushText()}'>${pushText()}</button></div>`;
+}
 export function scrollHtml() {
     const Q = qs(), q = state.quest;
     const all = q ? [q, ...Q.queue] : [...Q.queue];
@@ -963,7 +970,7 @@ export function scrollHtml() {
         const off = Q.orderWait > 0 || orderBarred(k), name = ORDER_NAMES[k];       // waiting for the heavens or barred: the button is greyed, no words
         return `<button class='orderBtn' ${STATES('order_plate')} data-quest='order:${k}' title='${isAtheist() && orderBarred(k) ? 'He no longer believes' : name}' aria-label='${name}' ${off ? 'disabled' : ''}>${orderIcon(k)}</button>`;
     }).join('');
-    h += `</div><br><span class='subtitles'>Errands</span><br>`;
+    h += `</div>${mainCardHtml()}<br><span class='subtitles'>Errands</span><br>`;
     if (!all.length) h += `<p>No quest now</p>`;
     h += all.map((x, i) => `<div class='questRow'><div class='questText' data-info='${x.id}'>${x.kind === 'delivery' ? `<img class='parcel' src='${art(parcelOf(x))}'/>` : trophyOf(x) ? `<img class='parcel' src='${art(trophyOf(x))}'/>` : ''}${x.text}<br><small>${i === 0 ? `now, ${x.target.report ? 'to report at the guild' : PHASE[x.phase] || x.phase}` : `waiting #${i}`}; from ${x.giver}</small></div>` +
         mvBtn('up', i, 'btn_up', i === 0) +

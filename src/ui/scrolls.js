@@ -18,6 +18,7 @@ import { SCENE_ROWS } from '../data/sceneRows.js';
 import { stats } from '../stats.js';
 import { faithPageHtml, inventoryPageHtml, questsPageHtml, statsPageHtml } from './statsPages.js';
 import { questAreaZone, questCardHtml, questNamesPlace, questPath, godDrop, godMove, godOrder, isSecretAt } from '../quests.js';
+import { pushStep } from '../mainQuest.js';
 import { DEV } from '../config.js';
 import { bestiaryPageHtml, paintInkStains } from './bestiary.js';
 import { cemeteryPageHtml, paintCemetery } from './cemetery.js';
@@ -571,6 +572,7 @@ el('innerTextScroll').addEventListener('click', (e) => {
         if (act === 'drop' && isSecretAt(+arg) && ui.questConfirm !== what) return askForgetSecret(questBtn, what);    // a one-time quest: ask first (like the Kill button)
         ui.questConfirm = null;
         if (act === 'order') godOrder(arg);
+        else if (act === 'main') pushStep();
         else if (act === 'up') godMove(+arg, -1);
         else if (act === 'down') godMove(+arg, 1);
         else if (act === 'drop') godDrop(+arg);

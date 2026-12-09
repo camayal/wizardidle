@@ -17,3 +17,35 @@ export const setPath = (p) => { main().path = p; };
 // The scenes are the placeholders of src/homes.js.
 const HOME_SPOT = { A: { zone: 'la_Pradera', stage: 2, home: 'wagon', rescuer: 'pagan' }, C: { zone: 'el_Pantano', stage: 3, home: 'hut', rescuer: 'shaman' } };
 export const homeSpot = () => HOME_SPOT[mainPath()] || null;
+
+// ---- the chain: one slot beside the side quests and the god's orders; it cannot be cancelled or forgotten ----
+// `state.main.step` is the id of the current step (src/data/mainSteps.js), '' when none; `done` lists the ids finished, in order.
+import { MAIN_STEPS, FIRST_STEP } from './data/mainSteps.js';
+import { beliefLevel } from './belief.js';
+import { stats } from './stats.js';
+
+export const mainStep = () => (main().step && MAIN_STEPS[main().step]) ? { id: main().step, ...MAIN_STEPS[main().step] } : null;
+export function startMain(id = FIRST_STEP) {
+    if (main().step || main().done.length) return false;
+    main().step = id;
+    stats.count('mainquest.started');
+    return true;
+}
+// A step is done: the next one follows (`pick` names the branch when the step forks), or the chain ends.
+export function completeStep(pick) {
+    const cur = mainStep();
+    if (!cur) return false;
+    main().done.push(cur.id);
+    main().step = typeof cur.next === 'object' ? (cur.next[pick] || '') : (cur.next || '');
+    stats.count('mainquest.steps');
+    stats.max('mainquest.furthest', main().done.length);
+    return true;
+}
+// The push button's words change with his belief; the result is the same (author, 2026-12-06).
+const PUSH = { devout: 'Lead him on', believer: 'Nudge him on', doubter: 'Push him on', atheist: 'Drag him on' };
+export const pushText = () => PUSH[beliefLevel()] || PUSH.believer;
+export function pushStep() {
+    if (!completeStep()) return false;
+    stats.count('mainquest.pushed');
+    return true;
+}
