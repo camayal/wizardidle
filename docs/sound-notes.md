@@ -79,3 +79,5 @@ E4 22 2 pulse
 Date: 2026-11-22 16:40
 Author's note: additionally, i am testing other  midi producers and i noticed we lack of hability to use personalzie instruments, we need to implement it so i can produce better music for the game
 ```
+
+- (moved from dev-notes, author 2026-12-08) NOT YET (author, 2026-12-01): Own music (2026-11-18): built as code, no WAVs: Music mode in the dev console (src/dev/music.js, src/synth.js, songs/). Still open for the author: where songs play in the game, stingers only, loops, or both (musician suggests stingers first). The musician can drop songs as <name>.song.txt in the review drop.

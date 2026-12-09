@@ -8,7 +8,6 @@ earlier one.
 
 [] Border scenes (author, 2026-12-08): all linked. Castillo-Pradera, Bosque-Poblado, Desierto-Poblado and Poblado-Pradera are indirect borders through the minimaps, so they get no border scene.
 
-- NOT YET (author, 2026-12-01): Own music (2026-11-18): built as code, no WAVs: Music mode in the dev console (src/dev/music.js, src/synth.js, songs/). Still open for the author: where songs play in the game, stingers only, loops, or both (musician suggests stingers first). The musician can drop songs as <name>.song.txt in the review drop.
 
 ## Castle and tower (kept from the connectors section, 2026-11-26)
 
@@ -29,7 +28,7 @@ Author's note: i was thinking in anothe mouth that conect the cave with la_Gruta
 
 - Desert tent (2026-11-24): dice visits built (run.tentDice puts the bone table in el_desierto_taberna; the Desert's explore event can pick dice; the gambler jugon stands in for the tent keeper). Untested in a browser. Left: the tent keeper sprite (jugon overlaps the counter art at the right, the artist may redraw a keeper), and buying visits once professions ship.
 
-- Quests (author, 2026-12-08): the story comes first; the open quest jobs (small jobs fading, story limits, secrets without a giver, headless test, split zones, delivery letters/scrolls) wait until the story is done.
+- Quests (author, 2026-12-08): the story comes first; the open quest jobs (small jobs fading, story limits, secrets without a giver, headless test, split zones, delivery letters/scrolls) wait until the story is done; do not bring them up before 2026-12-21 (author, 2026-12-08).
 - Quests (thinker, 2026-11-24): ENGINE DONE in src/quests.js (queue, route, search, wishes, dev tests); Offers (inn, board, posts), belief-decided suggestions and the Faith scroll Quests section are done too; Secrets starting quests, atheist rules, the Quests page with reorder/cancel, the map path and the quest art are done too (2026-11-24); STILL TO DO: small jobs fading near the last levels, quest targets respecting story movement limits (none exist yet), secrets for the zones with no giver, playtest the slowdown (level 60 took ~22 h instead of ~15 h in a 3-seed sim). The author OK'd building docs/plans/QUESTS.md (Decisions section). First kinds: wanted, explore, study, shrine bounty, pilgrimage, hidden shrine, delivery; ingredients and crafting wait for professions, fishing later. No balance numbers in the plan: use placeholders in config.js and note them for playtests. Art (quest icon, parcel) goes to the artist after the author's OK.
 
 - Quests review (dev, 2026-11-24), read from the code, nothing run. FIXED: postponing a quest after a long search (it was re-picked at once; now demoted, dropped on the 3rd time or when alone, then a wish). STILL OPEN: (2) fixed 2026-11-25: paused quests sort first; (3) done: a named spot is a scene the quest walks to; (4) done 2026-11-25: the giver hands him the parcel, a delivery goes to an inn host or to a stranger waiting on the road (config.quests.pDeliverStranger .5), untested in a browser; (5) dropped by the author 2026-11-25: no cemetery note for an unfinished quest; (6) small jobs fading near the last levels, targets respecting story movement limits, secrets for zones with no giver: not built; (7) no automated quest tests (dev/tests.js has only manual offer buttons): a headless quest simulation would help; (8) split zones (crossing another zone to reach a cut-off stage) unchecked; (9) the 8 new strangers in wizardidle-review/guild/strangers/ await the author; (10) tuning guesses untested in a browser: pStop, studyBoost, stepTime, pKnownPlace, offerKinds, inn bubble spot with no keeper, guild door x, READ_SPOT, info card text positions; offers are rare (pHuman .004, pBoard .03), wishes only fire with an empty queue (pWish .02); hunt XP is flat (xpMult 12) for rare and boss alike; level 60 took ~22 h instead of ~15 h in a 3-seed sim; (11) old option files in the review drop can be cleaned.
@@ -118,3 +117,6 @@ Author's note: not sure if i shared it with you but in games or others we need t
 this is also helpful for tarot
 ```
 
+
+
+- Faith leftovers (own potion for rescuers, Cleanse order, relic leftovers: crosier shard, letter) POSTPONED until 2026-12-21 (author, 2026-12-08). Do not list as todo before then.

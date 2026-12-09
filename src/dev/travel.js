@@ -184,6 +184,12 @@ function draw() {
         ctx.font = 'bold 12px sans-serif'; ctx.textBaseline = 'middle'; ctx.lineWidth = 3; ctx.strokeStyle = '#fff'; ctx.fillStyle = n ? '#000' : '#c00';
         ctx.strokeText(n, X + 11, Y - 9); ctx.fillText(n, X + 11, Y - 9);
         }
+        const away = [...new Set(neighbors(names[i][0] || '').map(([j]) => g.nodes[j][0]).filter((l2) => l2 !== layer))];      // linked to a spot on another map (a minimap, a floor)
+        if (away.length) {      // a dotted ring and the map it leads to: scenes of this map that connect to a minimap
+            ctx.setLineDash([2, 3]); ctx.lineWidth = 2; ctx.strokeStyle = '#08c'; ctx.beginPath(); ctx.arc(X, Y, 15, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+            ctx.font = 'bold 11px sans-serif'; ctx.textBaseline = 'middle'; ctx.lineWidth = 3; ctx.strokeStyle = '#fff'; ctx.fillStyle = '#05a';
+            ctx.strokeText('→ ' + away.join(','), X + 18, Y + 10); ctx.fillText('→ ' + away.join(','), X + 18, Y + 10);
+        }
         ctx.globalAlpha = 1;
     });
     for (const [name, d] of Object.entries(points)) {       // added but not in the graph yet: save and reload to connect
