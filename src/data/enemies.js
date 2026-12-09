@@ -37,7 +37,7 @@ export const enemyTypes = {
     el_ojo: {max:9,name:"eye",hasgold:false},
     el_orco: {max:19,name:"orc",hasgold:true},
     el_palmeru: {max:8,name:"palmeru",hasgold:true},
-    ciudadano: {humanoid:true,citizen:true,max:1,name:"citizen",hasgold:false},      // the rampage's victims (Chapter IV, flag `rampage`): one hit point, only in the City, Town and Desert (combat.js setUpEnemy). Placeholder sprite; the artist's 20 citizens replace it
+    ciudadano: {humanoid:true,citizen:true,max:3,name:"citizen",hasgold:false},      // the rampage's victims (Chapter IV, flag `rampage`): one hit point, only in the City, Town and Desert (combat.js setUpEnemy). 3 citizens drawn so far (marketwife, milkmaid, elder); more to come
     el_pillo: {humanoid:true,max:20,name:"rogue",hasgold:true},
     el_purbipco: {max:12,name:"purbipcu",hasgold:true},
     el_roco: {max:6,name:"roco",hasgold:true},
@@ -575,6 +575,8 @@ export const enemySprites = {
     el_palmeru7: {type:"wizard", rare:false, corrupted:false, altName:""},
     el_palmeru8: {type:"wizard", rare:false, corrupted:false, altName:""},
     ciudadano1: {type:"melee", rare:false, corrupted:false, altName:""},
+    ciudadano2: {type:"melee", rare:false, corrupted:false, altName:""},
+    ciudadano3: {type:"melee", rare:false, corrupted:false, altName:""},
     el_pillo1: {type:"melee", rare:false, corrupted:false, altName:""},
     el_pillo10: {type:"melee", rare:true, corrupted:false, altName:"Hood"},
     el_pillo11: {type:"melee", rare:false, corrupted:false, altName:""},
