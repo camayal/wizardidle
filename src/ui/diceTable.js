@@ -36,7 +36,8 @@ function load(name, then) {
 
 // The magnified table on the left of the scene (img/places/dice/dice_zoom_<style>.png, 96 x 80) with the big dice (img/objects/d1..d6, 20 x 20)
 // tumbling on it. ZOOM_SPOTS are the dice's rests, from the panel's top-left, in the same order as the small table's five spots.
-const ZOOM = { x: 6, y: -26, w: 96, h: 80 }      // y is from the top of the lower 64 rows (the props canvas); -26 puts the panel at row 6 of the 96-row scene, BIG = 20;
+const BIG = 20;                                          // the big dice are 20x20
+const ZOOM = { x: 6, y: -26, w: 96, h: 80 };             // y is from the top of the lower 64 rows (the props canvas); -26 puts the panel at row 6 of the 96-row scene
 const ZOOM_SPOTS = [[9, 14], [38, 14], [67, 14], [22, 42], [54, 42]];
 let target = {};                                         // the faces the flying dice will land on
 
