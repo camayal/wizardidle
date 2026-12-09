@@ -36,7 +36,7 @@ import { milestone } from './milestones.js';
 import { cleanseTaint, isTainted, taintedEnemy, taintWizard } from './taint.js';
 import { relicFromBoss } from './relics.js';
 import { carryAway, goHome, pickRescuer, rescueScene } from './rescuers.js';
-import { setFlag, zoneHardness } from './mainQuest.js';
+import { flag, setFlag, zoneHardness } from './mainQuest.js';
 import { clearPrayer, despairCheck, hardened } from './prayers.js';
 
 
@@ -166,6 +166,7 @@ function defeatEnemy() {
         stats.count(`kill.sprite.${fight.enemyAndNumber}`);
     }
     // humanoids count for the staff's rampage (MAIN_QUEST decisions 18 and 26), except in Heidan and Dueñon
+    if (enemyTypes[fight.enemy]?.citizen) stats.count("kill.citizens");
     if (enemyTypes[fight.enemy]?.humanoid && state.zone.current !== "el_Heidan" && state.zone.current !== "el_Duenon") stats.count("kill.humanoids");
     stats.count("combat.combo");
     updateLongestCombo();
@@ -447,9 +448,12 @@ function setUpBoss() {
     fight.enemyName = `<span style='color:DarkRed'><img class='imgInConsole' height='${ui.em}' src='${art(`boss`)}'/> ${enemyTypes[boss].name.toUpperCase()}</span>`;
 }
 
+// The staff's rampage (Chapter IV, story flag `rampage`): in the City, Town and Desert a citizen may stand in his way instead of the zone's own enemy.
+const rampageCitizen = () => flag('rampage') && config.rampage.zones.includes(state.zone.current) && Math.random() < config.rampage.pCitizen ? `ciudadano${getRandomInt(1, enemyTypes.ciudadano.max)}` : '';
+
 // A normal enemy of the zone: one of its family's sprites, with the spell of its type.
 function setUpEnemy() {
-    const forced = run.forceEnemy || taintedEnemy(state.zone.current);    // dev tools can ask for one sprite (src/dev/tests.js); a tainted wizard meets corruption more often (src/taint.js)
+    const forced = run.forceEnemy || rampageCitizen() || taintedEnemy(state.zone.current);    // dev tools can ask for one sprite (src/dev/tests.js); a tainted wizard meets corruption more often (src/taint.js)
     run.forceEnemy = undefined;
     if (isSpectrum(forced) || isFragment(forced)) return setUpSpectrum(forced);
     fight.enemy = forced ? forced.replace(/\d+$/, "") : pickRandomItem(zones[state.zone.current].enemies).toLowerCase();
@@ -462,6 +466,7 @@ function setUpEnemy() {
     if (state.zone.current == "la_Cueva" && (fight.enemyAndNumber == "animalejo12" || fight.enemyAndNumber == "animalejo13")) logro.set(logro.logro_vistoaguilaencueva);
     loadNPC(fight.enemy + number);
     fight.enemyHP = (getRandomInt(state.player.enemyHpRange * 0.75, state.player.enemyHpRange * 1.25)) * zoneHardness();
+    if (enemyTypes[fight.enemy].citizen) fight.enemyHP = 1;       // a citizen falls to a single hit
     fight.enemyHPbase = Math.round(fight.enemyHP);
     updateHeartNPC();
     fight.enemyName = enemyDisplayName(enemySprites[fight.enemyAndNumber]);
