@@ -52,7 +52,7 @@ function paintZoom(ctx, u, frame, mirror) {
         if (floor) ctx.drawImage(floor, 0, -32 * u, floor.naturalWidth * u, floor.naturalHeight * u);
         if (zoom) ctx.drawImage(zoom, ZOOM.x * u, ZOOM.y * u, ZOOM.w * u, ZOOM.h * u);
         // the big dice of the table's style (dice_big_<style>_<1-6>, img/places/dice/); the City's are the plain d1..d6 of img/objects/
-        const put = (i, v, dx = 0, dy = 0) => load(`dice_big_${mine}_${v}`, (own) => load(`d${v}`, (plain) => {
+        const put = (i, v, dx = 0, dy = 0) => load(mine === "ciudad" ? `d${v}` : `dice_big_${mine}_${v}`, (own) => load(`d${v}`, (plain) => {
             const img = own || plain;
             if (img && style === mine) ctx.drawImage(img, (ZOOM.x + ZOOM_SPOTS[i][0] + dx) * u, (ZOOM.y + ZOOM_SPOTS[i][1] + dy) * u, BIG * u, BIG * u);
         }));
