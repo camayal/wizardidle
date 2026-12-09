@@ -15,6 +15,7 @@ import { playSound } from '../audio.js';
 import { printIn, updateHeading, wizardName } from '../ui/render.js';
 import { art } from '../media.js';
 import { beliefLevel } from '../belief.js';
+import { logro } from '../achievements.js';
 import { afterRound, noteResult } from './diceHouse.js';
 import { compare, gamblerKeeps, playTurn, wizardKeeps } from './sevensRules.js';
 const print = printIn('dice');
@@ -122,7 +123,7 @@ function settle(bet, mine, theirs) {
     stats.count(`dice.zone.${zone}.${word}`);
     stats.count(`dice.sevens.${short}`);
     if (mine.sevens >= 3) stats.count('dice.sevens.all');
-    if (mine.allFirst) stats.count('dice.sevens.allFirst');
+    if (mine.allFirst) { stats.count('dice.sevens.allFirst'); logro.set(logro.logro_sevensall); }
     if (mine.sevens === 0) stats.count('dice.sevens.none');
     if (mine.keptHigh) {
         stats.count('dice.sevens.kept');
