@@ -3,13 +3,13 @@
 // Art (all optional while the real files are drawn: a missing picture is replaced by a plain card or nothing):
 //   img/places/tarot/tarot_backdrop (116x96 floor behind the panel), tarot_zoom_cabin (96x80 panel), tarot_table (34x21 on the scene), tarot_dummy and tarot_dummy_up (6x4 lying flat, the generic card laid on the small table)
 //   img/story/tarot/cards/tarot_card_<id> (24x41 faces, the 78 ids of data/tarot.js), tarot_back_a, _b, _c (24x41: three backs, one is picked at random for each reading)
-// Sizes are the artist's (the cloth is 86x66 at its widest, y 5 to 70): three cards at x 9, 36 and 63 from the panel's left, y 9.
+// Sizes are the artist's (the cloth is 86x66 at its widest, y 5 to 70): three cards at x 9, 36 and 63 from the panel's left, centred on the cloth (y 17).
 
 import { art } from '../media.js';
 
 export const CABIN_BG = 'el_bosque_tarot';       // the cabin's interior scene (img/places/el_bosque/el_bosque_tarot.png)
 export const PANEL = { x: 6, y: -26, w: 96, h: 80 };      // from the top of the lower 64 rows, like the dice panel (diceTable.js ZOOM)
-const CARD = { w: 24, h: 41, y: 9, xs: [9, 36, 63] };
+const CARD = { w: 24, h: 41, y: 17, xs: [9, 36, 63] };       // the cloth is x 6-89, y 6-69: the three cards are centred on it (x 9-86, y 17-57)
 const TABLE = { x: 148, y: 36 };
 
 let spread = [], back = 'a';                 // [{ card, up }] the cards on the cloth, face down until turned
