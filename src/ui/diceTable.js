@@ -39,6 +39,7 @@ function load(name, then) {
 const BIG = 20;                                          // the big dice are 20x20
 const ZOOM = { x: 6, y: -26, w: 96, h: 80 };             // y is from the top of the lower 64 rows (the props canvas); -26 puts the panel at row 6 of the 96-row scene
 const ZOOM_SPOTS = [[9, 14], [38, 14], [67, 14], [22, 42], [54, 42]];
+let zoomOn = false;                                      // the magnified table shows only while a dice game is on (first throw until the game is cleared)
 let target = {};                                         // the faces the flying dice will land on
 
 function paintZoom(ctx, u, frame, mirror) {
@@ -68,14 +69,16 @@ function paint(frame = -1, mirror = false) {
     // the props canvas covers only the lower 64 rows of the scene: with a dice table it grows up to the scene's top (like the spell canvas) so the
     // zoom panel fits; every drawing below is then moved down by the 32 extra rows, so the coordinates stay those of the lower 64 rows
     const over = document.getElementById("overlayCanvas"), extra = 32 * ui.charWidth / 32;
-    canvas.style.height = `${over.offsetHeight - (style ? 0 : extra)}px`;
-    canvas.style.marginTop = style ? `${-extra}px` : "";
+    canvas.style.height = `${over.offsetHeight - (zoomOn ? 0 : extra)}px`;
+    canvas.style.marginTop = zoomOn ? `${-extra}px` : "";
     canvas.width = canvas.offsetWidth;
     canvas.height = canvas.offsetHeight;
     if (!style) return;
-    canvas.getContext("2d").translate(0, extra);
+    if (zoomOn) {
+        canvas.getContext("2d").translate(0, extra);
+        paintZoom(canvas.getContext("2d"), ui.charWidth / 32, frame, mirror);
+    }
     const mine = style;
-    paintZoom(canvas.getContext("2d"), ui.charWidth / 32, frame, mirror);
     load(`dice_table_${mine}`, (table) => load(`dice_tumble_${mine}`, (tumble) => load(`dice_faces_${mine}`, (strip) => {
         if (style !== mine) return;
         const ctx = canvas.getContext("2d"), u = ui.charWidth / 32;
@@ -96,6 +99,7 @@ function paint(frame = -1, mirror = false) {
 // A background was loaded: show the table when it is a dice house, nothing otherwise.
 export function showDiceTable(bg) {
     style = styleOf(bg);
+    zoomOn = false;
     faces = {};
     flying = [];
     seq++;
@@ -104,6 +108,7 @@ export function showDiceTable(bg) {
 
 // Take every die off the table (a new turn).
 export function clearDice() {
+    zoomOn = false;                 // the game is over: the magnified table goes away
     faces = {};
     flying = [];
     seq++;
@@ -117,6 +122,7 @@ export function repaintDiceTable() { paint(); }
 // the gambler) while `kept` (the banked dice) stay where they lie; then all of them show their faces.
 export function throwDice(byWizard, rolled, kept = {}) {
     if (!style) return;
+    zoomOn = true;
     const mine = ++seq, done = { ...kept, ...rolled };
     faces = { ...kept };
     target = rolled;
