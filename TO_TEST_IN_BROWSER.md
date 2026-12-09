@@ -176,3 +176,4 @@ Quest X on the map: take a quest that names its place, open the map; the red X s
 - Main quest card (2026-12-09): console `(await import('./src/mainQuest.js')).startMain()`; open the Faith scroll: a card 'Prologue: The Whisper' above Errands with a push button. Pushing shows 'A place to survive', pushing again removes the card. Stats page shows The story.
 - Volcano and rescuers (2026-12-09): console `(await import('./src/mainQuest.js')).setFlag('volcanoSealed')`: no walk leads into the Volcano, even from the Mine or Tundra. `setFlag('rescuersLocked')` then `setPath('B')`: a fall in the Pradera has no caravan; walking explores in the Pradera may meet the caravan (gold paid, then it revives him).
 - Stats: Battles shows 'Humans and the like defeated' after killing a warrior, wizard, rogue, dwarf, elf... outside Heidan and Dueñon.
+- Away: with flag rescuersLocked set (dev console) and an empty cemetery, a long absence leaves him neither soft dead nor dead.

@@ -7,7 +7,7 @@
 //   volcanoSealed  the Volcano's stages are never offered (travelGraph.js) until the story clears it
 //   towerUpper     the Tower's floors 4 to 7 and the throne room are open, whatever his level  towerB2  Basement 2 is open (data/towerFloors.js)
 // Nothing sets the path or the closing/opening flags yet: the chain that does is still to be built.
-import { state } from './state.js';
+import { state, world } from './state.js';
 
 const main = () => state.main || (state.main = { path: '', flags: {} });
 export const flag = (name) => !!main().flags[name];
@@ -19,6 +19,14 @@ export const setPath = (p) => { main().path = p; };
 // The scenes are the placeholders of src/homes.js.
 const HOME_SPOT = { A: { zone: 'la_Pradera', stage: 2, home: 'wagon', rescuer: 'pagan' }, C: { zone: 'el_Pantano', stage: 3, home: 'hut', rescuer: 'shaman' } };
 export const homeSpot = () => HOME_SPOT[mainPath()] || null;
+
+// True death rule (decision 25): while the caravan and the shaman are locked and no ghost of the cemetery can lift him, nobody can revive him,
+// so he is never left soft dead or killed for good while away (away.js). The ghost ends the protection (decision 28). The digger is bound to a zone and does not count.
+export function noRescuerAtAll() {
+    if (!flag('rescuersLocked')) return false;
+    const got = main().rescuers || {};
+    return !got.pagan && !got.shaman && !world.cemetery.some((w) => w.name);
+}
 
 // ---- the chain: one slot beside the side quests and the god's orders; it cannot be cancelled or forgotten ----
 // `state.main.step` is the id of the current step (src/data/mainSteps.js), '' when none; `done` lists the ids finished, in order.

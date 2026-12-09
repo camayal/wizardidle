@@ -22,6 +22,7 @@ import { poems, awayText } from './data/awayTexts.js';
 import { driftAway } from './milestones.js';
 import { faithAfter, goldAfter, levelsGained, permadeathChance, worldHours } from './awayMath.js';
 import { faithChange } from './faith.js';
+import { noRescuerAtAll } from './mainQuest.js';
 
 // Levels with a chapter stop the levels from away time; so does the last level.
 const thresholds = () => [...Object.keys(chapter).map((k) => Number(k.replace("lvl", ""))), 200];
@@ -47,7 +48,7 @@ export function settleAway(rand = Math.random) {
     m.lastSeen = Date.now();
     if (run.simulation) return "none";
     const p = state.player;
-    const safe = protectedLevel(p.lvl);
+    const safe = protectedLevel(p.lvl) || noRescuerAtAll();      // also while no rescuer can lift him (src/mainQuest.js)
     if (safe) { m.softDead = false; m.awayHours = 0; }
     const seconds = since ? (Date.now() - since) / 1000 : 0;
     const hours = seconds < config.away.minSeconds ? 0 : worldHours(seconds);

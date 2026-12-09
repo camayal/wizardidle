@@ -1,5 +1,7 @@
 # Changelog
 
+- While the story keeps the caravan and the shaman locked and no ghost of the cemetery can lift him, a wizard left alone for a long time is no longer found fallen or dead for good: nobody could have revived him. Off until the story locks the rescuers. In a fight he still gets up alone after a fall, as before.
+
 - Enemies that are people (warriors, wizards, rogues, shorties, dwarves, elves, amazons and their kin) are now tagged, and the game counts the ones he defeats outside Heidan and Dueñon. Nothing uses the count yet: it is for the staff's rampage in the main quest. The Stats page shows it once there is one.
 
 - The main quest can now seal the Volcano (its places are never offered while the story keeps it shut) and lock the caravan and the shaman as rescuers. A locked rescuer opens when the story says so, or when he meets them by chance once he has a path (the caravan on the roads, the shaman's hut in the Swamp) and helps them with gold. Both are off until the story turns them on, so nothing changes in play yet.

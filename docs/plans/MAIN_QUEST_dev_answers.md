@@ -48,6 +48,6 @@
 - **Q13 story slots:** story.js is keyed by level; add a `⟨path⟩` slot and step keys; the I texts need replacing by hand.
 - **Q14 humanoid tag:** DONE 2026-12-09: `humanoid:true` on ten families in data/enemies.js (orcs, ogres, demons left out: author may add), stat `kill.humanoids` skips Heidan and Dueñon (combat.js).
 - **Q15 stranger enemy:** a one-spell enemy for City, Town and Desert; reuse NPC art.
-- **Q17 no true death without a rescuer:** with no rescuer `pickRescuer` returns null and he gets up alone after the dark; check what a dead wizard does and clamp (Path B: healer carries him).
+- **Q17 DONE 2026-12-09 (`noRescuerAtAll()` in mainQuest.js, used by away.js; the fight fall already gets up alone). Old text: no true death without a rescuer:** with no rescuer `pickRescuer` returns null and he gets up alone after the dark; check what a dead wizard does and clamp (Path B: healer carries him).
 
 **Other todos:** `HOME_SCENES` in src/homes.js needs the author's scene picks (wagon first); link spare scenes el_pantano11 and el_bosque11 in Modes > Travel; map marks for found caravan/hut; Mine wall and surface mouth two-state art; real chain steps per chapter (author texts); Fork 1 pick, step goals; thinker to record the healer-cabin rule in MAIN_QUEST.md.
