@@ -232,10 +232,10 @@ export const config = {
         pTravelExplore: 0.75,      // on the way to a quest's target, chance each event is just exploring (walking on) instead of a random event
         turnUpCooldown: 8,         // events after the target turned up (a wanted enemy, a boss) before it can turn up again
         offerKinds: {              // how likely each kind is when a giver offers a job (weights, placeholders for the playtests)
-            inn:   { rare: 3, boss: 1, delivery: 4, explore: 2, study: 1 },
+            inn:   { rare: 3, boss: 1, delivery: 4, escort: 1, explore: 2, study: 1 },
             oldman: { artefact: 8, rare: 1, boss: 1, delivery: 2, explore: 1, study: 1 },     // the Dunes inn's old man; artefact only counts while an artefact job exists
-            board: { rare: 4, boss: 2, delivery: 2, explore: 2, study: 1, shrine: 1 },
-            human: { rare: 2, boss: 1, delivery: 3, explore: 3, study: 2, shrine: 1 },
+            board: { rare: 4, boss: 2, delivery: 2, escort: 1, explore: 2, study: 1, shrine: 1 },
+            human: { rare: 2, boss: 1, delivery: 3, escort: 1, explore: 3, study: 2, shrine: 1 },
             post:  { rare: 3, boss: 1 },       // hunts only
             book:  { explore: 3, rare: 2, boss: 1, shrine: 1 },     // a margin note in a studied book
             statue: { shrine: 3, pilgrimage: 1, explore: 2, boss: 1 },     // a line carved on a studied statue

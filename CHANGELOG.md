@@ -1,5 +1,7 @@
 # Changelog
 
+- A new kind of errand: escort. Inns, boards and travellers may ask him to walk a traveller to a safe place; it is done on arrival and lost if he falls on the way. For now the traveller is only in the quest text and card: the drawing of them walking behind him comes next. The Stats page counts escorts with the other quests.
+
 - The Stats page's Wizard section has a Nature line with his personality and his two starting traits.
 
 - Each wizard now starts with two small random traits besides his personality (bold, cautious, thrifty, generous, restless or stubborn). They give his own wishes a gentle push toward some kinds of errands (a bold one wants hunts and wanted posters, a cautious one shrines and study...). They don't change his Fork 1 path.

@@ -132,6 +132,13 @@ const MAKERS = {
         return toStranger ? base('delivery', giver, `Carry a parcel to a stranger waiting in the ${zoneName(z)}`, { zone: z, to: 'stranger' }, 'gold')
             : base('delivery', giver, `Deliver a parcel to the inn of the ${zoneName(z)}`, { zone: z, to: 'host' }, 'gold');
     },
+    // An escort (author, 2026-12-09): someone walks behind him to a safe place (src/companion.js draws them). Done on arrival in the zone; lost if he falls on the way.
+    escort(giver) {
+        const z = pickRandomItem(SAFE_ZONES.filter((x) => x !== state.zone.current && hasStages(x)).join(','));
+        if (!z) return null;
+        const who = pickRandomItem(HUMANS);
+        return base('escort', giver, `Escort a traveller to the ${zoneName(z)}`, { zone: z, who }, 'gold');
+    },
     // Looking for work: he only goes to the inns to ask (the board and the posts he finds by chance on his way, never on purpose).
     seek(giver) {
         const spots = INN_ZONES().filter((z) => hasStages(z) && !(giver === 'himself' && z === 'las_Dunas')).map((z) => ({ z, g: 'inn', t: `Look for work at the inn of the ${zoneName(z)}` }));
@@ -141,7 +148,7 @@ const MAKERS = {
 };
 export const KINDS = Object.keys(MAKERS);
 // The little scroll a job shows in the offer bubble and the console (img/story/scroll_<name>): by the kind of quest.
-const SCROLL_OF = { hunt: 'hunt', cleanse: 'hunt', delivery: 'parcel', explore: 'explore', study: 'study', shrine: 'shrine', pilgrimage: 'shrine', hidden: 'shrine', seek: 'work', portal: 'explore' };
+const SCROLL_OF = { escort: 'work', hunt: 'hunt', cleanse: 'hunt', delivery: 'parcel', explore: 'explore', study: 'study', shrine: 'shrine', pilgrimage: 'shrine', hidden: 'shrine', seek: 'work', portal: 'explore' };
 export const scrollOf = (q) => (!q ? 'plain' : q.kind === 'wanted' ? (q.target.boss ? 'boss' : 'hunt') : SCROLL_OF[q.kind] || 'plain');
 const MEDUSA_ZONE = 'el_Desierto';       // where Medusa lives (her gaze, and the artefact against it)
 // Secrets (they start from a find, never from a wish or an offer): the prism for the lost colours, a rune's trail, the hidden shrine told by a whisper.
@@ -486,7 +493,7 @@ export function eventPick() {
         q.phase = 'search';
         q.searched = 0;
         stats.count('quest.arrived');
-        if (q.kind === 'explore') { complete(q); return 0; }
+        if (q.kind === 'explore' || q.kind === 'escort') { complete(q); return 0; }
         print(`<i>${wizardName()} has reached the ${zoneName(q.target.zone)} and looks around.</i>`);
     }
     if (q.phase === 'travel') return YesOrNot(config.quests.pTravelExplore, 0) ? 2 : 0;     // on the road he mostly keeps walking (2 = explore)
@@ -569,6 +576,11 @@ export function onKill(name, boss) {
 // He fell in the fight with the hunted enemy itself: the hunt fails (a fall after the kill changes nothing).
 export function onFall(name, boss) {
     const q = state.quest;
+    if (q && q.kind === 'escort' && !q.target.main) {       // he fell with someone in his care: the escort is lost (a main quest escort is not lost: to discuss with the author)
+        print(`<i>${wizardName()} fell and the traveller he was escorting is gone. The escort is lost.</i>`);
+        finish(q, 'failed');
+        return;
+    }
     if (!q || q.kind !== 'wanted' || q.target.report || state.zone.current !== q.target.zone || !name) return;
     if (boss ? q.target.boss === name : q.target.enemy === name) {
         print(`<i>${wizardName()} fell to the one he was hunting. The hunt is lost.</i>`);
@@ -643,7 +655,7 @@ function needs() {
 
 const TILT = { greedy: { wanted: 1, delivery: 1, seek: 1 }, pious: { shrine: 1, pilgrimage: 1, hidden: 1 }, curious: { explore: 1, study: 1 } };
 const NEEDS = { wanted: (n) => n.gold * 0.6 + n.strength, shrine: (n) => n.faith, pilgrimage: (n) => n.faith * 0.6, hidden: (n) => n.faith * 0.3,
-    explore: () => 0.4, study: () => 0.35, delivery: (n) => n.gold * 0.7, seek: (n) => 0.3 + n.gold * 0.3, hunt: (n) => n.strength };
+    escort: () => 0, explore: () => 0.4, study: () => 0.35, delivery: (n) => n.gold * 0.7, seek: (n) => 0.3 + n.gold * 0.3, hunt: (n) => n.strength };
 
 // Two small starting traits besides the personality, rolled once per wizard (placeholders: the author may change the pool). Each tilts the wishes a little
 // (config.quests.traitWeight of a personality's pull). Saved in `state.quests.traits`; an old save gets its pair the first time it is asked.
@@ -663,6 +675,7 @@ export function wishKind() {
     let best = '', bestScore = -1;
     for (const k of KINDS) {
         if (k === 'delivery' && smallJobs() <= 0) continue;
+        if (k === 'escort') continue;       // never a wish of his own: someone has to ask
         const s = NEEDS[k](n) + pull(k) * c.personality * 0.2 + Math.random() * c.needNoise;
         if (s > bestScore) { best = k; bestScore = s; }
     }
@@ -715,7 +728,7 @@ function offerKind(giver) {
 // A giver offers a job: the offer waits for the wizard's answer (decideOffer) while the god may suggest one (suggest).
 // True when something was offered.
 // The console's short line of an offer (author, 2026-12-01): the kind of job and, for a hunt, the creature; the scroll in the bubble holds the details.
-const KIND_LABEL = { delivery: 'Delivery', explore: 'Exploration', study: 'Study', shrine: 'Shrine', pilgrimage: 'Pilgrimage', hidden: 'Hidden shrine', seek: 'Looking for work', medusa: 'Artefact', hunt: 'Hunt', portal: 'Portal' };
+const KIND_LABEL = { escort: 'Escort', delivery: 'Delivery', explore: 'Exploration', study: 'Study', shrine: 'Shrine', pilgrimage: 'Pilgrimage', hidden: 'Hidden shrine', seek: 'Looking for work', medusa: 'Artefact', hunt: 'Hunt', portal: 'Portal' };
 export const briefOf = (q) => q.kind === 'wanted' ? (q.target.boss ? `Boss hunt: ${enemyTypes[q.target.boss].name}` : `Hunt: ${enemySprites[q.target.enemy].altName}`) : KIND_LABEL[q.kind] || q.text;
 
 export function beginOffer(giver) {
@@ -934,6 +947,7 @@ const mvBtn = (act, i, stem, off, cls = '') => `<button class='stoneBtn ${cls}' 
 const CARD = {
     rare: ['A rare hunt', 'A rare creature troubles the people. Find it and put an end to it.'],
     boss: ['A great hunt', 'A fearsome beast rules a land. Bring it down.'],
+    escort: ['An escort', 'A traveller walks behind him to a safe place. If a fight starts they hide until it is over; if he falls, they are lost.'],
     delivery: ['A parcel', 'Carry the parcel to the inn and hand it to the host, or to the stranger who waits for it.'],
     explore: ['A place to see', 'Go to the place and look around.'],
     study: ['Something to study', 'Find a thing worth studying there.'],
@@ -948,7 +962,7 @@ const CARD = {
     rune: ['A rune trail', 'Follow the trail to its end.'],
 };
 const cardKey = (q) => (q.kind === 'wanted' ? (q.target.boss ? 'boss' : 'rare') : q.kind);
-const PIC = { rare: 'rare', boss: 'boss', delivery: 'parcel', explore: 'visit', study: 'study', shrine: 'shrine', pilgrimage: 'pilgrimage', hidden: 'hidden', seek: 'work', hunt: 'rare', cleanse: 'rare', prism: 'prism', medusa: 'medusa', rune: 'rune' };
+const PIC = { escort: 'visit', rare: 'rare', boss: 'boss', delivery: 'parcel', explore: 'visit', study: 'study', shrine: 'shrine', pilgrimage: 'pilgrimage', hidden: 'hidden', seek: 'work', hunt: 'rare', cleanse: 'rare', prism: 'prism', medusa: 'medusa', rune: 'rune' };
 function infoCard(q) {
     const k = cardKey(q), [title, line] = CARD[k] || ['A quest', q.text];
     return secondaryScrollHtml({ sprite: 'quest_scroll_' + PIC[k], title, text: `${q.text}.<br>${line}` });
