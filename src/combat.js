@@ -65,6 +65,7 @@ function battle() {
 
 // First message of a fight.
 function announceBattle() {
+    if (state.quest && state.quest.kind === 'escort') { stats.count('quest.escort.fled'); drawWizard(); }      // the traveller hides until it is over (ui/render.js drawEscort)
     const hp = ` (${ui.heartIcon}${roundNumbertoLetter(fight.enemyHP)})`;
     if (fight.bossCombat) {
         print(`${fight.enemyName} unleashes its power and attacks!${hp}`, true);

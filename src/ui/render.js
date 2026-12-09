@@ -231,11 +231,32 @@ function whenSceneReady(ready) {
 }
 
 // Draw the wizard; his sprite changes with the level (img/lvl<N>.png, every 10 levels).
+// The traveller he escorts (quest kind 'escort', docs/plans/MAIN_QUEST.md): drawn on the wizard's own canvas a few sprite px behind him (the side he came from),
+// so everything that happens to the wizard's canvas happens to them too: the fade, the portal's dot, the Blink bursts. Hidden while a fight is on (they hide
+// until it is over) or he lies fallen. `off` moves them as the wizard moves (the walk draws them at his offset); a still for now (img/story/stranger_*.png).
+const ESCORT_GAP = 18;
+const escortWho = () => (state.quest && state.quest.kind === 'escort' && !fight.enemy && !fight.pjDead && !run.simulation) ? state.quest.target.who : '';
+function escortSpot(dir, off = ui.wizardOffset || 0) { return ui.squareSide + (off - (dir || 1) * ESCORT_GAP) * ui.charWidth / 32; }
+function drawEscort(ctx, dir, bob = 0, hidden = false) {
+    const who = escortWho();
+    if (!who) return;
+    const src = art(who);
+    let img = imageCache.get(src);
+    if (!img) { img = new Image(); img.src = src; imageCache.set(src, img); img.addEventListener("load", () => { if (escortWho() == who) drawWizard(); }, { once: true }); }
+    if (hidden || !(img.complete && img.naturalWidth > 0)) return;
+    const x = escortSpot(dir), y = ui.headLevel - bob * ui.charHeight / 32;
+    ctx.save();
+    if ((dir || 1) < 0) { ctx.translate(x + ui.charWidth, y); ctx.scale(-1, 1); } else ctx.translate(x, y);
+    drawFrame(ctx, img, 0, 0, 32, 32, 0, 0, ui.charWidth, ui.charHeight);
+    ctx.restore();
+}
+
 function loadCanvasChar(lvl, squareSide, headLevel) {
     if (run.simulation) return;
     withImage("pj", art(`lvl${Math.floor(lvl / 10) * 10}`), (img) => {
         clearWizardCanvas();        // cleared only when the new image is ready (no blank flash)
         const ctx = pixelContext(pjCanvas);
+        drawEscort(ctx, ui.walkDir);
         ctx.drawImage(img, squareSide, headLevel, ui.charWidth, ui.charHeight);
     });
 }
@@ -580,6 +601,7 @@ function walkWizardTo(target, onArrive, stepPx = WALK_STEP) {
         if (onArrive) onArrive();
     };
     const from = ui.wizardOffset || 0, dir = Math.sign(target - from);
+    if (dir) ui.walkDir = dir;      // the traveller he escorts walks behind him, and stays on that side when he stops
     if (run.simulation || !document.hasFocus() || !dir) return arrive();
     loop.stop("animPJ");
     wizardAnim = "";
@@ -597,6 +619,7 @@ function walkWizardTo(target, onArrive, stepPx = WALK_STEP) {
         withImage("pj", art(`anim_walk${tier}`), (img) => {
             const ctx = pixelContext(pjCanvas), x = wizardX();
             ctx.clearRect(0, 0, pjCanvas.width, pjCanvas.height);
+            drawEscort(ctx, dir, frame % 2 ? 0.5 : 0, k >= 1 && k < BLINK_FRAMES - 1);      // the traveller blinks with him
             if (!(k >= 1 && k < BLINK_FRAMES - 1)) {      // hidden by the burst from its frame 1 until he re-forms
                 ctx.save();
                 if (dir < 0) { ctx.translate(x + ui.charWidth, ui.headLevel); ctx.scale(-1, 1); } else ctx.translate(x, ui.headLevel);
@@ -607,7 +630,10 @@ function walkWizardTo(target, onArrive, stepPx = WALK_STEP) {
                 const unit = ui.charWidth / 32, at = (off) => ui.squareSide + off * unit + ui.charWidth / 2 - 32 * unit, dy = ui.headLevel + ui.charHeight - 64 * unit;
                 for (const [name, off] of [["fx_blink_out", blink.fromOff], ["fx_blink_in", blink.toOff]]) {
                     const fx = imageCache.get(art(name));
-                    if (fx && fx.complete && fx.naturalWidth > 0) drawFrame(ctx, fx, k * 64, 0, 64, 64, at(off), dy, 64 * unit, 64 * unit);
+                    if (fx && fx.complete && fx.naturalWidth > 0) {
+                        drawFrame(ctx, fx, k * 64, 0, 64, 64, at(off), dy, 64 * unit, 64 * unit);
+                        if (escortWho()) drawFrame(ctx, fx, k * 64, 0, 64, 64, at(off - dir * ESCORT_GAP), dy, 64 * unit, 64 * unit);      // and the burst on the traveller
+                    }
                 }
             }
         });

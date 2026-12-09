@@ -328,3 +328,5 @@ Also two story relics, same two pictures each, quieter and older looking: Shard 
 ## Dice achievements: icons (dev, 2026-12-09)
 
 New achievements without an icon yet (53x53 picture layer, `logro_<name>.png` in img/ui/achievements; frame and seal come by themselves): `logro_shutbox` (Perfect shut box!, rare: a box with every tile flipped down), `logro_mythicalseven` (Mythical seven, legendary: six dice, three of one number and three of the other, glowing), and `logro_sevensall` (renamed Seven seven seven, rare: three pairs of dice making seven).
+
+- Escort traveller (dev, 2026-12-09): the escorted traveller is a still 32x32 road stranger (img/story/stranger_*.png) drawn behind the wizard. A 4-frame walk strip per stranger (like anim_walk) would make them walk with him; a "hides" pose is optional.

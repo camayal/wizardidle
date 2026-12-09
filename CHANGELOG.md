@@ -1,5 +1,6 @@
 # Changelog
 
+- The traveller of an escort is drawn walking behind him, on the side he came from; when he stops they stand behind him, when a fight starts they hide until it is over, and a Blink or a portal takes them along. They are a still picture of a road stranger for now (a walking strip is for the artist). The Stats page counts the times they hid.
 - A new kind of errand: escort. Inns, boards and travellers may ask him to walk a traveller to a safe place; it is done on arrival and lost if he falls on the way. For now the traveller is only in the quest text and card: the drawing of them walking behind him comes next. The Stats page counts escorts with the other quests.
 
 - The Stats page's Wizard section has a Nature line with his personality and his two starting traits.

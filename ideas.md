@@ -61,6 +61,7 @@ New idea: one line here, its text in the matching file. Nothing here is a commit
 
 Newest first; keep the last three, cut older ones to the archive.
 
+- 2026-12-09 (dev): main quest Q10 escort: quest kind escort (quests.js, arrival, lost on a fall unless target.main, offered weight 1), drawn behind him in render.js drawEscort (walk, blink bursts, portal via the wizard canvas, hidden while fight.enemy). Open for the author: a MAIN quest escort that fails (asked, not built). Untested.
 - 2026-12-09 (dev): starting traits: quests.js TRAITS/traits()/pull(), two per wizard in state.quests.traits, config.quests.traitWeight 0.5; pool and effects are placeholders. Not shown anywhere yet (a Stats/card line is an option). Untested.
 - 2026-12-09 (dev): main quest Q7 done: sim bot option story=1 (bots.js) steps the main quest chain. Next: Q10, Q12, Q13, Q15. Untested.
 - 2026-12-09 (dev): main quest Q9 done: finishing fork1 sets state.main.path from state.quests.persona (greedy A, curious B, pious C, placeholder pairing), stat mainquest.path.X, Stats line. Next: Q7 bots. Untested.

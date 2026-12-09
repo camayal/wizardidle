@@ -134,6 +134,7 @@ function questsSection() {
         rows += line(`&nbsp;&nbsp;${cap(kind)}`, `(${n(k.done || 0)}/${n(f)}/${n(k.cancelled || 0)})`);
     }
     return section('Quests (done/failed/cancelled)') + line('All', `(${n(done)}/${n(failed)}/${n(cancelled)})`) + rows +
+        (stats.get('quest.escort.fled') ? line('Times a traveller hid from a fight', n(stats.get('quest.escort.fled'))) : '') +
         line('Creatures hunted in your name', n(stats.get('quest.huntKills'))) +
         line('Corrupted creatures put to rest by your order', n(stats.get('quest.cleanseKills'))) +
         line('Places cleansed by your order', n(stats.get('quest.cleansed'))) +
