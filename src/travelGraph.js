@@ -163,7 +163,7 @@ function linkMap() {
 // The Tower's story locks (towerFloors.js): a room the story keeps shut is never offered, and the portal room shows only the look the
 // story has reached (portalScene). Both read the wizard's level, like the story.
 const PORTAL_LOOKS = [TOWER_STAGE.la_torre_portales, TOWER_STAGE.la_torre_portales_sellado];
-const shut = (n) => !secretEnds().has(n) && towerLocked(n, state.player.lvl) || (PORTAL_LOOKS.includes(n) && n !== portalScene(state.player.lvl));
+const shut = (n) => !secretEnds().has(n) && towerLocked(n, state.player.lvl, state.main && state.main.flags) || (PORTAL_LOOKS.includes(n) && n !== portalScene(state.player.lvl));
 
 function linked(stage) {
     const nb = linkMap();

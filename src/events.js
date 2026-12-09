@@ -33,6 +33,7 @@ import * as secretRoutes from './secretRoutes.js';
 import { isPortalTop } from './secretRoutes.js';
 import { connectorsBetween, destinations, moves } from './travelGraph.js';
 import { gateDoors, towerStairFloor } from './data/connectors.js';
+import { homeSpot } from './mainQuest.js';
 import { beliefMoment, isAtheist, isDoubting, shrineChance } from './belief.js';
 import { faithChange } from './faith.js';
 import { ownPrayer } from './milestones.js';
@@ -382,7 +383,7 @@ function reviveEV(){
         run.previousEvent = "reviveInCabin"
             break;
         case 2:
-            print(`${wizardName()} is treated by a mysterious healer`);
+            print(`${wizardName()} is treated by ${homeSpot() ? (homeSpot().home == "hut" ? "the shaman" : "the caravan's healer") : "a mysterious healer"}`);
             playSound("heal");
             spell("spellHeal_8",true);
             break;
@@ -393,16 +394,17 @@ function reviveEV(){
             updateHeading();
             break;
         case 4:
-        const cabin = run.cabin || cabinSpot();       // chosen when he was taken in; near his path on a quest (src/cabin.js)
+        const home = homeSpot();       // Path A and C: the revive lands at the caravan's camp or the shaman's hut, never the cabin (src/mainQuest.js)
+        const cabin = home || run.cabin || cabinSpot();       // chosen when he was taken in; near his path on a quest (src/cabin.js)
         run.cabin = null;
-        stats.count("revive.cabin");
+        stats.count(home ? "revive.home" : "revive.cabin");
         const randomLocality = cabin.zone;
         state.zone.current = randomLocality;
         state.zone.stage = cabin.stage;
         state.zone.stay = 0;
         stats.count("explore.zoneChanges");
         stats.count(`explore.zone.${randomLocality}`);
-        print(`${wizardName()} leaves the healer's hideaway`)
+        print(home ? `${wizardName()} rests at ${home.home == "hut" ? "the shaman's hut" : "the caravan's camp"}` : `${wizardName()} leaves the healer's hideaway`)
         stats.count("death.healer");
         run.fallBy = "healer";
         endEvent();

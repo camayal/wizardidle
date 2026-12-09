@@ -35,7 +35,8 @@ import { fixesCloseCall, fixesFightEnd, fixesFightReset, fixesWatchHp } from './
 import { milestone } from './milestones.js';
 import { cleanseTaint, isTainted, taintedEnemy, taintWizard } from './taint.js';
 import { relicFromBoss } from './relics.js';
-import { carryAway, pickRescuer, rescueScene } from './rescuers.js';
+import { carryAway, goHome, pickRescuer, rescueScene } from './rescuers.js';
+import { setFlag } from './mainQuest.js';
 import { clearPrayer, despairCheck, hardened } from './prayers.js';
 
 
@@ -85,6 +86,7 @@ function enemyFalls() {
     } else if (fight.enemy == "midas" && state.player.lvl < MIDAS_FALLS_AT) {
         midasEscapes();
     } else {
+        if (fight.enemy == "midas") { setFlag("midasDead"); stats.first("story.midasDead"); }      // the main quest and the Tower's locks read it (src/mainQuest.js)
         defeatEnemy();
     }
 }
@@ -304,6 +306,7 @@ function scheduleSelfRevive() {
             fight.pjDead = false;
             if (rescuer) state.player.hp = Math.max(state.player.hp, state.player.hpBase * rescuer.hp);       // a rescuer heals him; getting up alone does not
             if (rescuer && rescuer.carry) carryAway();       // the caravan moves him on
+            else if (rescuer && rescuer.who == "shaman") goHome();       // Path C: the shaman's hut (src/mainQuest.js)
             if (rescuer && rescuer.who == "digger") taintWizard();       // the gravedigger raises him tainted (src/taint.js)
             drawWizard();
         };

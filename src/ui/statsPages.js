@@ -229,7 +229,8 @@ function restSection() {
         line('Nights at an inn', n(stats.get('inn.rests'))) +
         zonesRested.map(([key, value]) => line(`&nbsp;&nbsp;${(zones[key.slice(9)] || {}).name || key.slice(9)}`, n(value))).join('') +
         line('Nights camped', n(stats.get('inn.campings'))) +
-        (stats.get('revive.cabin') ? line("Woke in the healer's hideaway", n(stats.get('revive.cabin'))) : '');
+        (stats.get('revive.cabin') ? line("Woke in the healer's hideaway", n(stats.get('revive.cabin'))) : '') +
+        (stats.get('revive.home') ? line('Woke at his home', n(stats.get('revive.home'))) : '');
 }
 
 function goldSection() {
@@ -351,8 +352,10 @@ function relicsSection() {
 }
 
 function robesSection() {
-    if (!stats.get('story.robes')) return '';
-    return section('Robes') + line('Robes kept', n(stats.get('story.robes')));
+    if (!stats.get('story.robes') && !stats.get('story.midasDead')) return '';
+    return section('The story') + (stats.get('story.robes') ? line('Robes kept', n(stats.get('story.robes'))) : '') +
+        (stats.get('story.robeLines') ? line('Robe memories added', n(stats.get('story.robeLines'))) : '') +
+        (stats.get('story.midasDead') ? line('King Midas dethroned', 'yes') : '');
 }
 
 function achievementsSection() {

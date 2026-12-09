@@ -29,6 +29,7 @@ import { etymosBroken, FRAGMENT_LINE, fragmentsHere } from './fragments.js';
 import { PORTALS, PORTAL_OPENS_AT } from './data/portals.js';
 import { activatePortal, portalOn } from './secretRoutes.js';
 import { secondaryScrollHtml } from './ui/scrollCards.js';
+import { flag } from './mainQuest.js';
 
 const here = () => state.zone.current + state.zone.stage;
 const zoneName = (z) => zones[z].name;
@@ -156,7 +157,7 @@ const SECRETS = {
 export const SHRINE_KINDS = ['shrine', 'pilgrimage', 'hidden'];
 export const isAtheist = () => beliefLevel() === 'atheist' || !!state.player.beliefLost;
 export function makeQuest(kind, giver = 'himself', zone, how) {
-    if (SHRINE_KINDS.includes(kind) && isAtheist()) return null;
+    if (SHRINE_KINDS.includes(kind) && (isAtheist() || flag('shrinesClosed'))) return null;
     const make = MAKERS[kind] || SECRETS[kind];
     if (!make) return null;
     if (!MAKERS[kind] || giver === 'god') return make(giver, zone, how);       // secrets and the god's orders ignore the cooldown
@@ -821,7 +822,7 @@ export const ORDER_UNLOCK = { shrine: 0, pilgrimage: 0, hunt: 0, cleanse: 0, hid
 export const GOD_ORDERS = Object.keys(ORDER_UNLOCK);
 export const ORDER_NAMES = { shrine: 'Pray at a shrine', pilgrimage: 'A pilgrimage', hunt: 'Hunt in my name', cleanse: 'Cleanse a cursed place', hidden: 'Find the hidden shrine' };
 export const orderOpen = (k) => state.player.lvl >= ORDER_UNLOCK[k];       // shown on the Faith scroll
-const orderBarred = (k) => isAtheist() && SHRINE_KINDS.includes(k);        // an atheist keeps the orders that are not worship
+const orderBarred = (k) => (isAtheist() || flag('shrinesClosed')) && SHRINE_KINDS.includes(k) || flag('ordersClosed');      // the story can shut the shrine orders, or every order        // an atheist keeps the orders that are not worship
 
 export function godOrder(kind) {
     const Q = qs(), name = wizardName();

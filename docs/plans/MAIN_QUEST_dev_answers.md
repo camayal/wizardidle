@@ -18,3 +18,11 @@
 16. Not today. Rescuers have no lock state: `unlocked` flags in `state` plus an encounter event (walk-in find) are new.
 17. With no rescuer (`pickRescuer` returns null) he gets up alone after the dark; today a dead wizard with no rescuer lies until his death rolls, so the new rule must clamp that.
 18. Yes: card text is free HTML; two lines is a list in the item, shown together.
+
+## Dev todos to retake (2026-12-09)
+
+- **Prop scenes:** `HOME_SCENES` in src/homes.js lists the scenes that may carry each prop (wagon on a meadow looked wrong: scale and perspective). The author picks scenes by eye; look at each with Art mode or `composeHome` before adding it. Wagon first: it needs a scene with room (a camp clearing), not a plain meadow.
+- **Spare scenes:** link el_pantano11 and el_bosque11 in Modes > Travel and put something in them.
+- **Path setting:** nothing calls `setPath`, `setFlag('shrinesClosed' | 'ordersClosed' | 'towerUpper' | 'towerB2')` yet: the chain (Code need 1) does.
+- **Home interiors:** the hut interior shows when a Path C revive rests; the wagon and the shelter have no revive look yet (the shelter is Path B's home).
+- **Still open from the 18 answers:** Q1 main slot and card, Q3 Volcano flag block, Q7 bots, Q8 zone difficulty, Q9 path from personality, Q10 escort, Q12 spared enemies, Q13 story slots, Q14 humanoid tag, Q15 stranger enemy, Q16 rescuer locks and finds, Q17 no true death without a rescuer.

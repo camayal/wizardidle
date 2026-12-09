@@ -13,6 +13,15 @@ export const HOMES = {
     wagon: { prop: 'prop_wagon_home', x: 104, door: 52, scene: 'la_Pradera2', inside: null },
     wagonAttack: { prop: 'prop_wagon_attack', x: 104, door: 52, scene: 'la_Pradera2', inside: null },
 };
+// Only these scenes may carry a prop (the author, 2026-12-09: a big wagon on a plain meadow looked wrong, wrong perspective). Each kind lists the
+// scenes picked by eye, lowercase; add a scene here once it has been looked at with the prop. Start: the placeholder scene of each kind.
+export const HOME_SCENES = {
+    shelter: ['el_bosque2'],
+    hut: ['el_pantano3'],
+    wagon: ['la_pradera2'],
+    wagonAttack: ['la_pradera2'],
+};
+export const canHome = (kind, scene) => (HOME_SCENES[kind] || []).includes(String(scene).toLowerCase());
 // The door's centre in scene pixels (what a STREET_DOORS entry in ui/render.js needs).
 export const homeDoorX = (kind) => HOMES[kind].x + HOMES[kind].door;
 
@@ -24,6 +33,7 @@ const keyOf = (kind, scene) => `${kind}:${String(scene).toLowerCase()}`;
 export const homeArt = (kind, scene) => made.get(keyOf(kind, scene)) || undefined;
 export function composeHome(kind, scene = HOMES[kind].scene) {
     const key = keyOf(kind, scene), h = HOMES[kind];
+    if (!canHome(kind, scene)) return Promise.resolve('');       // not a scene picked for this prop: the plain scene stays
     if (made.has(key)) return Promise.resolve(made.get(key));
     if (loading.has(key)) return loading.get(key);
     const job = (async () => {

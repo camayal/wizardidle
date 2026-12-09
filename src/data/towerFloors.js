@@ -56,10 +56,13 @@ export const TOWER_LOCKS = { climb: 139, midasDead: 140, shut: 149, reopen: 200 
 // The room a Tower stage id ("la_Torre24") stands for, or '' for the exterior and any other stage.
 export const roomOfStage = (stage) => { const n = /^la_Torre(\d+)$/i.exec(stage); return n && Number(n[1]) >= 2 ? TOWER_ROOMS[n[1] - 2] || '' : ''; };
 // True when the story keeps this stage shut at that level.
-export function towerLocked(stage, lvl) {
+// `opened` (the main quest's flags, src/mainQuest.js): `towerUpper` opens floors 4 to 7 and the throne room, `towerB2` opens Basement 2, whatever the level.
+export function towerLocked(stage, lvl, opened = {}) {
     const room = roomOfStage(stage);
     if (!room) return false;
     const L = TOWER_LOCKS, floor = ROOM_AT[room].floor;
+    if (opened.towerB2 && floor === 'B2') return false;
+    if (opened.towerUpper && ['4', '5', '6', '7'].includes(floor) || opened.towerUpper && room === 'la_torre_trono') return false;
     if ((floor === '6' || floor === '7') && lvl >= L.shut && lvl < L.reopen) return true;      // the mages close the top
     if (floor === '4' || floor === '5' || room === 'la_torre_trono') return lvl < L.climb;
     if (floor === '6' || floor === '7' || floor === 'B2') return lvl < L.midasDead;      // the portal room, the king's room, what they hid

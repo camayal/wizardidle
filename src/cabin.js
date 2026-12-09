@@ -11,6 +11,7 @@ import { state } from './state.js';
 import { MAXSTAGES } from './config.js';
 import { pickRandomItem } from './utils.js';
 import { byName, travelCost } from './travelGraph.js';
+import { homeSpot } from './mainQuest.js';
 
 const NO_CABIN = new Set(['el_Duenon', 'el_Heidan', 'el_Castillo', 'la_Torre']);
 const CAVE_ZONES = new Set(['la_Cueva', 'la_Mina', 'la_Gruta']);
@@ -37,6 +38,8 @@ function nearestCabinStage(fellAt) {
 
 // { zone, stage, bg } of the cabin for the wizard who has just fallen where state.zone says.
 function cabinSpot() {
+    const home = homeSpot();       // Path A and C: his home takes the cabin's place; the shaman's hut has its own inside (src/mainQuest.js)
+    if (home) return { zone: home.zone, stage: home.stage, bg: home.home === 'hut' ? 'curanderobg_shaman' : backgroundOf(home.zone) };
     if (onQuest()) {
         const name = nearestCabinStage(`${state.zone.current}${state.zone.stage}`);
         if (name) { const zone = places[name].zone; return { zone, stage: Number(name.slice(zone.length)), bg: backgroundOf(zone) }; }

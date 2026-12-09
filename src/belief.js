@@ -6,6 +6,7 @@
 
 import { config } from './config.js';
 import { state } from './state.js';
+import { flag } from './mainQuest.js';
 import { playTime, stats } from './stats.js';
 import { printIn, wizardName } from './ui/render.js';
 const print = printIn('divine');      // the console category (Settings: Text in the console)
@@ -117,7 +118,7 @@ export function touchCost(faith) {
 // The chance he enters a shrine, from his level (an Atheist never does).
 export function shrineChance(base) {
     const level = beliefLevel();
-    if (level == "atheist") return 0;
+    if (level == "atheist" || flag("shrinesClosed")) return 0;      // the story can shut the shrines (src/mainQuest.js)
     return Math.max(0, Math.min(1, base + (level == "devout" ? b().devoutShrine : level == "doubter" ? b().doubterShrine : 0)));
 }
 

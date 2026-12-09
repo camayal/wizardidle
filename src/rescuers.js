@@ -11,6 +11,7 @@ import { zones } from './data/zones.js';
 import { destinations } from './travelGraph.js';
 import { fx, clearNPC, loadNPC, loadBackground, npcVisit, printIn, showStage, sleepInDark, updateHeading, walkLeftThroughScene, wizardName } from './ui/render.js';
 import { pickDream } from './dream.js';
+import { homeSpot } from './mainQuest.js';
 import { run, ui } from './runtime.js';
 import { hideTableau, showTableau } from './ui/camp.js';
 import { markup } from './ui/text.js';
@@ -56,12 +57,24 @@ export function pickRescuer() {
         const ghost = dead[Math.floor(Math.random() * dead.length)];
         return { who: "ghost", share: 0, hp: 0.25, text: `The ghost of ${ghost.name} floats in and lifts him up` };
     }
-    const kind = BY_ZONE[state.zone.current];
+    const home = homeSpot();        // Path A: always the caravan, Path C: always the shaman (src/mainQuest.js)
+    const kind = home ? home.rescuer : BY_ZONE[state.zone.current];
     return kind ? { who: kind, ...RESCUERS[kind] } : null;
+}
+
+// Path A and C: the revive lands at the caravan's camp or the shaman's hut. False when the path has no such home.
+export function goHome() {
+    const home = homeSpot();
+    if (!home) return false;
+    state.zone.current = home.zone; state.zone.stage = home.stage; state.zone.stay = 0;
+    stats.count("revive.home");
+    showStage();
+    return true;
 }
 
 // The pagan caravan drops him in another zone (a neighbour of the stage where he fell). Nothing happens if the stage has no way out.
 export function carryAway() {
+    if (goHome()) return;
     const to = destinations(state.zone.current + state.zone.stage).filter((d) => CAMP_ZONES.has(d.match(/\D+/).toString()));
     if (!to.length) return;
     const spot = pickRandomItem(to.join(","));
