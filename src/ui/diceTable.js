@@ -40,7 +40,7 @@ const BACK = 3;                                          // the black backing's 
 const BIG = 20;                                          // the big dice are 20x20
 const ZOOM = { x: 6, y: -26, w: 96, h: 80 };             // y is from the top of the lower 64 rows (the props canvas); -26 puts the panel at row 6 of the 96-row scene
 const ZOOM_SPOTS = [[9, 14], [38, 14], [67, 14], [22, 42], [54, 42]];
-let zoomOn = false;                                      // the magnified table shows only while a dice game is on (first throw until the game is cleared)
+let zoomOn = false;                                      // the magnified table shows only while a dice game is on (first throw until he leaves the house; it stays between turns and rounds)
 let target = {};                                         // the faces the flying dice will land on
 
 function paintZoom(ctx, u, frame, mirror) {
@@ -113,7 +113,6 @@ export function showDiceTable(bg) {
 
 // Take every die off the table (a new turn).
 export function clearDice() {
-    zoomOn = false;                 // the game is over: the magnified table goes away
     faces = {};
     flying = [];
     seq++;
