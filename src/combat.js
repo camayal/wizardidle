@@ -314,7 +314,7 @@ function scheduleSelfRevive() {
         fight.autorevive = "";
         run.fallBy = rescuer ? "rescuer" : "alone";
         run.disablePjBtn = true;      // somebody else is reviving him: the god's touch on the wizard waits until it is over (finish)
-        beliefMoment(isDoubting() ? "roseAloneDoubting" : "roseAlone");      // he got up without the god
+        if (!rescuer || rescuer.who != "escorted") beliefMoment(isDoubting() ? "roseAloneDoubting" : "roseAlone");      // he got up without the god (not when the escorted stranger helped him: he thinks it was the stranger, author 2026-12-09)
         const faithLost = isDoubting() ? 0 : state.player.hpBase * 1.2454654 * config.milestone.driftOnShrineSkipShare * (rescuer ? rescuer.share : 1);       // softer drain
         const taken = -faithChange(-faithLost, "gotUpAlone");       // what it really cost: faith can't go below 0
         const cost = taken > 0 ? ` (${ui.spiritIcon}-${roundNumbertoLetter(taken)})` : "";
