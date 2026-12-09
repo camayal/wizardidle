@@ -36,7 +36,7 @@ function load(name, then) {
 
 // The magnified table on the left of the scene (img/places/dice/dice_zoom_<style>.png, 96 x 80) with the big dice (img/objects/d1..d6, 20 x 20)
 // tumbling on it. ZOOM_SPOTS are the dice's rests, from the panel's top-left, in the same order as the small table's five spots.
-const ZOOM = { x: 6, y: 8, w: 96, h: 80 }, BIG = 20;
+const ZOOM = { x: 6, y: -26, w: 96, h: 80 }      // y is from the top of the lower 64 rows (the props canvas); -26 puts the panel at row 6 of the 96-row scene, BIG = 20;
 const ZOOM_SPOTS = [[9, 14], [38, 14], [67, 14], [22, 42], [54, 42]];
 let target = {};                                         // the faces the flying dice will land on
 
@@ -64,9 +64,15 @@ function paint(frame = -1, mirror = false) {
     if (run.simulation) return;
     const canvas = document.getElementById("propsCanvas");
     if (!canvas) return;
+    // the props canvas covers only the lower 64 rows of the scene: with a dice table it grows up to the scene's top (like the spell canvas) so the
+    // zoom panel fits; every drawing below is then moved down by the 32 extra rows, so the coordinates stay those of the lower 64 rows
+    const over = document.getElementById("overlayCanvas"), extra = 32 * ui.charWidth / 32;
+    canvas.style.height = `${over.offsetHeight - (style ? 0 : extra)}px`;
+    canvas.style.marginTop = style ? `${-extra}px` : "";
     canvas.width = canvas.offsetWidth;
     canvas.height = canvas.offsetHeight;
     if (!style) return;
+    canvas.getContext("2d").translate(0, extra);
     const mine = style;
     paintZoom(canvas.getContext("2d"), ui.charWidth / 32, frame, mirror);
     load(`dice_table_${mine}`, (table) => load(`dice_tumble_${mine}`, (tumble) => load(`dice_faces_${mine}`, (strip) => {
