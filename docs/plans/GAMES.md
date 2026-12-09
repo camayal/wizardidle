@@ -1,6 +1,6 @@
 # Games at the dice houses
 
-Variety for the three dice houses (the City, the Town, the Desert tent): **two dice games and two card games**. *Six, five, four* stays. This plan adds **one dice game (Shut the box)** and **two small card games (Fifteen and Brag)**, played with a plain tavern deck of cards numbered 1 to 6.
+Variety for the three dice houses (the City, the Town, the Desert tent): **three dice games and two card games**. *Six, five, four* stays. This plan adds **two dice games (Sevens, with six dice, and Shut the box)** and **two small card games (Fifteen and Brag)**, played with a plain tavern deck of cards numbered 1 to 6.
 
 **The pattern stays the same as 6-5-4:** the wizard plays on his own and the player watches. It is a gold bet against the house's gambler, played on the event clock in short rounds, one console line per beat. The magnified zoom panel (96x80) shows the play and small sideways objects sit on the scene table. **No number here is final:** stand lines, payouts, the raise, the house weights and achievement counts all wait for a sim and playtests.
 
@@ -8,25 +8,47 @@ Variety for the three dice houses (the City, the Town, the Desert tent): **two d
 
 | Topic | Decision |
 |---|---|
-| How many games | **2 dice + 2 card games at the dice houses** (author, 2026-12-08) |
+| How many games | **3 dice + 2 card games at the dice houses** (author, 2026-12-08: first 2 + 2, then both new dice games kept) |
 | The tarot | **Stays a reading by the old woman in the Forest, not a game** (author, 2026-12-08). Whether the card games borrow its deck is question 2 |
 | Who plays | **The wizard plays on his own, the player watches**, as in 6-5-4 (author, 2026-12-08) |
 | The old card-game idea | **Replaced by this plan.** The 1-6 tavern cards from the old sprite sheet are kept. The game moves from the tavern keeper to the gambler at the dice house. The empty `cardCombat()` stub in combat.js is not where these games go: they are minigames like 6-5-4 |
-| New dice game | *Open (question 1).* Proposed: Shut the box, 6 tiles |
+| New dice games | **Both: Sevens, played with 6 dice, and Shut the box, with 6 tiles** (author, 2026-12-08, question 1) |
 | Card deck | *Open (question 2).* Proposed: a separate tavern deck, cards 1 to 6, no suits |
 | Which house offers what | *Open (question 3).* Proposed: a menu per house |
 | A part for the player | *Open (question 4).* Proposed: watch-only first, a touch later |
 
-## The four games at a glance
+## The five games at a glance
 
 | Game | Kind | Shape | What the eye reads |
 |---|---|---|---|
 | Six, five, four | dice | build a ship, captain and crew (6, 5, 4), then the cargo | five dice, the cargo sum |
+| **Sevens** | dice | six dice, pair them into sevens (6+1, 5+2, 4+3), most sevens wins | dice pushed together in pairs |
 | **Shut the box** | dice | roll, shut the numbered tiles, fewest points left wins | a row of tiles going down |
 | **Fifteen** | cards | draw towards 15 without going over | a row of cards and a sum |
 | **Brag** | cards | three cards each, one swap, a raise, the best hand wins | two hands of three |
 
-Each one feels different. 6-5-4 is a sequence, Shut the box is clearing tiles, Fifteen is push-your-luck, and Brag is a bluff.
+Each one feels different. 6-5-4 is a sequence, Sevens is matching pairs, Shut the box is clearing tiles, Fifteen is push-your-luck, and Brag is a bluff.
+
+## Sevens (dice, new)
+
+The author's "sevens" from the 2026-11-21 notes, played with **six dice** (author, 2026-12-08).
+
+**Rules:**
+- Each player rolls **six dice**, the wizard first, then the gambler, with **up to three rolls** each.
+- Any two dice that **add up to 7** (6+1, 5+2, 4+3) are pushed together as **a seven** and set aside. Sevens are never lost.
+- He rerolls the **loose dice** (the ones not in a seven). Three sevens end his turn at once.
+- **The most sevens wins.** If both have the same number of sevens, the **higher sum of loose dice** wins. Still equal: the bet comes back.
+- **Three sevens on the first roll** ("sevens all round") wins at once, with a bonus. The size of the bonus waits for the sim.
+
+**The one choice:** before his **last roll**, he decides whether to reroll every loose die or to **keep his high loose dice** (5s and 6s) for the tie-break. The wizard rolls first and has no score to beat, so his rule is simple: with two sevens and high loose dice he keeps them, otherwise he rerolls. The gambler plays second and knows the target, so his choice follows his habit (see *Gamblers*).
+
+**Beats** (up to three rolls per player): one beat per roll, then a result beat.
+- *"Sevens. He rolls 6, 1, 3, 3, 5, 2: two sevens already."*
+- *"He rolls the last two: 4 and 4. Two sevens, eight loose."*
+- *"The gambler finds a 4 and a 3 on his last roll. Two sevens, but only five loose. The wizard takes the bet."*
+- *"Three sevens on the first roll!"*
+
+**Gambler AI:** the pairing is fixed (the most sevens a roll allows), so the gambler only decides on the last roll whether to keep high loose dice. The careful one keeps them whenever he is level on sevens. The bold one always rerolls everything, hoping for another seven. The sharp one picks whichever gives him the better odds against the wizard's score.
 
 ## Shut the box (dice, new)
 
@@ -92,12 +114,12 @@ After the old British three-card game (a descendant of primero). It plays as a s
 
 ## Six, five, four (stays)
 
-No rule change. It is listed here so that all four games share one picker, one stats scheme and the same achievements. *Today's bet and "another round" behaviour: see the dev question.*
+No rule change. It is listed here so that all five games share one picker, one stats scheme and the same achievements. *Today's bet and "another round" behaviour: see the dev question.*
 
 ## Bet
 
 - **The same bet as 6-5-4 today** for every game (the sizing is a dev question). He plays only with the gold the house asks for.
-- **Extras that wait for the sim:** the Shut the box bonus, the Brag raise, and maybe an exact-15 bonus. The sim checks each game's **wizard win rate** against 6-5-4's before any extra is set. Every game should feel about as fair as 6-5-4.
+- **Extras that wait for the sim:** the Sevens and Shut the box bonuses, the Brag raise, and maybe an exact-15 bonus. The sim checks each game's **wizard win rate** against 6-5-4's before any extra is set. Every game should feel about as fair as 6-5-4.
 
 ## Gamblers: one habit per house
 
@@ -105,9 +127,9 @@ The three gambler looks already exist (`jugon`, `jugon_poblado`, `jugon_desierto
 
 | House | Gambler's habit | In play |
 |---|---|---|
-| City | **Sharp** | best choices in Shut the box; calls a Brag raise a little more readily |
-| Town | **Careful** | in Fifteen stands lower; in Brag folds more often to a raise |
-| Desert tent | **Bold** | in Fifteen stands higher; in Brag calls almost anything |
+| City | **Sharp** | best choices in Sevens and Shut the box; calls a Brag raise a little more readily |
+| Town | **Careful** | in Sevens keeps high loose dice when level; in Fifteen stands lower; in Brag folds more often to a raise |
+| Desert tent | **Bold** | in Sevens always rerolls; in Fifteen stands higher; in Brag calls almost anything |
 
 ## Which house offers which game
 
@@ -115,11 +137,11 @@ Each house has its own **menu** and a **favourite**, so that the houses feel dif
 
 | House | Dice | Cards | Favourite | Why |
 |---|---|---|---|---|
-| City (red dice) | 6-5-4, Shut the box | Fifteen, Brag | **Brag** | the big house, the sharp crowd, the bluff |
+| City (red dice) | 6-5-4, Sevens, Shut the box | Fifteen, Brag | **Brag** | the big house, the sharp crowd, the bluff |
 | Town (wooden dice) | 6-5-4, Shut the box | Fifteen | **Shut the box** | a homely table game |
-| Desert tent (bone dice) | 6-5-4 | Fifteen, Brag | **Brag** | caravan traders playing cards in the tent |
+| Desert tent (bone dice) | 6-5-4, Sevens | Brag | **Sevens** | caravan traders: quick bone dice, a bluff at night |
 
-Every house keeps at least one dice game and one card game. All four games are played in the City only.
+**Menus with 3 dice + 2 card games:** only the City offers all five. The Town and the tent each offer three, at least one dice game and one card game, and **each of those two lacks a different dice game and a different card game**. 6-5-4 stays in every house as the common game. A player who has seen all three houses has met every game, and each house is remembered by its favourite.
 
 **How the game is picked:**
 1. **First game of a visit:** the house picks from its menu, favouring its favourite (the weights wait for playtests). The console says it at the door: *"The gambler shuffles a deck. Brag tonight."*
@@ -131,6 +153,11 @@ Per wizard and per world, and hidden while zero (statsPages rule). **The names s
 
 | Stat | Counts |
 |---|---|
+| `dice.sevens.played`, `.won`, `.lost`, `.tied` | Sevens games |
+| `dice.sevens.all` | three sevens (any roll) |
+| `dice.sevens.allFirst` | three sevens on the first roll |
+| `dice.sevens.none` | games he ended with no seven |
+| `dice.sevens.kept` | times he kept high loose dice on the last roll, and `dice.sevens.keptWon` when that won |
 | `dice.box.played`, `.won`, `.lost`, `.tied` | Shut the box games |
 | `dice.box.shut` | times he shut every tile |
 | `dice.box.best` (min) | his lowest score left |
@@ -151,6 +178,8 @@ Counts are placeholders. Each achievement is marked lifetime (world stats) or on
 
 | Draft | Trigger | Kind | Icon |
 |---|---|---|---|
+| **Sevens all round** | three sevens on the first roll | one life | new |
+| **Seven by seven** | three sevens, N times | lifetime | new |
 | **Shut the box** | shut every tile once | one life | new |
 | **High roller** | win N dice games (any dice game) | lifetime | `logro_jugon` (*gambler*) |
 | **Card sharp** | win N card games | lifetime | new |
@@ -159,23 +188,24 @@ Counts are placeholders. Each achievement is marked lifetime (world stats) or on
 | **Bold as brass** | the gambler folds to a bluff, N times | lifetime | new |
 | **Full cargo** | the highest cargo in 6-5-4 | one life | `logro_fullcarga` (*full cargo*) |
 | **Loaded dice** | win N dice games in a row | one life | `logro_dadoscargados` (*loaded dice*) |
-| **Every table** | win at all four games | one life | new |
+| **Every table** | win at all five games | one life | new |
 | **Regular** | play in all three houses | lifetime | new |
 
 ## Dev needs
 
-1. **One game picker** for the house: menu, favourite, another round (same game after a win, a different one after a loss). 6-5-4 becomes one entry among four.
-2. **Shut the box:** rules with an injectable random (so a sim can test it), the wizard and gambler choice rules, the beats.
-3. **A tavern deck module:** a shuffled 24-card deck (1 to 6, four copies each), with draw and deal. It is separate from data/tarot.js.
-4. **Fifteen and Brag:** rules, the stand lines (belief flavour and house habit), Brag's swap, raise and bluff, the beats.
-5. **Zoom panel:** draw the game's pieces on the cloth: the tile row with two big dice (Shut the box), two rows of cards, gambler on top and wizard at the bottom, with the deck pile (cards). Tarot already lays cards on a panel, so that part may be reusable.
-6. **Scene table:** small sideways objects per game (a tiny box; a few tiny cards and a pile), like the tarot's dummy cards.
-7. **A sim:** each game's wizard win rate against 6-5-4's, before any bonus, raise or weight is set (tools/, like the faith and gold playtests).
-8. **Stats** above; **achievements** go to the author first.
-9. **Docs:** the 1-6 card entry in docs/ideas/extras.md points here; PROFESSIONS.md's tavern keeper no longer hosts a card game.
+1. **One game picker** for the house: menu, favourite, another round (same game after a win, a different one after a loss). 6-5-4 becomes one entry among five.
+2. **Sevens:** rules with an injectable random, pairing (the most sevens a roll allows), the last-roll keep choice for the wizard and the three gambler habits, the beats. **Six dice** where 6-5-4 has five: the scene table needs a **sixth tiny-die spot**, and the zoom panel shows **six big dice in two rows of three**, with each seven pushed together as a pair (or set to one side) so the sevens read at a glance. The big dice of each house (City d1-d6, `dice_big_poblado_*`, `dice_big_desierto_*`) are reused as they are.
+3. **Shut the box:** rules with an injectable random (so a sim can test it), the wizard and gambler choice rules, the beats.
+4. **A tavern deck module:** a shuffled 24-card deck (1 to 6, four copies each), with draw and deal. It is separate from data/tarot.js.
+5. **Fifteen and Brag:** rules, the stand lines (belief flavour and house habit), Brag's swap, raise and bluff, the beats.
+6. **Zoom panel:** draw the game's pieces on the cloth: six big dice in pairs (Sevens), the tile row with two big dice (Shut the box), two rows of cards, gambler on top and wizard at the bottom, with the deck pile (cards). Tarot already lays cards on a panel, so that part may be reusable.
+7. **Scene table:** six tiny dice for Sevens, and small sideways objects for the other games (a tiny box; a few tiny cards and a pile), like the tarot's dummy cards.
+8. **A sim:** each game's wizard win rate against 6-5-4's, before any bonus, raise or weight is set (tools/, like the faith and gold playtests).
+9. **Stats** above; **achievements** go to the author first.
+10. **Docs:** the 1-6 card entry in docs/ideas/extras.md points here; PROFESSIONS.md's tavern keeper no longer hosts a card game.
 
 **Question for dev** (paste as is):
-> For docs/plans/GAMES.md: (1) How is the 6-5-4 bet sized, and does the wizard already stay for "another round" at the table? (2) Which `dice.*` stat names does 6-5-4 write today? (3) Can the dice zoom panel draw any sprites per beat (tiles, cards), or is it dice-only? (4) Does a touch at the dice table do anything today? (5) Is `cardCombat()` still in combat.js, and can it go?
+> For docs/plans/GAMES.md: (1) How is the 6-5-4 bet sized, and does the wizard already stay for "another round" at the table? (2) Which `dice.*` stat names does 6-5-4 write today? (3) Can the zoom panel and the scene table take six dice (Sevens) and other sprites per beat (tiles, cards), or are they fixed to five dice? (4) Does a touch at the dice table do anything today? (5) Is `cardCombat()` still in combat.js, and can it go?
 
 ## Artist needs
 
@@ -193,6 +223,7 @@ Counts are placeholders. Each achievement is marked lifetime (world stats) or on
 | Box tiles | to fit the box | 2 states x 6 | open (number up) and shut (flipped down) |
 | Tiny box on the table | about 8x5, sideways | 1 | for the 34x21 scene table |
 | Tiny table cards | 6x4 sideways | 3 | the tarot dummy recoloured with each house's back, a few laid flat and a small pile |
+| Sevens | none new | 0 | the six big dice and the tiny dice of each house are reused. Only if dev finds the pairs hard to read: a faint mark under a paired seven on the cloth (1 sprite), checked in the art console first |
 | Zoom panel | 96x80 | 0 | the existing `dice_zoom_<style>` felt should do for cards and the box. Change it only if the cards don't read on it |
 
 **Sound (for the musician, later):** a shuffle, a card laid down, a tile clack. They go in SOUNDS.md when dev builds the games.
@@ -200,7 +231,7 @@ Counts are placeholders. Each achievement is marked lifetime (world stats) or on
 ## Later (not in this plan)
 
 - **Your touch at the table** (faith): reroll one die, turn the gambler's top card, or expose a gambler who cheats. It would give the player a part (see question 4). The tarot plan names the touch on a face-down card as its first thing to bring back, so the two could share one idea.
-- **The Tower games in the king's time** (author, 2026-11-27): the magic entity that plays games in the Tower could be the one table offering all four games, perhaps with its own fifth.
+- **The Tower games in the king's time** (author, 2026-11-27): the magic entity that plays games in the Tower could be the one table offering all five games, perhaps with one of its own.
 - **Professions:** the Ring of luck's free reroll (PROFESSIONS.md) could also give a free swap in Brag.
 
 ## Story gaps and contradictions found
@@ -208,13 +239,13 @@ Counts are placeholders. Each achievement is marked lifetime (world stats) or on
 1. **The sign says dice.** The author wants each house marked with a poster (art-notes). Now that cards are played there too, the poster could show dice and a card, or the houses could be called **gaming houses** in the console texts.
 2. **The tavern keeper's card game** (PROFESSIONS.md, section 6) contradicted this plan, so it now points here.
 3. **The Desert's gambler** still stands in for the tent keeper (dev-notes). If she gets her own sprite, who deals the cards in the tent: she or a caravan gambler?
-4. **"Sevens"** from the author's 11-21 note is not used. As dice (bet over or under 7) it has no beats to watch, and the card game Sevens is too long for a short round. It is kept as an option in question 1.
+4. **Two "sevens" ideas:** this plan's Sevens is a pairing game with six dice, not the old over-or-under-7 bet. If the console ever names the game, the help page should say how it is played, so nobody expects the betting game.
 
 ## Open questions
 
-1. **The new dice game.** (a) *Recommended:* **Shut the box, 6 tiles**, short and readable, and the tiles match the 1-6 theme. (b) Shut the box, 9 tiles, the classic, about twice as long. (c) Sevens (bet over or under 7): one roll, little to watch. (d) Type something.
+1. ~~**The new dice game.**~~ **Decided:** both, Sevens with 6 dice and Shut the box with 6 tiles (author, 2026-12-08; see Decisions).
 2. **The card deck.** (a) *Recommended:* **a separate tavern deck, 1 to 6, no suits**: 6 faces and 3 backs to draw, the old sprite confirms the idea, and the tarot keeps its mystery. (b) The tarot's minor arcana 1 to 6: the art exists, but the cards are too big for a hand on the cloth. (c) A 1-6 deck with four suits, which brings back flushes in Brag: 24 faces. (d) Type something.
-3. **Which house offers which game.** (a) *Recommended:* **a menu and a favourite per house** (table above): each house has its own character. (b) Every house offers all four games. (c) One game per house plus 6-5-4 everywhere. (d) Type something.
+3. **Which house offers which game.** (a) *Recommended:* **a menu and a favourite per house** (table above): each house has its own character. (b) Every house offers all five games. (c) One game per house plus 6-5-4 everywhere. (d) Type something.
 4. **A part for the player.** (a) *Recommended:* **watch-only now, your touch at the table later**: ship the games first, then add the hook together with the tarot touch. (b) Add your touch with the games. (c) Watch-only for good. (d) Type something.
 5. **Belief flavour in how he plays** (stand line, bluffing). (a) *Recommended:* **yes**: it costs little and the player sees his belief at the table. (b) No, one rule for every wizard. (c) Type something.
 6. **Another round.** (a) *Recommended:* **same game after a win, a different game after a loss**: a tiny story each visit. (b) The house picks again every round. (c) Type something.
