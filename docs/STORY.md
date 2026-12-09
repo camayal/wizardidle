@@ -233,7 +233,7 @@ A slot whose variant is "—" prints nothing. Faith slots are left out where the
 **Console, lvl 80 (event):** The cracked staff splits in {name}'s hands. · Something inside it is glowing.
 
 ### Chapter IV: The Forbidden (lvl 90)
-*Event: the staff seems sacred. It wakes in Dueñon, the hard zone; then its hunger sends him to the City, the Town and the Desert for the rampage of V (plans/MAIN_QUEST.md, decision 26). Always Dueñon (a deep zone): no place slot.*
+*Event: the staff seems sacred. It wakes in Dueñon, the hard zone; then its hunger sends him to the City, the Town and the Desert for the rampage that ends this chapter; V opens where he wakes (plans/MAIN_QUEST.md, decision 26). Always Dueñon (a deep zone): no place slot.*
 
 > The staff woke tonight, deep underground, lighting the stone like a lantern.
 >
@@ -259,7 +259,7 @@ A slot whose variant is "—" prints nothing. Faith slots are left out where the
 **Console, lvl 100 (event):** {name} masters the staff. Enemies fall faster. · Every death costs him a little faith. He doesn't seem to notice.
 
 ### Chapter V: Repentance (lvl 110)
-*Event: damage bonus and faith loss removed; faith rises again, less than in II. A moral shock. Main quest: the staff's kill count is a rampage through the City, the Town and the Desert: strangers fall to one spell each, and any humanoid outside Heidan and Dueñon counts too. It ends in a blackout; he wakes where the last one fell (plans/MAIN_QUEST.md, decision 18). No pilgrims. Fork 3, by belief: Penance, Restitution, Protection.*
+*Event: damage bonus and faith loss removed; faith rises again, less than in II. A moral shock. Main quest: V opens where he wakes after IV's rampage, the staff's kill count through the City, the Town and the Desert (strangers fall to one spell each, and any humanoid outside Heidan and Dueñon counts too). It ended in a blackout; he wakes where the last one fell (plans/MAIN_QUEST.md, decision 18). No pilgrims. Fork 3, by belief: Penance, Restitution, Protection.*
 
 > He woke where the screaming stopped, the staff warm in his hand.
 >
@@ -341,7 +341,7 @@ A slot whose variant is "—" prints nothing. Faith slots are left out where the
   - *echo:* "I dream of these steps," he said. "Every time."
 
 ### Chapter VIII, Part I: Overthrow (lvl 149)
-*Event: the lynching, linear (plans/MAIN_QUEST.md): the false tarot omen; no one saw the rampage of IV and V until the seer tells the mob, and the riot becomes the lynching (decision 27); the torture chamber, seven places, the seer at one of the last three. The seer's curse (no healing, no rest), only battles, no loot; he always falls in the end, so Part II always follows and the staff is always taken. After it the mages return: the Tower is full of mages again.*
+*Event: the lynching, linear (plans/MAIN_QUEST.md): the false tarot omen; no one saw the rampage of IV until the seer tells the mob, and the riot becomes the lynching (decision 27); the torture chamber, seven places, the seer at one of the last three. The seer's curse (no healing, no rest), only battles, no loot; he always falls in the end, so Part II always follows and the staff is always taken. After it the mages return: the Tower is full of mages again.*
 
 > They came at dawn, ⟨place⟩: every mage who fled the Tower, and a sorceress with a seer's red eyes.
 >

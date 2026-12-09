@@ -58,10 +58,11 @@ Plus one rule over everything: **he changes his robe by magic at story moments, 
 ## Gaps
 
 - ~~Path B's rescuers~~ (Decisions 17 and 25: no true death until he finds one).
-- **Who lifts him when no one comes** and true death is off (before Fork 1 ends, Path B with no rescuer): he cannot lie there forever on an idle screen. Dev question 17 first, then a design question if needed.
+- **Who lifts him when no one comes** and true death is off (before Fork 1 ends, Path B with no rescuer): he cannot lie there forever on an idle screen. Dev question 17 first, then a design question if needed. A ready option for Path B: the hooded healer carries him, as the Chapter I scroll already says.
 - **The ghost rescuer:** a wizard who died for good can come back as a ghost rescuer (ERASURE.md, the faith plan). Decisions 17 and 25 name only the caravan and the shaman (Question 28).
 - ~~XI's unnamed curse~~ (Decision 20: a ward against the seer's no-heal curse).
 - ~~The City he slaughtered crowns him~~ (Decision 27: no one saw; the seer tells the mob in VIII). Consistent with V, where only the hooded stranger watches him dig. Small thing left: the VIII scroll does not mention the rampage yet; one line could carry the seer's telling (Follow-ups).
+- **How does the seer know?** No one saw the rampage, and her curse (remembering every time jump) does not help in a first game (Question 29).
 - **Where the red rune lies.** Fork 3 ends "where the killing happened", but the rampage spans three zones. Assumed: the spot where he wakes after the blackout (the zone of the last kill).
 - **VII says "only quests in the Tower"**, but VIII needs the riot to fire "when exploring outside the Tower". Say which it is: king quests in the Tower, but he still roams.
 - **Home after VII:** does the throne room replace the Fork 1 home, or do both stay?
@@ -105,6 +106,7 @@ Status after the 2026-12-09 answers in brackets.
 Questions 1 to 27 were answered on 2026-12-09 (see *Decisions*). New ones, raised by the answers to 24 to 27, to ask one at a time:
 
 28. **Does a ghost rescuer count as a rescuer?** (Decision 25; the ghost rescuer of ERASURE.md and the faith plan.) Yes: once a ghost can come for him, true death is possible again (Recommended: one simple rule, "no rescuer at all"; the cemetery matters to a Path B wizard) · No: only the caravan or the shaman ends the protection · Type something.
+29. **How does the seer know about the rampage?** (Decision 27; no one saw it.) The tarot reader, the underworld's mouth, tells her (Recommended: ties VIII to the IX reveal; the dead want the lynching) · Her red wax mark or the prophecy shows it to her · Type something.
 
 ## Decisions
 
