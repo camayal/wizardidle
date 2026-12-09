@@ -331,3 +331,5 @@ New achievements without an icon yet (53x53 picture layer, `logro_<name>.png` in
 
 - Escort traveller (dev, 2026-12-09): the escorted traveller is a still 32x32 road stranger (img/story/stranger_*.png) drawn behind the wizard. A 4-frame walk strip per stranger (like anim_walk) would make them walk with him; a "hides" pose is optional.
 - Achievement icon needed: logro_escort "Safe passage" (finish an escort); a traveller beside a road sign or a lantern is a thought.
+
+- **Riot torches, complete them now (author, 2026-12-09):** the author's four torches for the Crown tab of the Faith scroll (plans/MAIN_QUEST.md, art table row VII): unlit and lit states, finish the set so dev can wire the riot meter. The riot fills as mage hunters die and slows when the wizard spares them; four torches = four steps. Drop in the review drop, options first.

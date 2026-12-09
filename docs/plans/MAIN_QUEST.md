@@ -96,7 +96,7 @@ Status after the 2026-12-09 answers in brackets.
 8. **Three library hunts, three shapes:** [Not asked yet.] III is a heist for one manuscript (the guardian librarian, Midas glimpsed), VI is a dungeon of fragments (the sunken library), X is short and emotional: one hymn book. In a library he finds the hymn the healer hummed at 170, in an illumination of the forgotten deity's hands. That leads into STORY.md X ("He knew those hands"), and the tarot (the Hermit with your face, TAROT.md *Later*) confirms it.
 9. **XI's secret:** [Taken, Decision 20: a ward from the voice below against the seer's no-heal curse.]
 10. **IX: you answer as the healer.** [Dropped: fixed dialogue, Decision 16.]
-11. **A lever on the riot.** [Taken, Decision 15: sparing a hunter with the enemy touch slows the riot, never reverses it.]
+11. **A lever on the riot.** [Taken, Decision 15, corrected by the author 2026-12-09: the WIZARD spares a hunter himself (a chance from his nature: pious, generous, cautious spare more; greedy, bold, stubborn less), never the god; fewer dead hunters means a slower riot, which never reverses. The player quickens the revolt by helping kill more mages. Built as the `spareable` flag and `spareChance()`, no hunters flagged yet.]
 12. **Midas's victim:** the bound shade could be the last ruler of the old Kakistocracy, whom Midas turned to gold (the Midas touch), bound in the Castle. Breaking the gold curse frees him, and he tells how Midas escapes: a gold coin, a phylactery or the pentagram. [Not asked yet.]
 
 ## Future ideas (not planned)
@@ -125,7 +125,7 @@ Questions 1 to 29 were answered on 2026-12-09 (see *Decisions*). Not asked yet: 
 | 2026-12-09 | 12. Mages in the City during VII | **None in the City or the Tower; hunters everywhere else** |
 | 2026-12-09 | 13. The unfinished lines | Path B: "Hunt for food **for a while**". Path C: **an active player revive always returns him to the shaman's hut, never to the mysterious healer** |
 | 2026-12-09 | 14. Robe changes | **The tiers follow quest steps, AND each robe becomes an inventory item that carries story or achievement narration** (the author's sample: a blue robe icon) |
-| 2026-12-09 | 15. The riot lever | **Yes: sparing a hunter with the enemy touch slows the riot, never reverses it** |
+| 2026-12-09 | 15. The riot lever | **Yes, but the wizard's choice, not the god's (author, 2026-12-09): he spares hunters by his own nature, which slows the riot, never reverses it; the god only helps kill, and the player speeds the revolt by killing more mages** |
 | 2026-12-09 | 16. IX talks | **Fixed dialogue, no reply choices** |
 | 2026-12-09 | 17. Path B and the rescuers | **Path B has no rescuer, but finds the old shelter, which becomes his home** (art needed). **If Path A or C was never done, the shaman's hut can be found at random walking the Swamp, and the caravan parked in any spot; helping them with gold enables them as rescuers** (a random find later; assumed: only after Fork 1 ends; the gold amount from playtests) |
 | 2026-12-09 | 18. V's dead | **A rampage in the City, the Town and the Desert.** Strangers appear as enemies, fall to one spell and count toward the staff's kill count; **any humanoid on the map outside Heidan and Dueñon counts too.** The staff is a corrupt thing of the underworld. No pilgrims, no camp of travellers |
@@ -236,7 +236,7 @@ What dev must build (no order yet; the build order comes after the open question
 10. **The Volcano sealed** in the travel graph until a flag; the Mine wall and the surface mouth as two-state places.
 11. **Libraries** as fixed places with search steps; the sunken library's three scenes; the secret pentagram scroll and the pentagram route to the Tower.
 12. **Midas escapes** at low HP (III to VII) until the shade's subquest is done; then the final kill and his story flag (existing `midasDead` idea).
-13. **The kingship:** Midas's crown (the riot is its curse); friendly human melee; mage hunters in every zone except the City and the Tower; the riot meter from dead hunters (never back); the enemy touch can spare a hunter, which slows the riot (never lowers it); the **Crown tab inside the Faith scroll** with the riot torches, servant errands, Tower artefacts; portals opening one by one.
+13. **The kingship:** Midas's crown (the riot is its curse); friendly human melee; mage hunters in every zone except the City and the Tower; the riot meter from dead hunters (never back); the wizard (never the god) may spare a hunter by his nature, which slows the riot (never lowers it); the **Crown tab inside the Faith scroll** with the riot torches, servant errands, Tower artefacts; portals opening one by one.
 14. **The lynching sequence (linear):** the seer tells the mob of the rampage (she learned it from the one survivor, Decision 29: text only), and the full riot becomes the lynching (Decision 27); the torture chamber step, seven places in random order, the seer at one of the last three, hidden from every list (bestiary, dev pickers) until then, her curse (no heal, also no rest heal), waves until he falls, the mob scene, the staff taken, story protection (no true death).
 15. **The healer as companion** in IX with fixed bubble talks, **plus IX's own steps** (Decision 21): errands with the healer beside him, shrines that do not answer; the tarot revealed.
 16. **X and XI:** the hymn book, the shrine walk (STORY.md notes), the Last Escape, **the ward from the voice below that blocks the seer's no-heal curse** (Decision 20), a **real battle with the seer at Heidan** that ends with her yielding (she stays alive: echo games need her), the staff back, the crown of ash.
@@ -257,7 +257,7 @@ What dev must build (no order yet; the build order comes after the open question
 9. What personality traits does `state.quests` keep today, and could they pick one of three paths?
 10. Is there a delivery quest kind today? Could a quest have someone walk beside him from place to place (an escort), using the companion idea of IX?
 11. What size are the Inventory page icons, and can an item's card hold a short narration text per wizard?
-12. Can the enemy touch let an enemy leave unkilled (counted as spared), or only weaken it?
+12. Can an enemy leave unkilled (counted as spared)? *Answered: yes, by the wizard's own choice (`spareable`, `spareChance()`); the god's touch only weakens.*
 13. STORY.md's Chapter I scroll now has a `⟨path⟩` slot (Road, Wilderness, Shaman) and new I, V, VII and XI texts; IV's place slot is gone (always Dueñon). Can story.js and the texts mode take a new slot key, and do the I texts already in story.js need replacing by hand?
 14. Do enemies carry a "humanoid" tag (or a family) today, so a kill count can take every humanoid except in Heidan and Dueñon?
 15. Can City, Town and Desert scenes spawn a special enemy that dies to one spell (the rampage's strangers), and are there human sprites today (NPCs, townsfolk) that could be reused for them?
