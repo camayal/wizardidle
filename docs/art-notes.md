@@ -324,13 +324,3 @@ Author's note: relics are like finding a status but permanent, and their boost i
 9. Wanderer's boots: wanderlust, moves on faster (one worn travel boot with a feather).
 10. Pilgrim's medallion: devotion (a round medallion on a cord, also a belief relic).
 Also two story relics, same two pictures each, quieter and older looking: Shard of the Divine crosier (a broken gold staff tip) and Letter from a fallen wizard (a folded, sealed letter). Dev will wire them when approved; the ids are relic_<name> (e.g. relic_gauntlet), icon_ prefix for the inventory version if the media rules need one: tell dev the final names.
-
-- Ten new explore scenes (author, 2026-12-08): quests send the wizard to key places that have no scene yet. Draw each as a normal scene, 256 x 96, in the style of its zone's other scenes, named as the next free number of the zone, dropped in the review drop under places/<zone>/. The place is the whole point of the scene, so it must be easy to recognise:
-  - la_ciudad8 the market square, loud and bright; la_ciudad9 the fountain in the middle, a nice place to rest (City).
-  - el_poblado6 the round huts at dusk (Town).
-  - la_gruta6 the hall of crystals hanging from the roof; la_gruta7 the still underground pool (Grotto).
-  - el_bosque8 the clearing full of fireflies at night; el_bosque9 the oldest tree, as wide as a hut (Forest).
-  - el_pantano10 the hidden walkway over the bog, keeping boots dry (Swamp).
-  - las_dunas6 the dry well, with a story of its own (Dunes).
-  - la_tundra6 the ice cave, blue as the sea (Tundra).
-  Dev registers the stages and the quest spots once the art is approved.
