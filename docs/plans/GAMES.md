@@ -1,5 +1,7 @@
 # Games at the dice houses
 
+**Status: ready for dev** (all questions decided by the author, 2026-12-08).
+
 Variety for the three dice houses (the City, the Town, the Desert tent): **three dice games**. *Six, five, four* stays, and this plan adds **Sevens** (six dice) and **Shut the box** (six tiles). The card games are abandoned and kept under *Parked*.
 
 **The pattern stays the same as 6-5-4:** the wizard plays on his own and the player watches. It is a gold bet against the house's gambler, played on the event clock in short rounds, one console line per beat. The magnified zoom panel (96x80) shows the play and small sideways objects sit on the scene table. **No number here is final:** payouts, bonuses, the house weights and achievement counts all wait for a sim and playtests.
@@ -14,10 +16,10 @@ Variety for the three dice houses (the City, the Town, the Desert tent): **three
 | The tarot | **Stays a reading by the old woman in the Forest, not a game** (author, 2026-12-08) |
 | Who plays | **The wizard plays on his own, the player watches**, as in 6-5-4 (author, 2026-12-08) |
 | The old 1-6 card sprites | **Not used.** The card game against tavern NPCs (the empty `cardCombat()` stub) is not built; see *Parked* |
-| Which house offers what | *Open (question 3).* Proposed: a menu and a favourite per house |
-| A part for the player | *Open (question 4).* Proposed: watch-only first, a touch later |
-| Belief in how he plays | *Open (question 5).* Proposed: yes, as flavour |
-| Another round | *Open (question 6).* Proposed: same game after a win, a different one after a loss |
+| Which house offers what | **6-5-4 everywhere. The City offers all three (favourite 6-5-4), the Town adds Shut the box (its favourite), the tent adds Sevens (its favourite)** (author, 2026-12-08, question 3) |
+| A part for the player | **Watch only, for good.** No touch at the table, now or later (author, 2026-12-08, question 4) |
+| Belief in how he plays | **Yes, flavour only.** It colours the one choice each game gives him and does not change the odds (author, 2026-12-08, question 5) |
+| Another round | **Same game after a win, a different one after a loss** (author, 2026-12-08, question 6) |
 
 ## The three games at a glance
 
@@ -77,9 +79,9 @@ The author named it in the 2026-11-21 notes (dev-notes: "other games: shut the b
 
 No rule change. It is listed here so that all three games share one picker, one stats scheme and the same achievements. *Today's bet and "another round" behaviour: see the dev question.*
 
-## Belief at the table (proposal, question 5)
+## Belief at the table (decided: flavour only)
 
-He plays the same rules, but his belief shows in the one choice each game gives him. A **devout or believing** wizard leaves things to fate: in Sevens he always rerolls for another seven, and in Shut the box he simply shuts the highest tiles. A **doubter** follows the plain rules above. An **atheist** counts: he keeps high loose dice whenever that is the better bet, and he picks the best tiles. It is flavour only, but the player can see it in how he plays. Whether one way wins more often is for the sim.
+He plays the same rules, but his belief shows in the one choice each game gives him. A **devout or believing** wizard leaves things to fate: in Sevens he always rerolls for another seven, and in Shut the box he simply shuts the highest tiles. A **doubter** follows the plain rules above. An **atheist** counts: he keeps his high loose dice and picks his tiles with care. **It must not change the odds:** the sim checks that every belief wins about as often as the others. If one wins clearly more, dev tunes the choice rules (not the dice) until they match.
 
 ## Bet
 
@@ -96,7 +98,7 @@ The three gambler looks already exist (`jugon`, `jugon_poblado`, `jugon_desierto
 | Town | **Careful** | in Sevens keeps high loose dice when level; in Shut the box sometimes takes the single high tile |
 | Desert tent | **Bold** | in Sevens always rerolls everything |
 
-## Which house offers which game (proposal, question 3)
+## Which house offers which game (decided)
 
 | House | Games | Favourite | Why |
 |---|---|---|---|
@@ -142,17 +144,17 @@ Counts are placeholders. Each achievement is marked lifetime (world stats) or on
 | **Every table** | win at all three games | one life | new |
 | **Regular** | play in all three houses | lifetime | new |
 
-## Dev needs
+## Dev needs (in order of building)
 
-1. **One game picker** for the house: menu, favourite, another round (same game after a win, a different one after a loss). 6-5-4 becomes one entry among three.
-2. **Sevens:** rules with an injectable random, pairing (the most sevens a roll allows), the last-roll keep choice for the wizard and the three gambler habits, the beats. **Six dice** where 6-5-4 has five: the scene table needs a **sixth tiny-die spot**, and the zoom panel shows **six big dice in two rows of three**, with each seven pushed together as a pair (or set to one side) so the sevens read at a glance. The big dice of each house (City d1-d6, `dice_big_poblado_*`, `dice_big_desierto_*`) are reused as they are.
-3. **Shut the box:** rules with an injectable random (so a sim can test it), the wizard and gambler choice rules, the beats. The zoom panel shows the box (tile row) with the big dice below it. The scene table shows a tiny box lying sideways, like the tarot's dummy cards.
-4. **Belief flavour** in the one choice of each game, if question 5 says yes.
-5. **A sim:** each game's wizard win rate against 6-5-4's, before any bonus or weight is set (tools/, like the faith and gold playtests).
-6. **Stats** above; **achievements** go to the author first.
+1. **The game picker:** each house's menu and favourite (table above), the door line naming the game, and another round (same game after a win, a different one after a loss). 6-5-4 becomes one entry among three. The `dice.house.<house>` count goes in here.
+2. **Sevens, with its stats:** it needs no new art, so it comes first. Rules with an injectable random, pairing (the most sevens a roll allows), the wizard's last-roll keep choice, the three gambler habits, the beats, the `dice.sevens.*` stats. **Six dice** where 6-5-4 has five: the scene table needs a **sixth tiny-die spot**, and the zoom panel shows **six big dice in two rows of three**, with each seven pushed together as a pair (or set to one side) so the sevens read at a glance. The big dice of each house (City d1-d6, `dice_big_poblado_*`, `dice_big_desierto_*`) are reused as they are.
+3. **Shut the box, with its stats,** once the artist's box and tiles are approved: rules with an injectable random, the wizard and gambler choice rules, the beats, the `dice.box.*` stats. The zoom panel shows the box (tile row) with the big dice below it. The scene table shows a tiny box lying sideways, like the tarot's dummy cards.
+4. **Belief flavour** in the one choice of each game (see *Belief at the table*).
+5. **A sim** (tools/, like the faith and gold playtests): each game's wizard win rate against 6-5-4's, and each belief's win rate against the others. Run it before any bonus or house weight is set; the results go to the author.
+6. **`dice.streak` and the achievements:** report each draft to the author for approval before wiring it.
 
 **Question for dev** (paste as is):
-> For docs/plans/GAMES.md: (1) How is the 6-5-4 bet sized, and does the wizard already stay for "another round" at the table? (2) Which `dice.*` stat names does 6-5-4 write today? (3) Can the zoom panel and the scene table take six dice (Sevens) and other sprites per beat (a tile box), or are they fixed to five dice? (4) Does a touch at the dice table do anything today? (5) Is `cardCombat()` still in combat.js? The card games are abandoned, so can it go?
+> For docs/plans/GAMES.md: (1) How is the 6-5-4 bet sized, and does the wizard already stay for "another round" at the table? (2) Which `dice.*` stat names does 6-5-4 write today? (3) Can the zoom panel and the scene table take six dice (Sevens) and other sprites per beat (a tile box), or are they fixed to five dice? (4) Is `cardCombat()` still in combat.js? The card games are abandoned, so can it go?
 
 ## Artist needs
 
@@ -172,7 +174,6 @@ Counts are placeholders. Each achievement is marked lifetime (world stats) or on
 
 ## Later (not in this plan)
 
-- **Your touch at the table** (faith): reroll one die, or expose a gambler who cheats. It would give the player a part (see question 4). The tarot plan names the touch on a face-down card as its first thing to bring back, so the two could share one idea.
 - **The Tower games in the king's time** (author, 2026-11-27): the magic entity that plays games in the Tower could be the one table offering all three games, perhaps with one of its own.
 - **Professions:** the Ring of luck's free reroll (PROFESSIONS.md) fits every dice game.
 
@@ -203,7 +204,7 @@ The author abandoned the card games so the tarot stays special. They are kept he
 
 1. ~~**The new dice game.**~~ **Decided:** both, Sevens with 6 dice and Shut the box with 6 tiles (author, 2026-12-08; see Decisions).
 2. ~~**The card deck.**~~ **Decided:** no card games; the tarot stays special (author, 2026-12-08; see *Parked*).
-3. **Which house offers which game.** (a) *Recommended:* **6-5-4 everywhere; the City has all three (favourite 6-5-4), the Town adds Shut the box, the tent adds Sevens** (each new game is its house's favourite): each house has its own character. (b) Every house offers all three games, with a different favourite each. (c) Swap them: Sevens in the Town, Shut the box in the tent. (d) Type something.
-4. **A part for the player.** (a) *Recommended:* **watch-only now, your touch at the table later**: ship the games first, then add the hook together with the tarot touch. (b) Add your touch (reroll one die) with the games. (c) Watch-only for good. (d) Type something.
-5. **Belief in how he plays** (the keep choice in Sevens, the tile choice in Shut the box). (a) *Recommended:* **yes**: it costs little and the player sees his belief at the table. (b) No, one rule for every wizard. (c) Type something.
-6. **Another round.** (a) *Recommended:* **same game after a win, a different game after a loss**: a tiny story each visit. (b) The house picks again every round. (c) Always the same game for the whole visit. (d) Type something.
+3. ~~**Which house offers which game.**~~ **Decided:** 6-5-4 everywhere; the City has all three (favourite 6-5-4), the Town adds Shut the box, the tent adds Sevens, each its house's favourite.
+4. ~~**A part for the player.**~~ **Decided:** watch only, for good.
+5. ~~**Belief in how he plays.**~~ **Decided:** yes, flavour only, with no change to the odds.
+6. ~~**Another round.**~~ **Decided:** same game after a win, a different one after a loss.
