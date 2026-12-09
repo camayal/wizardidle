@@ -184,14 +184,32 @@ function draw() {
         ctx.font = 'bold 12px sans-serif'; ctx.textBaseline = 'middle'; ctx.lineWidth = 3; ctx.strokeStyle = '#fff'; ctx.fillStyle = n ? '#000' : '#c00';
         ctx.strokeText(n, X + 11, Y - 9); ctx.fillText(n, X + 11, Y - 9);
         }
-        const away = [...new Set(neighbors(names[i][0] || '').map(([j]) => g.nodes[j][0]).filter((l2) => l2 !== layer))];      // linked to a spot on another map (a minimap, a floor)
-        if (away.length) {      // a dotted ring and the map it leads to: scenes of this map that connect to a minimap
-            ctx.setLineDash([2, 3]); ctx.lineWidth = 2; ctx.strokeStyle = '#08c'; ctx.beginPath(); ctx.arc(X, Y, 15, 0, 7); ctx.stroke(); ctx.setLineDash([]);
-            ctx.font = 'bold 11px sans-serif'; ctx.textBaseline = 'middle'; ctx.lineWidth = 3; ctx.strokeStyle = '#fff'; ctx.fillStyle = '#05a';
-            ctx.strokeText('→ ' + away.join(','), X + 18, Y + 10); ctx.fillText('→ ' + away.join(','), X + 18, Y + 10);
-        }
         ctx.globalAlpha = 1;
     });
+    // Links to a spot on ANOTHER map (a castle room, a Tower floor...): that spot is not on this picture, so the edge is a green dotted line
+    // from the spot to a label naming where it goes (the spot's name and its map). Seen from both maps; red ones (far) are faint.
+    const outs = {};
+    for (const [key, v] of Object.entries(overrides)) {
+        const [a, b] = key.split('|');
+        if (byName[a] === undefined || byName[b] === undefined || layerOf(a) === layerOf(b)) continue;
+        for (const [here, there] of [[a, b], [b, a]]) if (layerOf(here) === layer) (outs[here] = outs[here] || []).push([there, v]);
+    }
+    for (const [here, list] of Object.entries(outs)) {
+        const [x, y] = pos(byName[here]);
+        list.forEach(([there, v], k) => {
+            const ang = -0.5 - k * 0.55, X = x * ZOOM, Y = y * ZOOM, X2 = X + Math.cos(ang) * 70, Y2 = Y + Math.sin(ang) * 70;
+            ctx.globalAlpha = v === 'far' ? 0.35 : 1;
+            ctx.setLineDash([2, 4]); ctx.lineCap = 'round';
+            ctx.beginPath(); ctx.moveTo(X, Y); ctx.lineTo(X2, Y2);
+            ctx.strokeStyle = 'rgba(0,0,0,0.85)'; ctx.lineWidth = 5; ctx.stroke();
+            ctx.strokeStyle = '#2d2'; ctx.lineWidth = 2.5; ctx.stroke();
+            ctx.setLineDash([]); ctx.lineCap = 'butt';
+            const t = `${there} (${layerOf(there)})`;
+            ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.lineWidth = 3; ctx.strokeStyle = '#fff'; ctx.fillStyle = '#060';
+            ctx.strokeText(t, X2 + 4, Y2); ctx.fillText(t, X2 + 4, Y2);
+            ctx.globalAlpha = 1;
+        });
+    }
     for (const [name, d] of Object.entries(points)) {       // added but not in the graph yet: save and reload to connect
         if (d.layer !== layer || name in byName) continue;
         ctx.fillStyle = d.kind === 'future' ? FUTURE : '#9be'; ctx.strokeStyle = '#000'; ctx.lineWidth = 2; ctx.setLineDash([3, 2]);      // dashed: new, not in the graph yet
