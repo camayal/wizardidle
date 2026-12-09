@@ -202,9 +202,9 @@ function draw() {
     // The filling scenes each link needs (the number the route's cost counts: travelGraph fillingsOnLeg), at the middle of every link of the source
     // and of every leg of the optimal path; 0 where the legs hold none (connectors, the Tower and the Castle).
     const edgeNumber = (i, j) => {
-        if (g.nodes[i][0] !== layer || g.nodes[j][0] !== layer) return;
+        if (!showNums || g.nodes[i][0] !== layer || g.nodes[j][0] !== layer) return;      // 'Hide numbers' hides these too
         const A = pos(i), B = pos(j), n = fillingsOnLeg(names[i][0] || g.nodes[i][4], names[j][0] || g.nodes[j][4]);
-        ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 4; ctx.strokeStyle = '#fff'; ctx.fillStyle = n ? '#06c' : '#777';
+        ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 3; ctx.strokeStyle = '#fff'; ctx.fillStyle = n ? '#06c' : '#777';
         const X = (A[0] + B[0]) / 2 * ZOOM, Y = (A[1] + B[1]) / 2 * ZOOM;
         ctx.strokeText(n, X, Y); ctx.fillText(n, X, Y); ctx.textAlign = 'start';
     };
