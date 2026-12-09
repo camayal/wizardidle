@@ -3484,3 +3484,6 @@ From dev-notes (quest trophy rules, Etymos clause): etymos hunt = quest given bu
   - Two more wells, NOT related to the quest (only las_dunas6 is): one in the Town (el_poblado7) and one in the City (la_ciudad10), in the style of las_dunas6's well but each fitting its zone.
   - la_tundra6 (the ice cave) is nice but its entrance is not natural, and the cave needs an EXTERIOR mouth: draw the outside mouth of the ice cave as a connector pair like the other mouths (mouth_tundra_<inside>, plus its _under inside half; look at the names in img/places/connectors, e.g. mouth_tundra_volcan) and make the entrance natural. Also draw 3 scenes of the ice cave for variety in the Tundra (la_tundra7, la_tundra8, la_tundra9, different from each other and from la_tundra6), all 256 x 96.
   Drop everything in the review drop; keep the previous versions of the two Forest scenes in old-ideas as iterations.
+
+## Dev notes cut 2026-12-08 (explore spots all have scenes)
+- Quests round 2 (a): (a) explore spots: done by eye (17 spots now name a scene in SPOTS); the author checks them in play; spots with no matching scene yet (town huts: dropped, the spot is now the hunters' hut (stage el_Poblado6); forest clearing and oldest tree: wired; tundra ice cave: wired (mouth_tundra_hielo, la_Tundra7 to 9)) wait for scenes; 
