@@ -52,3 +52,24 @@
 
 ## Author's answer, 2026-12-09: who is escorted in Protection
 - Any stranger on the road. The main-quest escorts are the same escort quests as the side ones (quests.js kind `escort`, the asking stranger walks behind him). Still open: what a failed main-quest escort does (a main escort has `target.main` and is not lost on a fall yet).
+
+## Notes for the next session (written 2026-12-09, after the third session of the day; the author clears the context when the artist is done)
+
+**Built this session (all committed on dev-repo, none run in a browser, checks in TO_TEST_IN_BROWSER.md):**
+- Chain starts at birth (`state.main.step = 'prologue'`); Path A step `reunite` = main escort (quests.js ensureMainEscort / mainEscortDone, target.main, placeholder camp la_Pradera2); finishing Fork 1 sets `rescuersLocked`.
+- Chapter I scroll text with place/path/faith slots (story.js chapterOneText; `<echo>` waits for loops).
+- Q12: the WIZARD spares (never the god): `spareable` flag in data/enemies.js, `spareChance()` (quests.js), `enemySpared` (combat.js), config.spare, stat combat.spared; nobody is flagged yet; the riot link waits for hunters. MAIN_QUEST.md Decision 15 corrected.
+- Q15: citizen enemy: family `ciudadano` (humanoid + citizen, 1 HP), flag `rampage`, config.rampage, combat.js rampageCitizen, stat kill.citizens; placeholder sprite img/enemies/ciudadano/ciudadano1.png (a copy of stranger_lad).
+- Chapter I walls: `wallsClosed(zone)` (mainQuest.js), derived from the current step ('Chapter I:' chapter): travelGraph destinations and quests hasStages.
+- Rescuer `escorted` (rescuers.js; divine.js escortedHelps): a fall during the main escort = the stranger helps him up, no cabin, no faith cost (share 0), no roseAlone belief penalty (combat.js).
+
+**Waiting on the artist (review drop `wizardidle-review`; the author approves in Art mode):**
+- **Citizens, 10 in all** (called "citizens", never "strangers"): approved citizen_marketwife, citizen_milkmaid, citizen_elder (cape removed); 7 more asked. When all land and the author has approved: copy from `citizens/` to `img/enemies/ciudadano/ciudadano1..10.png`, set `max:10` for `ciudadano` and add rows `ciudadano2..10` in data/enemies.js (type melee, rare false), remove the stranger placeholder, then cut the art-notes item and archive it. Check the folder with `art('ciudadano1')` (media.js artFolder uses enemySprites).
+- **Riot torch B approved** (mob torch, 16x24; `ui/faith/riot/torch_b_unlit.png`, `torch_b_lit.png`, strip `anim_riot_torch_lit.png` 4 frames of 16x24, ~120 ms): file it in `img/ui/faith/` only when the Crown tab and the riot meter are built (Chapter VII); torches are 4 slots for the riot meter. Leave the artist's torch note until then.
+
+**Next (main quest todos, in order):**
+1. Provisions item given at the end of the Path A escort (mainEscortDone only prints now); decide what it is (bread? a travel bag artefact via robes.js-like data?) and ask the author with options.
+2. Does a fall in a Protection (Fork 3) escort follow the same rule (the escorted helps him)? Ask with options.
+3. Chapter IV steps: set flag `rampage` after the Dueñon wake, clear it at V (the chain), blackout, V wake; Chapter I steps for Paths B and C (author texts needed); real steps per chapter in mainSteps.js.
+4. Still from the 18 answers: Q3 Volcano flag block set by the chain, Q5 shrines/orders closed by the chain, Q6 Tower floors gate by flag (set by the chain), Q7 bots per quest kind, Q11 item card second line (robe duplicate guard).
+5. Other todos: HOME_SCENES picks (wagon first), spare scenes el_pantano11 and el_bosque11, map marks for found caravan/hut, Mine wall and surface mouth two-state art, bots to play the Path A escort (`story=1`).
