@@ -271,10 +271,20 @@ function drawMapMarks(page){
     for (const key of state.marks || []) {
         const id = key.replace("portal_", ""), spot = pointSpot(SECRET_ROUTES[key].base);
         if (!spot || LAYER_PAGE[spot.layer] != page) continue;
-        const x = spot.x - 2 * px, y = spot.y - 5 * px;      // a 4 x 6 px tower standing on the spot
-        const r = (dx, dy, wd, ht, fill) => `<rect x="${x + dx * px}" y="${y + dy * px}" width="${wd * px}" height="${ht * px}" fill="${fill}"/>`;
-        html += r(0, 1, 4, 5, "#3b3b44") + r(0, 0, 1, 1, "#3b3b44") + r(3, 0, 1, 1, "#3b3b44") + r(1, 1, 2, 4, "#8d8d99") + r(1, 4, 1, 2, "#5a3a22");
-        if (portalOn(id)) html += `<rect x="${x + px}" y="${y - 2 * px}" width="${2 * px}" height="${2 * px}" fill="${PORTAL_COLOR[id]}"><animate attributeName="opacity" values="1;0.25;1" dur="1.6s" repeatCount="indefinite"/></rect>`;
+        // a tiny tower of 5 x 6 px in the map's own brown ink, standing on the spot; an open portal puts a cross on top, its colour fading out from the middle:
+        //   |      the cross (portal colour)
+        //  -+-
+        //   |
+        //   0      the tower (brown)
+        //  000
+        // 0   0
+        const x = spot.x - 2 * px, y = spot.y - 5 * px, brown = "#5a3a22";
+        const r = (dx, dy, wd, ht, fill, op) => `<rect x="${x + dx * px}" y="${y + dy * px}" width="${wd * px}" height="${ht * px}" fill="${fill}"${op ? ` opacity="${op}"` : ""}/>`;
+        html += r(2, 3, 1, 1, brown) + r(1, 4, 3, 1, brown) + r(0, 5, 1, 1, brown) + r(4, 5, 1, 1, brown);
+        if (portalOn(id)) {
+            const c = PORTAL_COLOR[id];
+            html += `<g>${r(2, 1, 1, 1, c) + r(1, 1, 1, 1, c, 0.55) + r(3, 1, 1, 1, c, 0.55) + r(2, 0, 1, 1, c, 0.55) + r(2, 2, 1, 1, c, 0.55)}<animate attributeName="opacity" values="1;0.3;1" dur="1.6s" repeatCount="indefinite"/></g>`;
+        }
     }
     svg.innerHTML = html;
 }
