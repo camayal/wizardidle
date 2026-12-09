@@ -5,6 +5,7 @@
 // adds its flash), so resolve() is asked every time the map is drawn. To add a new object to the map: push its key into state.marks
 // (see secretRoutes.js discover) and add a kind here; nothing else needs to change (ui/scrolls.js drawMapMarks draws whatever this gives).
 
+import { config } from './config.js';
 import { SECRET_ROUTES } from './data/secretRoutes.js';
 import { portalOn } from './secretRoutes.js';
 
@@ -12,6 +13,8 @@ const TOWER = { art: 'map_mark_tower', w: 7, h: 10, dx: 0.5, dy: 1 };
 const FLASH = { w: 15, h: 15, dx: 0.5, dy: -3, twinkle: true };      // its middle sits 2 px above the tower's top-centre (drawn at spot -7, -18); dx .5 keeps odd sizes on whole pixels
 
 const KINDS = [
+    // the old reader's cabin once he has found it (src/tarot.js); the picture is the tower's until a cabin mark is drawn (map_mark_cabin)
+    { owns: (key) => key === 'tarot_cabin', resolve: () => ({ point: config.tarot.scene, sprites: [TOWER] }) },
     { owns: (key) => key.startsWith('portal_') && !!SECRET_ROUTES[key],
       resolve(key) {
           const id = key.replace('portal_', '');

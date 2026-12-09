@@ -147,6 +147,13 @@ function diceSection() {
         line('Won', n(stats.get('dice.wins'))) + line('Lost', n(stats.get('dice.losses'))) + line('Tied', n(stats.get('dice.ties'))) + rows;
 }
 
+// The old reader of the Forest (src/tarot.js): hidden until her cabin is found.
+function tarotSection() {
+    if (!stats.get('tarot.found')) return '';
+    return section('The old reader') + line('Readings', n(stats.get('tarot.readings'))) + line('Gold paid', n(stats.get('tarot.gold.spent'))) +
+        line('Major arcana turned', n(stats.get('tarot.majors'))) + line('Different cards seen', `${n(stats.get('tarot.distinct'))} of 78`);
+}
+
 function magicSection() {
     const school = favourite('spell.school.');
     return section('Magic') +
@@ -402,6 +409,6 @@ export function faithPageHtml() {
 export function statsPageHtml(secondsInGame) {
     return "<div id='stats'><span class='titles' id='titleStats'>Stats</span>" + tidy(
         wizardSection(secondsInGame) + battlesSection() + revivalsSection() + magicSection() + questsSection() + travelsSection() + restSection() +
-        diceSection() + goldSection() + faithTotalsSection() + relicsSection() + achievementsSection()) +
+        diceSection() + tarotSection() + goldSection() + faithTotalsSection() + relicsSection() + achievementsSection()) +
         '</div>';
 }

@@ -56,4 +56,17 @@ Dev check 2026-12-08, by reading: zones el_Castillo, el_Duenon and la_Gruta do p
 
 - Faith leftovers (own potion for rescuers, Cleanse order, relic leftovers: crosier shard, letter) POSTPONED until 2026-12-21 (author, 2026-12-08). Do not list as todo before then.
 
-- Tarot table (author, 2026-12-05/06): same left-side magnified subscene as dice, with the tarot cards; dice is done (ui/diceTable.js zoom), tarot waits for the tarot game.
+
+```
+Game test
+Wizard: level 202, HP 4529 / 4529, gold 4848, faith 16043
+Zone: City, stage 7
+On the scene: prop_notice_board
+Speed x1
+Console (newest first):
+  Hazum looks over the notices pinned on the board
+  Hazum sees the notice board and walks up to it
+  The road goes on...
+Date: 2026-12-08 20:52
+Author's note: this is so bad, not sure is it is an error because a dev scenario but this wizard was reading a board in tht top of the tower,
+```

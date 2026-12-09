@@ -246,8 +246,18 @@ export const config = {
         orderWait: 15,             // events before the god can give another order from the Faith scroll
     },
     // Fixed rules of the world.
+    // The old reader's cabin in the Forest (src/tarot.js, docs/plans/TAROT.md). Every number is a placeholder: no playtest yet.
+    tarot: {
+        scene: 'el_Bosque9',       // the Forest scene where her door stands (an explore scene; move it here)
+        pFind: 0.012,              // chance per Forest explore event that the path to her cabin turns up (until found)
+        pKnock: 0.5,              // once found: chance per explore event in her scene that he knocks, when the cooldown has passed
+        cooldownLevels: 4,         // levels he must gain between two readings (her chimney smoke is off meanwhile)
+        feeShare: 0.04,            // the fee is this share of his gold...
+        feeMin: 10,                // ...but never less than this (he cannot knock without it)
+        noLevels: [[128, 160], [188, 200]],    // no find and no knock while a story event pulls him (VI to the lynching's aftermath, then X and XI); wider than the pulls themselves, to narrow later
+    },
     balance: {
-        dunesInn: 1,               // 1 = the underground inn of las_Dunas2 exists (turn on once its art is in img/places/las_dunas/las_dunas_taberna.png)
+        dunesInn: 1,              // 1 = the underground inn of las_Dunas2 exists (turn on once its art is in img/places/las_dunas/las_dunas_taberna.png)
         rXP: 1.1,                  // XP curve exponent
         factorHP: 8,               // XP/HP scale factor
         rHP: 1.6483,               // HP per XP of the next level

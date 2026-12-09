@@ -31,6 +31,8 @@ export const achievements = {
     logro_ricachon: {name:"logro_ricachon", planned:true, title:"", description:""},
     logro_runas: {name:"logro_runas", title:"Someone is throwing rocks", description:"Runemaster. Find 1000 runes to study."},
     logro_tabernero: {name:"logro_tabernero", title:"B&B: beer and bed", description:"Spend some time at the inn. Visit an inn 250 times."},
+    logro_tarotfound: {name:"logro_tarotfound", title:"The cabin in the woods", description:"Smoke between the trees. Find the old reader's cabin."},
+    logro_tarotfirst: {name:"logro_tarotfirst", title:"Crossed her palm", description:"Pay the old reader and hear what the cards say."},
     logro_hardened: {name:"logro_hardened", title:"Hardened Heart", description:"Pray in despair and hear nothing. Let a prayer go unanswered."},
     logro_mercy: {name:"logro_mercy", title:"A merciful deity", description:"Be Devout while the deity is known for healing."},
     logro_wrath: {name:"logro_wrath", title:"A wrathful deity", description:"Be Devout while the deity is known for striking."},

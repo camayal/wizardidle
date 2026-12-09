@@ -1,5 +1,6 @@
 # Changelog
 
+- An old woman who reads the tarot lives in a hidden cabin in the Forest. A rare search finds the path to it (it then shows on the map); after that he knocks at her door once in a while, pays a fee and watches her turn three cards on the magnified table, each with a short reading line in the console. It is only fortune telling: nothing changes in the game. The cards, the cabin and the table use plain stand-ins until the art is drawn. Two achievements and a new section on the Stats page come with it.
 - The dice sound changes with the table: a lower wooden knock in the poblado's dice house, a sharper bone click in the desert, the usual roll in the City. The wood and bone houses also have their own big dice on the magnified table.
 - On the world map, a portal tower he has found is now a drawn tower, and once its portal is awake a big twinkling flash in the portal's colour sits on top of it. Other things he discovers can be added to the map the same way later.
 - In the Tower's portal room the big central arch is now the City's blue portal and the Swamp's purple one takes the narrower spot; each portal's exit moved with it.

@@ -22,6 +22,7 @@ const rarityOf = {
     logro_ultimocapricor: "common", logro_killedbysheep: "common",
     logro_attack1000: "uncommon", logro_killedbychicken: "uncommon",
     logro_level140: "rare", logro_level200: "rare", logro_hategod: "rare", logro_runas: "rare", logro_hydramystery: "rare",
+    logro_tarotfound: "epic", logro_tarotfirst: "epic",      // placeholders: the bots never visit the cabin (rare find, 1.2% per Forest explore), so the playtest cannot rate them; judge by hand
     logro_hardened: "rare", logro_mercy: "rare", logro_wrath: "rare", logro_distant: "rare",
     logro_tocado: "rare", logro_vistoaguilaencueva: "rare",
     logro_pots: "epic", logro_botines: "epic",

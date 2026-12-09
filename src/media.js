@@ -34,7 +34,7 @@ const BOSSES = new Set([...Object.keys(bossAttacks), ...Object.values(zones).fla
 const ZONES = new Set(Object.keys(zones).map((z) => z.toLowerCase()));
 const HYDRA = /^(?:anim_)?(mother|icedra|hydskon)(?:\d+|_.+)$/;
 const WIZARD_ANIM = { cast: 'cast', walk: 'walk', pray: 'pray', fall_sit: 'fall', fall_dead: 'fall', petrify: 'petrify', unpetrify: 'unpetrify' };
-const STORY = /^(rescuer_|god_|anim_god_|anim_shrine_|healer|curandero|mistico|comerciante|jugon|viejo|stranger_|cazador_|bubble_|scroll_)/;
+const STORY = /^(tarot_reader|rescuer_|god_|anim_god_|anim_shrine_|healer|curandero|mistico|comerciante|jugon|viejo|stranger_|cazador_|bubble_|scroll_)/;
 const OBJECTS = /^(chest\d|pot\d|bag$|barrel$|box$|libro\d|runa\d|item_|proof_|prop_|d[1-6]$|ship$|captain$|crew$|sleepingbag$|stuff$|staff_\d+$)/;
 const APP = /^(favicon|apple-touch-icon|mstile|icon\d*$|safari-pinned-tab)/;
 const FILLING_FOLDER = { bosque: 'el_bosque', desierto: 'el_desierto', dunas: 'las_dunas', pantano: 'el_pantano', tundra: 'la_tundra', poblado: 'el_poblado', ciudad: 'la_ciudad', playa: 'la_playa', duenon: 'el_duenon', volcan: 'el_volcan', cueva: 'la_cueva', gruta: 'la_gruta', mina: 'la_mina', heidan: 'el_heidan' };
@@ -63,6 +63,8 @@ export function artFolder(name) {
     if (/^curanderobg/.test(name)) return 'places/curandero';     // the healer's cabin backgrounds
     if (/^overlay_/.test(name)) return 'places/overlays';      // front layer of a scene (data/overlays.js)
     if (/^dice_(table|tumble|faces|zoom|big|backdrop)_/.test(name)) return 'places/dice';     // the dice house's table and its dice (ui/diceTable.js)
+    if (/^tarot_(backdrop|zoom|table)/.test(name)) return 'places/tarot';     // the old reader's table and panel (ui/tarotTable.js)
+    if (/^tarot_(card|back)/.test(name)) return 'story/tarot/cards';     // the 78 faces (tarot_card_<id>) and the one back
     if (/^border_/.test(name)) return 'places/borders';     // border scenes: a static scene joining two regions (data/connectors.js)
     if (/^(bridge|gate|mouth|ladder|pier|stairs)_/.test(name)) return 'places/connectors';     // the connector scenes (bridges, castle gate, cave and mine mouths, ladders, pier, stairs)
     if (/^fx_/.test(name)) return 'effects/fx';

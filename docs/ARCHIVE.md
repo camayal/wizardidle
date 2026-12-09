@@ -3546,3 +3546,4 @@ Dev note on the portal swap: in la_torre_portales (open and sealed, _off and the
 ## Big dice recolors: poblado wood, desierto bone (artist, 2026-12-08) - awaiting author
 review/dice_big/dice_big_poblado_1..6.png (wood, burnt pips) and dice_big_desierto_1..6.png (bone, brown pips): 20x20, 1 frame, recolors of img/objects/d1..d6 (same pips/outline). On approval dev copies them to img/places/dice/ under the same names. Contact sheet: review/dice_big/dice_big_contact.png.
 
+- Tarot table (author, 2026-12-05/06): same left-side magnified subscene as dice, with the tarot cards; dice is done (ui/diceTable.js zoom), tarot waits for the tarot game.

@@ -6,6 +6,7 @@
 
 import { art } from '../media.js';
 import { run, ui } from '../runtime.js';
+import { CABIN_BG, onRepaint, paintTarotTable, paintTarotZoom } from './tarotTable.js';
 
 // Dice house backgrounds and the style of their table (red lacquer, wood, bone). The desert tent joins when it exists.
 export const DICE_HOUSES = { la_ciudad_casadados: "ciudad", el_poblado_casadados: "poblado" };
@@ -13,7 +14,8 @@ export const DICE_HOUSES = { la_ciudad_casadados: "ciudad", el_poblado_casadados
 // The desert tent is also its inn: the bone table is put there only for a visit to play dice (run.tentDice, set by
 // the explore event and cleared when he leaves), never for a night's sleep (docs/plans/DESERT_TENT.md).
 const TENT_DICE = { el_desierto_taberna: "desierto" };
-const styleOf = (bg) => DICE_HOUSES[(bg || "").toLowerCase()] || (run.tentDice ? TENT_DICE[(bg || "").toLowerCase()] : null) || null;
+// The old reader's cabin shares this table's canvas, its walk to the table and its magnified panel, but holds tarot cards (ui/tarotTable.js): style "cabin".
+const styleOf = (bg) => (bg || "").toLowerCase() === CABIN_BG ? "cabin" : DICE_HOUSES[(bg || "").toLowerCase()] ||(run.tentDice ? TENT_DICE[(bg || "").toLowerCase()] : null) || null;
 // The dice-roll sound of the table in this scene: wood in the poblado, bone in the desert, the plain one in the City (snd/places/).
 export const diceSound = () => (style === "poblado" || style === "desierto" ? `dice_${style}` : "dice");
 // Is there a dice table in this background right now?
@@ -80,6 +82,13 @@ function paint(frame = -1, mirror = false) {
     canvas.width = canvas.offsetWidth;
     canvas.height = canvas.offsetHeight;
     if (!style) return;
+    if (style === "cabin") {
+        const ctx = canvas.getContext("2d"), u = ui.charWidth / 32;
+        ctx.imageSmoothingEnabled = !ui.crisp;
+        if (zoomOn) { ctx.translate(0, extra); paintTarotZoom(ctx, u); }
+        paintTarotTable(ctx, u);
+        return;
+    }
     if (zoomOn) {
         canvas.getContext("2d").translate(0, extra);
         paintZoom(canvas.getContext("2d"), ui.charWidth / 32, frame, mirror);
@@ -122,6 +131,10 @@ export function clearDice() {
 
 // The window changed size: draw again at the new scale.
 export function repaintDiceTable() { paint(); }
+
+// The reader's table: the magnified panel opens (when she deals) and the cards on it change (ui/tarotTable.js calls this).
+export function showTarotZoom(on = true) { zoomOn = on; paint(); }
+onRepaint(() => paint());
 
 // Throw the dice: `rolled` ({spot: face}) tumble onto the table (thrown from the left by the wizard, from the right by
 // the gambler) while `kept` (the banked dice) stay where they lie; then all of them show their faces.
