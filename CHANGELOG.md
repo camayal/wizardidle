@@ -1,5 +1,6 @@
 # Changelog
 
+- The dice sound changes with the table: a lower wooden knock in the poblado's dice house, a sharper bone click in the desert, the usual roll in the City. The wood and bone houses also have their own big dice on the magnified table.
 - On the world map, a portal tower he has found is now a drawn tower, and once its portal is awake a big twinkling flash in the portal's colour sits on top of it. Other things he discovers can be added to the map the same way later.
 - In the Tower's portal room the big central arch is now the City's blue portal and the Swamp's purple one takes the narrower spot; each portal's exit moved with it.
 - While he plays dice, a magnified table (red lacquer, wood or bone, drawn per house) shows on the left of the scene, and the big dice tumble onto it as they are thrown. On the world map, a woken portal tower now flashes with a larger, brighter star.

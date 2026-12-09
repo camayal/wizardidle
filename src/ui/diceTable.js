@@ -14,6 +14,8 @@ export const DICE_HOUSES = { la_ciudad_casadados: "ciudad", el_poblado_casadados
 // the explore event and cleared when he leaves), never for a night's sleep (docs/plans/DESERT_TENT.md).
 const TENT_DICE = { el_desierto_taberna: "desierto" };
 const styleOf = (bg) => DICE_HOUSES[(bg || "").toLowerCase()] || (run.tentDice ? TENT_DICE[(bg || "").toLowerCase()] : null) || null;
+// The dice-roll sound of the table in this scene: wood in the poblado, bone in the desert, the plain one in the City (snd/places/).
+export const diceSound = () => (style === "poblado" || style === "desierto" ? `dice_${style}` : "dice");
 // Is there a dice table in this background right now?
 export const hasDiceTable = (bg) => !!styleOf(bg);
 

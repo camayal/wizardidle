@@ -89,7 +89,7 @@ const SOUND_FOLDERS = {
         'goro_charge', 'arcane_flare', 'phase', 'vines', 'spores', 'lightning', 'colour_burst', 'prism_pulse', 'golem_slam',
         'doria_arcane_rain', 'skeleton_arcane_rain', 'arcangel_golden_storm', 'kkck_poison_cloud', 'lamia_tidal_wave', 'greater_naga_tide_charge',
         'scene_healing_rain', 'scene_divine_light'],
-    places: ['altar', 'dice', 'coins', 'breakPot', 'breakWood'],
+    places: ['altar', 'dice', 'dice_poblado', 'dice_desierto', 'coins', 'breakPot', 'breakWood'],
     ui: ['achivement', 'lvlup', 'statUp', 'unlock', 'scroll', 'start'],
 };
 const SOUND_FOLDER = {};

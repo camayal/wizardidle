@@ -10,7 +10,7 @@ import * as loop from '../loop.js';
 import { endEvent, event, nextEvent, startEvent } from '../events.js';
 import { hopEnemy, hopWizard } from '../combat.js';
 import { spell } from '../spells.js';
-import { clearDice, throwDice } from '../ui/diceTable.js';
+import { clearDice, diceSound, throwDice } from '../ui/diceTable.js';
 import { playSound } from '../audio.js';
 import { leavePlace, printIn, showStage, updateHeading, wizardName } from '../ui/render.js';
 const print = printIn('dice');      // the console category (Settings: Text in the console)
@@ -109,7 +109,7 @@ function rollTurn(nameDicePlayer) {
     } else {
         hopWizard();
     }
-    playSound("dice");
+    playSound(diceSound());
     rollMessage(nameDicePlayer);
 
     resultDice = "";

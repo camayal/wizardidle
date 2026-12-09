@@ -616,3 +616,4 @@ All scenes are tall now: short art archived in wizardidle-old-ideas/short-scenes
 - 2026-12-08 (dev): map marks generalized (src/mapMarks.js kinds, drawn by scrolls.js); artist's map_mark_tower and map_flash_<portal> wired, replacing the rect-drawn tower.
 - 2026-12-08 (author idea, for thinker): new enemies per Tower room, e.g. small critters (animalejos) in the Cisterna, 'pillos' (rogues) in the cells, etc; thinker lists ideas per room for the author to approve, then artist/dev.
 - 2026-12-08 (dev): portal room swap wired (City big centre, Swamp narrow): redrawn plain/linked/on_ciudad/on_pantano, hotspots la_torre22 exits swapped; artist may clean a few broken ring pixels after the author's look.
+- 2026-12-08 dice zoom: black backing tried and removed; big dice per table (dice_big_<style>_<n>) and dice roll sound per table (dice_poblado, dice_desierto) wired; floor backdrops (dice_backdrop, 116x96, lip x110-113) approved in principle, waiting for the final go.
