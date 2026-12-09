@@ -15,12 +15,13 @@ Decided by the author on 2026-12-08.
 | What a reading gives | **Flavour only:** he pays a fee in gold, she turns three random cards, one short reading line per card in the console. No game effect, no story spoilers (omens stay in *Later*) |
 | The reader | **An old woman** |
 | Finding the cabin | **Hidden until a rare Forest search finds it,** then shown on the map, with a cooldown between visits. Chimney smoke means she will open |
-| Panel layout | **Keep the 96×80 panel; three cards side by side on its cloth.** The artist sizes the cards to fit three exactly on the cloth (see *Artist needs*); the module's 63 px height is not binding. The tiny and console sizes follow from that |
+| Panel layout | **Keep the 96×80 panel; three cards side by side on its cloth.** The artist sizes the cards to fit three exactly on the cloth (see *Artist needs*); the module's 63 px height is not binding |
+| Console icons and tiny faces | **None.** Card icons are impossible at text size: the console shows the reading text only. The scene table shows a few generic dummy tiny cards (one dummy for all), not the 78 faces |
 | Deck | **All 78 cards:** the module's 62 plus the 16 court cards (page, knight, queen, king of each suit; files like `wands_page`) |
 
 ## The module: what today's build takes
 
-- **Keep:** the deck list (22 major arcana with traditional names; 4 suits, wands, cups, swords, pentacles, ace to 10), the card ids, each card's one-line theme (for the reading lines), the art kinds (big card, tiny card, console icon). Pure logic with an injectable random, so dev can test it.
+- **Keep:** the deck list (22 major arcana with traditional names; 4 suits, wands, cups, swords, pentacles, ace to 10), the card ids, each card's one-line theme (for the reading lines), the big card art (the module's tiny and console-icon paths are dropped). Pure logic with an injectable random, so dev can test it.
 - **Add:** the 16 court cards. Ids and files `<suit>_page`, `<suit>_knight`, `<suit>_queen`, `<suit>_king` (for example `wands_page`, `cups_queen`), each with a theme line in the module's style.
 - **Out of today's build:** the forced future card (always the next chapter's major), the omens, the verdict and summary texts, the faith-points line. All three cards are **plain random draws**. Why: the omen texts spoil the story (they call the hooded stranger "your god" at VIII, announce the final battle at XI, name Midas's fall thirty levels early, quote the verse before III reveals it), speak to the wizard as "you" (in STORY.md "you" is always the player), and print faith-point thresholds that are balance numbers. Details under *Later*.
 - **Reading lines:** short, medieval in tone, about the card, never about the story: *"The Knight of Cups. A rider with a full cup and a light heart."* Third person about the wizard, no "you", and the word "god" avoided.
@@ -48,7 +49,7 @@ The wizard goes on his own; the player watches.
 1. **He knocks.** If the smoke is up and he has the gold, the scene fades into the cabin. He walks to the table; she sits opposite (where the gambler sits in the dice house). The zoom panel opens on the left, over the cabin's floor backdrop.
 2. **The fee.** He pays in gold (config). Console: she takes it.
 3. **Shuffle and lay out:** three cards face down on the cloth, side by side.
-4. **Turn them**, one at a time, with the flip; each card gets one console line with its console icon: the card's name and a short reading line from its theme.
+4. **Turn them**, one at a time, with the flip; each card gets one console line, text only: the card's name and a short reading line from its theme.
 5. **She sends him off** with one closing line. One reading per visit.
 6. **He leaves.** The panel closes, the scene fades back to the Forest, the smoke goes out and the cooldown starts.
 
@@ -86,22 +87,21 @@ Every stat counts **per wizard and per world**; lines stay hidden while zero (st
 2. **The cabin as a fixed place** in one Forest scene: hidden until a rare search finds it, then shown in the scene and on the map; a door he walks to; a cooldown between visits (smoke on when she will open, off while the cooldown runs); no find or knock during a story pull (see *The cabin*).
 3. **The interior:** a new 256×96 scene, the reader at the table (the gambler's spot), the wizard at the table spot.
 4. **The zoom panel** reused with the cabin's own panel art and backdrop: three cards side by side, at the size the artist delivers.
-5. **The reading:** fee, shuffle, lay out three, turn one at a time with a console line and icon each, a closing line, leave. No effect on the game.
+5. **The reading:** fee, shuffle, lay out three, turn one at a time with a text console line each, a closing line, leave. No effect on the game.
 6. **The stats above**; achievements go to the author first.
 7. **Config placeholders:** the fee, the find chance, the cooldown; a playtest line (finds per run, readings per hour, gold spent).
 
 **Questions for dev** (the author pastes them):
 1. Can a hidden fixed place (a door in one Forest scene) be found by a search, then remembered and shown on the map, like inns and shrines?
 2. Can the dice zoom panel and table spot be reused in a non-dice scene (the cabin) with its own panel art, or does tarot need its own ui module reusing paintZoom?
-3. Do console lines show icons today, and at what pixel size? The module asks for a console icon per card.
-4. Does the dice house already skip story windows (Volcano and Tower pulls, the lynching, the walks at 190 and 199)? Can the cabin use the same check?
-5. Which folder for the art: the module's `img/story/tarot/...`, or `img/places/...` beside the dice and the healer's cabins? And are the `img/story/curanderobg_*` copies leftovers beside the live `img/places/curandero/` ones?
+3. Does the dice house already skip story windows (Volcano and Tower pulls, the lynching, the walks at 190 and 199)? Can the cabin use the same check?
+4. Which folder for the art: the module's `img/story/tarot/...`, or `img/places/...` beside the dice and the healer's cabins? And are the `img/story/curanderobg_*` copies leftovers beside the live `img/places/curandero/` ones?
 
 ## Artist needs
 
 **Measurements:** scenes are 256×96. The dice zoom panel `dice_zoom_<style>` is **96×80 with a wooden frame about 5 px, so the cloth is about 86×70**; measure the exact cloth on `img/places/dice/dice_zoom_poblado.png` before sizing. The dice backdrop is 116×96, the dice table 34×21, the gambler 32×32. The healer's cabins are `img/places/curandero/curanderobg_*.png` (log walls, beams, plank floor).
 
-**Card size (the artist decides):** **three cards side by side must fit exactly on the cloth**, with even gaps between them and at both sides, and with room above or below for the deck pile. The tarot shape is about 1 to 1.7 (width to height). The module's 63 px height is not binding. Report the size chosen so dev and the tiny cards follow it.
+**Card size (the artist decides):** **three cards side by side must fit exactly on the cloth**, with even gaps between them and at both sides, and with room above or below for the deck pile. The tarot shape is about 1 to 1.7 (width to height). The module's 63 px height is not binding. Report the size chosen so dev follows it.
 
 **Order of work:** first **options** for the author to pick in the art console: the old woman (two or three looks), and one card (the back and the Fool, at the chosen size, two or three styles). Then the cabin, then the cards in batches into the review drop.
 
@@ -115,11 +115,9 @@ Every stat counts **per wizard and per world**; lines stay hidden while zero (st
 | Panel backdrop | 116×96 | 1 | the cabin's plank floor, like the dice backdrops |
 | Card faces | three fit the cloth (artist's size) | 78 | a 1 px frame, the number or rank in tiny pixels, no words. Majors (22): a picture each. Pips (40): the suit sign repeated by rank, one layout system. Court (16): page, knight, queen, king per suit, a figure each with the suit sign |
 | Card back | same | 1 | |
-| Tiny cards | about 10×20, scaled from the card shape | 78 + back | the module's tiny image (scene table, small uses); a card can be its main colour and one shape |
-| Console icons | dev confirms the size | 78 | beside each card's console line |
 | Flip strip | 4 frames at card size | 1 | back, narrow back, edge, narrow blank front; code draws the face last |
 | Deck pile | card size plus 2–3 px of depth | 1 | backs up, plus 2 shuffle frames (split, rejoined) |
-| Table-top cards | about 4×6 | 1 | flat cards and a small pile on the scene table |
+| Dummy table cards | about 4×6 | 1 | one generic tiny card (no face) used for all, a few laid flat plus a small pile on the 34×21 scene table |
 
 ## Later (parked until the story is done)
 
