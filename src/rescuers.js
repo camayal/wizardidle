@@ -50,7 +50,7 @@ function storyRescuer() {
 
 // The stranger of Chapter I's main escort (Path A) is with him: if he falls, the escorted is the one who helps him up (author, 2026-12-09).
 export const mainEscortOn = () => !!state.quest && state.quest.kind === "escort" && !!state.quest.target.main;
-const ESCORTED = { who: "escorted", share: 0.5, hp: 0.6, text: "The stranger he was escorting kneels beside him and helps him up" };
+const ESCORTED = { who: "escorted", share: 0, hp: 0.6, text: "The stranger he was escorting kneels beside him and helps him up" };
 
 // { who, share, text } of the rescuer, or null when he gets up alone.
 export function pickRescuer() {

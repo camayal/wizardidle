@@ -1,6 +1,6 @@
 # Changelog
 
-- In Chapter I's road path, if he falls while walking the lost caravaner home, the stranger helps him up: when your touch lifts him there is no hooded healer and no cabin, he wakes where he fell with the stranger beside him, and when nobody touches him the stranger gets him up with a smaller faith cost. The escort is not lost. The Stats page counts the times the stranger helped him.
+- In Chapter I's road path, if he falls while walking the lost caravaner home, the stranger helps him up: when your touch lifts him there is no hooded healer and no cabin, he wakes where he fell with the stranger beside him, and when nobody touches him the stranger gets him up at no faith cost. The escort is not lost. The Stats page counts the times the stranger helped him.
 
 - During Chapter I of the main quest the City, the Town, the Castle and the Tower are shut to him: no road leads into them and no errand, escort or delivery names them. They open again when the chapter's steps end. The walls need no flag: they follow the step he is on.
 
