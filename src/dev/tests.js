@@ -352,6 +352,17 @@ const scenarios = [
         },
     },
     {
+        name: 'Dice: Mythical seven (City)',
+        check: 'The first throw is 3-3-3-4-4-4: three sevens at once, the "Mythical seven" and "Seven seven seven" achievements unlock, the gambler does not roll.',
+        setup() {
+            moveTo('la_Ciudad');
+            override('balance', { pDados: 1, pDadosAgain: 0, diceForce: 'sevens', sevensRig: 'mythical' });
+            override('baseStats', { pBotin: 0 });
+            state.player.gold = Math.max(state.player.gold, 1000);
+            return { event: EVENT.explore };
+        },
+    },
+    {
         name: 'Dice: Sevens tie (City)',
         check: 'Nobody finds a seven, equal loose dice: nobody wins and the bet comes back; the zoom panel is gone once he walks out.',
         setup() {

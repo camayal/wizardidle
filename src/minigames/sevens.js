@@ -55,12 +55,15 @@ function turnBeats(name, who, turn, byWizard) {
 }
 
 // Dev tests (config.balance.sevensRig): dice that always show the same faces in turn.
-const RIGS = { allFirst: [6, 1, 5, 2, 4, 3], tie: [1] };
+const RIGS = { allFirst: [6, 1, 5, 2, 4, 3], tie: [1], mythical: [3, 3, 3, 4, 4, 4] };
 function rigged() {
     const faces = RIGS[run.diceTest.rig];
     let i = 0;
     return faces ? () => (faces[i++ % faces.length] - 1) / 6 + 0.01 : null;
 }
+
+// Three dice of one number and three of the other, the two making seven (3-3-3-4-4-4, 6-6-6-1-1-1, 5-5-5-2-2-2).
+const mythical = (dice) => { const [a, b] = [...dice].sort(); return a + b === 7 && dice.filter((d) => d === a).length === 3 && dice.filter((d) => d === b).length === 3; };
 
 // Start a game of Sevens: place the bet, play both turns up front with the rules, then show them one beat per tick.
 function sevens() {
@@ -124,6 +127,7 @@ function settle(bet, mine, theirs) {
     stats.count(`dice.sevens.${short}`);
     if (mine.sevens >= 3) stats.count('dice.sevens.all');
     if (mine.allFirst) { stats.count('dice.sevens.allFirst'); logro.set(logro.logro_sevensall); }
+    if (mythical(mine.rolls[0].thrown)) { stats.count('dice.sevens.mythical'); logro.set(logro.logro_mythicalseven); }
     if (mine.sevens === 0) stats.count('dice.sevens.none');
     if (mine.keptHigh) {
         stats.count('dice.sevens.kept');

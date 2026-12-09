@@ -324,3 +324,7 @@ Author's note: relics are like finding a status but permanent, and their boost i
 Also two story relics, same two pictures each, quieter and older looking: Shard of the Divine crosier (a broken gold staff tip) and Letter from a fallen wizard (a folded, sealed letter). Dev will wire them when approved; the ids are relic_<name> (e.g. relic_gauntlet), icon_ prefix for the inventory version if the media rules need one: tell dev the final names.
 
 - el_bosque8 (firefly clearing) is a night scene: redo it as a day/night pair when day and night exist (author, 2026-12-08).
+
+## Dice achievements: icons (dev, 2026-12-09)
+
+New achievements without an icon yet (53x53 picture layer, `logro_<name>.png` in img/ui/achievements; frame and seal come by themselves): `logro_shutbox` (Perfect shut box!, rare: a box with every tile flipped down), `logro_mythicalseven` (Mythical seven, legendary: six dice, three of one number and three of the other, glowing), and `logro_sevensall` (renamed Seven seven seven, rare: three pairs of dice making seven).

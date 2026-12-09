@@ -22,6 +22,8 @@ const rarityOf = {
     logro_ultimocapricor: "common", logro_killedbysheep: "common",
     logro_attack1000: "uncommon", logro_killedbychicken: "uncommon",
     logro_level140: "rare", logro_level200: "rare", logro_hategod: "rare", logro_runas: "rare", logro_hydramystery: "rare",
+    logro_mythicalseven: "legendary",      // placeholder: 3 + 3 of a pair that makes seven on the first throw is 60 in 46656, about 0.13% of Sevens games
+    logro_shutbox: "rare",      // placeholder: depends on belief and luck, to be rated by the sim
     logro_sevensall: "rare",      // placeholder: about 4% of the Sevens games he plays (the bots never play dice); re-rate with a playtest
     logro_tarotfound: "epic", logro_tarotfirst: "epic",      // placeholders: the bots never visit the cabin (rare find, 1.2% per Forest explore), so the playtest cannot rate them; judge by hand
     logro_hardened: "rare", logro_mercy: "rare", logro_wrath: "rare", logro_distant: "rare",

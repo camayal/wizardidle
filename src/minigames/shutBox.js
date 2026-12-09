@@ -15,6 +15,7 @@ import { playSound } from '../audio.js';
 import { printIn, updateHeading, wizardName } from '../ui/render.js';
 import { art } from '../media.js';
 import { beliefLevel } from '../belief.js';
+import { logro } from '../achievements.js';
 import { afterRound, noteResult } from './diceHouse.js';
 import { TILES, compare, gamblerChoice, playTurn, wizardChoice } from './boxRules.js';
 const print = printIn('dice');
@@ -100,7 +101,7 @@ function settle(bet, mine, theirs) {
     stats.count(`dice.${word}`);
     stats.count(`dice.zone.${zone}.${word}`);
     stats.count(`dice.box.${short}`);
-    if (mine.shutAll) stats.count('dice.box.shut');
+    if (mine.shutAll) { stats.count('dice.box.shut'); logro.set(logro.logro_shutbox); }
     stats.min('dice.box.best', mine.score);
     noteResult('box', outcome);
     clearDice();

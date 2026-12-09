@@ -287,7 +287,7 @@ export const config = {
         blinkLevel: 1,             // placeholder, level from which the wizard Blinks past a walk_obstacle (the author's notes say about 100; 1 so it can be seen while testing)
         pPier: 0.08,              // placeholder, chance an exploring wizard near the pier walks out on it (not playtested)
         diceForce: '',             // dev tests only: '654', 'sevens' or 'box' makes every visit play that game
-        sevensRig: '',             // dev tests only: 'allFirst' (three sevens on his first roll) or 'tie' (nobody ever finds a seven)
+        sevensRig: '',             // dev tests only: 'allFirst' (three sevens on his first roll), 'mythical' (3-3-3-4-4-4) or 'tie' (nobody ever finds a seven)
         diceFavourite: 2,          // a dice house's favourite game weighs this many times the others when a visit picks its game (placeholder, docs/plans/GAMES.md)
         sevensBonus: 0.5,          // Sevens: three sevens on the first roll pays this share of the bet on top of the pot (placeholder, waits for the sim)
         boxBonus: 0.5,             // Shut the box: shutting every tile pays this share of the bet on top of the pot (placeholder, waits for the sim)
