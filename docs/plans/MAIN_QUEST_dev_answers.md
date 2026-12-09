@@ -41,7 +41,7 @@
 
 **Questions left, with what each needs:**
 - **Q7 bots:** `src/dev/bots.js` only plays the god; add a bot step per chain step (`completeStep`) so playtests reach later chapters.
-- **Q8 zone difficulty:** enemies scale with level only; add a per-zone multiplier field (zones.js) that fades as he levels (Dueñon first; Castle, Dueñon, Grotto, Heidan), never a locked entry.
+- **Q8 DONE 2026-12-09 (zoneHardness() in mainQuest.js, flag zoneHard, hardMult/hardUntil on el_Duenon in zones.js; Castle, Grotto, Heidan still to mark). Old text:** enemies scale with level only; add a per-zone multiplier field (zones.js) that fades as he levels (Dueñon first; Castle, Dueñon, Grotto, Heidan), never a locked entry.
 - **Q9 path from personality:** `state.quests.persona` (greedy, pious, curious) can pick Fork 1 (A, B, C); needs the pick rule and `setPath`.
 - **Q10 escort:** delivery exists (quests.js); a companion walking beside him is new (steer, bubbles). Also IX healer companion.
 - **Q12 spare an enemy:** the enemy touch only weakens (`handWeakenEnemy`) or hurts; add a "spared" outcome (hunters, riot meter).

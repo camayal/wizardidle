@@ -61,6 +61,7 @@ New idea: one line here, its text in the matching file. Nothing here is a commit
 
 Newest first; keep the last three, cut older ones to the archive.
 
+- 2026-12-09 (dev): main quest Q8 done: mainQuest.zoneHardness() scales enemy HP and hits in zones with hardMult/hardUntil (Dueñon 2 / 150, placeholders) while flag zoneHard is on. Next: Q7, Q9. Untested.
 - 2026-12-09 (dev): main quest Q17 done: mainQuest.noRescuerAtAll() makes away.js treat him as protected (no soft dead, no permadeath) while rescuers are locked and no ghost exists. Next: Q8, Q7, Q9. Untested.
 - 2026-12-09 (dev): main quest Q14 done: `humanoid` flag on ten enemy families, stat kill.humanoids (not in Heidan or Dueñon), shown on Stats. Next in MAIN_QUEST_dev_answers.md: Q17, Q8, Q7, Q9. Untested in a browser.
 - 2026-12-09 (dev): board no longer picked next to a portal tower (quests.js giverHere); dice picker (minigames/diceHouse.js) + Sevens (sevensRules.js rules, sevens.js game), 6th die spot in diceTable.js; Shut the box waits for art (add 'box' to READY); sim, belief win-rate check and achievements still open.

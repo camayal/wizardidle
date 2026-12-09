@@ -36,7 +36,7 @@ import { milestone } from './milestones.js';
 import { cleanseTaint, isTainted, taintedEnemy, taintWizard } from './taint.js';
 import { relicFromBoss } from './relics.js';
 import { carryAway, goHome, pickRescuer, rescueScene } from './rescuers.js';
-import { setFlag } from './mainQuest.js';
+import { setFlag, zoneHardness } from './mainQuest.js';
 import { clearPrayer, despairCheck, hardened } from './prayers.js';
 
 
@@ -427,7 +427,7 @@ function setUpBoss() {
     stats.count(`seen.boss.${boss}`);          // the bestiary shows it from now on
     loadNPC(boss);
     if (boss === 'etymos' && !etymosBroken()) preloadBreak();
-    fight.enemyHP = (getRandomInt(state.player.enemyHpRange * 0.75, state.player.enemyHpRange * 1.25)) * fight.bossMultiplier;
+    fight.enemyHP = (getRandomInt(state.player.enemyHpRange * 0.75, state.player.enemyHpRange * 1.25)) * fight.bossMultiplier * zoneHardness();
     fight.enemyHPbase = Math.round(fight.enemyHP);
     updateHeartNPC();
     fight.enemyName = `<span style='color:DarkRed'><img class='imgInConsole' height='${ui.em}' src='${art(`boss`)}'/> ${enemyTypes[boss].name.toUpperCase()}</span>`;
@@ -447,7 +447,7 @@ function setUpEnemy() {
     stats.count(`seen.sprite.${fight.enemyAndNumber}`);     // the bestiary shows it from now on
     if (state.zone.current == "la_Cueva" && (fight.enemyAndNumber == "animalejo12" || fight.enemyAndNumber == "animalejo13")) logro.set(logro.logro_vistoaguilaencueva);
     loadNPC(fight.enemy + number);
-    fight.enemyHP = (getRandomInt(state.player.enemyHpRange * 0.75, state.player.enemyHpRange * 1.25));
+    fight.enemyHP = (getRandomInt(state.player.enemyHpRange * 0.75, state.player.enemyHpRange * 1.25)) * zoneHardness();
     fight.enemyHPbase = Math.round(fight.enemyHP);
     updateHeartNPC();
     fight.enemyName = enemyDisplayName(enemySprites[fight.enemyAndNumber]);
@@ -462,7 +462,7 @@ function setUpSpectrum(sprite) {
     stats.count("combat.rareEncounters");
     stats.count(`seen.sprite.${sprite}`);
     loadNPC(sprite);
-    fight.enemyHP = (getRandomInt(state.player.enemyHpRange * 0.75, state.player.enemyHpRange * 1.25));
+    fight.enemyHP = (getRandomInt(state.player.enemyHpRange * 0.75, state.player.enemyHpRange * 1.25)) * zoneHardness();
     fight.enemyHPbase = Math.round(fight.enemyHP);
     updateHeartNPC();
     fight.enemyName = enemyDisplayName(enemySprites[sprite]);
@@ -624,7 +624,7 @@ function normalAttack() {
 // The enemy hits the wizard (bosses harder, King Midas x2, divine spells x4).
 function enemyAttack() {
     fixesWatchHp();
-    let enemyHit = getRandomInt(state.player.enemyAttackRange * 0.5, state.player.enemyAttackRange * stat("fAttack")) * fight.bossMultiplier;
+    let enemyHit = getRandomInt(state.player.enemyAttackRange * 0.5, state.player.enemyAttackRange * stat("fAttack")) * fight.bossMultiplier * zoneHardness();
     if (fight.enemy == "midas") enemyHit *= 2;
     if (isDivineSpell(fight.spellEnemy)) enemyHit *= 4;
     enemyHit = sanctuaryAbsorb(enemyHit);       // a Mercy god's Sanctuary takes the hit whole

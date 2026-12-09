@@ -4,10 +4,12 @@
 //   midasDead      Midas died in a fight (combat.js)
 //   shrinesClosed  every shrine turns him away (belief.js shrineChance, quests.js)   ordersClosed  the god's orders are barred (quests.js)
 //   rescuersLocked the caravan and the shaman only revive once unlocked (Path A or C done, or found at random and paid; rescuers.js)
+//   zoneHard       zones with hardMult are tougher, fading with his level (zoneHardness below)
 //   volcanoSealed  the Volcano's stages are never offered (travelGraph.js) until the story clears it
 //   towerUpper     the Tower's floors 4 to 7 and the throne room are open, whatever his level  towerB2  Basement 2 is open (data/towerFloors.js)
 // Nothing sets the path or the closing/opening flags yet: the chain that does is still to be built.
 import { state, world } from './state.js';
+import { zones } from './data/zones.js';
 
 const main = () => state.main || (state.main = { path: '', flags: {} });
 export const flag = (name) => !!main().flags[name];
@@ -26,6 +28,14 @@ export function noRescuerAtAll() {
     if (!flag('rescuersLocked')) return false;
     const got = main().rescuers || {};
     return !got.pagan && !got.shaman && !world.cemetery.some((w) => w.name);
+}
+
+// Zone difficulty (Q8): a zone with `hardMult` and `hardUntil` in data/zones.js (placeholders) hits and holds more while the story flag `zoneHard`
+// is set, and the extra fades out as he levels: full at level 0, gone at `hardUntil`. Never a locked entry. 1 when off.
+export function zoneHardness(zone = state.zone.current) {
+    const z = zones[zone];
+    if (!z || !z.hardMult || !flag('zoneHard')) return 1;
+    return 1 + (z.hardMult - 1) * Math.max(0, 1 - state.player.lvl / z.hardUntil);
 }
 
 // ---- the chain: one slot beside the side quests and the god's orders; it cannot be cancelled or forgotten ----

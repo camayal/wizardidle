@@ -1,5 +1,7 @@
 # Changelog
 
+- Zones can now be tougher than their level says: while the story's `zoneHard` flag is on, a zone marked hard (Dueñon, to start) makes enemies hit and hold up to double, and the extra fades away as he levels. He is never locked out. Off until the story turns it on, so nothing changes in play yet; the numbers are placeholders.
+
 - While the story keeps the caravan and the shaman locked and no ghost of the cemetery can lift him, a wizard left alone for a long time is no longer found fallen or dead for good: nobody could have revived him. Off until the story locks the rescuers. In a fight he still gets up alone after a fall, as before.
 
 - Enemies that are people (warriors, wizards, rogues, shorties, dwarves, elves, amazons and their kin) are now tagged, and the game counts the ones he defeats outside Heidan and Dueñon. Nothing uses the count yet: it is for the staff's rampage in the main quest. The Stats page shows it once there is one.
