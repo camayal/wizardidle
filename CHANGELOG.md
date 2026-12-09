@@ -1,5 +1,8 @@
 # Changelog
 
+- The main quest now pulls him toward its goal when no errand is on: to Dueñon for the staff's awakening, and to the nearest of the City, Town and Desert for the rampage. Errands still come first.
+- Chapter II is a real step now: the shrines and the god's orders stay shut from the start of his exile, and open when Chapter II begins. His first prayer at a shrine ends the chapter and opens Chapter III.
+
 - The main quest now runs past Chapter I. Steps can have a goal that finishes them: walking into a zone, or a number of kills. Paths B and C have their first step (the old shelter in the Forest, the shaman's hut in the Swamp; the hut unlocks the shaman), then placeholder steps for Chapters II and III lead to Chapter IV: the staff wakes when he reaches Dueñon (the zone turns hard), its hunger turns the City, Town and Desert fights into citizens until 20 have fallen (the card counts them), then the light goes out and Chapter V opens where he wakes. The card shows no push button on a step with a goal.
 - When he helps the caravan or the shaman (the road path, the hut, or a chance find), the map now keeps a mark where they stand (the cabin picture stands in until the artist draws one).
 

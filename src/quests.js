@@ -30,7 +30,7 @@ import { etymosBroken, FRAGMENT_LINE, fragmentsHere } from './fragments.js';
 import { PORTALS, PORTAL_OPENS_AT } from './data/portals.js';
 import { activatePortal, portalOn } from './secretRoutes.js';
 import { secondaryScrollHtml } from './ui/scrollCards.js';
-import { flag, mainStep, pushText, completeStep, wallsClosed, mainTick, mainProgress } from './mainQuest.js';
+import { flag, mainStep, pushText, completeStep, wallsClosed, mainTick, mainProgress, hasGoal } from './mainQuest.js';
 
 const here = () => state.zone.current + state.zone.stage;
 const zoneName = (z) => zones[z].name;
@@ -459,6 +459,18 @@ const nudgeTarget = () => {
 };
 const nudgeArrived = (t) => (t.scene ? here() === t.scene : state.zone.current === t.zone);
 
+// The main quest's own pull toward a step's goal (an `enter` zone, or the rampage's zones for a kill count). Only while no errand is on, so the side
+// quests still run; null when nothing pulls or he is already there (then he roams the zone as usual).
+function mainTarget() {
+    if (state.quest || byName[here()] === undefined) return null;
+    const s = mainStep();
+    const zs = s && (s.enter ? [s.enter] : s.kills ? config.rampage.zones : null);
+    if (!zs || zs.includes(state.zone.current)) return null;
+    let best = null, bestCost = Infinity;
+    for (const z of zs) { const c = costTo({ target: { zone: z } }); if (c < bestCost) { best = z; bestCost = c; } }
+    return best ? { zone: best } : null;
+}
+
 export function mode() {
     const nt = nudgeTarget();
     if (nt && !nudgeArrived(nt)) {
@@ -466,7 +478,10 @@ export function mode() {
         if (best) return places[best].zone === state.zone.current ? 'move' : 'leave';
     }
     const q = state.quest;
-    if (!q) return null;
+    if (!q) {
+        const mt = mainTarget(), best = mt && bestOf({ target: mt }, stepsFrom(here()));
+        return best ? (places[best].zone === state.zone.current ? 'move' : 'leave') : null;
+    }
     if (q.phase === 'search') return 'move';
     const best = bestOf(q, stepsFrom(here()));
     if (!best) return null;
@@ -478,7 +493,8 @@ export function steer(origin, list) {
     const nt = nudgeTarget();
     if (nt && !nudgeArrived(nt)) { const best = bestOf({ target: nt }, list); if (best) return best; }
     const q = state.quest;
-    if (!q || q.phase === 'search') return null;
+    if (!q) { const mt = mainTarget(); return mt ? bestOf({ target: mt }, list) : null; }
+    if (q.phase === 'search') return null;
     return bestOf(q, list);
 }
 
@@ -632,6 +648,8 @@ export function guildPay() {
 }
 export function onShrine() {
     const q = state.quest, z = state.zone.current;
+    if (mainStep() && mainStep().shrine) completeStep();      // Chapter II ends at the first prayer at a shrine
+
     if (!q) return;
     if (q.kind === 'pilgrimage') {
         if (!q.target.zones.includes(z) || q.target.visited.includes(z)) return;
@@ -1017,7 +1035,7 @@ function mainCardHtml() {
     if (!s) return '';
     const p = mainProgress();
     return `<br><span class='subtitles'>${s.chapter}</span><br><div class='questRow'><div class='questText'><b>${s.title}</b><br>${s.text}${p ? `<br>${p.have} of ${p.need}` : ''}<br><small>${s.whisper}</small></div>` +
-        (s.escort || s.enter || s.kills ? '' : `<button class='orderBtn' data-quest='main:push' title='${pushText()}'>${pushText()}</button>`) + `</div>`;
+        (hasGoal(s) ? '' : `<button class='orderBtn' data-quest='main:push' title='${pushText()}'>${pushText()}</button>`) + `</div>`;
 }
 export function scrollHtml() {
     const Q = qs(), q = state.quest;

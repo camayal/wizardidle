@@ -82,6 +82,7 @@ export function mainProgress() {
     if (!s || !s.kills) return null;
     return { have: Math.max(0, (stats.get(s.kills.stat) || 0) - (main().base || 0)), need: config.rampage.count };
 }
+export const hasGoal = (s) => !!(s.escort || s.enter || s.kills || s.shrine);      // a step with a goal has no push button
 // Called on each scene step (quests.js onStep): a step with a goal finishes itself when the goal is met.
 export function mainTick() {
     const s = mainStep();
@@ -111,7 +112,7 @@ const PUSH = { devout: 'Lead him on', believer: 'Nudge him on', doubter: 'Push h
 export const pushText = () => PUSH[beliefLevel()] || PUSH.believer;
 export function pushStep() {
     const s = mainStep();
-    if (s && (s.escort || s.enter || s.kills)) return false;      // a step with a goal ends when the goal is met (escort: when the escort is done)
+    if (s && hasGoal(s)) return false;      // a step with a goal ends when the goal is met (escort: when the escort is done)
     if (!completeStep()) return false;
     stats.count('mainquest.pushed');
     return true;
