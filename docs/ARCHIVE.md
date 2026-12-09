@@ -3474,3 +3474,5 @@ From dev-notes (quest trophy rules, Etymos clause): etymos hunt = quest given bu
   - las_dunas6 the dry well, with a story of its own (Dunes).
   - la_tundra6 the ice cave, blue as the sea (Tundra).
   Dev registers the stages and the quest spots once the art is approved.
+
+- Map portal tower (author, 2026-12-08): the tiny tower that marks an open portal on the map scroll (drawn in code, src/ui/scrolls.js, 5 x 6 px: a brown base, "0 / 000 / 0 0", with a cross of the portal colour fading on top) is not nice. Draw the model of the mini tower for the map: 3 tests (different looks of a very tiny pixel tower, a few pixels wide and tall, in the brown ink of the typical map lines, with the start of the portal colour fading on top; draw them with the colour of one portal, and say which colours the others use), each as its own small PNG, plus ONE mockup that shows all the tests placed on the real map (img/ui, the ground map) at its game size so the author can compare them in place. Drop all in the review drop. Dev wires the one the author picks. Done 2026-12-08: tests map/map_tower_a/b/c.png + map_tower_mockup.png in the review drop.
