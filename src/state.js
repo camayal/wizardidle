@@ -71,7 +71,7 @@ function newState() {
         spectra: { killed: [], met: 0, quest: false, prism: false, fused: false },   // the seven secret spectra of the Tundra (src/spectra.js)
         routes: [],                   // ids of the secret routes he knows (src/secretRoutes.js, data/secretRoutes.js)
         midas: { zone: '', found: false, linked: false },      // Midas's orb and the palantir (src/midas.js)
-        main: { path: '', flags: {}, step: 'prologue', done: [], rescuers: {} },      // the main quest (src/mainQuest.js): his path ('A' caravan, 'B' shelter, 'C' shaman) and the story flags, the current step of the chain and the steps done
+        main: { path: '', flags: { shrinesClosed: true, ordersClosed: true }, step: 'prologue', done: [], rescuers: {} },      // the main quest (src/mainQuest.js): his path ('A' caravan, 'B' shelter, 'C' shaman) and the story flags, the current step of the chain and the steps done
         tarot: { found: false, lastLvl: -99 },      // the old reader's cabin (src/tarot.js): found once (a map mark 'tarot_cabin'), and the level of his last reading
         marks: [],                    // discoveries drawn on his map (src/ui/mapMarks in scrolls.js): ids like 'portal_ciudad' once he has seen that portal tower
         quest: null,                  // the quest he is on: { kind, giver, text, target, phase, ... } (src/quests.js); the healer's cabin stays near his path (src/cabin.js)

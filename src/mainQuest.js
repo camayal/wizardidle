@@ -18,12 +18,12 @@ export const setFlag = (name, on = true) => { main().flags[name] = !!on; };
 export const mainPath = () => main().path || '';
 export const setPath = (p) => { main().path = p; };
 
-// Chapter I walls (author's structure, 2026-12-09): while the current step belongs to Chapter I the City, the Town, the Castle and the Tower are shut: no
+// Chapter I walls (author's structure, 2026-12-09; the Prologue too, 'anywhere but the Tower'): while the current step belongs to the Prologue or Chapter I the City, the Town, the Castle and the Tower are shut: no
 // walk leads into them (travelGraph.js destinations) and no errand names them (quests.js hasStages). Derived from the step, so there is no flag to clear.
 const WALLED = ['la_Ciudad', 'el_Poblado', 'el_Castillo', 'la_Torre'];
 export function wallsClosed(zone) {
     const s = mainStep();
-    return !!s && s.chapter.startsWith('Chapter I:') && WALLED.includes(zone);
+    return !!s && (s.chapter.startsWith('Chapter I:') || s.chapter.startsWith('Prologue')) && WALLED.includes(zone);
 }
 
 // Where a revive lands for a path with a home that moves him (the caravan's camp in A, the shaman's hut in C); null for B and for no path.
