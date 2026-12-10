@@ -15,6 +15,7 @@ import { DEV } from './config.js';
 import { claimWorld, startParadox, watchDimensions } from './dimension.js';
 import { allowSaving, state } from './state.js';
 import { ui } from './runtime.js';
+import { printIn } from './ui/render.js';
 
 // Handlers are assigned as .onclick properties (not addEventListener) on purpose:
 // the toolbar can replace an open scroll without stacking multiple listeners.
@@ -54,66 +55,44 @@ window.addEventListener('load', () => responsiveLayout());
 // sound doesn't slow down the first visit.
 // While developing (DEV) there is no offline worker, and one left from earlier is removed, so
 // the game always runs the files on disk.
-const offlineStatus = el('offlineStatus');
-const offlineStatusText = el('offlineStatusText');
-const offlineProgress = el('offlineProgress');
-const offlineProgressFill = el('offlineProgressFill');
-const offlineRetry = el('offlineRetry');
-const offlineProgressButton = el('offlineProgressButton');
-let offlineStatusTimer;
+const offlineButton = el('offlineProgressButton');
+const offlinePrint = printIn('journey');
+let offlineLine = 'Offline copy: not reported yet';
+let offlineFailed = false;
 
+// The hourglass button (img/ui/hourglass_c2, ring_*): the ring fills in 24 steps as the files are saved; it shows a check when
+// ready and cracks red when something failed. A click says the state in the game console (a failed copy is retried).
 function updateOfflineStatus({ cached, total, failed = 0 }) {
-    if (!total) {
-        offlineStatusText.textContent = 'Offline files unavailable. Connect and retry.';
-        offlineProgress.hidden = true;
-        offlineRetry.hidden = false;
-    } else {
-        const progress = Math.min(cached, total) / total;
-        offlineProgress.setAttribute('aria-valuemax', total);
-        offlineProgress.setAttribute('aria-valuenow', Math.min(cached, total));
-        offlineProgress.setAttribute('aria-valuetext', `${Math.min(cached, total)} of ${total} files saved`);
-        offlineProgressFill.style.setProperty('--offline-progress', progress);
-        offlineProgress.hidden = false;
-        offlineStatusText.textContent = failed
-            ? 'Offline copy incomplete. Connect and retry.'
-            : cached === total
-                ? 'Offline copy ready.'
-                : 'Preparing offline play...';
-        offlineRetry.hidden = !failed;
-    }
-
-    if (!total || failed || cached === total) offlineRetry.disabled = false;
+    const saved = Math.min(cached, total || 0);
+    offlineFailed = !total || Boolean(failed);
+    offlineButton.dataset.state = offlineFailed ? 'failed' : saved === total ? 'done' : 'busy';
+    offlineButton.style.setProperty('--ring-step', total ? Math.round(24 * saved / total) : 0);
+    offlineLine = !total ? 'Offline files unavailable. Connect and click the hourglass to retry'
+        : failed ? 'Offline copy incomplete. Connect and click the hourglass to retry'
+        : saved === total ? 'Offline copy ready'
+        : `Offline copy: ${Math.floor(100 * saved / total)}% saved`;
+    offlineButton.title = offlineButton.ariaLabel = offlineLine;
 }
 
-function openOfflineStatus() {
-    offlineStatus.hidden = false;
-    offlineProgressButton.setAttribute('aria-expanded', 'true');
-    clearTimeout(offlineStatusTimer);
-    offlineStatusTimer = setTimeout(() => {
-        offlineStatus.hidden = true;
-        offlineProgressButton.setAttribute('aria-expanded', 'false');
-    }, 5000);
+async function retryOffline() {
+    try {
+        const registration = await navigator.serviceWorker.ready;
+        const worker = navigator.serviceWorker.controller || registration.active;
+        if (!worker) throw new Error('No active service worker is available');
+        offlineButton.dataset.state = 'busy';
+        worker.postMessage({ type: 'OFFLINE_RETRY' });
+    } catch (error) {
+        console.warn('[offline] retry not available:', error);
+    }
 }
 
 if ('serviceWorker' in navigator) {
-    if (!DEV) offlineProgressButton.hidden = false;
-    offlineProgressButton.onclick = openOfflineStatus;
+    if (!DEV) offlineButton.hidden = false;
+    offlineButton.onclick = () => { offlinePrint(`<i>${offlineLine}</i>`, true); if (offlineFailed) retryOffline(); };
     navigator.serviceWorker.addEventListener('message', ({ data }) => {
         if (data?.type === 'OFFLINE_PROGRESS') updateOfflineStatus(data);
         if (data?.type === 'OFFLINE_ERROR') updateOfflineStatus({ cached: 0, total: 0 });
     });
-    offlineRetry.onclick = async () => {
-        offlineRetry.disabled = true;
-        try {
-            const registration = await navigator.serviceWorker.ready;
-            const worker = navigator.serviceWorker.controller || registration.active;
-            if (!worker) throw new Error('No active service worker is available');
-            worker.postMessage({ type: 'OFFLINE_RETRY' });
-        } catch (error) {
-            console.warn('[offline] retry not available:', error);
-            offlineRetry.disabled = false;
-        }
-    };
     if (DEV) {
         navigator.serviceWorker.getRegistrations().then((all) => all.forEach((registration) => registration.unregister()));
     } else {

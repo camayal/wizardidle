@@ -1034,12 +1034,17 @@ function trophyCard(b) {
     return secondaryScrollHtml({ sprite: `item_trophy_${b}`, title: `Trophy: ${name}`,
         text: i ? `Hung at level ${i.lvl}, age ${i.age}.<br>${i.text}.<br>Given by ${i.giver}.` : 'Hung on the wall of the hunters.' });
 }
+// The chapter's completion: the pixel scroll-rod bar (img/ui/chapbar_b_*) with its percentage plate, after the whisper.
+function chapterBarHtml(f) {
+    const pct = Math.floor(100 * f);
+    return `<div class='chapProgress'><div class='chapBar' style='--p:${f}'><i></i></div><span class='chapPlate'>${pct}%</span></div>`;
+}
 // The main quest's own card above the errands: chapter, title, text and the push button. No drop button: it cannot be forgotten.
 function mainCardHtml() {
     const s = mainStep();
     if (!s) return '';
     const p = mainProgress();
-    return `<br><span class='subtitles'>${s.chapter}</span><br><div class='questRow'><div class='questText'><b>${s.title}</b><br>${s.text}${p ? `<br>${p.percent ? `${Math.floor(100 * p.have / p.need)}%` : `${p.have} of ${p.need}`}` : ''}<br><small>${s.whisper}</small></div>` +
+    return `<br><span class='subtitles'>${s.chapter}</span><br><div class='questRow'><div class='questText'><b>${s.title}</b><br>${s.text}${p && !p.percent ? `<br>${p.have} of ${p.need}` : ''}<br><small>${s.whisper}</small>${p ? chapterBarHtml(Math.min(1, p.have / p.need)) : ''}</div>` +
         (hasGoal(s) ? '' : `<button class='orderBtn' data-quest='main:push' title='${pushText()}'>${pushText()}</button>`) + `</div>`;
 }
 export function scrollHtml() {

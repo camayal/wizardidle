@@ -73,3 +73,132 @@ Author's note: I think the journal way to have the console is not good, it is qu
 Date: 2026-12-09 20:30
 Author's note: the names of the proofs are too large,  in the card i think juset with the enemy name (capitalized)  proof, is fine, also add a little space between the title and the text
 ```
+
+```
+Game test
+Wizard: level 1, HP 13 / 13, gold 24, faith 52
+Zone: Prairie, stage 3
+Background: filling_la_pradera_la_pradera3_la_pradera5_2
+Filling scene: filling_la_pradera_la_pradera3_la_pradera5_2
+Region: la_Pradera, off-road leg (la_Pradera3 to la_Pradera5), 67% along it
+Floor: pradera_floor_off_2
+Props (2): pradera_prop_tall_flowers at x52, y58; pradera_prop_sapling at x149, y54
+Made: yes; wizard seed 1707589254
+On the scene: nothing
+Speed x1
+Console (newest first):
+  On, along the road...
+  Krekhed advances through the Prairie
+  The road is still waiting.
+Date: 2026-12-09 20:48
+Author's note: props need improvmeent, far forrests or grasses are clipled
+```
+
+```
+Date: 2026-12-09 20:50
+Author's note: th ewhisper says walk . anywere but the tower, it is weird capitalization altso, we need to include out of the zones where Midas can be influential until the conmotions is disiped or simething
+```
+
+```
+Date: 2026-12-09 20:51
+Author's note: past quest needs a little more margin on the left and probally on the right
+```
+
+```
+Date: 2026-12-09 20:52
+Author's note: the buttons of divine orders should have subtitle, i thikn we have it in the past.
+```
+
+```
+Game test
+Wizard: level 1, HP 7 / 13, gold 38, faith 58
+Zone: Desert, stage 2
+Background: filling_el_desierto_el_desierto2_el_desierto3_1
+Filling scene: filling_el_desierto_el_desierto2_el_desierto3_1
+Region: el_Desierto, off-road leg (el_Desierto2 to el_Desierto3), 50% along it
+Floor: desierto_floor_off_4, mirrored
+Props (2): desierto_prop_cactus at x181, y45; desierto_prop_oasis at x19, y46
+Made: yes; wizard seed 1707589254
+On the scene: runa6
+Speed x1
+Console (newest first):
+  The rune is read once more...
+  The rune is studied slowly...
+  A rune lies in the way.
+  Something stirs ahead...
+  Krekhed sees something interesting and goes on into the Desert
+  Dexucr the Cornovit was defeated and looted 5
+  A critical strike! ( 3) × 2 - 0
+  A critical strike! ( 3) × 2 - 3
+  fire explosion hits ( 2) - 8
+  Dexucr the Cornovit attacks ( 2)
+Date: 2026-12-09 20:53
+Author's note: water prop need to improve to show a little pond of water, better
+```
+
+```
+Game test
+Wizard: level 1, HP 13 / 13, gold 25, faith 71
+Zone: Mine, stage 1
+Background: la_Mina1
+On the scene: runa4
+Speed x1
+Console (newest first):
+  The rune is studied slowly...
+  Another rune.
+  Something catches the eye...
+  Krekhed advances through the Mine
+  The rune is studied slowly...
+  A rune lies in the way.
+  Something stirs ahead...
+  Krekhed continues exploring the Mine
+  Krekhed is entering the Mine,
+  The Desert lies behind.
+Date: 2026-12-09 21:00
+Author's note: artist move the blue gem as overlay and dev remove that hotspot as obstacle
+```
+
+```
+Game test
+Wizard: level 2, HP 28 / 28, gold 25, faith 34
+Zone: Dunes, stage 4
+Background: las_Dunas4
+On the scene: el_seleneco1
+Speed x1
+Console (newest first):
+  An enemy blocks the way!
+  Krekhed sees something interesting and goes on into the Dunes
+  The hideaway is left behind.
+  Fully recovered ( 28), and the mysterious healer is gone.
+  Unknown hands tend the wounds.
+  A confused waking.
+  Krekhed feels the divine touch!
+  Krekhed has fallen in battle and loses some gold ( -14)
+  ROJO attacks ( 15)
+  ROJO attacks ( 10)
+Date: 2026-12-09 21:01
+Author's note: it was weird, being in the mine Rojo killed the wizard and he revived in the cabin and not in the healards hideout, check what is happening
+```
+
+```
+Game test
+Wizard: level 2, HP 28 / 28, gold 14, faith 64
+Zone: Town, stage 6
+Background: la_Pradera2
+Crossing: filling_la_pradera_el_poblado6_la_pradera2_2* > filling_la_pradera_el_poblado6_la_pradera2_1* (* filling)
+On the scene: nothing
+Speed x1
+Console (newest first):
+  Away from the Prairie, toward the Town.
+  Krekhed feels the god walking ahead of him in a new land
+  Krekhed goes on through the Prairie, looking for the way to the Beach
+  Krekhed follows his errand through the Prairie, towards the Beach
+  Strength enough for the road.
+  Krekhed is entering the Prairie,
+  The Dunes lies behind.
+  The Dunes is left behind, bound for the Prairie.
+  Krekhed feels the god walking ahead of him in a new land
+  Krekhed goes on through the Dunes, looking for the way to the Beach
+Date: 2026-12-09 21:11
+Author's note: wizardds was walking from the south side of the river to the other side, so I was expecting to walk on the south wooden bridge he never did, this is a long term problem reported so long ago, check why
+```

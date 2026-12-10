@@ -82,100 +82,49 @@
                 margin: 0;
             }
 
+            /* offline download: the pixel hourglass in its ring (img/ui/hourglass_c2, ring_*), drawn at 2x; src/main.js sets data-state and --ring-step */
             #offlineProgressButton {
                 position: absolute;
                 z-index: 2;
                 right: 4px;
                 bottom: 4px;
-                display: grid;
-                place-items: center;
-                box-sizing: border-box;
-                width: 28px;
-                height: 28px;
+                width: 60px;
+                height: 60px;
                 padding: 0;
-                border: 1px solid #8a6b35;
-                border-radius: 50%;
-                background: rgba(20, 15, 10, 0.92);
-                color: #f5ebd6;
+                border: 0;
+                background: none;
                 cursor: pointer;
                 touch-action: manipulation;
+                image-rendering: pixelated;
             }
             #offlineProgressButton[hidden] { display: none; }
-            #offlineProgressButton svg { display: block; width: 20px; height: 20px; }
-            .offlineHourglassFrame { fill: none; stroke: #f5c34a; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-            .offlineHourglassSand { fill: #f5c34a; }
-            .offlineHourglassSandTop {
-                transform-box: fill-box;
-                transform-origin: center top;
-                animation: offlineSandTop 2.4s linear infinite;
+            #offlineProgressButton > span { position: absolute; inset: 0; background-repeat: no-repeat; image-rendering: pixelated; pointer-events: none; }
+            #offlineRingFrame { background-image: url(img/ui/ring_frame.png); background-size: 60px 60px; }
+            #offlineRingFill { background-image: url(img/ui/ring_fill.png); background-size: 1500px 60px; background-position: calc(var(--ring-step, 0) * -60px) 0; }
+            #offlineGlass {
+                inset: 14px !important;
+                background-image: url(img/ui/hourglass_c2.png);
+                background-size: 224px 32px;
+                animation: offlineGlass 1.5s steps(1, end) infinite;
             }
-            .offlineHourglassSandBottom {
-                transform-box: fill-box;
-                transform-origin: center bottom;
-                animation: offlineSandBottom 2.4s linear infinite;
+            #offlineRingEnd { background-size: 60px 60px; display: none; }
+            #offlineProgressButton[data-state="done"] #offlineRingEnd { display: block; background-image: url(img/ui/ring_done.png); }
+            #offlineProgressButton[data-state="failed"] #offlineRingEnd { display: block; background-image: url(img/ui/ring_failed.png); }
+            #offlineProgressButton[data-state="done"] #offlineRingFrame, #offlineProgressButton[data-state="done"] #offlineRingFill,
+            #offlineProgressButton[data-state="failed"] #offlineRingFrame, #offlineProgressButton[data-state="failed"] #offlineRingFill { display: none; }
+            #offlineProgressButton[data-state="done"] #offlineGlass, #offlineProgressButton[data-state="failed"] #offlineGlass { animation: none; background-position: -96px 0; }
+            /* 7 frames of 32 px: the sand falls (0-3, the last one held), then it turns over (tilted, on its side, tilted) */
+            @keyframes offlineGlass {
+                0%     { background-position: 0 0; }
+                16.7%  { background-position: -32px 0; }
+                33.3%  { background-position: -64px 0; }
+                50%    { background-position: -96px 0; }
+                83.3%  { background-position: -128px 0; }
+                88.7%  { background-position: -160px 0; }
+                94%    { background-position: -192px 0; }
             }
-            .offlineHourglassStream {
-                fill: none;
-                stroke: #f5c34a;
-                stroke-width: 1;
-                animation: offlineSandStream 2.4s linear infinite;
-            }
-            @keyframes offlineSandTop {
-                0%, 8% { transform: scaleY(1); }
-                72%, 100% { transform: scaleY(0); }
-            }
-            @keyframes offlineSandBottom {
-                0%, 8% { transform: scaleY(0); }
-                72%, 100% { transform: scaleY(1); }
-            }
-            @keyframes offlineSandStream {
-                0%, 12%, 68%, 100% { opacity: 0; }
-                18%, 62% { opacity: 1; }
-            }
-            @media (prefers-reduced-motion: reduce) {
-                .offlineHourglassSandTop, .offlineHourglassSandBottom, .offlineHourglassStream { animation: none; }
-            }
+            @media (prefers-reduced-motion: reduce) { #offlineGlass { animation: none; background-position: -96px 0; } }
             #offlineProgressButton:focus-visible { outline: 1px solid #fff0aa; }
-            #offlineStatus {
-                position: absolute;
-                z-index: 2;
-                right: 4px;
-                bottom: 36px;
-                box-sizing: border-box;
-                width: min(240px, calc(100% - 8px));
-                padding: 0.55em 0.75em;
-                border: 1px solid #8a6b35;
-                border-radius: 8px;
-                background: rgba(20, 15, 10, 0.95);
-                color: #f5ebd6;
-                font: 12px munroregular, sans-serif;
-                text-align: center;
-                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
-            }
-            #offlineStatus[hidden] { display: none; }
-            #offlineProgress {
-                position: relative;
-                display: block;
-                box-sizing: border-box;
-                width: 100%;
-                height: 10px;
-                margin-top: 0.4em;
-                border-style: solid;
-                border-width: 0 8px;
-                border-image: url(img/ui/xpbar_frame.png) 0 8 fill round;
-                image-rendering: pixelated;
-            }
-            #offlineProgressFill {
-                position: absolute;
-                inset: 0 0 0 -8px;
-                background: url(img/ui/xpbar_fill.png) repeat-x left top;
-                background-size: 8px 10px;
-                filter: hue-rotate(320deg) saturate(1.8);
-                image-rendering: pixelated;
-                transform: scaleX(var(--offline-progress, 0));
-                transform-origin: left center;
-            }
-            #offlineRetry { margin-top: 0.4em; padding: 0.25em 0.6em; border: 1px solid #8a6b35; background: #302316; color: #f5ebd6; font: inherit; cursor: pointer; }
             
 
 
@@ -484,6 +433,11 @@
             .mapLegendArea{ display:inline-block; width:1.25em; height:0.8em; box-sizing:border-box; border:1px solid rgba(207,33,22,0.5); border-radius:0.3em; background:rgba(217,39,28,0.16); }
             .mapLegendItem img{ width:1em; height:1em; image-rendering:pixelated; }
             .mapActiveQuest{ max-width:94%; padding:0.1em 0.35em; border:0; background:transparent; color:inherit; font:inherit; line-height:inherit; cursor:pointer; text-align:center; text-decoration:underline; text-decoration-color:rgba(58,42,26,0.5); }
+            /* chapter completion bar: frame 32x16 (7 px ends), fill 8x16, plate 22x12, drawn at 2x */
+            .chapProgress{ display:flex; align-items:center; gap:0.5em; margin-top:0.5em; }
+            .chapBar{ position:relative; box-sizing:border-box; flex:0 0 75%; height:32px; border-style:solid; border-width:0 14px; border-image:url(img/ui/chapbar_b_frame.png) 0 7 fill round; image-rendering:pixelated; }
+            .chapBar i{ position:absolute; inset:0 0 0 -14px; background:url(img/ui/chapbar_b_fill.png) repeat-x left top; background-size:16px 32px; image-rendering:pixelated; clip-path:inset(0 calc((1 - var(--p)) * (100% - 0px)) 0 0); }
+            .chapPlate{ box-sizing:border-box; min-width:3.6em; padding:0.1em 0.4em; border-style:solid; border-width:4px; border-image:url(img/ui/chapbar_b_plate.png) 2 fill round; image-rendering:pixelated; color:#3a2a1a; text-align:center; font-size:0.9em; line-height:1.1; }
             .questRow{ display:flex; align-items:center; gap:0.4em; margin:0.9em 0; } .questText{ flex:1; }
             .questLogToggle{ cursor:pointer; display:block; text-align:center; }
             .faithLevel {font-family: munroregular; font-size: 1.25em; font-weight: bold; text-align: center; text-transform: capitalize; margin: 0.4em 0 0.8em !important;}
@@ -720,21 +674,9 @@
         <div id="backConsole"></div>
         <div id="console">
             <div id="consoleContent"></div>
-            <button type="button" id="offlineProgressButton" aria-label="Show offline download progress" aria-controls="offlineStatus" aria-expanded="false" hidden>
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path class="offlineHourglassFrame" d="M7 3h10M7 21h10M8 4c0 3.1 1.6 5.2 4 8-2.4 2.8-4 4.9-4 8m8-16c0 3.1-1.6 5.2-4 8 2.4 2.8 4 4.9 4 8"/>
-                    <path class="offlineHourglassSand offlineHourglassSandTop" d="M9 5h6c-.2 2.2-1.4 3.8-3 5.4-1.6-1.6-2.8-3.2-3-5.4z"/>
-                    <path class="offlineHourglassSand offlineHourglassSandBottom" d="M9 19h6c-.2-2.2-1.4-3.8-3-5.4-1.6 1.6-2.8 3.2-3 5.4z"/>
-                    <path class="offlineHourglassStream" d="M12 11v2"/>
-                </svg>
+            <button type="button" id="offlineProgressButton" data-state="busy" aria-label="Offline copy" title="Offline copy" hidden>
+                <span id="offlineRingFrame"></span><span id="offlineRingFill"></span><span id="offlineGlass"></span><span id="offlineRingEnd"></span>
             </button>
-            <div id="offlineStatus" role="status" aria-live="polite" hidden>
-                <span id="offlineStatusText">Offline progress has not been reported yet.</span>
-                <div id="offlineProgress" role="progressbar" aria-label="Offline files saved" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" hidden>
-                    <div id="offlineProgressFill"></div>
-                </div>
-                <button id="offlineRetry" type="button" hidden>Retry offline download</button>
-            </div>
         </div>
         <div id="marco"></div>
         <canvas id="esceneCanvas"></canvas> 

@@ -6,7 +6,7 @@ import { config } from './config.js';
 import { state } from './state.js';
 import { run } from './runtime.js';
 import { stats } from './stats.js';
-import { YesOrNot, pickRandomItem } from './utils.js';
+import { YesOrNot } from './utils.js';
 import { statObj } from './wizard.js';
 import { relics } from './data/relics.js';
 import { printIn, wizardName } from './ui/render.js';
@@ -24,7 +24,7 @@ function rollRelic(source) {
     const have = ownedRelics();
     const left = relics.filter((r) => r.pool !== false && !have.includes(r.id));
     if (!left.length) return false;
-    run.relicPending = { id: pickRandomItem(left.map((x) => x.id)), source };
+    run.relicPending = { id: left[Math.floor(Math.random() * left.length)].id, source };
     return true;
 }
 
