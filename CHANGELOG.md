@@ -1,5 +1,6 @@
 # Changelog
 
+- Dev tools: the Capture moment note now names the background on show and, on a filling scene, what made it: its region, the road leg and how far along it sits, the floor, every prop with its place, whether it has a front layer, and the wizard's seed. The crossing he is walking is listed too, so a wrong scene is easy to trace.
 - The top of a portal tower is no longer a scene he can wander into by chance. At the base of such a tower he now has an event of his own: climbing it to look from the top, always the first time he is there, then now and then. An awake portal is used only as a step of a route when he travels to a target. A quest can still send him up. The Stats page counts the climbs.
 - The exit arrow points down when the way out lies on or below the walk line (cave stairs going down).
 - A new wizard now really starts with the shrines and the god's orders shut (the flags were only set when a step opened, and the Prologue never opened, so he met shrines at level 1). The City, Town, Castle and Tower are also shut during the Prologue, so no errand sends him to the Town's inn.

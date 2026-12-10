@@ -141,6 +141,20 @@ export function composeFilling(name) {
     return job;
 }
 
+// For the dev capture (src/dev/tests.js gameDetails): everything that made this filling scene, as lines of text, or null for any other scene.
+export function fillingInfo(scene) {
+    const name = String(scene).toLowerCase(), m = legMeta.get(name);
+    if (!m || !meta.has(name)) return null;
+    const r = recipeOf(name), made = composed.get(name), n = (p) => `${p.art} at x${p.x}, y${p.y}${p.front ? ' (in front)' : ''}`;
+    return [
+        `Filling scene: ${name}`,
+        `Region: ${meta.get(name)}, ${onRoad(name) ? 'road leg' : 'off-road leg'} (${m.lo} to ${m.hi}), ${Math.round(m.t * 100)}% along it`,
+        `Floor: ${r.floor}${r.mirror ? ', mirrored' : ''}${realFloors[meta.get(name)] ? '' : ' (placeholder floor: the region has no real ones)'}`,
+        `Props (${r.props.length}): ${r.props.length ? r.props.map(n).join('; ') : 'none'}`,
+        `Made: ${made ? 'yes' + (made.front ? ', with a front layer' : '') : 'not yet'}; wizard seed ${state.seed}`,
+    ];
+}
+
 // The made scene (url and front layer url), or undefined while it is still being made.
 export const fillingArt = (name) => composed.get(String(name).toLowerCase());
 

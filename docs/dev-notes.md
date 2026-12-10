@@ -70,7 +70,7 @@ Author's note: I think the journal way to have the console is not good, it is qu
 
 ```
 Date: 2026-12-09 20:01
-Author's note: kill rares and also bosses should give some faith, they  are actually other gods worshipers, enemy or the player
+Author's note: kill rares and also bosses should give a little bit faith, they  are actually other gods worshipers, enemy or the player
 ```
 
 ```

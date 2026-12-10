@@ -17,6 +17,7 @@
 import { config } from '../config.js';
 import { saveGame, state, world } from '../state.js';
 import { fight, run, ui } from '../runtime.js';
+import { fillingInfo } from '../fillingScenes.js';
 import { stats } from '../stats.js';
 import { godFace } from '../miracles_spells.js';
 import * as loop from '../loop.js';
@@ -714,10 +715,15 @@ function consoleLines(count) {
 
 function gameDetails() {
     const p = state.player, zone = zones[state.zone.current];
+    const back = String(ui.currentBackGround || ''), fill = fillingInfo(back);      // the scene on show: a filling scene says what it is made of, so a wrong one can be traced
+    const cross = run.crossing && run.crossing.steps ? `Crossing: ${run.crossing.steps.map((s) => s.scene + (s.filling ? '*' : '')).join(' > ')} (* filling)` : '';
     return [
         'Game test',
         `Wizard: level ${p.lvl}, HP ${Math.floor(p.hp)} / ${Math.floor(p.hpBase)}, gold ${Math.floor(p.gold)}, faith ${Math.floor(p.faith)}`,
         `Zone: ${zone ? zone.name : state.zone.current}, stage ${state.zone.stage}`,
+        `Background: ${back || '(none)'}${ui.mirrored ? ', mirrored' : ''}`,
+        ...(fill || []),
+        ...(cross ? [cross] : []),
         `On the scene: ${state.npc || 'nothing'}${fight.bossCombat ? ' (boss fight)' : fight.hydraCombat ? ' (hydra fight)' : ''}`,
         `Speed x${loop.getSpeed()}${run.pause ? ', paused' : ''}`,
         'Console (newest first):',
