@@ -11,7 +11,7 @@ import { state } from './state.js';
 import { MAXSTAGES } from './config.js';
 import { pickRandomItem } from './utils.js';
 import { byName, travelCost } from './travelGraph.js';
-import { questHomeSpot } from './mainQuest.js';
+import { questHomeSpot, wallsClosed } from './mainQuest.js';
 
 const NO_CABIN = new Set(['el_Duenon', 'el_Heidan', 'el_Castillo', 'la_Torre']);
 const CAVE_ZONES = new Set(['la_Cueva', 'la_Mina', 'la_Gruta']);
@@ -20,7 +20,7 @@ const LOOK = { el_Poblado: 'town', la_Ciudad: 'city' };
 const LOOK_ART = new Set(['wild', 'town', 'city', 'cave']);   // wild = the cabin with its trap door closed; the open-door curanderobg is kept for the final battle
 
 const onQuest = () => !!state.quest;
-const cabinAllowed = (zone) => !NO_CABIN.has(zone);
+const cabinAllowed = (zone) => !NO_CABIN.has(zone) && !wallsClosed(zone);      // nor a zone the story keeps shut (Prologue and Chapter I walls)
 const lookOf = (zone) => CAVE_ZONES.has(zone) ? 'cave' : (LOOK[zone] || 'wild');
 const backgroundOf = (zone) => { const look = lookOf(zone); return LOOK_ART.has(look) ? `curanderobg_${look}` : 'curanderobg'; };
 
@@ -44,7 +44,7 @@ function cabinSpot() {
         const name = nearestCabinStage(`${state.zone.current}${state.zone.stage}`);
         if (name) { const zone = places[name].zone; return { zone, stage: Number(name.slice(zone.length)), bg: backgroundOf(zone) }; }
     }
-    const zone = pickRandomItem("el_Bosque,la_Pradera,el_Poblado,las_Dunas,el_Desierto,el_Pantano");
+    const zone = pickRandomItem(["el_Bosque", "la_Pradera", "el_Poblado", "las_Dunas", "el_Desierto", "el_Pantano"].filter(cabinAllowed).join(","));
     return { zone, stage: Math.floor(Math.random() * MAXSTAGES) + 1, bg: backgroundOf(zone) };
 }
 

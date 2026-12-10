@@ -689,3 +689,5 @@ All scenes are tall now: short art archived in wizardidle-old-ideas/short-scenes
 - 2026-12-10 (dev): src/mapWalk.js (grid search over the areas.js polygons, soft cost outside) used by scrolls.js walkRun and fillingScenes.js fillingSpot; node --check ok and a test of walkWay in node (under/ground/above legs). Untested in the browser. If a region without an area (Town, City) looks wrong, draw its area in Modes > Areas.
 - 2026-12-10 (dev): the map's red dotted way is shown to everyone again (the DEV gate in scrolls.js drawQuestPath removed; old author decision).
 - 2026-12-10 (dev): scrolls.js drawQuestPath: no dotted way when a region quest's area is shaded and he is in that zone (not walking between scenes).
+
+- 2026-12-10 (dev): src/cabin.js cabinAllowed also refuses wallsClosed zones (the random cabin list too); a fall in the Prologue could wake him in the Town. node not run. Open: author's note "report quest console text in the wrong voice" is cut off, waiting for the exact line.

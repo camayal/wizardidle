@@ -127,24 +127,57 @@ Author's note: when wizard is exploring in a given region we dont need to show t
 ```
 
 ```
+Date: 2026-12-10 07:02
+Author's note: report quest console text are in the wrong voice,
+```
+
+```
+Date: 2026-12-10 07:04
+Author's note: divine nudges should be ignore when when the wizard strted moving and the hotspot is behing him.
+```
+
+```
 Game test
-Wizard: level 6, HP 0 / 94, gold 324, faith 718
-Zone: Town, stage 5
-Background: el_Poblado5
-On the scene: nothing (boss fight)
-Speed x10
-Loop: {"frozen":0,"frozenFor":0,"simulated":false,"speed":10,"hidden":false,"clocks":[{"name":"watchdog","ms":5000,"dueIn":46},{"name":"silence","ms":60000,"dueIn":546},{"name":"selfRevive","ms":120000,"dueIn":6139},{"name":"stats","ms":1500,"dueIn":27}]}; last event boss, step 0
+Wizard: level 9, HP 146 / 147, gold 933, faith 799
+Zone: Forest, stage 6
+Background: el_Bosque6
+On the scene: nothing
+Speed x1
+Loop: {"frozen":0,"frozenFor":0,"simulated":false,"speed":1,"hidden":false,"clocks":[{"name":"watchdog","ms":5000,"dueIn":3073},{"name":"silence","ms":60000,"dueIn":39073},{"name":"event","ms":1500,"dueIn":-566}]}; last event changeLocality, step 0
 Console (newest first):
-  Mradis has fallen in battle
-  Poor little creature
-  KKCK attacks ( 49)
-  Mradis performs a critical strike! ( 21) × 3 - 179
-  Mradis cast arcane blast ( 10) - 231
-  Mradis casts minor healing ( 6)
-  Mradis performs a critical strike! ( 21) × 3 - 241
-  Mradis attacks with toxic strike ( 10) - 293
-  KKCK unleashes its power and attacks! ( 303)
-  Mradis starts a fight with a Boss!
-Date: 2026-12-10 06:31
-Author's note: for some reason he was able to enter into the town during the prologue
+  Mradis keeps the hunt's proof close and goes on through the Forest, to report at the guild
+  Mradis is entering the Forest,
+  Mradis has left the Prairie behind
+  Mradis sets out to leave the Prairie, bound for the Forest
+  Mradis walks on through the Prairie with the proof of the hunt in his bag, bound for the hunters' guild
+  Mradis thanks the heavens quietly
+  Mradis couldn't rest well ( 0)
+  Mradis sleeps
+  Mradis looks for a safe place to rest
+  Mradis feels a pull and follows it. He turns toward the tundra.
+Date: 2026-12-10 07:05
+Author's note: this tower has a tree below incorrectly clipped
+```
+
+```
+Game test
+Wizard: level 10, HP 166 / 166, gold 1008, faith 858
+Zone: Town, stage 6
+Background: el_poblado_cazadores
+On the scene: cazador_a
+Speed x1
+Loop: {"frozen":0,"frozenFor":0,"simulated":false,"speed":1,"hidden":false,"clocks":[{"name":"watchdog","ms":5000,"dueIn":4659},{"name":"silence","ms":60000,"dueIn":57659},{"name":"event","ms":2800,"dueIn":-1252}]}; last event guild, step 6
+Console (newest first):
+  Mradis tells it short while the old hunters crowd round to hear of the double-headed eagle, and they pay him well. He feels wiser than before. The purse is heavier by 75 gold.
+  Mradis thanks the heavens quietly
+  Mradis levels up
+  Mradis puts his hand on the counter and tells how the double-headed eagle fell in the Prairie.
+  Mradis enters the hunters' guild
+  Mradis walks to the hunters' guild to report
+  Mradis is entering the Town,
+  Mradis left the Forest
+  Mradis keeps the hunt's proof close and goes on through the Forest, to report at the guild
+  Mradis is entering the Forest,
+Date: 2026-12-10 07:06
+Author's note: the rule  for removing the name when no important hthings are happening appaerntly is not working all the times, could you check the rules of that
 ```

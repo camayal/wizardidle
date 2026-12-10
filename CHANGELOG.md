@@ -1,4 +1,5 @@
 # Changelog
+- Fixed: during the Prologue and Chapter I the wizard could wake in the Town (or the City) after a fall, because the healer cabin was picked there at random; the cabin now never stands in a zone the story keeps shut.
 - The map's red dotted way is hidden while he explores inside the shaded area of a region quest; it only shows while he travels toward the area (quests that name an exact place keep it all the way).
 - The wizard's marker in a stretch between two places and the red dotted way now follow walkable ground instead of a straight line: they keep inside the areas drawn in Modes > Areas, so underground they follow the tunnels, on the ground they avoid the sea and aboveground the clouds. Where no area covers the ground (the Town, the City, the Tower) they may still cross, at a higher cost.
 - The map's red dotted way no longer runs across the gap when the route goes through a cave mouth, stairs or a portal: the line ends in a dark mouth on one page and begins again in another at the exit (before, it drew a straight line between the entrance and the exit over places he cannot walk).
