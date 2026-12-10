@@ -1,7 +1,7 @@
 // Wizard Idle v2 - dev tools: the texts mode (only while developing).
 //
 // The author's request (2026-11-17): one place to read every text of the game and see it where
-// the game shows it. Three drops: Chapters (the story scrolls, read from docs/STORY.md), Dreams
+// the game shows it. Three drops: Chapters (the story scrolls, from src/data/chapterTexts.js), Dreams
 // (src/data/dreams.js, by pool) and Console (the phrases the game picks from, read from the game
 // code and the zones, and the story's console beats from docs/STORY.md). Picking one shows it in
 // place: a chapter in the chapter scroll, a dream over the dark of the night, console lines in the
@@ -20,6 +20,7 @@ import { state, world } from '../state.js';
 import { ui } from '../runtime.js';
 import { zones } from '../data/zones.js';
 import { dreams } from '../data/dreams.js';
+import { CHAPTER_TEXTS } from '../data/chapterTexts.js';
 import { poems } from '../data/awayTexts.js';
 import { BOSS_STORIES, DONE_STORIES, LINES, RARE_STORIES, REWARD_STORIES, SPOTS } from '../data/questTexts.js';
 import { beliefLevel } from '../belief.js';
@@ -154,11 +155,14 @@ async function fetchText(path) {
 
 async function loadItems() {
     const story = parseStory(await fetchText('docs/STORY.md'));
-    items.chapter = story.chapters.map((c) => ({
-        kind: 'chapter', id: `chapter:${c.heading}`, group: '', label: c.when ? `${c.name} (${c.when})` : c.name, where: `docs/STORY.md (### ${c.heading})`,
-        slots: c.slots,
-        text: [`<span class="titles" id="historyTitle">${c.title}</span>${c.sub ? `~~${c.sub.toUpperCase()}~~` : ''}`, ...c.paras].join('\n\n'),
-    }));
+    items.chapter = Object.entries(CHAPTER_TEXTS).map(([key, c]) => {
+        const name = c.sub ? `${c.title}: ${c.sub}` : c.title;
+        return {
+            kind: 'chapter', id: `chapter:${key}`, group: '', label: c.when ? `${name} (${c.when})` : name, where: `src/data/chapterTexts.js (${key})`,
+            slots: c.slots || {},
+            text: [`<span class="titles" id="historyTitle">${c.title}</span>${c.sub ? `~~${c.sub.toUpperCase()}~~` : ''}`, ...c.paras].join('\n\n'),
+        };
+    });
     items.dream = Object.entries(dreams).flatMap(([pool, list]) => list.map((d) => ({
         kind: 'dream', id: `dream:${d.id}`, group: POOL_NAMES[pool] || pool, pool, belief: !!d.belief,
         label: `${d.belief ? '✦ ' : ''}${d.lines[0].slice(0, 44)}${d.lines[0].length > 44 ? '…' : ''}`,

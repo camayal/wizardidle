@@ -3,6 +3,9 @@
 
 import { getRandomInt } from './utils.js';
 import { state, world } from './state.js';
+import { zones } from './data/zones.js';
+import { CHAPTER_TEXTS } from './data/chapterTexts.js';
+import { markup } from './ui/text.js';
 import { stats } from './stats.js';
 import { run, ui } from './runtime.js';
 import { playSound } from './audio.js';
@@ -26,41 +29,40 @@ import { mainPath } from './mainQuest.js';
 // text "NA" means the level only runs an event, without showing a chapter scroll.
 // Chapter I (docs/STORY.md): <place> by where he stands, <path> by Fork 1, <faith> by his belief. <echo> (a repeated loop) waits for the loops.
 const PLACE = { open: ['la_Pradera'], wild: ['el_Bosque', 'el_Pantano'], cold: ['la_Tundra'], hot: ['el_Desierto', 'las_Dunas'], deep: ['la_Mina', 'la_Cueva', 'la_Gruta'], walls: ['la_Ciudad', 'el_Poblado', 'el_Castillo', 'la_Torre'] };
-const PLACE_TEXT = { open: 'The open road', wild: 'The forest mud', cold: 'The frozen waste', hot: 'The burning sand', deep: 'The dark under the earth', walls: 'Every locked door' };
-const PATH_TEXT = { A: "Every time he falls, he wakes by the caravan's fire, under someone else's blanket. The drivers only shrug: he was here at dawn.", B: "Every time he falls, a hooded healer carries him to a cabin he can never find again. He never sees the healer's face.", C: "Every time he falls, he wakes in the shaman's hut, smoke in his hair. The spirits are not done with him, the shaman says." };
-const FAITH_TEXT = { devout: 'He thanks you anyway, every night, for things he cannot name.', believer: 'He has started to wonder.', doubter: 'He has started to wonder if anyone is there at all.', atheist: 'He has decided that no one is. He is wrong.' };
-function chapterOneText() {
-    const kind = Object.keys(PLACE).find((k) => PLACE[k].includes(state.zone.current)) || 'open';
-    return '<span class="titles" id="historyTitle">Chapter I</span>~~THE EXILE~~<br>' +
-        `${PLACE_TEXT[kind]} has taught him what the Tower never did: hunger, fear, the weight of a staff swung in anger.<br><br>` +
-        'He talks to you at night. Small things. The cold. The slimes. Why Midas read the sentence himself, and never once looked at him.<br><br>' +
-        `${PATH_TEXT[mainPath()] || PATH_TEXT.B}<br><br>${FAITH_TEXT[beliefLevel()] || FAITH_TEXT.believer}<br>`;
-}
+const FAITH_LABEL = { devout: 'Devout', believer: 'Believer', doubter: 'Doubter', atheist: 'Atheist' };
+const PATH_LABEL = { A: 'Road', B: 'Wilderness', C: 'Shaman' };
 
-// The Prologue (docs/STORY.md): the echo version replaces it after an erasure.
-function prologueText() {
-    const head = '<span class="titles" id="historyTitle">Prologue</span>~~THE BEGINNING~~<br>';
-    if (world.erasures && world.erasures.length) {
-        return head + 'You have heard him before.<br><br>You will hear him again.<br><br>' +
-            "A whisper in Midas's Tower. A king who will not touch him. A road beyond the gates.<br><br>" +
-            'Time is nothing to you. To him, it is everything.<br><br>Will this one win?<br>';
-    }
-    return head + 'You heard him first.<br><br>' +
-        "A whisper in Midas's Tower, where a hundred gods are worshipped and you are not one of them.<br><br>" +
-        'For that whisper, his king cast him out.<br><br>' +
-        `Now ${wizardName()} walks alone, with a borrowed staff and a god he has never seen.<br><br>` +
-        'He believes you are listening.<br><br>Are you?<br>';
+// The scroll text of a chapter (src/data/chapterTexts.js): the title, then the paragraphs with their slots filled from where he stands (place), his belief
+// (faith), his Fork 1 path (path) and whether the world has been erased before (echo), and {name}, {zone}, {loop}... from the game.
+function chapterHtml(key) {
+    const c = CHAPTER_TEXTS[key];
+    if (!c) return '';
+    const kind = Object.keys(PLACE).find((k) => PLACE[k].includes(state.zone.current)) || 'open';
+    const echo = world.erasures && world.erasures.length > 0;
+    const pick = { place: kind, faith: FAITH_LABEL[beliefLevel()] || 'Believer', path: PATH_LABEL[mainPath()] || 'Wilderness', echo: echo ? 'echo' : 'normal' };
+    const zone = zones[state.zone.current];
+    const shrine = zones[state.story && state.story.shrineZone];
+    const fill = (t) => t.replace(/⟨(\w+)⟩/g, (whole, k) => {
+        const variants = c.slots && c.slots[k];
+        const found = variants && variants.find(([label]) => label == pick[k]);
+        return found ? found[1] : '';
+    });
+    const head = `<span class="titles" id="historyTitle">${c.title}</span>${c.sub ? `~~${c.sub.toUpperCase()}~~` : ''}<br>`;
+    const name = wizardName();
+    return markup(head + c.paras.map(fill).join('<br><br>') + '<br>', {
+        name, zone: zone ? zone.name : state.zone.current, shrineZone: shrine ? shrine.name : (zone ? zone.name : ''),
+        staffName: world.staffName || 'Orrovan', loop: world.loop || 2, reversedName: name.split('').reverse().join('') });
 }
 
 const chapter = {
     lvl1:{
-        text: () => prologueText(),
+        text: () => chapterHtml(world.erasures && world.erasures.length ? 'prologueEcho' : 'prologue'),
         event: function(){
             // story text only, no event
         }
     },
     lvl30:{
-        text:'<span class="titles" id="historyTitle">Chapter II</span>~~DEVOTION~~<br>',
+        text: () => chapterHtml('ch2'),
         event: function(){
             // teleport to the zone's altar
             playSound("altar");
@@ -82,7 +84,7 @@ const chapter = {
         }
     },
     lvl50:{
-        text:'<span class="titles" id="historyTitle">Chapter III</span>',
+        text: () => chapterHtml('ch3'),
         event: function(){
             // halve the faith multiplier, but keep the current faith
             console.log("evento2")
@@ -101,7 +103,7 @@ const chapter = {
         }
     },
     lvl90:{
-        text:'<span class="titles" id="historyTitle">Chapter IV</span>',
+        text: () => chapterHtml('ch4'),
         event: function(){
             // story text only
             console.log("evento2")
@@ -116,7 +118,7 @@ const chapter = {
         }
     },
     lvl110:{
-        text:'<span class="titles" id="historyTitle">Chapter V</span>',
+        text: () => chapterHtml('ch5'),
         event: function(){
             // sacred damage multiplier back to 1
             // remove the lose-faith flag ("inPecado" / inSin)
@@ -146,7 +148,7 @@ const chapter = {
         }
     },
     lvl130:{
-        text:'<span class="titles" id="historyTitle">Chapter VI</span>',
+        text: () => chapterHtml('ch6'),
         event: function(){
             // self-revive time back to normal (even if unused for now)
             // unlock the other events
@@ -168,7 +170,7 @@ const chapter = {
         }
     }, 
     lvl140:{
-        text:'<span class="titles" id="historyTitle">Chapter VII</span>',
+        text: () => chapterHtml('ch7'),
         event: function(){
             // boss chance back to the initial value
             // unlock the other events
@@ -177,7 +179,7 @@ const chapter = {
         }
     },
     lvl149:{
-        text:'<span class="titles" id="historyTitle">Chapter VIII Part I</span>',
+        text: () => chapterHtml('ch8a'),
         event: function(){
             // travels to the tower
             // remove the flag that changes the city and tower enemies
@@ -193,7 +195,7 @@ const chapter = {
         }
     },
     specialDeathLvl149:{
-        text:'<span class="titles" id="historyTitle">Chapter VIII Part II</span>',
+        text: () => chapterHtml('ch8b'),
         event: function(){
             // npc: the two sacred ones
             // denegateDivineHelp = 0
@@ -208,14 +210,14 @@ const chapter = {
         }
     },
     lvl160:{
-        text:'<span class="titles" id="historyTitle">Chapter IX</span>',
+        text: () => chapterHtml('ch9'),
         event: function(){
             // gains faith again while it is above 0
             console.log("evento2")
         }
     },
     lvl190:{
-        text:'<span class="titles" id="historyTitle">Chapter X</span>',
+        text: () => chapterHtml('ch10'),
         event: function(){
             // no longer dies: at 0 HP he teleports away and heals completely (src/rescuers.js, the Last Escape)
             // total refusal, no help (denegateDivineHelp): the lock below
@@ -233,7 +235,7 @@ const chapter = {
         }
     },
     lvl200:{
-        text:'<span class="titles" id="historyTitle">Chapter XI</span>',
+        text: () => chapterHtml('ch11'),
         event: function(){
             // sacred damage x3
             // no longer enters altars
@@ -291,7 +293,7 @@ function openChapterOne(){
     stats.count("story.chapterOne");
     run.storyDream = "chapter";
     run.pause = true;
-    chapterQueue.push({ text: () => chapterOneText() });
+    chapterQueue.push({ text: () => chapterHtml('ch1') });
     if (chapterQueue.length == 1) showNextChapter();
 }
 
@@ -349,6 +351,7 @@ function afterChapter(){
 export {
     afterChapter,
     chapter,
+    chapterHtml,
     chapterRead,
     openChapterOne,
     openHistory,

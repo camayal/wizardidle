@@ -9,11 +9,21 @@ Writes, next to this script:
                       to load into the page's live store so an already
                       published page shows the newest version.
 """
-import io, json, os, re, subprocess
+import io, json, os, re, shutil, subprocess
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 SRC = os.path.join(ROOT, 'docs', 'STORY.md')
+TEXTS = os.path.join(ROOT, 'src', 'data', 'chapterTexts.js')
+
+
+def chapter_texts():
+    """The scroll texts (src/data/chapterTexts.js), read through node, by 'Title: Sub'."""
+    node = shutil.which('node') or 'C:/Program Files/nodejs/node.exe'
+    code = "import('node:url').then(u => import(u.pathToFileURL(process.argv[1]).href)).then(m => console.log(JSON.stringify(m.CHAPTER_TEXTS)))"
+    out = subprocess.check_output([node, '--input-type=module', '-e', code, TEXTS], text=True, encoding='utf-8')
+    return json.loads(out)
+
 
 
 def inline(t):
@@ -25,6 +35,9 @@ def inline(t):
 
 def parse(text):
     body = text.split('## The chapters', 1)[1].split('## Notes for the code', 1)[0]
+    texts = chapter_texts()
+    byname = {(c['title'] + ': ' + c['sub'] if c['sub'] else c['title']): c for c in texts.values()}
+    byname['Prologue, after an erasure'] = texts['prologueEcho']
     items = []
     for sec in re.split(r'\n(?=### )', body):
         lines = sec.split('\n')
@@ -60,9 +73,12 @@ def parse(text):
                 cur = None
         if para:
             paras.append(' '.join(para))
+        c = byname.get(re.sub(r'\s*\([^)]*\)\s*$', '', title))
+        if c:
+            paras, slots = c['paras'], c.get('slots', {})      # the text lives in the JS data now
         if not paras:
             continue
-        items.append({'title': title, 'note': note, 'paras': [inline(p) for p in paras],
+        items.append({'title': title, 'note': note, 'paras': paras if c else [inline(p) for p in paras],
                       'slots': slots, 'console': console})
 
     # The echo Prologue is shown as the Prologue's echo version.
@@ -83,7 +99,7 @@ def parse(text):
 
 def version():
     try:
-        out = subprocess.check_output(['git', 'log', '-1', '--format=%h|%cs', '--', 'docs/STORY.md'],
+        out = subprocess.check_output(['git', 'log', '-1', '--format=%h|%cs', '--', 'docs/STORY.md', 'src/data/chapterTexts.js'],
                                       cwd=ROOT, text=True).strip()
         commit, date = out.split('|')
         dirty = subprocess.run(['git', 'diff', '--quiet', '--', 'docs/STORY.md'], cwd=ROOT).returncode != 0
