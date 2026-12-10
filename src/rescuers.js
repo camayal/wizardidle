@@ -11,7 +11,7 @@ import { zones } from './data/zones.js';
 import { destinations } from './travelGraph.js';
 import { fx, clearNPC, loadNPC, loadBackground, npcVisit, printIn, showStage, sleepInDark, updateHeading, walkLeftThroughScene, wizardName } from './ui/render.js';
 import { pickDream } from './dream.js';
-import { homeSpot, flag, mainPath } from './mainQuest.js';
+import { homeSpot, flag, mainPath, mainStep } from './mainQuest.js';
 import { run, ui } from './runtime.js';
 import { hideTableau, showTableau } from './ui/camp.js';
 import { markup } from './ui/text.js';
@@ -81,14 +81,16 @@ export function unlockRescuer(kind) {
     stats.count(`rescuer.unlocked.${kind}`);
     if (!(state.marks || []).some((k) => k.startsWith(`rescuer_${kind}@`))) (state.marks = state.marks || []).push(`rescuer_${kind}@${state.zone.current}${state.zone.stage}`);      // the map remembers where they are (src/mapMarks.js)
 }
-// Called on each explore event: with a path chosen, a locked rescuer may turn up. Console only; the gold he gives opens the rescuer.
+// Called on each explore event: once Chapter I is over (Fork 1 done and its path finished), a locked rescuer may turn up: the caravan parked by the road or
+// the shaman's hut. The gold he gives opens the rescuer. Returns the kind met ("pagan" or "shaman", the scene is shown by events.js meetRescuer) or "".
 export function rescuerFind() {
-    if (!flag("rescuersLocked") || !mainPath() || run.towerWalk) return false;
+    const step = mainStep();
+    if (!flag("rescuersLocked") || !mainPath() || run.towerWalk || (step && /^(Prologue|Chapter I:)/.test(step.chapter))) return "";
     for (const kind of ["pagan", "shaman"]) {
         if (!rescuerLocked(kind) || !FIND_ZONES[kind].has(state.zone.current) || Math.random() >= config.rescuer.pFind) continue;
         const cost = Math.max(config.rescuer.findMin, Math.round(state.player.gold * config.rescuer.findShare));
         stats.count(`rescuer.met.${kind}`);
-        if (state.player.gold < cost) { print(`<i>${wizardName()} comes upon ${NAMES[kind]}, but has nothing to give them</i>`); return false; }
+        if (state.player.gold < cost) { print(`<i>${wizardName()} comes upon ${NAMES[kind]}, but has nothing to give them</i>`); return kind; }
         state.player.gold -= cost;
         stats.add("gold.givenToRescuers", cost);
         updateHeading();

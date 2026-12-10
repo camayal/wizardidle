@@ -23,7 +23,7 @@ import { counterText } from './ui/scrolls.js';
 import { playExit } from './ui/entrances.js';
 import { beginDiceVisit, enterDiceHouse } from './minigames/diceHouse.js';
 import { tarotVisit } from './tarot.js';
-import { rescuerFind } from './rescuers.js';
+import { rescuerFind, FIND_SPRITE, rescuerOpen } from './rescuers.js';
 import { artefactFound } from './bossEffects.js';
 import { prismFound } from './spectra.js';
 import { cabinSpot } from './cabin.js';
@@ -300,7 +300,8 @@ function exploreEV() {
         startEvent(changeLocality);
         return;
     }
-    rescuerFind();      // a locked rescuer turns up (main quest, src/rescuers.js): a console beat
+    const met = rescuerFind();      // a locked rescuer turns up (main quest, src/rescuers.js): the caravan or the hut stands in the scene a moment
+    if (met) { run.rescuerMet = met; loadNPC(FIND_SPRITE[met]); startEvent(meetRescuer, config.quests.stepTime); return; }
     if (tarotVisit()) return;       // the old reader's cabin in the Forest: finds it (rare), or knocks at her door (src/tarot.js)
     //Evalue if booty or not
     let textDice;
@@ -392,6 +393,16 @@ function meetCaravaner() {
     endEvent();
     clearNPC();
     quests.startMainEscort(who);
+    nextEvent();
+}
+
+// He comes upon the caravan or the shaman (rescuers.js rescuerFind already said the line and took the gold): they stand there, his answer shows, they are left behind.
+function meetRescuer() {
+    run.multipleEventsCounter += 1;
+    if (run.multipleEventsCounter == 1) { showBubble(rescuerOpen(run.rescuerMet) ? 'yes' : 'no', 'wizard'); return; }
+    clearBubble();
+    endEvent();
+    clearNPC();
     nextEvent();
 }
 
