@@ -36,6 +36,8 @@ function killBtn(){
 }
 
 function openToolbarScroll(open){
+    // a chapter scroll holds the game paused until its own Close button resumes it: closing it from the toolbar skipped that and froze the game
+    if (ui.scrollCurrentContent == "history") return;
     if (ui.scrollCurrentContent || isScrollClosing()) {
         scrollClose(open);
     } else {
