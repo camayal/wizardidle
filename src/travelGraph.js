@@ -250,7 +250,10 @@ function pointSpot(name) {
 // The stages he may go to in another zone, from the manual links; none linked yet: the old typed list.
 function destinations(stage) {
     const z = areaOf(stage), list = linked(stage).filter(n => areaOf(n) !== z);
-    return (list.length ? list : oldList(stage, 'destinations')).filter((n) => !sealed(n) && !wallsClosed(areaOf(n)));
+    const open = (list.length ? list : oldList(stage, 'destinations')).filter((n) => !sealed(n) && !wallsClosed(areaOf(n)));
+    // The hunters' hut stands outside the Town's walls, but while the story shuts the Town every way out of it leads to the Prairie (author, 2026-12-10).
+    if (places[stage].district && wallsClosed(places[stage].zone)) { const prairie = open.filter((n) => places[n].zone === 'la_Pradera'); if (prairie.length) return prairie; }
+    return open;
 }
 
 // The stages he may walk to inside his zone, from the manual links; none linked yet: the old typed list.

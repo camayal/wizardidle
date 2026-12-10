@@ -1,4 +1,5 @@
 # Changelog
+- While the story shuts the Town (Prologue, Chapter I), every way out of the hunters' hut now leads to the Prairie, so he can no longer slip from the hut into the other zones and back into the Town.
 - The console drops the wizard's name more evenly: the quest's exploring lines ("goes on through...", "keeps the hunt's proof close...") and the leaving, walking to and entering of a zone now count as routine lines, so after a named line up to two in a row go without the name (heavy beats, like a level up or a fight won, still carry it).
 - Fixed: during the Prologue and Chapter I the wizard could wake in the Town (or the City) after a fall, because the healer cabin was picked there at random; the cabin now never stands in a zone the story keeps shut.
 - The map's red dotted way is hidden while he explores inside the shaded area of a region quest; it only shows while he travels toward the area (quests that name an exact place keep it all the way).
