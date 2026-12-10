@@ -90,7 +90,7 @@ function openStep(id) {
     (s.on || []).forEach((f) => setFlag(f, true));
     (s.off || []).forEach((f) => setFlag(f, false));
     if (s.kills) main().base = stats.get(s.kills.stat) || 0;
-    if (s.explore) { main().seen = []; main().falls = 0; }
+    if (s.explore) { main().seen = []; main().falls = 0; main().specials = 0; }
     main().count = 0;
     if (s.say) print(`<i>${s.say}</i>`);
     stats.count(`mainquest.step.${id}`);
@@ -100,7 +100,7 @@ function openStep(id) {
 export function mainProgress() {
     const s = mainStep();
     if (s && s.hunt) return { have: Math.min(main().count || 0, s.hunt.n), need: s.hunt.n };
-    if (s && s.explore) { const p = config.prologue; return { have: Math.min(exploreSeen(), p.zones) + Math.min(main().falls || 0, p.falls), need: p.zones + p.falls }; }
+    if (s && s.explore) { const p = config.prologue; return { have: Math.min(exploreSeen(), p.zones) + Math.min(main().falls || 0, p.falls) + Math.min(main().specials || 0, p.rares), need: p.zones + p.falls + p.rares, percent: true }; }
     if (!s || !s.kills) return null;
     return { have: Math.max(0, (stats.get(s.kills.stat) || 0) - (main().base || 0)), need: config.rampage.count };
 }
@@ -117,7 +117,7 @@ export function mainTick() {
 }
 // The Prologue's goal: zones he has set foot in and falls since it opened (config.prologue).
 const exploreSeen = () => (main().seen || []).length;
-const exploreDone = () => exploreSeen() >= config.prologue.zones && (main().falls || 0) >= config.prologue.falls;
+const exploreDone = () => exploreSeen() >= config.prologue.zones && (main().falls || 0) >= config.prologue.falls && (main().specials || 0) >= config.prologue.rares;
 function noteZone() {
     const seen = main().seen || (main().seen = []);
     if (!seen.includes(state.zone.current)) { seen.push(state.zone.current); stats.count('mainquest.prologueZones'); }
@@ -128,8 +128,9 @@ export function mainFall() {
     if (s && s.explore) { main().falls = (main().falls || 0) + 1; stats.count('mainquest.prologueFalls'); mainTick(); }
 }
 // A kill (quests.js onKill): a hunt goal counts it when he stands in one of its zones.
-export function mainKill() {
+export function mainKill(special) {
     const s = mainStep();
+    if (s && s.explore && special) { main().specials = (main().specials || 0) + 1; stats.count('mainquest.prologueSpecials'); mainTick(); }       // a rare or a boss: the Prologue counts it
     if (s && s.hunt && s.hunt.zones.includes(state.zone.current)) { main().count = (main().count || 0) + 1; stats.count('mainquest.hunted'); mainTick(); }
 }
 // Fork 1 is decided by his personality, no player sign (decision 3): greedy takes the road (A, the caravan), curious the wilderness (B, the old shelter),

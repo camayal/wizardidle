@@ -125,7 +125,7 @@ export const config = {
         smiteBonus: 1.5,           // a Smite hits this much harder than a plain touch
     },
     home: { buffMin: 20, xp: 0.15, dmg: 0.15 },      // the hearth buff after a night at his home (src/mainQuest.js): real minutes, share more XP, share harder blows (placeholders until playtests)
-    prologue: { zones: 3, falls: 5 },      // the Prologue ends by itself once he has set foot in this many zones and fallen this many times (days will join when the day cycles exist; placeholders)
+    prologue: { zones: 3, falls: 5, rares: 2 },      // the Prologue ends by itself once he has set foot in this many zones, fallen this many times and beaten this many rares or bosses (10 points in all, shown as a %; days will join when the day cycles exist; placeholders)
     rampage: { count: 20, pCitizen: 0.5, zones: ['la_Ciudad', 'el_Poblado', 'el_Desierto'] },      // while the story flag `rampage` is on, this share of the fights in these zones is a citizen (placeholder)
     spare: { base: 0.2, persona: 0.2, trait: 0.1 },      // the wizard spares a `spareable` enemy (hunters, strangers) at the last blow: chance = base, + persona (pious) or - (greedy), +/- trait (src/quests.js spareChance); placeholders
     hand: {

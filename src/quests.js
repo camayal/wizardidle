@@ -587,7 +587,7 @@ function turnUp(q) {
 
 // What happened in the game: the quest may be done.
 export function onKill(name, boss) {
-    mainKill();       // a hunt goal of the main quest (Chapter I's Paths B and C)
+    mainKill(!!boss || !!(enemySprites[name] && enemySprites[name].rare));       // a hunt goal of the main quest (Chapter I's Paths B and C); a rare or a boss counts for the Prologue
     const q = state.quest;
     if (q && q.kind === 'hunt' && !boss && state.zone.current === q.target.zone && /^animalejo/.test(name || '')) {       // a creature of the god's hunt
         q.target.count++;
@@ -1037,7 +1037,7 @@ function mainCardHtml() {
     const s = mainStep();
     if (!s) return '';
     const p = mainProgress();
-    return `<br><span class='subtitles'>${s.chapter}</span><br><div class='questRow'><div class='questText'><b>${s.title}</b><br>${s.text}${p ? `<br>${p.have} of ${p.need}` : ''}<br><small>${s.whisper}</small></div>` +
+    return `<br><span class='subtitles'>${s.chapter}</span><br><div class='questRow'><div class='questText'><b>${s.title}</b><br>${s.text}${p ? `<br>${p.percent ? `${Math.floor(100 * p.have / p.need)}%` : `${p.have} of ${p.need}`}` : ''}<br><small>${s.whisper}</small></div>` +
         (hasGoal(s) ? '' : `<button class='orderBtn' data-quest='main:push' title='${pushText()}'>${pushText()}</button>`) + `</div>`;
 }
 export function scrollHtml() {
