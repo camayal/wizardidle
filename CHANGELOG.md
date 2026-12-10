@@ -1,5 +1,7 @@
 # Changelog
 
+- The top of a portal tower is no longer a scene he can wander into by chance. At the base of such a tower he now has two events of his own: climbing it to look from the top (any time), and going up to use the portal (only once it is awake). A quest can still send him up. The Stats page counts both.
+- The exit arrow points down when the way out lies on or below the walk line (cave stairs going down).
 - A new wizard now really starts with the shrines and the god's orders shut (the flags were only set when a step opened, and the Prologue never opened, so he met shrines at level 1). The City, Town, Castle and Tower are also shut during the Prologue, so no errand sends him to the Town's inn.
 - The Prologue now says he was exiled from the Tower (the scroll and the quest card), not cast out of the City.
 - No shrine is found in the Prologue or Chapter I any more: the god's nudges, dreams of a shrine and quests could still send him into one, and the level-30 chapter dropped him in an altar whatever he was doing. Now the shrine event does nothing while the shrines are shut (no faith lost either), and Chapter II's scroll, the faith bonus and the crosier come when his first prayer ends the 'Your shrine' step.
