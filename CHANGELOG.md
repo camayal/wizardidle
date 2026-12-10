@@ -1,4 +1,5 @@
 # Changelog
+- Quests: the console line when a hunt is done now speaks of the wizard ("Krekhed has done the hunt, and sets out to report it at the hunters' guild") instead of giving an order.
 - Forest, stage 6: the tree beside the tower no longer shows stray root pieces over the tower's base.
 - A touch on a spot behind the walking wizard is ignored whichever way he walks: before, the check assumed he always walked towards the right of the picture, so it failed when he walked back (to the left) and the nudge still went through.
 - While the story shuts the Town (Prologue, Chapter I), every way out of the hunters' hut now leads to the Prairie, so he can no longer slip from the hut into the other zones and back into the Town.

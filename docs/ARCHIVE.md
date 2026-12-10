@@ -3961,3 +3961,47 @@ Date: 2026-12-10 07:04
 Author's note: divine nudges should be ignore when when the wizard strted moving and the hotspot is behing him.
 ```
 (done 2026-12-10: render.js behindWizard uses ui.walkDir)
+
+
+## Dev notes handled 2026-12-10 (fixed earlier: console names, chapter I text, map line)
+
+```
+Date: 2026-12-09 23:36
+Author's note: error in chapter one text, 
+
+Every time he falls, he wakes by the caravan, no, it is in the healer cabin, recover the old text. byt this point the caravan is not even a thing, same as shaman
+```
+
+```
+Date: 2026-12-10 05:43
+Author's note: when wizard is exploring in a given region we dont need to show the red dooted line in the map
+```
+
+```
+Game test
+Wizard: level 10, HP 166 / 166, gold 1993, faith 475
+Zone: Desert, stage 2
+Background: el_Desierto_taberna
+On the scene: stranger_hunter
+Speed x1
+Console (newest first):
+  The innkeeper has a job for Krekhed: Study
+  Krekhed turns to his next errand and will defeat cuboq of the Swamp.
+  Krekhed comes to the inn of the Desert asking for work, and the host looks him up and down. A good measure of experience for the road.
+  Krekhed levels up
+  Krekhed enters an inn
+  Krekhed wants to rest
+  Krekhed keeps combing the Desert for what his quest asks.
+  Krekhed goes on through the Desert, looking for an inn that needs a hand
+  Takes the bag and finds 72
+  Sees a bag
+Date: 2026-12-09 23:30
+Author's note: still some moments with alot of name repetition
+```
+
+
+```
+Date: 2026-12-10 07:02
+Author's note: report quest console text are in the wrong voice,
+```
+

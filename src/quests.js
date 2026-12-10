@@ -616,7 +616,7 @@ export function onKill(name, boss) {
         q.phase = 'travel';
         q.searched = 0;
         stats.count('quest.hunted');
-        print(`<i>Hunt done: report to the guild in the ${zoneName(GUILD_ZONE)}.</i>`);
+        print(`<i>${wizardName()} has done the hunt, and sets out to report it at the hunters' guild in the ${zoneName(GUILD_ZONE)}.</i>`);
     }
 }
 
