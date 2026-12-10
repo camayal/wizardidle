@@ -28,7 +28,7 @@ export function wallsClosed(zone) {
 
 // Where a revive lands for a path with a home that moves him (the caravan's camp in A, the shaman's hut in C); null for B and for no path.
 // The scenes are the placeholders of src/homes.js.
-const HOME_SPOT = { A: { zone: 'la_Pradera', stage: 2, home: 'wagon', rescuer: 'pagan' }, C: { zone: 'el_Pantano', stage: 3, home: 'hut', rescuer: 'shaman' } };
+const HOME_SPOT = { A: { zone: 'la_Pradera', stage: 4, home: 'wagon', rescuer: 'pagan' }, C: { zone: 'el_Pantano', stage: 3, home: 'hut', rescuer: 'shaman' } };
 export const homeSpot = () => HOME_SPOT[mainPath()] || null;
 
 // The home he has made (Chapter I's convergence): 'wagon' (A, the caravan's camp), 'shelter' (B, the old shelter in the Forest), 'hut' (C, the shaman's hut);

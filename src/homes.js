@@ -11,16 +11,16 @@ const W = 256, H = 96;
 export const HOMES = {
     shelter: { prop: 'prop_shelter_out', x: 34, door: 96, scene: 'el_Bosque2', inside: 'curanderobg_shelter' },
     hut: { prop: 'prop_shaman_hut_out', x: 40, door: 108, scene: 'el_Pantano3', inside: 'curanderobg_shaman' },
-    wagon: { prop: 'prop_wagon_home', x: 104, door: 52, scene: 'la_Pradera2', inside: null },
-    wagonAttack: { prop: 'prop_wagon_attack', x: 104, door: 52, scene: 'la_Pradera2', inside: null },
+    wagon: { prop: 'prop_wagon_home', x: 104, door: 52, scene: 'la_Pradera4', inside: null },
+    wagonAttack: { prop: 'prop_wagon_attack', x: 104, door: 52, scene: 'la_Pradera4', inside: null },
 };
 // Only these scenes may carry a prop (the author, 2026-12-09: a big wagon on a plain meadow looked wrong, wrong perspective). Each kind lists the
 // scenes picked by eye, lowercase; add a scene here once it has been looked at with the prop. Start: the placeholder scene of each kind.
 export const HOME_SCENES = {
     shelter: ['el_bosque2'],
     hut: ['el_pantano3'],
-    wagon: ['la_pradera2'],
-    wagonAttack: ['la_pradera2'],
+    wagon: ['la_pradera4'],
+    wagonAttack: ['la_pradera4'],
 };
 export const canHome = (kind, scene) => (HOME_SCENES[kind] || []).includes(String(scene).toLowerCase());
 // The home prop that stands in this scene for him now (found in Chapter I), or '' (the plain scene).

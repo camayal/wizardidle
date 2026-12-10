@@ -425,13 +425,13 @@ export function onStep() {
 }
 
 // Chapter I, Path A (docs/plans/MAIN_QUEST.md): the step `reunite` is an escort errand with `target.main`: a road stranger walks behind him to the caravan's camp
-// (placeholder la_Pradera2). Made when the step is current and none is on or waiting (so a lost or cancelled one comes back); never cancellable by the god
+// (la_Pradera4, a bare meadow). Made when the step is current and none is on or waiting (so a lost or cancelled one comes back); never cancellable by the god
 // in effect. Done: the caravan is unlocked as a rescuer and the chain goes on.
 function ensureMainEscort() {
     const s = mainStep();
     if (!s || s.id !== 'reunite' || [state.quest, ...qs().queue].some((x) => x && x.target.main)) return;
     const who = pickRandomItem(HUMANS);
-    const q = base('escort', 'main', 'Walk a lost caravaner back to his caravan', { zone: 'la_Pradera', scene: 'la_Pradera2', who, main: true }, 'gold');
+    const q = base('escort', 'main', 'Walk a lost caravaner back to his caravan', { zone: 'la_Pradera', scene: 'la_Pradera4', who, main: true }, 'gold');
     offer(q, { secret: true });
     stats.count('mainquest.escortStarted');
     print(`<i>A stranger on the road has lost his caravan. ${wizardName()} will take him back to the camp.</i>`);
