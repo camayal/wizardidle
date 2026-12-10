@@ -324,6 +324,7 @@ function faithSection() {
         line('From prayers', n(stats.get('faith.gain.prayer'))) +
         line('From offerings', n(stats.get('faith.gain.offering'))) +
         line('From cleansing corruption', n(stats.get('faith.gain.cleanse'))) +
+        (stats.get('faith.gain.rival') ? line('From rivals beaten', n(stats.get('faith.gain.rival'))) : '') +
         section("The gravedigger's taint") +
         line('Times tainted', n(stats.get('taint.raised'))) +
         line('Cleansed at a shrine', n(stats.get('taint.cleansed.shrine'))) +

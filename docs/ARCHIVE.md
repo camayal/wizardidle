@@ -3639,3 +3639,10 @@ Author's note: when wizard uses filling scenes unfortutanlley the read arrow do 
 ```
 
 (handled 2026-12-09, dev)
+
+```
+Date: 2026-12-09 20:01
+Author's note: kill rares and also bosses should give a little bit faith, they  are actually other gods worshipers, enemy or the player
+```
+
+(handled 2026-12-09, dev)

@@ -9,7 +9,7 @@ const OBJ = "bag|barrel|box|chest|pot";
 
 // [pattern on the rest of the line, (match) => journal text]
 const RULES = [
-    [/^ sees an? (bag|barrel|box|chest|pot)$/, (m) => pick([`A ${m[1]} lies by the road.`, `Something waits ahead: a ${m[1]}.`])],
+    [/^ sees an? (bag|barrel|box|chest|pot)$/, (m) => pick([`A ${m[1]} lies ahead.`, `Something waits ahead: a ${m[1]}.`])],
     [/^ sees another (bag|barrel|box|chest|pot)$/, (m) => pick([`Another ${m[1]} lies nearby.`, `And another ${m[1]}.`])],
     [/^ takes the bag and finds (.+)$/, (m) => pick([`A forgotten bag yields ${m[1]}.`, `The bag holds ${m[1]}.`])],
     [/^ opens the chest and finds (.+)$/, (m) => pick([`The chest gives up ${m[1]}.`, `Inside the chest: ${m[1]}.`])],
@@ -25,7 +25,7 @@ const RULES = [
     [/^ (?:enters (a|another) battle|finds (a|another|an) enemy|starts (a|another) fight)!$/, (m) => ((m[1] || m[2] || m[3]) == "another")
         ? pick(["Another fight!", "Another enemy blocks the way!"]) : pick(["An enemy blocks the way!", "A fight!"])],
     // shrines and temples
-    [/^ (?:finds|sees) an? (shrine|temple)$/, (m) => pick([`A ${m[1]} stands by the road.`, `A ${m[1]} rises ahead.`])],
+    [/^ (?:finds|sees) an? (shrine|temple)$/, (m) => pick([`A ${m[1]} stands ahead.`, `A ${m[1]} rises ahead.`])],
     [/^ (?:finds|sees) the same shrine(?: again)?$/, () => pick(["The same shrine again.", "The shrine stands where it stood."])],
     [/^ (?:decides to come back to the shrine|returns to the shrine|wants to spend more time at the temple)$/, () => pick(["Back to the shrine.", "The shrine calls again."])],
     [/^ (?:finds|sees) (?:a|the same) (shrine|temple)(?: again)? and walks past it without a thought$/, (m) => pick([`The ${m[1]} is passed without a thought.`, `The ${m[1]} goes by unvisited.`])],
@@ -35,7 +35,7 @@ const RULES = [
     [/^ comes back from the pier$/, () => pick(["Back from the pier.", "The pier is left behind."])],
     [/^ (?:walks out on the pier|goes to the end of the pier|wants to see the water from the pier)$/, () => pick(["The pier reaches out over the water.", "The water calls from the end of the pier."])],
     // statues, runes and books
-    [/^ finds an? ([^!]+) statue$/, (m) => pick([`A ${m[1]} statue stands ahead.`, `A ${m[1]} statue waits by the road.`])],
+    [/^ finds an? ([^!]+) statue$/, (m) => pick([`A ${m[1]} statue stands ahead.`, `A ${m[1]} statue waits nearby.`])],
     [/^ wants to try to study the ([^!]+) statue again$/, (m) => pick([`The ${m[1]} statue draws a second look.`, `Back to the ${m[1]} statue.`])],
     [/^ finds (an? |another )(rune|book)$/, (m) => m[1] == "another " ? pick([`Another ${m[2]}.`, `And another ${m[2]} lies there.`]) : pick([`A ${m[2]} lies in the way.`, `A ${m[2]} waits to be read.`])],
     [/^ leaves the healer's hideaway$/, () => pick(["The healer's hideaway falls behind.", "The hideaway is left behind."])],

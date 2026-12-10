@@ -68,10 +68,6 @@ Date: 2026-12-09 19:51
 Author's note: I think the journal way to have the console is not good, it is quite long, repetitive and very slow to read, remove that, come back to one line per event, if the event repeeats identically, just with changes in number, we can update the event changing the number, we need to avoid putting the same message multiple times in sequence.
 ```
 
-```
-Date: 2026-12-09 20:01
-Author's note: kill rares and also bosses should give a little bit faith, they  are actually other gods worshipers, enemy or the player
-```
 
 ```
 Game test
@@ -97,3 +93,8 @@ Author's note: the legend of that pot say lies by tthe road, he is in the beach,
 
 
 
+
+```
+Date: 2026-12-09 20:30
+Author's note: the names of the proofs are too large,  in the card i think juset with the enemy name (capitalized)  proof, is fine, also add a little space between the title and the text
+```

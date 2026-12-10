@@ -193,6 +193,7 @@ function defeatEnemy() {
     }
 
     victoryRewards(faithText);
+    rivalFaith();
     if (fight.bossCombat) relicFromBoss();
     onKill(fight.bossCombat ? fight.enemy : fight.enemyAndNumber, fight.bossCombat);     // a wanted quest (src/quests.js); after the reward line so the prints keep their order
     clearFight();
@@ -233,6 +234,16 @@ function recordFall() {
 }
 
 // Gold (if the enemy carries any) and XP for a won fight, with the victory message.
+// A rare or a boss is a follower of another god (author, 2026-12-09): beating one gives a little faith (config.faith.rareFe / bossFe, in prayers' worth).
+// Not while in sin, and a corrupted rare that already gave the cleansing faith gives none twice.
+function rivalFaith() {
+    if (fight.hydraCombat || state.player.inSin) return;
+    const sprite = enemySprites[fight.enemyAndNumber];
+    if (!fight.bossCombat && !(sprite && sprite.rare)) return;
+    if (!fight.bossCombat && sprite.corrupted) return;
+    const gained = faithChange(calculateFe() * (fight.bossCombat ? config.faith.bossFe : config.faith.rareFe) * state.player.faithMultiplier, "rival");
+    if (gained > 0) print(`<i>${fight.bossCombat ? 'A rival god loses its champion' : 'A rival god loses a follower'}: ${ui.spiritIcon} +${roundNumbertoLetter(gained)}</i>`);
+}
 function victoryRewards(faithText) {
     if (enemyTypes[fight.enemy].hasgold) {
         playSound("coins");

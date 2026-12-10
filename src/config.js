@@ -152,6 +152,7 @@ export const config = {
         maxPerHp: 10,              // the most faith he can hold = hpBase x this (was 100; tools/faith_balance.py, docs/playtests/2026-12-03-faith-*)
         maxMin: 200,               // ... but never less than this
         reviveFe: 3,               // faith the god gets back from a revive, in prayers' worth (calculateFe); double for an Atheist (placeholder)
+        rareFe: 0.5, bossFe: 1.5,   // faith for beating a rare or a boss, a follower of another god, in prayers' worth (calculateFe) (placeholders, to playtest)
         nudgeCostFe: 2,            // a nudge (touching a spot of the scene) costs this many prayers' worth of faith (calculateFe)
         nudgeFollow: { devout: 0.95, believer: 0.8, doubter: 0.5, atheist: 0.1 },      // how often he follows a nudge
         nudgeLife: 3,              // events a followed nudge waits for his next decision
