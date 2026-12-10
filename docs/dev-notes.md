@@ -70,31 +70,6 @@ Author's note: I think the journal way to have the console is not good, it is qu
 
 
 ```
-Game test
-Wizard: level 4, HP 38 / 60, gold 96, faith 76
-Zone: Beach, stage 4
-On the scene: nothing
-Speed x1
-Console (newest first):
-  Among the pieces of the pot: 40.
-  A pot lies by the road.
-  The search goes on...
-  Vamoh is entering the Beach, the sea breeze carries a hiss from the waves
-  The Prairie is left far behind.
-  The Prairie is left behind, bound for the Beach.
-  Vamoh feels the god walking ahead of him in a new land
-  The land ahead is unknown...
-  Vamoh prays a little before going on
-  A thin rest ( 7).
-Date: 2026-12-09 20:02
-Author's note: the legend of that pot say lies by tthe road, he is in the beach, no road, we need to modivy it to be more general
-```
-
-
-
-
-
-```
 Date: 2026-12-09 20:30
 Author's note: the names of the proofs are too large,  in the card i think juset with the enemy name (capitalized)  proof, is fine, also add a little space between the title and the text
 ```
