@@ -783,13 +783,14 @@ export const briefOf = (q) => q.kind === 'wanted' ? (q.target.boss ? `Boss hunt:
 
 export function beginOffer(giver) {
     const z = state.zone.current, cur = state.quest;
-    if (cur && cur.kind === 'seek' && cur.target.zone === z && cur.target.giver === giver) complete(cur);     // he came to ask for work: that errand is done
+    const came = !!(cur && cur.kind === 'seek' && cur.target.zone === z && cur.target.giver === giver);
+    if (came) complete(cur);     // he came to ask for work: that errand is done
     if (!canTake()) { run.questOffer = null; return false; }
     const oldMan = giver === 'inn' && z === 'las_Dunas';        // the old man of the Dunes inn: mostly artefact jobs, when there is one
     const pick = offerKind(oldMan ? 'oldman' : giver), hunt = pick === 'rare' || pick === 'boss';       // the two hunts are told apart in config.quests.offerKinds
     const q = makeQuest(hunt ? 'wanted' : pick === 'artefact' ? 'medusa' : pick, giver, giver === 'post' ? z : undefined, hunt ? pick : undefined);
     if (!q) { run.questOffer = null; return false; }
-    run.questOffer = { q, giver, hint: '' };
+    run.questOffer = { q, giver, hint: '', came };
     const name = wizardName();
     const tell = briefOf(q), pic = ` <img src='${art('scroll_' + scrollOf(q))}' style='height:1.3em;vertical-align:middle;image-rendering:pixelated'/>`;       // short line, the scroll (icon at the end) holds the details
     print(giver === 'inn' ? `<i>${oldMan ? 'The old man' : 'The innkeeper'} has a job for ${name}: ${tell}${pic}</i>`
@@ -856,7 +857,7 @@ export function decideOffer() {
         stats.count('quest.refused');
         return false;
     }
-    let accept = suits(o.q), line;
+    let accept = o.came || suits(o.q), line;       // he came asking for work: he takes what is offered (unless the god he obeys says no)
     if (o.hint) {
         if (obeys()) {
             accept = o.hint === 'accept';
@@ -867,7 +868,7 @@ export function decideOffer() {
             stats.count('quest.ignored');
         }
     } else {
-        line = `${name} thinks it over and ${accept ? 'takes the job' : 'turns it down'}`;
+        line = o.came ? `${name} takes the job he came for` : `${name} thinks it over and ${accept ? 'takes the job' : 'turns it down'}`;
     }
     if (accept && !offer(o.q)) { accept = false; line = `${name} has too much to do already and turns it down`; }
     print(`<i>${line}</i>`);

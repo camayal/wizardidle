@@ -3586,3 +3586,34 @@ no restrictive enterin, the wizard can enter, but battles can be though even wit
 
 Send this to thinker for analyses
 ```
+
+
+```
+Date: 2026-12-09 19:02
+Author's note: exit nudge shoudl be a golder angelical arrow  rather than an arch
+```
+
+```
+Game test
+Wizard: level 2, HP 28 / 28, gold 14, faith 19
+Zone: Desert, stage 7
+On the scene: nothing
+Speed x1
+Console (newest first):
+  Vamoh goes on through the Desert, looking for an inn that needs a hand
+  The rune stays where it lay.
+  Knowledge from the rune: avarice grows.
+  The rune is studied slowly...
+  The rune is read once more...
+  A rune waits to be read.
+  Something stirs ahead...
+  What is this? He wonders if it still works.
+  He marks the Desert tower on his map.
+  Vamoh goes on through the Desert, looking for an inn that needs a hand
+Date: 2026-12-09 19:48
+Author's note: when wizard set himlesf a questgoes to ta inn by himself to search for a quest, it is quite ilogic he reject the quest.
+
+(tower-top walking glitch, still open, kept below) i camputre this moment, wizard walked from the button to the top using the right side of the scene and apears walking on the top of the tower.
+```
+
+(dev 2026-12-09: inn-seeking rejection fixed; exit arrow sent to art-notes)

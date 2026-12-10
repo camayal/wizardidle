@@ -333,3 +333,5 @@ New achievements without an icon yet (53x53 picture layer, `logro_<name>.png` in
 - Achievement icon needed: logro_escort "Safe passage" (finish an escort); a traveller beside a road sign or a lantern is a thought.
 
 - **Riot torches, complete them now (author, 2026-12-09):** the author's four torches for the Crown tab of the Faith scroll (plans/MAIN_QUEST.md, art table row VII): unlit and lit states, finish the set so dev can wire the riot meter. The riot fills as mage hunters die and slows when the wizard spares them; four torches = four steps. Drop in the review drop, options first.
+
+- **Exit nudge (author, 2026-12-09):** the glow that shows when a nudge sends him through an exit (spellDoorGlow, 6 frames of 32x32, img/effects/spells/) should be a golden, angelical arrow, not an arch.
