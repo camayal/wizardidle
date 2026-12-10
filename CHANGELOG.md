@@ -1,5 +1,6 @@
 # Changelog
 
+- The console says the wizard's name less: when the line right above was his too, a routine journey line drops the name ("Hazum sees a shrine." then "Walks on..."). The name stays on the first line, after any other character's line, after two nameless lines in a row, and on every heavy beat (falls, quests, belief, divine lines, bosses, strangers).
 - Fixed: a wizard on an errand could pace between Swamp 4 and 5 forever (and the same in 11 other places). The quest route counted a border or bridge between two scenes the map marks Impossible, so it sent him to a scene whose only way on he could not take. The route now skips those links.
 - New art: the bare tree in Prairie 5 no longer has floating branches; they are joined to the trunk.
 - The map legend under the world map drops its explanatory 'Quest area' and 'Exact target' texts: only the active quest's line stays, with its marker (region square or X) and its name.

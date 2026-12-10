@@ -1307,6 +1307,25 @@ function animateNPC() {
 const DIVINE_HOLD_MS = 2600;
 let holdUntil = 0, held = [], holdTimer = 0;
 
+// Implicit subject: when the line right above was the wizard's too, a routine line drops his name
+// ("Hazum sees a shrine." then "Walks on..."). The name stays on the first line, after any other line
+// (an enemy, a stranger, a divine touch), after two nameless lines in a row, and on every heavy beat:
+// only the routine journey lines in ROUTINE can lose it. No narrative state beyond these two counters.
+const ROUTINE = /^ (?:sees (?!a stranger|the notice|a wanted)|finds (?:a|an|another|the same) (?!stranger)|walks on|is (?:searching|exploring)|takes the |opens the |breaks the |leaves the |comes back from the pier|walks out on the pier|has seen enough|feels the call of the road|wants to see other lands|enters a battle|starts a fight)/;
+let lastWasWizard = false, nameless = 0;
+function implicitSubject(data) {
+    const name = state.player && state.player.name;
+    const m = name && String(data).match(/^((?:<(?!b>)[^>]*>)*)<b>([^<]*)<\/b>(.*)$/s);
+    if (!m || m[2] !== name) { lastWasWizard = false; nameless = 0; return data; }
+    const plain = m[3].replace(/<[^>]*>/g, "");
+    if (lastWasWizard && nameless < 2 && ROUTINE.test(plain) && !/<b>/.test(m[3])) {
+        nameless++;
+        return m[1] + m[3].replace(/^\s*([a-z])/, (w, c) => c.toUpperCase());
+    }
+    lastWasWizard = true; nameless = 0;
+    return data;
+}
+
 function print(data, minor = false, release = false, cat = 'journey') {
     setLiveTime();
     if (run.simulation) return;
@@ -1322,6 +1341,7 @@ function print(data, minor = false, release = false, cat = 'journey') {
     }
 
     const con = el("consoleContent");
+    if (cat == 'journey' && !minor) data = implicitSubject(data);
 
     // The same line again, only the numbers changed (or nothing): the line on top is updated instead of added.
     const key = String(data).replace(/<[^>]*>/g, "").replace(/[0-9]+/g, "#");
