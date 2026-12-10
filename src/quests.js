@@ -31,7 +31,7 @@ import { PORTALS, PORTAL_OPENS_AT } from './data/portals.js';
 import { activatePortal, portalOn } from './secretRoutes.js';
 import { secondaryScrollHtml } from './ui/scrollCards.js';
 import { chapterOpen } from './story.js';
-import { flag, mainStep, pushText, completeStep, wallsClosed, mainTick, mainProgress, hasGoal, mainKill } from './mainQuest.js';
+import { defenceFight, flag, mainStep, pushText, completeStep, wallsClosed, mainTick, mainProgress, hasGoal, mainKill } from './mainQuest.js';
 
 const here = () => state.zone.current + state.zone.stage;
 const zoneName = (z) => zones[z].name;
@@ -466,6 +466,7 @@ const nudgeArrived = (t) => (t.scene ? here() === t.scene : state.zone.current =
 function mainTarget() {
     if (state.quest || byName[here()] === undefined) return null;
     const s = mainStep();
+    if (s && s.defend) return here() === s.defend.scene ? null : { scene: s.defend.scene };       // the camp under attack
     if (s && s.at) return here() === s.at ? null : { scene: s.at };       // a place to find: walk to its scene
     const zs = s && (s.enter ? [s.enter] : s.hunt ? s.hunt.zones : s.kills ? config.rampage.zones : null);
     if (!zs || zs.includes(state.zone.current)) return null;
@@ -524,6 +525,7 @@ export function eventPick() {
             return YesOrNot(config.quests.pTravelExplore, 0) ? 2 : 0;
         }
     }
+    if (!state.quest && defenceFight()) return 1;       // the camp is under attack (Chapter I, Path A): the next fight is the next wave
     if (state.quest && state.quest.phase === 'search' && startPhase(state.quest) === 'travel') state.quest.phase = 'travel';      // a detour took him out of the quest's zone
     if (!state.quest) { wish(); return 0; }
     const q = state.quest;

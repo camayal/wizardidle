@@ -38,6 +38,7 @@ const HOME_ZONE = { wagon: 'la_Pradera', shelter: 'el_Bosque', hut: 'el_Pantano'
 export const homeKind = () => main().home || '';
 export function setHome(kind) { main().home = kind; stats.count(`home.made.${kind}`); }
 export const showProp = (kind) => { const p = main().props || (main().props = []); if (!p.includes(kind)) p.push(kind); };
+export const hideProp = (kind) => { main().props = (main().props || []).filter((k) => k !== kind); };
 export const propShown = (kind) => (main().props || []).includes(kind);
 export const atHome = () => !!homeKind() && state.zone.current === HOME_ZONE[homeKind()];
 export const homeName = () => ({ wagon: "the caravan's camp", shelter: 'the old shelter', hut: "the shaman's hut" }[homeKind()] || 'home');
@@ -68,7 +69,10 @@ import { MAIN_STEPS, FIRST_STEP } from './data/mainSteps.js';
 import { beliefLevel } from './belief.js';
 import { stats } from './stats.js';
 import { config } from './config.js';
-import { printIn } from './ui/render.js';
+import { printIn, showStage } from './ui/render.js';
+import { run } from './runtime.js';
+import { enemySprites } from './data/enemies.js';
+import { pickRandomItem } from './utils.js';
 const print = (t) => printIn('quests')(t);      // looked up on use: render.js and this file import each other
 import { unlockRescuer } from './rescuers.js';
 import { openChapterOne, openChapterTwo } from './story.js';
@@ -92,6 +96,7 @@ function openStep(id) {
     if (s.kills) main().base = stats.get(s.kills.stat) || 0;
     if (s.explore) { main().seen = []; main().falls = 0; main().specials = 0; }
     main().count = 0;
+    if (s.defend) startDefence(s.defend);
     if (s.say) print(`<i>${s.say}</i>`);
     stats.count(`mainquest.step.${id}`);
     if (s.auto) completeStep();
@@ -100,11 +105,12 @@ function openStep(id) {
 export function mainProgress() {
     const s = mainStep();
     if (s && s.hunt) return { have: Math.min(main().count || 0, s.hunt.n), need: s.hunt.n };
+    if (s && s.defend) { const d = main().def || { waves: s.defend.waves, killed: 0 }; return { have: d.killed, need: d.waves.reduce((a, b) => a + b, 0) }; }
     if (s && s.explore) { const p = config.prologue; return { have: Math.min(exploreSeen(), p.zones) + Math.min(main().falls || 0, p.falls) + Math.min(main().specials || 0, p.rares), need: p.zones + p.falls + p.rares, percent: true }; }
     if (!s || !s.kills) return null;
     return { have: Math.max(0, (stats.get(s.kills.stat) || 0) - (main().base || 0)), need: config.rampage.count };
 }
-export const hasGoal = (s) => !!(s.escort || s.explore || s.enter || s.at || s.hunt || s.kills || s.shrine);      // a step with a goal has no push button
+export const hasGoal = (s) => !!(s.escort || s.defend || s.explore || s.enter || s.at || s.hunt || s.kills || s.shrine);      // a step with a goal has no push button
 // Called on each scene step (quests.js onStep): a step with a goal finishes itself when the goal is met.
 export function mainTick() {
     const s = mainStep();
@@ -125,12 +131,14 @@ function noteZone() {
 // He fell (combat.js): the Prologue counts it.
 export function mainFall() {
     const s = mainStep();
+    if (s && s.defend && main().def && inDefenceScene(s)) { failDefence(); return; }
     if (s && s.explore) { main().falls = (main().falls || 0) + 1; stats.count('mainquest.prologueFalls'); mainTick(); }
 }
 // A kill (quests.js onKill): a hunt goal counts it when he stands in one of its zones.
 export function mainKill(special) {
     const s = mainStep();
     if (s && s.explore && special) { main().specials = (main().specials || 0) + 1; stats.count('mainquest.prologueSpecials'); mainTick(); }       // a rare or a boss: the Prologue counts it
+    if (s && s.defend) defenceKill(s);
     if (s && s.hunt && s.hunt.zones.includes(state.zone.current)) { main().count = (main().count || 0) + 1; stats.count('mainquest.hunted'); mainTick(); }
 }
 // Fork 1 is decided by his personality, no player sign (decision 3): greedy takes the road (A, the caravan), curious the wilderness (B, the old shelter),
@@ -145,7 +153,9 @@ export function completeStep(pick) {
     main().done.push(cur.id);
     const d = cur.finish;       // what finishing gives: a picture in its scene, a mark on the map, a home, a console line
     if (d) {
+        if (d.unprop) hideProp(d.unprop);
         if (d.prop) showProp(d.prop);
+        if ((d.prop || d.unprop) && !run.simulation) showStage();       // the picture stands in the scene he is in
         if (d.mark) markOnMap(d.mark);
         if (d.home) setHome(d.home);
         if (d.say) print(`<i>${d.say.replace('{name}', wizardName())}</i>`);
@@ -167,4 +177,45 @@ export function pushStep() {
     if (!completeStep()) return false;
     stats.count('mainquest.pushed');
     return true;
+}
+
+// ---- Chapter I, Path A: the camp's defence (step `defend`) ----
+// Waves of ONE species of the zone (picked when the step opens, never rare), each wave a few enemies, fought in the camp's own scene. The fights are forced by
+// quests.js eventPick (defenceFight). All waves beaten: the step finishes (the camp is his home, the caravan unlocks). A fall in the camp: the camp is lost and he takes Path B.
+const inDefenceScene = (s) => state.zone.current + state.zone.stage === s.defend.scene;
+function startDefence(d) {
+    const family = pickRandomItem(zones[d.zone].enemies).toLowerCase();
+    const sprites = Object.keys(enemySprites).filter((k) => k.replace(/\d+$/, '') === family && !enemySprites[k].rare && !/^animalejo(2[7-9]|3[0-2])$/.test(k));
+    main().def = { species: pickRandomItem(sprites.join(',')), waves: d.waves, wave: 0, inWave: 0, killed: 0, announced: false };
+    stats.count('mainquest.defenceStarted');
+}
+// Called when an event is picked: while the camp is attacked and he stands there, the next fight is the species' (true), else false.
+export function defenceFight() {
+    const s = mainStep(), d = main().def;
+    if (!s || !s.defend || !d || !inDefenceScene(s)) return false;
+    if (!d.announced) { d.announced = true; print(`<i>Wave ${d.wave + 1} of ${d.waves.length} reaches the camp.</i>`); }
+    run.forceEnemy = d.species;
+    return true;
+}
+function defenceKill(s) {
+    const d = main().def;
+    if (!d || !inDefenceScene(s)) return;
+    d.killed++; d.inWave++;
+    stats.count('mainquest.defenceKills');
+    if (d.inWave < d.waves[d.wave]) return;
+    d.wave++; d.inWave = 0; d.announced = false;
+    stats.count('mainquest.defenceWaves');
+    if (d.wave >= d.waves.length) { stats.count('mainquest.defended'); completeStep(); return; }
+    print(`<i>Wave ${d.wave} is broken. The caravaners cheer, but more are coming.</i>`);
+}
+function failDefence() {
+    stats.count('mainquest.defenceFailed');
+    main().def = null;
+    hideProp('wagonAttack');
+    if (state.marks) state.marks = state.marks.filter((k) => k !== 'home_wagon@la_Pradera4');
+    setPath('B');
+    print(`<i>The camp is lost: the wagons burn and the caravaners scatter. ${wizardName()} will have to find another way to live in exile.</i>`);
+    if (!run.simulation) showStage();
+    main().done.push('defend');
+    openStep('bag');
 }

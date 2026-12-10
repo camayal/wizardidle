@@ -24,7 +24,7 @@ export const HOME_SCENES = {
 };
 export const canHome = (kind, scene) => (HOME_SCENES[kind] || []).includes(String(scene).toLowerCase());
 // The home prop that stands in this scene for him now (found in Chapter I), or '' (the plain scene).
-export const homeKindAt = (scene) => ['shelter', 'hut', 'wagon'].find((k) => propShown(k) && String(scene).toLowerCase() === HOMES[k].scene.toLowerCase() && canHome(k, scene)) || '';
+export const homeKindAt = (scene) => ['shelter', 'hut', 'wagon', 'wagonAttack'].find((k) => propShown(k) && String(scene).toLowerCase() === HOMES[k].scene.toLowerCase() && canHome(k, scene)) || '';
 // The door's centre in scene pixels (what a STREET_DOORS entry in ui/render.js needs).
 export const homeDoorX = (kind) => HOMES[kind].x + HOMES[kind].door;
 

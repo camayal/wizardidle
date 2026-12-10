@@ -406,7 +406,7 @@ function getEnemy(plain = false) {      // plain: a normal enemy only (a fight o
     fight.hydraCombat = false;
     const spectrum = plain || run.forceEnemy || run.forceBoss ? "" : pickSpectrum() || pickFragment();     // a secret spectrum of the Tundra (src/spectra.js) or a fragment of Etymos (src/fragments.js)
     if (spectrum) run.forceEnemy = spectrum;
-    if (!plain && !spectrum && (run.forceBoss || (YesOrNot(config.balance.pGetBoss, 0) && bossPool().length))) {
+    if (!plain && !spectrum && !(run.forceEnemy && !run.forceBoss) && (run.forceBoss || (YesOrNot(config.balance.pGetBoss, 0) && bossPool().length))) {
         setUpBoss();
     } else {
         setUpEnemy();
