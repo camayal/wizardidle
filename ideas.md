@@ -685,3 +685,4 @@ All scenes are tall now: short art archived in wizardidle-old-ideas/short-scenes
 - 2026-12-10 (dev): removed the hearth buff on a revive at home (events.js); it stays only when he rests at his home (events.js restAtHome/wakeUp).
 - 2026-12-10 (dev): game renamed The Wrong One on the start screen (index.html title0/title1/title2, layout.js title0). Not yet renamed: README, docs, footer, save/offline names, other 'Wizard Idle' headers in code comments.
 - 2026-12-10 (dev): footer on the start screen gets a second line 'by Carlos Maya' (index.html, footer moved up a little in layout.js).
+- 2026-12-10 (dev): travelGraph.route() flags jump points (layer change or portal hop); quests.questPath passes them; scrolls.drawQuestPath cuts the line into runs with a mouth circle at each cut. STILL OPEN: the line and the marker between two nodes are straight, so they cross unwalkable ground (underground); asked the author how to follow walkable ground. Untested in a browser.

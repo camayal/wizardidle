@@ -394,7 +394,7 @@ export function questPath() {
     let best = null, bestCost = Infinity;
     for (const t of targetStages(q)) { const c = travelCost(from, t); if (c < bestCost) { best = t; bestCost = c; } }
     if (!best) return null;
-    return route(from, best).map((p) => ({ layer: p.layer, x: p.x / SIZE, y: p.y / SIZE }));
+    return route(from, best).map((p) => ({ layer: p.layer, x: p.x / SIZE, y: p.y / SIZE, jump: p.jump }));
 }
 
 // ---- moving: travelling and searching (travel.js asks) ----

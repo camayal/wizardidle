@@ -240,7 +240,12 @@ function drawQuestPath(page){
     if (!path || !w) { svg.innerHTML = ""; return; }
     Object.assign(svg.style, { left: `${img.offsetLeft}px`, top: `${img.offsetTop}px`, width: `${w}px`, height: `${h}px` });
     svg.setAttribute("viewBox", `0 0 1 ${h / w}`);
-    const on = path.filter((p) => LAYER_PAGE[p.layer] == page);
+    // the way is cut at every jump (a mouth, stairs, a portal): one run of line before it, one after, so nothing is drawn across the gap
+    const runs = [];
+    for (const p of path) {
+        if (!runs.length || p.jump) runs.push([]);
+        runs[runs.length - 1].push(p);
+    }
     let html = "";
     const zoneAreas = questAreasFor(questAreaZone());
     for (const area of zoneAreas) {
@@ -248,7 +253,14 @@ function drawQuestPath(page){
         html += `<path d="${roundedAreaPath(area.points)}" fill="#d9271c" fill-opacity="0.16" stroke="#cf2116" stroke-opacity="0.5" stroke-width="0.004" stroke-linejoin="round"/>`;
     }
     // the dotted way is a developer option
-    if (DEV && on.length > 1) html += `<polyline points="${(SMOOTH_ROUTE ? smoothRoute(on) : on).map((p) => `${p.x.toFixed(4)},${p.y.toFixed(4)}`).join(" ")}" fill="none" stroke="#c0392b" stroke-width="0.008" stroke-dasharray="0.012 0.014" stroke-linecap="round" stroke-linejoin="round"/>`;
+    if (DEV) runs.forEach((run, i) => {
+        const on = LAYER_PAGE[run[0].layer] == page ? run : [];
+        if (on.length > 1) html += `<polyline points="${(SMOOTH_ROUTE ? smoothRoute(on) : on).map((p) => `${p.x.toFixed(4)},${p.y.toFixed(4)}`).join(" ")}" fill="none" stroke="#c0392b" stroke-width="0.008" stroke-dasharray="0.012 0.014" stroke-linecap="round" stroke-linejoin="round"/>`;
+        // where the line goes in (the run before a jump) and comes out (the run after one): a dark mouth ringed in red
+        const mouth = (p) => `<circle cx="${p.x.toFixed(4)}" cy="${p.y.toFixed(4)}" r="0.011" fill="#2a1a14" stroke="#c0392b" stroke-width="0.004"/>`;
+        if (on.length && i > 0) html += mouth(on[0]);
+        if (on.length && i < runs.length - 1) html += mouth(on[on.length - 1]);
+    });
     const goal = path[path.length - 1];
     if (!zoneAreas.length && LAYER_PAGE[goal.layer] == page && questNamesPlace()) html += `<image href="${art("map_quest_x")}" x="${goal.x - 0.018}" y="${goal.y - 0.018}" width="0.036" height="0.036" style="image-rendering:pixelated"/>`;      // the red-ink X (9 px of the 250 px map), centred on the goal
     svg.innerHTML = html;

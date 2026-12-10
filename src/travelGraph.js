@@ -150,8 +150,12 @@ function fillingsOnLeg(a, b) {
     return !stage || noFilling.has(stage.zone) ? 0 : dynamicScenes(legLength(a, b));
 }
 
+// `jump` marks a point he reaches by going through something rather than walking: a cave mouth or stairs that change the layer, or a portal.
+// The map's line does not run from the point before to this one; it ends in the entrance and begins again here.
+const isPortalHop = (n, m) => Object.values(SECRET_ROUTES).some((r) => r.portal && r.links.some(([x, y]) => (byName[x] === n && byName[y] === m) || (byName[x] === m && byName[y] === n)));
 function route(a, b) {
-    return routeIds(a, b).map((n) => { const [layer, x, y] = g.nodes[n]; return { layer, x, y }; });
+    const ids = routeIds(a, b);
+    return ids.map((n, i) => { const [layer, x, y] = g.nodes[n]; return { layer, x, y, jump: i > 0 && (g.nodes[ids[i - 1]][0] !== layer || isPortalHop(ids[i - 1], n)) }; });
 }
 
 // The graph IS the author's manual links (Modes > Travel, data/travel.json): Accessible and Difficult
