@@ -397,6 +397,22 @@ export function questPath() {
     return route(from, best).map((p) => ({ layer: p.layer, x: p.x / SIZE, y: p.y / SIZE, jump: p.jump }));
 }
 
+// What the wizard is heading for right now when it is not the priority quest (the map shows it as a blue X): the god's detour, or the main
+// story's pull while no errand is on. {label, scene} (scene '' when only a zone is meant: no X) or null.
+export function objective() {
+    const nt = nudgeTarget();
+    if (nt && !nudgeArrived(nt)) return { label: 'Following your hint', scene: nt.scene || '' };
+    const mt = !state.quest && mainTarget();
+    return mt ? { label: 'Following the story', scene: mt.scene || '' } : null;
+}
+// The map point {layer, x, y} of the objective's scene, or null.
+export function objectivePoint() {
+    const o = objective(), from = here();
+    if (!o || !o.scene || byName[from] === undefined || byName[o.scene] === undefined) return null;
+    const r = route(from, o.scene), p = r[r.length - 1];
+    return p ? { layer: p.layer, x: p.x / SIZE, y: p.y / SIZE } : null;
+}
+
 // ---- moving: travelling and searching (travel.js asks) ----
 
 // Where the quest steers: among the candidate stages, the one with the cheapest way to the target (null: none helps).

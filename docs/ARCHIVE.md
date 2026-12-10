@@ -4005,3 +4005,13 @@ Date: 2026-12-10 07:02
 Author's note: report quest console text are in the wrong voice,
 ```
 
+
+```
+Date: 2026-12-10 08:52
+Author's note: sometimes the player will be confused by the wizards actions specially when a quest is marked as priority but the wizard is just going around. I think it is nice in the map to have two infos:
+
+Mradis objective (or use another word): What is the current and the next event selected by the wizards. we can show a blue x for specific targets, for areas dont show anything
+Priority quest: as it is today
+
+considering you are revieing this, i see this text now is not following the standard size for scroll text, please do it.
+```

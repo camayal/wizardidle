@@ -17,7 +17,7 @@ import { consoleNotice, loadBackground } from './render.js';
 import { SCENE_ROWS } from '../data/sceneRows.js';
 import { stats } from '../stats.js';
 import { faithPageHtml, inventoryPageHtml, questsPageHtml, statsPageHtml } from './statsPages.js';
-import { questAreaZone, questCardHtml, questNamesPlace, questPath, godDrop, godMove, godOrder, isSecretAt } from '../quests.js';
+import { objective, objectivePoint, questAreaZone, questCardHtml, questNamesPlace, questPath, godDrop, godMove, godOrder, isSecretAt } from '../quests.js';
 import { pushStep } from '../mainQuest.js';
 import { DEV } from '../config.js';
 import { walkWay } from '../mapWalk.js';
@@ -226,6 +226,13 @@ function walkRun(run) {
     return out;
 }
 let keptRoute = null;
+// The wizard's own objective (the god's hint, the story's pull) is a blue X drawn in ink, no art needed.
+function blueX(page) {
+    const ob = objectivePoint();
+    if (!ob || LAYER_PAGE[ob.layer] != page) return "";
+    const r = 0.011, x = ob.x, y = ob.y;
+    return `<path d="M${x - r},${y - r} L${x + r},${y + r} M${x + r},${y - r} L${x - r},${y + r}" stroke="#2a5db0" stroke-width="0.006" stroke-linecap="round" fill="none"/>`;
+}
 function drawQuestPath(page){
     let svg = el("questPath");
     if (!svg) {
@@ -247,9 +254,10 @@ function drawQuestPath(page){
     if (path && spot) path = [{ layer: spot.layer, x: spot.x, y: spot.y }, ...(fromKept ? path.slice(1) : path)];
     if (path && !walking) keptRoute = path;
     const img = el("backMapa"), w = img.offsetWidth || parseFloat(img.style.width), h = img.offsetHeight || w;
-    if (!path || !w) { svg.innerHTML = ""; return; }
+    if (!w) { svg.innerHTML = ""; return; }
     Object.assign(svg.style, { left: `${img.offsetLeft}px`, top: `${img.offsetTop}px`, width: `${w}px`, height: `${h}px` });
     svg.setAttribute("viewBox", `0 0 1 ${h / w}`);
+    if (!path) { svg.innerHTML = blueX(page); return; }
     // the way is cut at every jump (a mouth, stairs, a portal): one run of line before it, one after, so nothing is drawn across the gap
     const runs = [];
     for (const p of path) {
@@ -274,6 +282,7 @@ function drawQuestPath(page){
     });
     const goal = path[path.length - 1];
     if (!zoneAreas.length && LAYER_PAGE[goal.layer] == page && questNamesPlace()) html += `<image href="${art("map_quest_x")}" x="${goal.x - 0.018}" y="${goal.y - 0.018}" width="0.036" height="0.036" style="image-rendering:pixelated"/>`;      // the red-ink X (9 px of the 250 px map), centred on the goal
+    html += blueX(page);
     svg.innerHTML = html;
 }
 
@@ -313,6 +322,7 @@ function placeMapLegend() {
     const map = el("backMapa");
     const em = parseFloat(el("scrollText").style.fontSize) || ui.em;
     el("mapLegend").style.top = `${parseFloat(map.style.top) + (map.clientHeight || map.width * 0.6) + em * 2.4}px`;
+    el("mapLegend").style.fontSize = `${em}px`;      // the same size as the rest of the scroll text
 }
 function updateMapLegend() {
     const legend = el("mapLegend");
@@ -332,6 +342,13 @@ function updateMapLegend() {
             if (card) card.addEventListener("click", () => card.remove(), { once: true });
         });
         legend.append(activeQuest);
+    }
+    const ob = objective();      // second info: what he is heading for now when it is not the priority quest
+    if (ob) {
+        const line = document.createElement("div");
+        line.className = "mapObjective";
+        line.innerHTML = (ob.scene ? "<b class='mapBlueX'>✕</b> " : "") + `Objective: ${ob.label}`;
+        legend.append(line);
     }
 }
 document.addEventListener("DOMContentLoaded", () => el("backMapa").addEventListener("load", () => {

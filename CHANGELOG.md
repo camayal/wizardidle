@@ -1,4 +1,5 @@
 # Changelog
+- Map: a second info besides the priority quest. When the wizard follows something else (your hint toward an exit or a mouth, or the story's pull while no errand is on) the map shows "Objective: ..." under the quest line, with a blue X on the spot when it is a specific scene (nothing for a whole area). The legend text also uses the same size as the rest of the scroll.
 - Quests: the console line when a hunt is done now speaks of the wizard ("Krekhed has done the hunt, and sets out to report it at the hunters' guild") instead of giving an order.
 - Forest, stage 6: the tree beside the tower no longer shows stray root pieces over the tower's base.
 - A touch on a spot behind the walking wizard is ignored whichever way he walks: before, the check assumed he always walked towards the right of the picture, so it failed when he walked back (to the left) and the nudge still went through.
