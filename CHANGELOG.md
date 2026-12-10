@@ -1,4 +1,5 @@
 # Changelog
+- The start screen footer now credits the author under the tagline: "by Carlos Maya".
 - New name, The Wrong One: the start screen now reads THE (small, above), Wrong (the same gothic letters with the red W) and ONE (small, where IDLE was); the browser tab says The Wrong One. The position of THE is a first guess, to be tuned on screen.
 - Revivals rebuilt around "the player revives or he does not". Your touch is always the mysterious healer (the hooded one and the cabin), except during the Path A and C quests, when the caravan's people or the shaman take his place. When you do not click (neglected revival): the caravan lifts him in the Prairie, deserts, dunes and beach, the shaman in the Forest, Swamp and Tundra (both only once unlocked, Path A or C done or found and paid; no more "always" for those paths), the gravedigger always in the Castle, a ghost only once the world has an echo; anywhere else he gets up alone, weak. The shaman heals him where he lies and leaves; the caravan is as before.
 - The final scroll no longer mentions the caravan or the shaman: they are extra ways to revive, not part of the story text.

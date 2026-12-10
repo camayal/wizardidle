@@ -393,7 +393,7 @@ function layoutPortrait(){
     setStyles("labelInputName", { fontSize: button * 0.5, width: s * 1.085, left: s * 0.03, top: H * 0.45 });
     setStyles("inputName", { fontSize: button * 1.5, width: s * 1.085, top: H * 0.5 });
     setStyles("startBtn", { width: startBtnW, height: button * 1.5, left: ((s * 1.085 - parseInt(startBtnW)) / 2), top: H * 0.7 });
-    setStyles("footer", { fontSize: button * 0.6, left: s * 0.1, top: H * 0.9 });
+    setStyles("footer", { fontSize: button * 0.6, left: s * 0.1, top: H * 0.88 });
 
     // scroll and map
     const scrollTop = fullScroll ? H * 0.02 : s * 0.02;
