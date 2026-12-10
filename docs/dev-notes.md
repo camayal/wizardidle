@@ -131,8 +131,3 @@ Date: 2026-12-10 07:02
 Author's note: report quest console text are in the wrong voice,
 ```
 
-```
-Date: 2026-12-10 07:04
-Author's note: divine nudges should be ignore when when the wizard strted moving and the hotspot is behing him.
-```
-

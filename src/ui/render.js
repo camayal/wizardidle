@@ -464,8 +464,9 @@ function cancelWalkOut() {
 // Is this x (scene px, as the player sees the scene) behind the walking wizard? A touch there is no nudge.
 function behindWizard(x) {
     if (!loop.isRunning("walkPJ")) return false;
-    const cx = 32 + (ui.wizardOffset || 0) + 16, left = (ui.facing || 1) >= 0;
-    return left ? x < cx : x > 256 - cx;
+    const mirror = (ui.facing || 1) < 0, c = 32 + (ui.wizardOffset || 0) + 16;       // his centre in his canvas, and what the player sees of it
+    const cx = mirror ? 256 - c : c, goesRight = (ui.walkDir || 1) * (mirror ? -1 : 1) > 0;      // a walk back (walkDir -1) goes the other way on screen
+    return goesRight ? x < cx : x > cx;
 }
 
 // The way back: he walks out to the left, the scene changes, and he comes in from the left (the

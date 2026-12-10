@@ -336,4 +336,3 @@ New achievements without an icon yet (53x53 picture layer, `logro_<name>.png` in
 
 - **Exit nudge (author, 2026-12-09):** the glow that shows when a nudge sends him through an exit (spellDoorGlow, 6 frames of 32x32, img/effects/spells/) should be a golden, angelical arrow, not an arch.
 
-- **Tower tree clipped (author, 2026-12-10, scene el_Bosque6, the Forest's stage 6 with the Tower in view):** a tree below the tower is clipped wrongly (cut off or overlapping the tower's base). Check the picture and fix the clipping. Drop in the review drop.

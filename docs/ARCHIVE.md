@@ -3951,3 +3951,13 @@ Date: 2026-12-10 07:05
 Author's note: this tower has a tree below incorrectly clipped
 ```
 (handed to the artist 2026-12-10, docs/art-notes.md)
+
+## art-notes (done 2026-12-10)
+- **Tower tree clipped (author, 2026-12-10, scene el_Bosque6, the Forest's stage 6 with the Tower in view):** a tree below the tower is clipped wrongly (cut off or overlapping the tower's base). Check the picture and fix the clipping. Drop in the review drop.
+  -> done: stray roots removed, review drop el_bosque6_a.png
+
+```
+Date: 2026-12-10 07:04
+Author's note: divine nudges should be ignore when when the wizard strted moving and the hotspot is behing him.
+```
+(done 2026-12-10: render.js behindWizard uses ui.walkDir)

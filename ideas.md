@@ -695,3 +695,5 @@ All scenes are tall now: short art archived in wizardidle-old-ideas/short-scenes
 - 2026-12-10 (dev): render.js implicitSubject ROUTINE widened to the quest exploring lines and zone leaving/entering; only lines of the journey category feed the rule (rest, divine and quest lines neither reset nor count), so a named line after those is expected. Untested in a browser.
 
 - 2026-12-10 (dev): travelGraph.js destinations: from a district stage (the hunters' hut) with the Town walled, only Prairie stages are offered (author). Moves inside the hut's zone are untouched; untested in a browser.
+
+- 2026-12-10 (dev): render.js behindWizard now uses ui.walkDir (a walk back goes the other way on screen). If it still fails, the case is a nudge while he is NOT walking (a fade, an animation): the check only runs while the walk loop runs. Untested in a browser.
