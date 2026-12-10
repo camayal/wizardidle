@@ -70,26 +70,6 @@ Author's note: I think the journal way to have the console is not good, it is qu
 
 
 ```
-Game test
-Wizard: level 1, HP 13 / 13, gold 24, faith 52
-Zone: Prairie, stage 3
-Background: filling_la_pradera_la_pradera3_la_pradera5_2
-Filling scene: filling_la_pradera_la_pradera3_la_pradera5_2
-Region: la_Pradera, off-road leg (la_Pradera3 to la_Pradera5), 67% along it
-Floor: pradera_floor_off_2
-Props (2): pradera_prop_tall_flowers at x52, y58; pradera_prop_sapling at x149, y54
-Made: yes; wizard seed 1707589254
-On the scene: nothing
-Speed x1
-Console (newest first):
-  On, along the road...
-  Krekhed advances through the Prairie
-  The road is still waiting.
-Date: 2026-12-09 20:48
-Author's note: props need improvmeent, far forrests or grasses are clipled
-```
-
-```
 Date: 2026-12-09 20:51
 Author's note: past quest needs a little more margin on the left and probally on the right
 ```
