@@ -3,7 +3,7 @@
 <!-- <html manifest="cache.appcache"> -->
     <head>
     <meta charset="utf-8"/>
-    <title>Wizard Idle</title>
+    <title>The Wrong One</title>
     <meta name="robots" content="noindex">
     <link rel="manifest" href="manifest.json">
     <meta name="mobile-web-app-capable" content="yes">
@@ -284,7 +284,7 @@
                 font-family: munroregular;
                 z-index: 99999;
             }
-            #main, #propsCanvas, #backPropCanvas, #spellCanvas, #overlayCanvas, #console, #backConsole, #marco, #esceneCanvas, #pjCanvas, #npcCanvas, #heading, #xpbar, #btn1, #btn2, #btn3, #btn4, #btn5, #btn6, #toolbarToggle, #pjName, #xpPlate, #XPprogressBar, #indicadores, #statusText, #launcher, #fondoLauncher, #inputName, #labelInputName, #nubes,  #startBtn, #textStartBtn, #title1, #title2, #footer, #scroll, #scrollBackCenter, #scrollBackUp, #scrollBackDown, #btnClose, #scrollText, #hotspotLayer, #pjDivineBtn, #npcDivineBtn, #centerDivineBtn, #backMapa, #bocadilloMapa, #pjMapa {
+            #main, #propsCanvas, #backPropCanvas, #spellCanvas, #overlayCanvas, #console, #backConsole, #marco, #esceneCanvas, #pjCanvas, #npcCanvas, #heading, #xpbar, #btn1, #btn2, #btn3, #btn4, #btn5, #btn6, #toolbarToggle, #pjName, #xpPlate, #XPprogressBar, #indicadores, #statusText, #launcher, #fondoLauncher, #inputName, #labelInputName, #nubes,  #startBtn, #textStartBtn, #title0, #title1, #title2, #footer, #scroll, #scrollBackCenter, #scrollBackUp, #scrollBackDown, #btnClose, #scrollText, #hotspotLayer, #pjDivineBtn, #npcDivineBtn, #centerDivineBtn, #backMapa, #bocadilloMapa, #pjMapa {
                 position: absolute;
             }
 
@@ -298,7 +298,7 @@
                 padding: 0;
             }
 
-            #inputName, #labelInputName, #title1, #title2, #startBtn, #realKillBtn, #footer, #btnClose {
+            #inputName, #labelInputName, #title0, #title1, #title2, #startBtn, #realKillBtn, #footer, #btnClose {
                 z-index: 101;
             }
 
@@ -350,7 +350,7 @@
                 color: #7F0000;
             }
 
-            #title2{
+            #title0, #title2{
                 /* text-shadow: 0.04em 0.04em 0.1em white; */
                 font-family: munroregular;
             }
@@ -635,8 +635,9 @@
 
     <img id="nubes" class="initialHidden" src="img/ui/nubes.png"/>
     <div id="launcher" class="initialHidden">
-        <span class="goticFont" id="title1">Wizard</span>
-        <span id="title2">IDLE</span>
+        <span id="title0">THE</span>
+        <span class="goticFont" id="title1">Wrong</span>
+        <span id="title2">ONE</span>
         <img id="fondoLauncher" src="img/ui/initBack.png"/>
         <label id="labelInputName" for="inputName">What is the wizard's name?</label>
         <input id="inputName" type="text" name="name" value="" maxlength="12">
