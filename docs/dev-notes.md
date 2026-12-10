@@ -67,3 +67,29 @@ Dev check 2026-12-08, by reading: zones el_Castillo, el_Duenon and la_Gruta do p
 Date: 2026-12-09 19:51
 Author's note: I think the journal way to have the console is not good, it is quite long, repetitive and very slow to read, remove that, come back to one line per event, if the event repeeats identically, just with changes in number, we can update the event changing the number, we need to avoid putting the same message multiple times in sequence.
 ```
+
+```
+Date: 2026-12-09 20:01
+Author's note: kill rares and also bosses should give some faith, they  are actually other gods worshipers, enemy or the player
+```
+
+```
+Game test
+Wizard: level 4, HP 38 / 60, gold 96, faith 76
+Zone: Beach, stage 4
+On the scene: nothing
+Speed x1
+Console (newest first):
+  Among the pieces of the pot: 40.
+  A pot lies by the road.
+  The search goes on...
+  Vamoh is entering the Beach, the sea breeze carries a hiss from the waves
+  The Prairie is left far behind.
+  The Prairie is left behind, bound for the Beach.
+  Vamoh feels the god walking ahead of him in a new land
+  The land ahead is unknown...
+  Vamoh prays a little before going on
+  A thin rest ( 7).
+Date: 2026-12-09 20:02
+Author's note: the legend of that pot say lies by tthe road, he is in the beach, no road, we need to modivy it to be more general
+```

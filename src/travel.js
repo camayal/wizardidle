@@ -316,14 +316,13 @@ function visitPier(onArrive) {
 // or because a quest steers him there. On the top, the portal room is a choice only for usePortal; goUp takes him back down.
 function randomPool(origin, list) {
     if (portalAtBase(origin)) return list.filter((o) => o !== portalAtBase(origin).top);
-    if (isPortalTop(origin) && run.portalTrip !== 'portal') return list.filter((o) => o !== PORTAL_ROOM);
+    if (isPortalTop(origin)) return list.filter((o) => o !== PORTAL_ROOM);      // the portal is used only on a route (steer), never by a random pick
     return list;
 }
-// The step a portal event forces: up to the top from its base, through the portal from the top; null otherwise.
+// The step the goUp event forces: up to the top from its base; null otherwise.
 function portalForced(origin, list) {
     const b = portalAtBase(origin), t = run.portalTrip;
     if (b && t && list.includes(b.top)) return b.top;
-    if (isPortalTop(origin) && t === 'portal' && list.includes(PORTAL_ROOM)) return PORTAL_ROOM;
     return null;
 }
 

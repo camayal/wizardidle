@@ -212,7 +212,6 @@ function travelsSection() {
         line('Trips through a portal', n(stats.get('portal.trips'))) +
         line('Walked up a sleeping portal', n(stats.get('portal.asleepVisits'))) +
         line('Climbed a portal tower to look', n(stats.get('portal.goUpEvents'))) +
-        line('Went up to use a portal', n(stats.get('portal.useEvents'))) +
         line('Portal quests begun', n(stats.get('portal.questsStarted'))) +
         (stats.get('explore.pier') ? line('Walks out on the pier', n(stats.get('explore.pier'))) : '') +
         (stats.get('travel.crossingFights') ? line('Stopped on the road (won/lost)', `(${n(stats.get('travel.crossingWon'))}/${n(stats.get('travel.crossingLost'))})`) : '') +
