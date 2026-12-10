@@ -425,6 +425,8 @@ function itemCard(key) {
             : a.name.includes(': trophy') ? 'The trophy of a boss he hunted. He carries it only until he reports at the hunters\' guild, where it is hung on the trophy wall.'
             : 'The proof of a rare he hunted, kept in a small container. He carries it only until he reports at the hunters\' guild, which pays him for it.';
     }
+    const carriedName = /^(.*): (trophy|proof) for the guild$/.exec(name);       // the list says 'Enemy: proof for the guild'; the card only 'Enemy proof'
+    if (carriedName) name = `${carriedName[1].charAt(0).toUpperCase()}${carriedName[1].slice(1)} ${carriedName[2]}`;
     return secondaryScrollHtml({ sprite, title: name, text });
 }
 

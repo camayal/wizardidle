@@ -1313,7 +1313,7 @@ function print(data, minor = false, release = false, cat = 'journey') {
     if (run.simulation) return;
     if (prefs['line_' + cat] === false) return;
     if (minor && !prefs.fightLines) return;
-    data = journalize(data);      // journal style (src/journal.js): one line in, one line out
+    if (prefs.journal) data = journalize(data);      // journal style (src/journal.js): one line in, one line out
     if (prefs.readTime && !minor && (cat == 'journey' || cat == 'quests' || cat == 'dreams')) {     // time to read: 55 ms per character (about 220 words a minute) counted from the print, so the next step waits for the whole line; at most 12 s a line
         const chars = String(data).replace(/<[^>]*>/g, '').length;
         if (chars > 40) loop.holdForReading(Math.min(12000, chars * 55));

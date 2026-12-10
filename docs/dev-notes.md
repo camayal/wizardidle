@@ -202,3 +202,25 @@ Console (newest first):
 Date: 2026-12-09 21:11
 Author's note: wizardds was walking from the south side of the river to the other side, so I was expecting to walk on the south wooden bridge he never did, this is a long term problem reported so long ago, check why
 ```
+
+```
+Game test
+Wizard: level 4, HP 50 / 60, gold 46, faith 208
+Zone: Prairie, stage 5
+Background: la_Pradera5
+On the scene: nothing
+Speed x1
+Console (newest first):
+  Krekhed is entering the Prairie,
+  The Beach is left far behind.
+  Away from the Beach, toward the Prairie.
+  The land ahead is unknown...
+  Krekhed sees something interesting and goes on into the Beach
+  Krekhed thanks the heavens quietly
+  A thin rest ( 10).
+  The night passes.
+  Sleep comes under the open sky.
+  A rest is due.
+Date: 2026-12-09 22:17
+Author's note: the tree has some floating branches
+```
