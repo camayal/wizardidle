@@ -3927,3 +3927,27 @@ Date: 2026-12-10 07:06
 Author's note: the rule  for removing the name when no important hthings are happening appaerntly is not working all the times, could you check the rules of that
 ```
 (done 2026-12-10: ROUTINE in render.js implicitSubject widened)
+
+```
+Game test
+Wizard: level 9, HP 146 / 147, gold 933, faith 799
+Zone: Forest, stage 6
+Background: el_Bosque6
+On the scene: nothing
+Speed x1
+Loop: {"frozen":0,"frozenFor":0,"simulated":false,"speed":1,"hidden":false,"clocks":[{"name":"watchdog","ms":5000,"dueIn":3073},{"name":"silence","ms":60000,"dueIn":39073},{"name":"event","ms":1500,"dueIn":-566}]}; last event changeLocality, step 0
+Console (newest first):
+  Mradis keeps the hunt's proof close and goes on through the Forest, to report at the guild
+  Mradis is entering the Forest,
+  Mradis has left the Prairie behind
+  Mradis sets out to leave the Prairie, bound for the Forest
+  Mradis walks on through the Prairie with the proof of the hunt in his bag, bound for the hunters' guild
+  Mradis thanks the heavens quietly
+  Mradis couldn't rest well ( 0)
+  Mradis sleeps
+  Mradis looks for a safe place to rest
+  Mradis feels a pull and follows it. He turns toward the tundra.
+Date: 2026-12-10 07:05
+Author's note: this tower has a tree below incorrectly clipped
+```
+(handed to the artist 2026-12-10, docs/art-notes.md)
