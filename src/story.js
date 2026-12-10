@@ -14,7 +14,6 @@ const print = printIn('journey');      // the console category (Settings: Text i
 import { counterText, scrollClose, scrollOpen } from './ui/scrolls.js';
 import { el } from './ui/dom.js';
 import { beliefLevel } from './belief.js';
-import { mainPath } from './mainQuest.js';
 
 //////////////////////////////////////////////////////////
 //██╗  ██╗██╗███████╗████████╗ ██████╗ ██████╗ ██╗   ██╗//
@@ -27,19 +26,18 @@ import { mainPath } from './mainQuest.js';
 // The story: one entry per level that has a chapter or a story event.
 
 // text "NA" means the level only runs an event, without showing a chapter scroll.
-// Chapter I (docs/STORY.md): <place> by where he stands, <path> by Fork 1, <faith> by his belief. <echo> (a repeated loop) waits for the loops.
+// Chapter I (docs/STORY.md): <place> by where he stands, <faith> by his belief. <echo> (a repeated loop) waits for the loops.
 const PLACE = { open: ['la_Pradera'], wild: ['el_Bosque', 'el_Pantano'], cold: ['la_Tundra'], hot: ['el_Desierto', 'las_Dunas'], deep: ['la_Mina', 'la_Cueva', 'la_Gruta'], walls: ['la_Ciudad', 'el_Poblado', 'el_Castillo', 'la_Torre'] };
 const FAITH_LABEL = { devout: 'Devout', believer: 'Believer', doubter: 'Doubter', atheist: 'Atheist' };
-const PATH_LABEL = { A: 'Road', B: 'Wilderness', C: 'Shaman' };
 
 // The scroll text of a chapter (src/data/chapterTexts.js): the title, then the paragraphs with their slots filled from where he stands (place), his belief
-// (faith), his Fork 1 path (path) and whether the world has been erased before (echo), and {name}, {zone}, {loop}... from the game.
+// (faith) and whether the world has been erased before (echo), and {name}, {zone}, {loop}... from the game.
 function chapterHtml(key) {
     const c = CHAPTER_TEXTS[key];
     if (!c) return '';
     const kind = Object.keys(PLACE).find((k) => PLACE[k].includes(state.zone.current)) || 'open';
     const echo = world.erasures && world.erasures.length > 0;
-    const pick = { place: kind, faith: FAITH_LABEL[beliefLevel()] || 'Believer', path: PATH_LABEL[mainPath()] || 'Wilderness', echo: echo ? 'echo' : 'normal' };
+    const pick = { place: kind, faith: FAITH_LABEL[beliefLevel()] || 'Believer', echo: echo ? 'echo' : 'normal' };
     const zone = zones[state.zone.current];
     const shrine = zones[state.story && state.story.shrineZone];
     const fill = (t) => t.replace(/⟨(\w+)⟩/g, (whole, k) => {

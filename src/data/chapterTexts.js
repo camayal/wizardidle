@@ -2,8 +2,8 @@
 // texts live: the game (src/story.js chapterHtml) and the Texts dev mode (src/dev/texts.js) both read it.
 // docs/STORY.md keeps the design (prophecy, decisions, console beats, the notes for the code).
 // A paragraph can hold slots: {name} {zone} {shrineZone} {staffName} {loop} (filled by src/ui/text.js markup) and
-// <place> <faith> <path> <echo> written with angle brackets ⟨like this⟩, filled from `slots` by the variant that fits
-// (place: open/wild/cold/hot/deep/walls; faith: Devout/Believer/Doubter/Atheist; path: Road/Wilderness/Shaman; echo: normal/echo).
+// <place> <faith> <echo> written with angle brackets ⟨like this⟩, filled from `slots` by the variant that fits
+// (place: open/wild/cold/hot/deep/walls; faith: Devout/Believer/Doubter/Atheist; echo: normal/echo).
 // A slot variant of '' prints nothing.
 
 export const CHAPTER_TEXTS = {
@@ -33,7 +33,7 @@ export const CHAPTER_TEXTS = {
         paras: [
             "⟨place⟩ has taught him what the Tower never did: hunger, fear, the weight of a staff swung in anger.",
             "He talks to you at night. Small things. The cold. The slimes. Why Midas read the sentence himself, and never once looked at him.",
-            "⟨path⟩ ⟨echo⟩",
+            "Every time he falls, a hooded healer carries him to a cabin he can never find again. He never sees the healer's face. ⟨echo⟩",
             "⟨faith⟩",
         ],
         slots: {
@@ -44,11 +44,6 @@ export const CHAPTER_TEXTS = {
                 ["hot", "The burning sand"],
                 ["deep", "The dark under the earth"],
                 ["walls", "Every locked door"],
-            ],
-            path: [
-                ["Road", "Every time he falls, he wakes by the caravan's fire, under someone else's blanket. The drivers only shrug: he was here at dawn."],
-                ["Wilderness", "Every time he falls, a hooded healer carries him to a cabin he can never find again. He never sees the healer's face."],
-                ["Shaman", "Every time he falls, he wakes in the shaman's hut, smoke in his hair. The spirits are not done with him, the shaman says."],
             ],
             echo: [
                 ["normal", ""],

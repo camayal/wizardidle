@@ -63,3 +63,65 @@ Dev check 2026-12-08, by reading: zones el_Castillo, el_Duenon and la_Gruta do p
 
 - Tower-top walk glitch (author, 2026-12-09, Desert): the wizard walked from the bottom to the top of a portal tower using the right side of the scene and showed walking on top of the tower. Dev could not find it by reading (door spots Desierto6 x118-138, Desierto7 x142-188); needs the scene and a screenshot.
 
+
+```
+Game test
+Wizard: level 10, HP 166 / 166, gold 1993, faith 475
+Zone: Desert, stage 2
+Background: el_Desierto_taberna
+On the scene: stranger_hunter
+Speed x1
+Console (newest first):
+  The innkeeper has a job for Krekhed: Study
+  Krekhed turns to his next errand and will defeat cuboq of the Swamp.
+  Krekhed comes to the inn of the Desert asking for work, and the host looks him up and down. A good measure of experience for the road.
+  Krekhed levels up
+  Krekhed enters an inn
+  Krekhed wants to rest
+  Krekhed keeps combing the Desert for what his quest asks.
+  Krekhed goes on through the Desert, looking for an inn that needs a hand
+  Takes the bag and finds 72
+  Sees a bag
+Date: 2026-12-09 23:30
+Author's note: still some moments with alot of name repetition
+```
+
+```
+Date: 2026-12-09 23:36
+Author's note: error in chapter one text, 
+
+Every time he falls, he wakes by the caravan, no, it is in the healer cabin, recover the old text. byt this point the caravan is not even a thing, same as shaman
+```
+
+```
+Game test
+Wizard: level 11, HP 60 / 184, gold 2289, faith 431
+Zone: Prairie, stage 7
+Background: filling_el_poblado_bridge_south_el_poblado1_1
+Filling scene: filling_el_poblado_bridge_south_el_poblado1_1
+Region: el_Poblado, road leg (bridge_south to el_Poblado1), 50% along it
+Floor: poblado_floor_1
+Props (2): poblado_prop_front_sacks at x40, y87 (in front); poblado_prop_sack_bucket at x36, y45
+Made: yes, with a front layer; wizard seed 1707589254
+Crossing: filling_la_pradera_el_poblado1_la_pradera7_1* (* filling)
+On the scene: nothing
+Speed x1
+Console (newest first):
+  Krekhed left the Town
+  Leaves the Town behind, the trail of cuboq leads to the Swamp
+  Krekhed is entering the Town,
+  Krekhed has left the Prairie behind
+  Crusub the Tocand was defeated and looted 54
+  Krekhed cast arcane blast ( 32) - 0
+  Crusub the Tocand attacks ( 29)
+  Krekhed attacks with arcane blast ( 29) - 19
+  Crusub the Tocand attacks ( 29)
+  Krekhed casts a healing spell and restores ( 14)
+Date: 2026-12-09 23:51
+Author's note: bucket and sac are over the wall, in the poblado props cannot go that high
+```
+
+```
+Date: 2026-12-10 05:43
+Author's note: when wizard is exploring in a given region we dont need to show the red dooted line in the map
+```
