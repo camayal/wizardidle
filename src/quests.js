@@ -1064,7 +1064,7 @@ function mainCardHtml() {
     const s = mainStep();
     if (!s) return '';
     const p = mainProgress();
-    return `<br><span class='subtitles'>${s.chapter}</span><br><div class='questRow'><div class='questText'><b>${s.title}</b><br>${s.text}${p && !p.percent ? `<br>${p.have} of ${p.need}` : ''}<br><small>${s.whisper}</small></div>` +
+    return `<br><span class='subtitles'>${s.chapter}</span><br><div class='questRow'><div class='questText'><b>${s.title}</b><br>${s.text}<br><small>${s.whisper}</small></div>` +
         (hasGoal(s) ? '' : `<button class='orderBtn' data-quest='main:push' title='${pushText()}'>${pushText()}</button>`) + `</div>${p ? chapterBarHtml(Math.min(1, p.have / p.need)) : ''}`;
 }
 export function scrollHtml() {

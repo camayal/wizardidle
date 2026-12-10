@@ -701,3 +701,5 @@ All scenes are tall now: short art archived in wizardidle-old-ideas/short-scenes
 - 2026-12-10 (dev): dev-notes check: archived three notes already fixed (console names, chapter I text, map line); the "report quest voice" note was vague, I changed the "Hunt done: report to the guild" line (quests.js) to third person; if another line was meant, the author names it. Still open: Poblado props (bucket and sacks) too high over the wall (needs the prop height limits in the poblado scenes). Untested in a browser.
 
 - 2026-12-10 (dev): map objective (quests.js objective/objectivePoint, scrolls.js blueX + legend line). It only covers the god's hint and the main story pull, since those are the only times he steers away from the priority quest; a plain explore or a quest search shows nothing. If he should name more (resting at the inn, shopping), those events are random per tick with no stored target, so it would need the picker to choose ahead. Untested in a browser.
+
+- 2026-12-10 (dev): Chapter I bar is path-wide (mainQuest.js chapterWide, CHAPTER_PATHS); other chapters keep their per-step bar. Falling from A to B restarts the bar on B's units. Untested in a browser.

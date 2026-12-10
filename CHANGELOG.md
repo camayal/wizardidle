@@ -1,4 +1,5 @@
 # Changelog
+- Chapter I: the quest card no longer prints "2 of 10"; the progress bar now covers the whole road of each path. A: the escort counts three (meeting the stranger, taking him, reaching the camp) and every enemy of the defence one more. B: ten hunts, then finding the shelter. C: finding the hut, then the shaman's materials.
 - Map: a second info besides the priority quest. When the wizard follows something else (your hint toward an exit or a mouth, or the story's pull while no errand is on) the map shows "Objective: ..." under the quest line, with a blue X on the spot when it is a specific scene (nothing for a whole area). The legend text also uses the same size as the rest of the scroll.
 - Quests: the console line when a hunt is done now speaks of the wizard ("Krekhed has done the hunt, and sets out to report it at the hunters' guild") instead of giving an order.
 - Forest, stage 6: the tree beside the tower no longer shows stray root pieces over the tower's base.

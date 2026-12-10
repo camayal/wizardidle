@@ -34,7 +34,7 @@ import * as secretRoutes from './secretRoutes.js';
 import { isPortalTop, portalAtBase } from './secretRoutes.js';
 import { connectorsBetween, destinations, moves } from './travelGraph.js';
 import { gateDoors, towerStairFloor } from './data/connectors.js';
-import { questHomeSpot, homeKind, atHome, homeName, startHomeBuff, flag } from './mainQuest.js';
+import { questHomeSpot, homeKind, atHome, homeName, startHomeBuff, flag, noteMet } from './mainQuest.js';
 import { beliefMoment, isAtheist, isDoubting, shrineChance } from './belief.js';
 import { faithChange } from './faith.js';
 import { ownPrayer } from './milestones.js';
@@ -394,7 +394,7 @@ function readBoard() {
 // The lost caravaner (Chapter I, path A): he says he lost his caravan, the wizard takes him; the escort quest starts and he walks behind the wizard.
 function meetCaravaner() {
     run.multipleEventsCounter += 1;
-    if (run.multipleEventsCounter == 1) { print(`<i>The stranger says he lost his caravan and cannot find the way back to the camp</i>`); return; }
+    if (run.multipleEventsCounter == 1) { noteMet(); print(`<i>The stranger says he lost his caravan and cannot find the way back to the camp</i>`); return; }
     print(`${wizardName()} offers to walk him back to the camp`);
     const who = state.npc;
     endEvent();

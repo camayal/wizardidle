@@ -101,6 +101,7 @@ function openStep(id) {
     if (s.kills) main().base = stats.get(s.kills.stat) || 0;
     if (s.explore) { main().seen = []; main().falls = 0; main().specials = 0; }
     main().count = 0;
+    main().met = false;
     if (s.defend) startDefence(s.defend);
     if (s.say) print(`<i>${s.say}</i>`);
     stats.count(`mainquest.step.${id}`);
@@ -109,6 +110,40 @@ function openStep(id) {
 // What a goal asks (kill counts): { have, need } or null. The need is a placeholder in config.js.
 export function mainProgress() {
     const s = mainStep();
+    const wide = s && chapterWide(s);
+    if (wide) return wide;
+    return stepProgress(s);
+}
+// Chapter I's three paths: one bar for the whole road. Each step counts in units: the escort has three (he meets the stranger, takes him, reaches the camp), every
+// enemy of the defence is one, a hunt counts its kills, finding a place is one.
+const CHAPTER_PATHS = { A: ['reunite', 'defend'], B: ['bag', 'shelter'], C: ['hut', 'materials'] };
+function stepUnits(id) {
+    const s = MAIN_STEPS[id];
+    if (s.escort) return 3;
+    if (s.defend) return s.defend.waves.reduce((a, b) => a + b, 0);
+    if (s.hunt) return s.hunt.n;
+    return 1;
+}
+function stepDone(s) {
+    if (s.escort) { const on = [state.quest, ...((state.quests || {}).queue || [])].some((x) => x && x.target && x.target.main); return (main().met ? 1 : 0) + (on ? 1 : 0); }
+    if (s.defend) { const d = main().def; return d ? d.killed : 0; }
+    if (s.hunt) return Math.min(main().count || 0, s.hunt.n);
+    return 0;
+}
+function chapterWide(s) {
+    const list = CHAPTER_PATHS[main().path];
+    if (!list || !list.includes(s.id)) return null;
+    let have = 0, need = 0;
+    for (const id of list) {
+        const u = stepUnits(id);
+        need += u;
+        have += main().done.includes(id) ? u : id === s.id ? Math.min(u, stepDone(s)) : 0;
+    }
+    return { have, need, percent: true };
+}
+// The stranger has been met on the road (events.js meetCaravaner): the first unit of the escort.
+export const noteMet = () => { main().met = true; };
+function stepProgress(s) {
     if (s && s.hunt) return { have: Math.min(main().count || 0, s.hunt.n), need: s.hunt.n };
     if (s && s.defend) { const d = main().def || { waves: s.defend.waves, killed: 0 }; return { have: d.killed, need: d.waves.reduce((a, b) => a + b, 0) }; }
     if (s && s.explore) { const p = config.prologue; return { have: Math.min(exploreSeen(), p.zones) + Math.min(main().falls || 0, p.falls) + Math.min(main().specials || 0, p.rares), need: p.zones + p.falls + p.rares, percent: true }; }

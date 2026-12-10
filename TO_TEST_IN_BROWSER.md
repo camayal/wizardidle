@@ -193,3 +193,5 @@ Quest X on the map: take a quest that names its place, open the map; the red X s
 - Evening notes 2026-12-09: console merging repeated lines, Divine orders subheading, folded console settings, map active-quest line, finished study touch, underground revive hideout, wild dogs locked, Prairie2-Town6 bridge route: test each once.
 
 - Map: the Objective line and blue X under the quest line (needs a god hint toward an exit, or story pull with no quest); legend text size now matches the scroll.
+
+- Chapter I bars: A (stranger met, escort, camp, each wave kill), B (hunts then shelter), C (hut then materials); no "N of M" text on the card.
