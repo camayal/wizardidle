@@ -389,7 +389,7 @@ function layoutPortrait(){
     setStyles("fondoLauncher", { width: s / 0.9, height: H, left: 0, top: 0 });
     setStyles("title0", { fontSize: button * 1.5, left: s * 0.16, top: H * 0.1 - button * 1.2 });
     setStyles("title1", { fontSize: button * 2.5, left: s * 0.16, top: H * 0.1 });
-    setStyles("title2", { fontSize: button * 1.5, left: s * 0.7, top: H * 0.20 });
+    setStyles("title2", { fontSize: button * 1.5, left: s * 0.65, top: H * 0.20 });
     setStyles("labelInputName", { fontSize: button * 0.5, width: s * 1.085, left: s * 0.03, top: H * 0.45 });
     setStyles("inputName", { fontSize: button * 1.5, width: s * 1.085, top: H * 0.5 });
     setStyles("startBtn", { width: startBtnW, height: button * 1.5, left: ((s * 1.085 - parseInt(startBtnW)) / 2), top: H * 0.7 });
