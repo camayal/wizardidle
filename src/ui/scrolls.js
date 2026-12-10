@@ -294,22 +294,7 @@ function placeMapLegend() {
 function updateMapLegend() {
     const legend = el("mapLegend");
     legend.replaceChildren();
-    const markers = document.createElement("div");
-    markers.className = "mapLegendMarkers";
-    markers.setAttribute("aria-label", "Quest marker legend");
-    const area = document.createElement("span");
-    area.className = "mapLegendItem";
-    area.innerHTML = "<i class='mapLegendArea'></i>Quest area";
-    const exact = document.createElement("span");
-    exact.className = "mapLegendItem";
-    const icon = document.createElement("img");
-    icon.src = art("map_quest_x");
-    icon.alt = "";
-    exact.append(icon, document.createTextNode("Exact target"));
     const showArea = questAreasFor(questAreaZone()).length > 0, showExact = !showArea && questNamesPlace();      // only what the map shows now
-    if (showArea) markers.append(area);
-    if (showExact) markers.append(exact);
-    if (showArea || showExact) legend.append(markers);
     if (state.quest) {
         const activeQuest = document.createElement("button");        // one line: the quest's marker (a region square or the X) and its name; a tap opens its card
         activeQuest.className = "mapActiveQuest";
