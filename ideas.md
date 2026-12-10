@@ -691,3 +691,5 @@ All scenes are tall now: short art archived in wizardidle-old-ideas/short-scenes
 - 2026-12-10 (dev): scrolls.js drawQuestPath: no dotted way when a region quest's area is shaded and he is in that zone (not walking between scenes).
 
 - 2026-12-10 (dev): src/cabin.js cabinAllowed also refuses wallsClosed zones (the random cabin list too); a fall in the Prologue could wake him in the Town. node not run. Open: author's note "report quest console text in the wrong voice" is cut off, waiting for the exact line.
+
+- 2026-12-10 (dev): render.js implicitSubject ROUTINE widened to the quest exploring lines and zone leaving/entering; only lines of the journey category feed the rule (rest, divine and quest lines neither reset nor count), so a named line after those is expected. Untested in a browser.

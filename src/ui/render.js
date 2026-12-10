@@ -1335,7 +1335,7 @@ let holdUntil = 0, held = [], holdTimer = 0;
 // ("Hazum sees a shrine." then "Walks on..."). The name stays on the first line, after any other line
 // (an enemy, a stranger, a divine touch), after two nameless lines in a row, and on every heavy beat:
 // only the routine journey lines in ROUTINE can lose it. No narrative state beyond these two counters.
-const ROUTINE = /^ (?:sees (?!a stranger|the notice|a wanted)|finds (?:a|an|another|the same) (?!stranger)|walks on|is (?:searching|exploring)|takes the |opens the |breaks the |leaves the |comes back from the pier|walks out on the pier|has seen enough|feels the call of the road|wants to see other lands|enters a battle|starts a fight)/;
+const ROUTINE = /^ (?:sees (?!a stranger|the notice|a wanted)|finds (?:a|an|another|the same) (?!stranger)|walks on|is (?:searching|exploring)|takes the |opens the |breaks the |leaves the |comes back from the pier|walks out on the pier|has seen enough|feels the call of the road|wants to see other lands|enters a battle|starts a fight|goes on through|crosses the|searches the|follows his errand|keeps (?:his eyes|the hunt|the parcel|an eye|combing)|wanders the|carries the proof|walks to the|enters the|sets out to leave|has left the|left the|is entering the)/;      // the last two lines of words: the quest's exploring lines (quests.js exploreLine) and the leaving, walking and entering of a zone
 let lastWasWizard = false, nameless = 0;
 function implicitSubject(data) {
     const name = state.player && state.player.name;

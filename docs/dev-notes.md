@@ -159,25 +159,3 @@ Date: 2026-12-10 07:05
 Author's note: this tower has a tree below incorrectly clipped
 ```
 
-```
-Game test
-Wizard: level 10, HP 166 / 166, gold 1008, faith 858
-Zone: Town, stage 6
-Background: el_poblado_cazadores
-On the scene: cazador_a
-Speed x1
-Loop: {"frozen":0,"frozenFor":0,"simulated":false,"speed":1,"hidden":false,"clocks":[{"name":"watchdog","ms":5000,"dueIn":4659},{"name":"silence","ms":60000,"dueIn":57659},{"name":"event","ms":2800,"dueIn":-1252}]}; last event guild, step 6
-Console (newest first):
-  Mradis tells it short while the old hunters crowd round to hear of the double-headed eagle, and they pay him well. He feels wiser than before. The purse is heavier by 75 gold.
-  Mradis thanks the heavens quietly
-  Mradis levels up
-  Mradis puts his hand on the counter and tells how the double-headed eagle fell in the Prairie.
-  Mradis enters the hunters' guild
-  Mradis walks to the hunters' guild to report
-  Mradis is entering the Town,
-  Mradis left the Forest
-  Mradis keeps the hunt's proof close and goes on through the Forest, to report at the guild
-  Mradis is entering the Forest,
-Date: 2026-12-10 07:06
-Author's note: the rule  for removing the name when no important hthings are happening appaerntly is not working all the times, could you check the rules of that
-```
