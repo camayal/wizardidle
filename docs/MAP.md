@@ -72,8 +72,7 @@ Read this before opening any code. Plain JavaScript modules, no build step; the 
 
 ## src/dev/ (dev)
 
-- dev/towerWalk.js: the two Tower walking scenarios of the dev panel (first-visit tour of every room, random rooms after a return): sets `run.towerWalk` and `run.walkPick`, which events.js (always explore) and travel.js (picks the next stage, no fights) obey.
-- tests.js: the dev panel (Regions picker: from/to region walk, travel.js `regionTrip`): pickers (wizard, bosses, hydras, enemies, each fight with a chosen arrival), scenarios, quick actions, command line, mode buttons.
+- tests.js: the dev panel (left): modes buttons, speed, pause, back to the game, command line, notes box. The old scenarios, pickers and main quest tests are gone (git tag devtools-v1 has them).
 - panel.js: left and right side panels (float over the game on small screens).
 - music.js: music mode: pick, edit and play a song (songs/ or the review drop's .song.txt), restarts on every edit, Save to game writes songs/<name>.txt.
 - sounds.js: sounds mode: pick a scene and a sound, cut/speed/fade/volume, play together.
