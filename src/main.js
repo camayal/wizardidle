@@ -88,6 +88,16 @@ async function retryOffline() {
 
 if ('serviceWorker' in navigator) {
     if (!DEV) offlineButton.hidden = false;
+    if (DEV && new URLSearchParams(location.search).has('ring')) {      // localhost preview: ?ring=1 shows the button and plays a made-up download, then a failed one (?ring=fail stops there)
+        offlineButton.hidden = false;
+        let step = 0;
+        const demo = setInterval(() => {
+            step++;
+            if (step <= 20) updateOfflineStatus({ cached: step, total: 20 });
+            else if (new URLSearchParams(location.search).get('ring') === 'fail') { updateOfflineStatus({ cached: 12, total: 20, failed: 1 }); clearInterval(demo); }
+            else clearInterval(demo);
+        }, 700);
+    }
     offlineButton.onclick = () => { offlinePrint(`<i>${offlineLine}</i>`, true); if (offlineFailed) retryOffline(); };
     navigator.serviceWorker.addEventListener('message', ({ data }) => {
         if (data?.type === 'OFFLINE_PROGRESS') updateOfflineStatus(data);

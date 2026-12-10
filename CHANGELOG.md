@@ -2,7 +2,7 @@
 
 - New art: the desert oasis is now a proper pond, in two looks (an oval pond with reeds, and one ringed by grass); the far forest clumps on the Prairie's off-road floor no longer end in square cuts (the other Prairie floors follow); and the Mine's blue gem is part of the scene overlay, so it no longer blocks his walk.
 - The card of a hunted proof or trophy now shows just the enemy's name, capitalised, and the word 'proof' or 'trophy', with a little more room between the title and the text. The Prologue's whisper now reads 'walk, but keep away from the Tower and from every land Midas can reach, until the commotion dies down'.
-- The Journal style switch is back in Settings (Text), off by default, so the console shows the old plain lines again. Turn it on to read the chronicle lines.
+- The Journal style is gone: the console is back to one plain line per event, with no switch in Settings.
 - The chapter's completion now shows as a pixel bar after the whisper in the quest card: a parchment strip between two wooden rods with a red ribbon fill, covering three quarters of the width, with the percentage on a small plate beside it. Quest steps counted as 'x of y' show the bar too.
 - The offline download is now a pixel-art hourglass, replacing the drawn one and the pop-up. It turns over after the sand falls, and a gold ring around it fills as the files are saved. When the copy is ready the ring shows a check; when it failed the ring cracks red. Clicking it writes the state in the game console (and retries a failed copy).
 - Fixed a freeze: when a quest was handed in and a relic was due, the game stopped with an error (the relic pick received a list instead of text). Relics are picked again.

@@ -733,8 +733,7 @@ function updateHelp(){
         '<div class="setRow setHead" id="consoleHead" style="cursor:pointer; user-select:none">' + 'Text in the console ' + (consoleOpen ? '&#9662;' : '&#9656;') + '</div>' +
         (consoleOpen ? CONSOLE_LINES.map(l => switchRow('line_' + l.id, TAB + l.label)).join('') +
         switchRow('fightToggle', TAB + 'Each round of a fight') +
-        switchRow('fxToggle', TAB + 'Text effects') +
-        switchRow('journalToggle', TAB + 'Journal style') : '') +
+        switchRow('fxToggle', TAB + 'Text effects') : '') +
         switchRow('readToggle', 'Time to read long lines') +
         switchRow('shakeToggle', 'Screen shake') +
         (canVibrate() ? switchRow('buzzToggle', 'Vibration') : '') +
@@ -797,7 +796,6 @@ function updateHelp(){
         el("consoleHead").onclick = () => { consoleOpen = !consoleOpen; updateHelp(); };
         flag("fightToggle", "fightLines");
         flag("fxToggle", "textFx");
-        flag("journalToggle", "journal");
         for (const l of CONSOLE_LINES) flag('line_' + l.id, 'line_' + l.id, consoleNotice);
         flag("readToggle", "readTime");
         flag("shakeToggle", "shake");
