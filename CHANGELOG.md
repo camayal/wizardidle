@@ -1,5 +1,8 @@
 # Changelog
 
+- The console no longer repeats itself: when a line comes again with only its numbers changed (or exactly the same), the line on top is updated instead of a new one added.
+- The Quests page has a "Divine orders" subheading above the order buttons, and the past quests list and the chapter progress bar have more room at the sides. The Settings section "Text in the console" starts folded. On the map, the active quest is one plain line (its marker, then its name; no underline) and a tap opens its card.
+- Fixed: a divine touch on a rune, book or statue that he has already finished studying no longer costs faith (the spot goes away when the study ends). Dying underground now wakes him in a cave hideout near where he fell, not in a wild cabin far away. The Prairie's wild dogs no longer appear as ordinary animals: they wait for the tavern-poster dog's secret. The Prairie 2 to Town 6 shortcut is cut, so the walk across the river goes over the south bridge.
 - New art: the desert oasis is now a proper pond, in two looks (an oval pond with reeds, and one ringed by grass); the far forest clumps on the Prairie's off-road floor no longer end in square cuts (the other Prairie floors follow); and the Mine's blue gem is part of the scene overlay, so it no longer blocks his walk.
 - The card of a hunted proof or trophy now shows just the enemy's name, capitalised, and the word 'proof' or 'trophy', with a little more room between the title and the text. The Prologue's whisper now reads 'walk, but keep away from the Tower and from every land Midas can reach, until the commotion dies down'.
 - The Journal style is gone: the console is back to one plain line per event, with no switch in Settings.

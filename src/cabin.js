@@ -40,7 +40,7 @@ function nearestCabinStage(fellAt) {
 function cabinSpot() {
     const home = homeSpot();       // Path A and C: his home takes the cabin's place; the shaman's hut has its own inside (src/mainQuest.js)
     if (home) return { zone: home.zone, stage: home.stage, bg: home.home === 'hut' ? 'curanderobg_shaman' : backgroundOf(home.zone) };
-    if (onQuest()) {
+    if (onQuest() || CAVE_ZONES.has(state.zone.current)) {      // on a quest, or fallen underground: the hideout stands near where he fell (the cave look)
         const name = nearestCabinStage(`${state.zone.current}${state.zone.stage}`);
         if (name) { const zone = places[name].zone; return { zone, stage: Number(name.slice(zone.length)), bg: backgroundOf(zone) }; }
     }

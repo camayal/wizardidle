@@ -311,14 +311,10 @@ function updateMapLegend() {
     if (showExact) markers.append(exact);
     if (showArea || showExact) legend.append(markers);
     if (state.quest) {
-        const activeLabel = document.createElement("span");
-        activeLabel.className = "mapLegendItem";
-        activeLabel.textContent = "Active quest";
-        legend.append(activeLabel);
-        const activeQuest = document.createElement("button");
+        const activeQuest = document.createElement("button");        // one line: the quest's marker (a region square or the X) and its name; a tap opens its card
         activeQuest.className = "mapActiveQuest";
         activeQuest.type = "button";
-        activeQuest.textContent = state.quest.text;
+        activeQuest.innerHTML = (showArea ? "<i class='mapLegendArea'></i> " : showExact ? `<img src='${art("map_quest_x")}' alt=''> ` : "") + state.quest.text;
         activeQuest.setAttribute("aria-label", `View active quest: ${state.quest.text}`);
         activeQuest.addEventListener("click", () => {
             const html = questCardHtml();
@@ -665,7 +661,7 @@ function drawToggle(toggle, su, isOn, flip) {
     paint();
 }
 
-let consoleOpen = true;      // the Settings section Text in the console, open or folded
+let consoleOpen = false;     // the Settings section Text in the console, open or folded
 
 // Fill the help scroll (collapsible sections).
 function updateHelp(){

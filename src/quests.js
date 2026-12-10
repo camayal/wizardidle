@@ -1050,7 +1050,7 @@ function mainCardHtml() {
 export function scrollHtml() {
     const Q = qs(), q = state.quest;
     const all = q ? [q, ...Q.queue] : [...Q.queue];
-    let h = `<br><div class='questOrders'>`;
+    let h = `<br><span class='subtitles'>Divine orders</span><br><div class='questOrders'>`;
     h += GOD_ORDERS.filter(orderOpen).map((k) => {
         const off = Q.orderWait > 0 || orderBarred(k), name = ORDER_NAMES[k];       // waiting for the heavens or barred: the button is greyed, no words
         return `<button class='orderBtn' ${STATES('order_plate')} data-quest='order:${k}' title='${isAtheist() && orderBarred(k) ? 'He no longer believes' : name}' aria-label='${name}' ${off ? 'disabled' : ''}>${orderIcon(k)}</button>`;
@@ -1066,7 +1066,7 @@ export function scrollHtml() {
     if (Q.log.length) {   // the history is folded like the Help sections; the page redraws, so the open state lives in ui
         const open = ui.questLogOpen;
         h += `<br><span class='subtitles questLogToggle'>Past quests (${Q.log.length})</span><br>` +
-            `<div class='a' style='max-height:${open ? 'none' : '0'}'>${Q.log.map((x) => `${x.text} <small>(${x.how})</small>`).join('<br>')}</div>`;
+            `<div class='a questLog' style='max-height:${open ? 'none' : '0'}'>${Q.log.map((x) => `${x.text} <small>(${x.how})</small>`).join('<br>')}</div>`;
     }
     const wall = state.trophies || [];       // a copy of the hunters' trophy wall (src/ui/trophyWall.js), in the order he hung them; a click opens its card
     if (wall.length) h += `<br><span class='subtitles'>Trophies (${wall.length})</span><br><div class='trophyShelf'>` + wall.map((b) =>

@@ -683,6 +683,7 @@ function findStatue(){
             quests.studyQuest('statue');
         }
             run.multipleEventsCounter = 4;
+            endFind();      // studied: the touch on it would only waste faith
         }else{
             playSound("studyrune");
             spell("spellStudyTry_16",true,0,0,overStatue());
@@ -691,7 +692,7 @@ function findStatue(){
             if(run.multipleEventsCounter == 4){
                 stats.count("study.statueFail");
                 //last chance of study failed, mod text
-                spell("spellStudySleep_15",true,0,0,overStatue());
+                spell("spellStudySleep_15",true,0,0,overStatue()); endFind();
                 learnTxt = pickRandomItem("does not find any pattern,cannot understand the glyphs on the statue,does not know the purpose of the statue");
             }
             print(`${wizardName()} ${learnTxt}`) 
@@ -768,6 +769,7 @@ function findRuneOrBook(){
             quests.studyQuest(run.objectToStudy);
             
             run.multipleEventsCounter = 4;
+            endFind();
         }else{
             playSound(`study${run.objectToStudy}`);
             spell("spellStudyTry_16",true,0,0,aboveFind());
@@ -776,7 +778,7 @@ function findRuneOrBook(){
             if(run.multipleEventsCounter == 4){
                 stats.count("study.fail");
                 //last chance of study failed, mod text
-                spell("spellStudySleep_15",true,0,0,aboveFind());
+                spell("spellStudySleep_15",true,0,0,aboveFind()); endFind();
                 learnTxt = pickRandomItem("does not find any pattern in the,cannot understand anything in the,does not understand the language in the");
             }
             print(`${wizardName()} ${learnTxt} ${run.objectToStudy}`) 

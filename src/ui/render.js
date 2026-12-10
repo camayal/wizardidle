@@ -1323,7 +1323,16 @@ function print(data, minor = false, release = false, cat = 'journey') {
 
     const con = el("consoleContent");
 
-    con.insertAdjacentHTML("afterbegin", `<div class="cl">${data}</div>`);
+    // The same line again, only the numbers changed (or nothing): the line on top is updated instead of added.
+    const key = String(data).replace(/<[^>]*>/g, "").replace(/[0-9]+/g, "#");
+    const top = con.querySelector(".cl");
+    if (top && key.length > 3 && top.dataset.key === key) {
+        top.innerHTML = data;
+        top.animate([{ opacity: 0.4 }, { opacity: 1 }], { duration: 300 });
+        return;
+    }
+
+    con.insertAdjacentHTML("afterbegin", `<div class="cl" data-key="${key.replace(/"/g, "&quot;")}">${data}</div>`);
 
 
     const lines = con.querySelectorAll(".cl");

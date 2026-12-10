@@ -463,6 +463,10 @@ function setUpBoss() {
 // The staff's rampage (Chapter IV, story flag `rampage`): in the City, Town and Desert a citizen may stand in his way instead of the zone's own enemy.
 const rampageCitizen = () => flag('rampage') && config.rampage.zones.includes(state.zone.current) && Math.random() < config.rampage.pCitizen ? `ciudadano${getRandomInt(1, enemyTypes.ciudadano.max)}` : '';
 
+// The wild dogs (animalejo27 to 32) belong to the tavern poster's secret (docs/thinker-notes.md, 2026-11-29): they are only met as
+// ordinary animalejos once the poster dog has bitten the wizard. The secret is not built yet, so for now `state.dogBitten` never turns on.
+const dogLocked = (sprite) => /^animalejo(2[7-9]|3[0-2])$/.test(sprite) && !state.dogBitten;
+
 // A normal enemy of the zone: one of its family's sprites, with the spell of its type.
 function setUpEnemy() {
     const forced = run.forceEnemy || rampageCitizen() || taintedEnemy(state.zone.current);    // dev tools can ask for one sprite (src/dev/tests.js); a tainted wizard meets corruption more often (src/taint.js)
@@ -470,7 +474,8 @@ function setUpEnemy() {
     if (isSpectrum(forced) || isFragment(forced)) return setUpSpectrum(forced);
     fight.enemy = forced ? forced.replace(/\d+$/, "") : pickRandomItem(zones[state.zone.current].enemies).toLowerCase();
     stats.count(`combat.enemy.${fight.enemy}`);
-    const number = forced ? Number(forced.match(/\d+$/)[0]) : Math.floor((Math.random() * enemyTypes[fight.enemy].max) + 1);
+    let number = forced ? Number(forced.match(/\d+$/)[0]) : Math.floor((Math.random() * enemyTypes[fight.enemy].max) + 1);
+    if (!forced) while (dogLocked(fight.enemy + number)) number = Math.floor((Math.random() * enemyTypes[fight.enemy].max) + 1);
     fight.spellEnemy = pickRandomItem(npcSpells[enemySprites[fight.enemy + number].type]);
     fight.enemyAndNumber = fight.enemy + number;
     stats.count(enemySprites[fight.enemyAndNumber].rare ? "combat.rareEncounters" : "combat.encounters");
