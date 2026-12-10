@@ -62,3 +62,8 @@ Dev check 2026-12-08, by reading: zones el_Castillo, el_Duenon and la_Gruta do p
 - Tarot idea (author, 2026-12-08): later, cards could give boosts for a period of time or curses (lower critical, more attack, noticeable effects). It reverses the "flavour only" decision of docs/plans/TAROT.md, so it is for thinker: which effects, how long, per card or per suit, how it ties to the story and balance. Today's reading text: templates only (data/tarot.js).
 
 - Tower-top walk glitch (author, 2026-12-09, Desert): the wizard walked from the bottom to the top of a portal tower using the right side of the scene and showed walking on top of the tower. Dev could not find it by reading (door spots Desierto6 x118-138, Desierto7 x142-188); needs the scene and a screenshot.
+
+```
+Date: 2026-12-09 19:51
+Author's note: I think the journal way to have the console is not good, it is quite long, repetitive and very slow to read, remove that, come back to one line per event, if the event repeeats identically, just with changes in number, we can update the event changing the number, we need to avoid putting the same message multiple times in sequence.
+```
