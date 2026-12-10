@@ -2,7 +2,7 @@
 // Code from v1 (hand-written by Carlos Alonso Maya Lastra), split into modules in phase 3.
 
 import { getRandomInt } from './utils.js';
-import { state } from './state.js';
+import { state, world } from './state.js';
 import { stats } from './stats.js';
 import { run, ui } from './runtime.js';
 import { playSound } from './audio.js';
@@ -37,9 +37,24 @@ function chapterOneText() {
         `${PATH_TEXT[mainPath()] || PATH_TEXT.B}<br><br>${FAITH_TEXT[beliefLevel()] || FAITH_TEXT.believer}<br>`;
 }
 
+// The Prologue (docs/STORY.md): the echo version replaces it after an erasure.
+function prologueText() {
+    const head = '<span class="titles" id="historyTitle">Prologue</span>~~THE BEGINNING~~<br>';
+    if (world.erasures && world.erasures.length) {
+        return head + 'You have heard him before.<br><br>You will hear him again.<br><br>' +
+            "A whisper in Midas's Tower. A king who will not touch him. A road beyond the gates.<br><br>" +
+            'Time is nothing to you. To him, it is everything.<br><br>Will this one win?<br>';
+    }
+    return head + 'You heard him first.<br><br>' +
+        "A whisper in Midas's Tower, where a hundred gods are worshipped and you are not one of them.<br><br>" +
+        'For that whisper, his king cast him out.<br><br>' +
+        `Now ${wizardName()} walks alone, with a borrowed staff and a god he has never seen.<br><br>` +
+        'He believes you are listening.<br><br>Are you?<br>';
+}
+
 const chapter = {
     lvl1:{
-        text:'<span class="titles" id="historyTitle">Prologue</span>~~THE BEGINNING~~<br>',
+        text: () => prologueText(),
         event: function(){
             // story text only, no event
         }
