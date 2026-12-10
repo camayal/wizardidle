@@ -262,8 +262,7 @@ function drawQuestPath(page){
         if (AREA_PAGE[area.map] !== page) continue;
         html += `<path d="${roundedAreaPath(area.points)}" fill="#d9271c" fill-opacity="0.16" stroke="#cf2116" stroke-opacity="0.5" stroke-width="0.004" stroke-linejoin="round"/>`;
     }
-    // the dotted way is a developer option
-    if (DEV) runs.forEach((run, i) => {
+    runs.forEach((run, i) => {
         const on = LAYER_PAGE[run[0].layer] == page ? walkRun(run) : [];
         if (on.length > 1) html += `<polyline points="${(SMOOTH_ROUTE ? smoothRoute(on) : on).map((p) => `${p.x.toFixed(4)},${p.y.toFixed(4)}`).join(" ")}" fill="none" stroke="#c0392b" stroke-width="0.008" stroke-dasharray="0.012 0.014" stroke-linecap="round" stroke-linejoin="round"/>`;
         // where the line goes in (the run before a jump) and comes out (the run after one): a dark mouth ringed in red
