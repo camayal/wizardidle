@@ -1,4 +1,5 @@
 # Changelog
+- The final scroll no longer mentions the caravan or the shaman: they are extra ways to revive, not part of the story text.
 - Chapter I scroll: the line about who wakes him is now always the mysterious healer (hooded, a cabin he cannot find again). It no longer changes with the path (caravan, shaman), since the caravan and the shaman only revive him after the chapter.
 
 - Fixed (safety net): the wizard could stop for good in the middle of a walk between two scenes (seen on the Prairie, on a road scene between two stages, nothing more in the console). A walk or fade that started over another one left the game frozen forever. Now whoever takes over gives the freeze back, resuming from pause no longer starts a second chain while he is walking, and a watchdog frees a game frozen for 45 seconds, puts him in his place and goes on (it says so in the browser console and counts world.stuckFreezes). The game test now also lists the loop's state, to name the cause if it happens again.

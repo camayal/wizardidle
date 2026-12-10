@@ -336,8 +336,8 @@ export const CHAPTER_TEXTS = {
         ],
         slots: {
             faith: [
-                ["Devout", "He called your name until the end. No caravan came, no shaman, not you."],
-                ["Believer", "Not the caravans, not the shamans, not you."],
+                ["Devout", "He called your name until the end. No one came, not even you."],
+                ["Believer", "No one came, and not you."],
                 ["Doubter", "He wondered, at the end, whether you had ever been there at all."],
                 ["Atheist", "He had stopped waiting for gods long ago. Tonight, not even the world came."],
             ],
