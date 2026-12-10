@@ -71,7 +71,7 @@ import { config } from './config.js';
 import { printIn } from './ui/render.js';
 const print = (t) => printIn('quests')(t);      // looked up on use: render.js and this file import each other
 import { unlockRescuer } from './rescuers.js';
-import { openChapterOne } from './story.js';
+import { openChapterOne, openChapterTwo } from './story.js';
 import { wizardName } from './ui/render.js';
 const markOnMap = (key) => { const m = state.marks || (state.marks = []); if (!m.includes(key)) m.push(key); };
 
@@ -150,6 +150,7 @@ export function completeStep(pick) {
         if (d.say) print(`<i>${d.say.replace('{name}', wizardName())}</i>`);
     }
     if (cur.unlock) unlockRescuer(cur.unlock);
+    if (cur.id == 'devotion') openChapterTwo();      // Chapter II's scroll: he has just prayed at your shrine
     stats.count('mainquest.steps');
     stats.max('mainquest.furthest', main().done.length);
     const next = typeof cur.next === 'object' ? (cur.next[pick || main().path] || '') : (cur.next || '');

@@ -34,7 +34,7 @@ import * as secretRoutes from './secretRoutes.js';
 import { isPortalTop } from './secretRoutes.js';
 import { connectorsBetween, destinations, moves } from './travelGraph.js';
 import { gateDoors, towerStairFloor } from './data/connectors.js';
-import { homeSpot, homeKind, atHome, homeName, startHomeBuff } from './mainQuest.js';
+import { homeSpot, homeKind, atHome, homeName, startHomeBuff, flag } from './mainQuest.js';
 import { beliefMoment, isAtheist, isDoubting, shrineChance } from './belief.js';
 import { faithChange } from './faith.js';
 import { ownPrayer } from './milestones.js';
@@ -424,6 +424,7 @@ function prayEV(){
     run.questShrine = false;
     const dreamed = run.dreamShrine;          // the god's dream of a shrine (src/winback.js): he goes in despite himself
     run.dreamShrine = false;
+    if (flag('shrinesClosed')) { nextEvent(); return; }      // before Chapter II no shrine is found: not by chance, a quest, a dream or the god's nudge (and nothing is lost)
     if (dreamed) stats.count("winback.dreamShrine");
     if (questShrine || dreamed || YesOrNot(shrineChance(stat("pFindCapel")),0)){      // by his belief level (an Atheist never enters)
         beliefMoment("prayer");

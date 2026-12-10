@@ -61,28 +61,6 @@ const chapter = {
             // story text only, no event
         }
     },
-    lvl30:{
-        text: () => chapterHtml('ch2'),
-        event: function(){
-            // teleport to the zone's altar
-            playSound("altar");
-            stats.count("faith.shrines");
-            stats.count(`faith.shrineZone.${state.zone.current}`);
-            // faith multiplier
-            state.player.faithMultiplier = 2
-            let text;
-            if (Number(counterText("god.touches")) + Number(counterText("god.heals")) + Number(counterText("god.hits")) > 200){
-                text = "decides to devote himself to you, to repay all your help";
-            }else{
-                text = "decides to devote himself to you, hoping for more of your attention";
-            }
-            print(`${wizardName()} ${text}, and receives a divine crosier`)
-            loadBackground(`${state.zone.current}_altar`);
-            const mistico = `mistico${getRandomInt(1,3)}`;
-            loadNPC(mistico);
-            drawWizard();
-        }
-    },
     lvl50:{
         text: () => chapterHtml('ch3'),
         event: function(){
@@ -297,6 +275,20 @@ function openChapterOne(){
     if (chapterQueue.length == 1) showNextChapter();
 }
 
+// Chapter II opens when his first prayer at a shrine ends the step 'devotion' (src/mainQuest.js completeStep), not at a level: he is already in the shrine.
+function openChapterTwo() {
+    if (run.simulation) return;
+    stats.count("story.chapterTwo");
+    state.player.faithMultiplier = 2;
+    const gifts = Number(counterText("god.touches")) + Number(counterText("god.heals")) + Number(counterText("god.hits"));
+    const text = gifts > 200 ? "decides to devote himself to you, to repay all your help" : "decides to devote himself to you, hoping for more of your attention";
+    print(`${wizardName()} ${text}, and receives a divine crosier`);
+    run.storyDream = "chapter";
+    run.pause = true;
+    chapterQueue.push({ text: () => chapterHtml('ch2') });
+    if (chapterQueue.length == 1) showNextChapter();
+}
+
 // Open the scroll for the first queued chapter, once the scene has loaded (the Prologue comes as
 // the game starts), closing whatever scroll is open first.
 function showNextChapter(){
@@ -337,11 +329,6 @@ function afterChapter(){
     run.afterChapterExe = false;
     const lvl = state.player.lvl;
     switch(lvl){
-        case 30:
-        clearNPC();
-        showStage();
-        print(`${wizardName()} leaves the shrine and continues the journey`);
-        break;       
         case 50:
 
     }
@@ -354,5 +341,6 @@ export {
     chapterHtml,
     chapterRead,
     openChapterOne,
+    openChapterTwo,
     openHistory,
 };
