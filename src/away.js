@@ -22,7 +22,7 @@ import { poems, awayText } from './data/awayTexts.js';
 import { driftAway } from './milestones.js';
 import { faithAfter, goldAfter, levelsGained, permadeathChance, worldHours } from './awayMath.js';
 import { faithChange } from './faith.js';
-import { noRescuerAtAll } from './mainQuest.js';
+import { noRescuerAtAll, mainFall } from './mainQuest.js';
 
 // Levels with a chapter stop the levels from away time; so does the last level.
 const thresholds = () => [...Object.keys(chapter).map((k) => Number(k.replace("lvl", ""))), 200];
@@ -79,6 +79,7 @@ export function settleAway(rand = Math.random) {
             stats.count("death.falls", 1, { world: true });
             stats.count("death.away");
             stats.count("away.softDead");
+            mainFall();
         }
         print(awayText("softDead", slots()));
         // no self revive, not even after a reload: only the god's touch lifts him (docs/plans/AWAY.md)

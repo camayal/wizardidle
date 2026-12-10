@@ -369,6 +369,8 @@ function robesSection() {
         (stats.get('mainquest.steps') ? line('Main quest steps done', n(stats.get('mainquest.steps'))) : '') +
         ((s => s ? line('Path taken', s) : '')({ A: 'The road (caravan)', B: 'The wilderness (old shelter)', C: 'The shaman' }[state.main && state.main.path])) +
         ((h => h ? line('His home', h) : '')({ wagon: "The caravan's camp", shelter: 'The old shelter', hut: "The shaman's hut" }[state.main && state.main.home])) +
+        (stats.get('mainquest.prologueZones') ? line('Zones seen in the Prologue', n(stats.get('mainquest.prologueZones'))) : '') +
+        (stats.get('mainquest.prologueFalls') ? line('Falls in the Prologue', n(stats.get('mainquest.prologueFalls'))) : '') +
         (stats.get('mainquest.hunted') ? line('Hunted for his keep', n(stats.get('mainquest.hunted'))) : '') +
         (stats.get('mainquest.reunited') ? line('Caravaners walked home', n(stats.get('mainquest.reunited'))) : '') +
         (stats.get('mainquest.pushed') ? line('Pushed on by you', n(stats.get('mainquest.pushed'))) : '') +

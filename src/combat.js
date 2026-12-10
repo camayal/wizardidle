@@ -36,7 +36,7 @@ import { milestone } from './milestones.js';
 import { cleanseTaint, isTainted, taintedEnemy, taintWizard } from './taint.js';
 import { relicFromBoss } from './relics.js';
 import { carryAway, goHome, pickRescuer, rescueScene } from './rescuers.js';
-import { flag, setFlag, zoneHardness, homeBuff } from './mainQuest.js';
+import { flag, setFlag, zoneHardness, homeBuff, mainFall } from './mainQuest.js';
 import { clearPrayer, despairCheck, hardened } from './prayers.js';
 
 
@@ -278,6 +278,7 @@ function wizardFalls() {
     updateLongestCombo();
     stats.reset("combat.combo");
     stats.count("death.falls", 1, { world: true });
+    mainFall();         // the Prologue counts his falls
     stats.first("first.fall");
     playSound(`hurt${getRandomInt(1, 6)}`);
     fight.pjDead = true;
