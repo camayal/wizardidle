@@ -682,3 +682,4 @@ All scenes are tall now: short art archived in wizardidle-old-ideas/short-scenes
 - 2026-12-10 (dev): chapterTexts ch1 path slot removed (fixed mysterious-healer line); story.js PATH_LABEL/mainPath import dropped.
 - 2026-12-10 (dev): chapterTexts epilogue lines 339-340 no longer name caravan/shaman.
 - 2026-12-10 (dev): neglected_revival: rescuers.js pickRescuer (no path-home override, castle digger always, ghost needs world.erasures, la_playa to caravan), mainQuest.js pathQuestOn/questHomeSpot used by cabin.js and events.js (player revive = mysterious healer except in Path A/C quests), combat.js shaman no goHome. Untested (no node here for --check). Open: hearth buff on player revive at home now never fires for A/C.
+- 2026-12-10 (dev): removed the hearth buff on a revive at home (events.js); it stays only when he rests at his home (events.js restAtHome/wakeUp).

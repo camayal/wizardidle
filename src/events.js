@@ -458,7 +458,6 @@ function reviveEV(){
         const cabin = home || run.cabin || cabinSpot();       // chosen when he was taken in; near his path on a quest (src/cabin.js)
         run.cabin = null;
         stats.count(home ? "revive.home" : "revive.cabin");
-        if (home && homeKind()) startHomeBuff();       // woke at a home he has made: the hearth buff
         const randomLocality = cabin.zone;
         state.zone.current = randomLocality;
         state.zone.stage = cabin.stage;
