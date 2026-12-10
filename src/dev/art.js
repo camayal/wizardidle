@@ -638,7 +638,7 @@ function buildPanel(saved) {
     side = sidePanel('right', 'Art', () => close(true));
     const opts = (list, labels = list) => list.map((x, i) => `<option value="${x}">${labels[i]}</option>`).join('');
     side.body.innerHTML = `
-        <details open><summary>Files</summary>
+        <details><summary>Files</summary>
             <div class="row"><button data-act="refresh">Refresh</button><span class="muted">newest first: the sessions' drops (review/), then what you add below</span></div>
             <div data-out="files"></div>
             <div class="devSub">Add a game file</div>
@@ -648,7 +648,7 @@ function buildPanel(saved) {
                 <span class="muted">or a local file</span><input type="file" name="localFile" accept="image/png">
                 <label title="The local file shows wherever the game draws the chosen game file"><input type="checkbox" name="localReplaces" checked> in place of the chosen game file</label></div>
         </details>
-        <details open><summary>Scene</summary>
+        <details><summary>Scene</summary>
             <div data-scene></div>
             <div class="row"><span class="tagMain">Scene</span><span data-out="nowMain"></span></div>
             <div class="row"><span class="tagAlt">Alt</span><span data-out="nowAlt"></span></div>

@@ -86,6 +86,8 @@ export function startMain(id = FIRST_STEP) {
     stats.count('mainquest.started');
     return true;
 }
+// The dev tools open a step directly (src/dev/mainQuestTests.js).
+export const devOpenStep = (id) => openStep(id);
 // A step opens: it becomes current, sets its flags, says its line and notes where its kill count starts.
 function openStep(id) {
     main().step = id;

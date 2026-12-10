@@ -46,6 +46,7 @@ import { EFFECTS, playAll, playEffect } from './textfx.js';
 import { buildNotesBox, setNoteSource } from './notes.js';
 import { startTowerWalk } from './towerWalk.js';
 import { startPortalWalk, startPortalTour } from './portalWalk.js';
+import { tests as mainTests, runMainTest, prepareMainTest } from './mainQuestTests.js';
 
 const PENDING_KEY = 'wizardidle2:devScenario';   // scenario to prepare after the reload
 const SPEED_KEY = 'wizardidle2:devSpeed';
@@ -864,7 +865,7 @@ function runCommand(code) {
     }
 }
 
-const OPEN_KEY = 'wizardidle2:devOpenGroups';     // which menus are unfolded, in this browser
+const OPEN_KEY = 'wizardidle2:devOpenGroups2';     // which menus are unfolded, in this browser
 
 let bar;
 function buildBar(prepared) {
@@ -888,6 +889,8 @@ function buildBar(prepared) {
         ${Object.entries(pickers).map(([key, inner]) => section(key, key, `<div data-picker="${key}">${inner}</div>`)).join('')}
         ${section('Scenarios', 'Scenarios (reload the page)', `<div class="row"><select class="devScenario">${scenarios.map((sc, i) => `<option value="${i}">${sc.name}</option>`).join('')}</select>
             <button data-do="scenario">Run</button></div>`)}
+        ${section('Main quest', 'Main quest tests (reload the page)', `<div class="row"><select class="devMainTest">${mainTests.map((sc, i) => `<option value="${i}">${sc.name}</option>`).join('')}</select>
+            <button data-do="mainTest">Run</button></div>`)}
         ${groups.filter((g) => g != 'Modes').map((g) => section(g, g, `<div class="devList">${groupHtml(g)}</div>`)).join('')}
         ${section('Command', 'Command line', `<div class="row"><input type="text" placeholder="e.g. dev.state.player.gold = 5000" spellcheck="false"></div>`)}
         <div class="note devCheck"></div>
@@ -900,9 +903,12 @@ function buildBar(prepared) {
     const scenarioList = panel.body.querySelector('.devScenario');
     const showCheck = () => { bar.check.textContent = `Check: ${scenarios[scenarioList.value].check}`; };
     scenarioList.onchange = showCheck;
+    const mainList = panel.body.querySelector('.devMainTest');
+    mainList.onchange = () => { bar.check.textContent = `Check: ${mainTests[mainList.value].check}`; };
     panel.body.onclick = (e) => {
         const d = e.target.dataset || {};
         if (d.do == 'scenario') return runScenario(Number(scenarioList.value));
+        if (d.do == 'mainTest') return runMainTest(Number(mainList.value));
         if (d.do) {                                 // a picker's button: read the lists of its section
             const box = e.target.closest('[data-picker]');
             const f = (name) => { const node = box.querySelector(`[data-f="${name}"]`); return node.type == 'checkbox' ? node.checked : node.value; };
@@ -924,7 +930,7 @@ function buildBar(prepared) {
     };
 
     // unfolded menus are remembered
-    let open = ['Modes', 'Enemies'];
+    let open = [];       // every menu starts folded
     try { open = JSON.parse(localStorage.getItem(OPEN_KEY)) || open; } catch (e) { /* private mode */ }
     for (const d of panel.body.querySelectorAll('details')) {
         d.open = open.includes(d.dataset.key);
@@ -947,11 +953,13 @@ function buildBar(prepared) {
     });
 
     if (prepared) bar.check.textContent = `Running "${prepared.name}". Check: ${prepared.check}`;
+    else if (preparedMain) bar.check.textContent = `Running "${preparedMain.name}". Check: ${preparedMain.check}`;
 }
 
 // ---------------------------------------------------------------- start
 
 const prepared = preparePending();
+const preparedMain = prepareMainTest();
 let savedSpeed = 1;
 try { savedSpeed = Number(sessionStorage.getItem(SPEED_KEY)) || 1; } catch (e) { /* private mode */ }
 buildBar(prepared);
