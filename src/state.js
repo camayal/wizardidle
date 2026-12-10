@@ -53,7 +53,7 @@ function newState() {
             inSin: false,             // planned in v1 (lose faith after killing), never switched on
         },
         zone: {
-            current: 'la_Pradera',      // a new wizard wakes in the Prairie, exiled from the City (Prologue)
+            current: 'la_Pradera',      // a new wizard wakes in the Prairie, exiled from the Tower (Prologue)
             last: 'la_Torre',
             stage: Math.floor((Math.random() * MAXSTAGES) + 1),
             stay: 0,                  // events since he arrived in this zone (src/events.js, restless)

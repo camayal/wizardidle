@@ -1,5 +1,6 @@
 # Changelog
 
+- The Prologue now says he was exiled from the Tower (the scroll and the quest card), not cast out of the City.
 - No shrine is found in the Prologue or Chapter I any more: the god's nudges, dreams of a shrine and quests could still send him into one, and the level-30 chapter dropped him in an altar whatever he was doing. Now the shrine event does nothing while the shrines are shut (no faith lost either), and Chapter II's scroll, the faith bonus and the crosier come when his first prayer ends the 'Your shrine' step.
 - A new wizard now wakes in the Prairie, not the City. The Prologue is no longer pushed on by you: it ends by itself once he has set foot in three zones and fallen five times (the card counts both), and Chapter I opens right after, his path chosen by his personality. The Stats page shows the zones seen and falls of the Prologue.
 - Every chapter scroll now shows its text, not just a title (the Prologue was empty). The scroll texts live in one file, src/data/chapterTexts.js, which the game and the Texts dev mode both read; the Prologue changes to its echo version after an erasure.

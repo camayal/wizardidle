@@ -116,7 +116,7 @@ A slot whose variant is "—" prints nothing. Faith slots are left out where the
 *Since 2026-12-09 every chapter and console beat opens by a main quest step, not by level (plans/MAIN_QUEST.md). The levels below are the old triggers, kept as a rough guide.*
 
 ### Prologue: The Beginning (lvl 1)
-*He always starts in the Prairie (exiled from the City); faith is 0. No slots. It opens by itself with a new wizard and ends by itself: three zones seen and five falls (days to join when the day cycles exist), then Chapter I opens without the player.*
+*He always starts in the Prairie (exiled from the Tower); faith is 0. No slots. It opens by itself with a new wizard and ends by itself: three zones seen and five falls (days to join when the day cycles exist), then Chapter I opens without the player.*
 
 **Text:** `src/data/chapterTexts.js` (`prologue`).
 

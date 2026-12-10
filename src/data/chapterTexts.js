@@ -12,7 +12,7 @@ export const CHAPTER_TEXTS = {
         paras: [
             "You heard him first.",
             "A whisper in Midas's Tower, where a hundred gods are worshipped and you are not one of them.",
-            "For that whisper, his king cast him out.",
+            "For that whisper, his king exiled him from the Tower.",
             "Now {name} walks alone, with a borrowed staff and a god he has never seen.",
             "He believes you are listening.",
             "Are you?",
