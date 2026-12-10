@@ -2,7 +2,7 @@
 // Code from v1 (hand-written by Carlos Alonso Maya Lastra), split into modules in phase 3.
 
 import { places, zones } from './data/zones.js';
-import { deadEndAt, discover, sleepingVisit, toll } from './secretRoutes.js';
+import { deadEndAt, discover, isPortalTop, portalAtBase, sleepingVisit, toll } from './secretRoutes.js';
 import { connectorsBetween, destinations, moves, reachesPoint, spotX } from './travelGraph.js';
 import { castleStair, arrivalScene, crossroadsStages, borderScenes, bridgeLeftZone, connectorScenes, DOOR_STOP, gateDoors, mouthDoors, pierSteps, STAIR_DOOR, STAIR_MID, stairDoors, stairScenes, towerStairFloor } from './data/connectors.js';
 import { fillingLegs } from './fillingScenes.js';
@@ -312,6 +312,21 @@ function visitPier(onArrive) {
     walkAcross(pierWalk(state.zone.current + state.zone.stage), showStage, onArrive);
 }
 
+// A portal tower's top is never a random pick (author, 2026-12-09): he goes up only by the goUp and usePortal events (run.portalTrip, set in events.js),
+// or because a quest steers him there. On the top, the portal room is a choice only for usePortal; goUp takes him back down.
+function randomPool(origin, list) {
+    if (portalAtBase(origin)) return list.filter((o) => o !== portalAtBase(origin).top);
+    if (isPortalTop(origin) && run.portalTrip !== 'portal') return list.filter((o) => o !== PORTAL_ROOM);
+    return list;
+}
+// The step a portal event forces: up to the top from its base, through the portal from the top; null otherwise.
+function portalForced(origin, list) {
+    const b = portalAtBase(origin), t = run.portalTrip;
+    if (b && t && list.includes(b.top)) return b.top;
+    if (isPortalTop(origin) && t === 'portal' && list.includes(PORTAL_ROOM)) return PORTAL_ROOM;
+    return null;
+}
+
 // A hop between a tower's top and the Tower's portal room: where he melts away and where he appears (offsets are the spot's centre), or null.
 // On the top the portal is the arch (PORTAL_TOP_X, not the stairs); in the room it is that tower's own portal (its exit spot).
 function portalHop(from, to) {
@@ -401,7 +416,9 @@ function pickRandomBackgroundForCurrentZone(onArrive, onScene, fromStair = false
     const options = moves(origin);
     if (!options.length) { walkThroughScene(() => { if (onScene) onScene(); }, onArrive); return; }      // a stage with no way on (the Tower's exterior until the rooms are linked): he stays and walks through the same scene
     const noBack = options.filter((o) => !crossingSteps(origin, o));      // just out of the stair door he does not turn round into the stair again
-    const randomLocality = (run.walkPick && run.walkPick(origin, options)) || steer(origin, options) || pickRandomItem((fromStair && noBack.length ? noBack : options).join(","));     // a quest steers (src/quests.js)
+    const pool = randomPool(origin, fromStair && noBack.length ? noBack : options);
+    const randomLocality = (run.walkPick && run.walkPick(origin, options)) || portalForced(origin, options) || steer(origin, options) || (pool.length ? pickRandomItem(pool.join(",")) : null);
+    if (!randomLocality) { walkThroughScene(() => { if (onScene) onScene(); }, onArrive); return; }      // the only way on was a portal tower's top: he stays     // a quest steers (src/quests.js)
     const change = () => {
         state.zone.stage = Number(randomLocality.match(/\d+$/));
         if (!(cross && cross.passOn)) loadBackground(state.towerSeen && arrivalScene[randomLocality] || randomLocality);      // (a stair hop stays in the stair scene) coming back to the exterior through the gate he stands at the gate
@@ -429,7 +446,8 @@ function getZone() {
     if (state.zone.current !== undefined) {
         stats.count("explore.zoneChanges");
         const origin = state.zone.current + state.zone.stage;
-        const randomLocality = (run.walkPick && run.walkPick(origin, destinations(origin))) || steer(origin, destinations(origin)) || pickRandomItem(destinations(origin).join(","))
+        const dest = destinations(origin), pool = randomPool(origin, dest);
+        const randomLocality = (run.walkPick && run.walkPick(origin, dest)) || portalForced(origin, dest) || steer(origin, dest) || (pool.length ? pickRandomItem(pool.join(",")) : pickRandomItem(dest.join(",")))
         state.zone.current = randomLocality.match(/\D+/).toString();//extract no digits
         state.zone.stage = Number(randomLocality.match(/\d+/));//extract digits
         stats.count(`explore.zone.${state.zone.current}`);

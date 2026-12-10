@@ -277,6 +277,8 @@ export const config = {
         chestMult: 4,              // ... a chest times this more (barrel, box, pot and bag are x1)
         innMin: 2, innMax: 3,      // a bed costs this many times the last kill's gold (a random amount between the two)
         sacredDamageMultiplier: 1,
+        pGoUp: 0.12,               // at a portal tower's base: chance an event is 'go up' (walk up the tower, look, come back); placeholder
+        pUsePortal: 0.12,          // at the base of an awake portal tower: chance an event is 'use the portal' (up and through to the Tower); placeholder
         pFightInCrossing: 0.1,     // chance a walk across a border or connector (zone change) stops for a fight (0 = never)
         pGetBoss: 0.015,           // chance a fight is against the zone boss
         pGetGuardian: 0.1,         // megabosses

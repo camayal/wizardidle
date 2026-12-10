@@ -60,6 +60,7 @@ export const run = {
     simulation: false,             // simulation mode (src/dev/sim.js): no sound, no spell animations
     questAttn: null,               // a stranger trying to catch his attention: { hint } (src/quests.js)
     questOffer: null,              // a job waiting for his answer: { q, giver, hint } (src/quests.js)
+    portalTrip: null,              // 'up' or 'portal' while a goUp / usePortal event is under way on a portal tower (events.js portalEV, travel.js randomPool)
     questGiver: '',                // the board or post his quest asked the next explore event to read
     questShrine: false,            // the quest's shrine turns up: the next shrine event is entered
     dreamShrine: false,            // he dreamt of a shrine: the next one he finds he enters, whatever his belief (src/winback.js, events.js prayEV)

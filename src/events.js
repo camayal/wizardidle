@@ -31,7 +31,7 @@ import { pickDream } from './dream.js';
 import { markup } from './ui/text.js';
 import * as quests from './quests.js';
 import * as secretRoutes from './secretRoutes.js';
-import { isPortalTop } from './secretRoutes.js';
+import { isPortalTop, portalAtBase } from './secretRoutes.js';
 import { connectorsBetween, destinations, moves } from './travelGraph.js';
 import { gateDoors, towerStairFloor } from './data/connectors.js';
 import { homeSpot, homeKind, atHome, homeName, startHomeBuff, flag } from './mainQuest.js';
@@ -180,6 +180,7 @@ function event() {
     afterChapter()//call special events after history
     }
 
+    if (run.portalTrip && !isPortalTop(state.zone.current + state.zone.stage)) run.portalTrip = null;      // the trip (goUp, usePortal) is over once he is off the tower's top
     let masterOption;
     if(run.towerWalk || isPortalTop(state.zone.current + state.zone.stage)){masterOption = 2}      // portal tops too: only walking      // dev Tower walks (src/dev/towerWalk.js): only exploring
     else if(run.forceOnce){//dev tools: one forced event (src/dev/tests.js)
@@ -194,6 +195,7 @@ function event() {
         const questOption = nudged ? 0 : quests.eventPick();     // a quest: the search may make the next event (src/quests.js)
         if (nudged) masterOption = nudged;
         else if (questOption) masterOption = questOption;
+        else if (portalEventPick()) masterOption = portalEventPick.last;
         else if (restless()) masterOption = 2;        // stayed too long: explore takes him away
     }
     state.zone.stay = (state.zone.stay || 0) + 1;
@@ -221,9 +223,28 @@ function event() {
     case 6:
         //report a hunt at the guild (only a quest makes it)
         guildEV();
+        break;
+    case 7:
+    case 8:
+        portalEV(masterOption === 8);      // at a portal tower's base: go up (7) or use the portal (8)
     }
 
 };
+
+// At the base of a portal tower, two events of his own (author, 2026-12-09): goUp (7: he walks up the tower, looks, comes back down) and, when the
+// portal is awake, usePortal (8: up and through to the Tower). The top is never picked as a scene by the random walk (travel.js randomPool).
+function portalEventPick() {
+    const b = portalAtBase(state.zone.current + state.zone.stage);
+    if (!b || run.towerWalk || state.quest) return false;      // (a quest that sends him up steers by itself)
+    portalEventPick.last = b.awake && YesOrNot(config.balance.pUsePortal, 0) ? 8 : YesOrNot(config.balance.pGoUp, 0) ? 7 : 0;
+    return !!portalEventPick.last;
+}
+function portalEV(through) {
+    run.portalTrip = through ? 'portal' : 'up';
+    stats.count(through ? 'portal.useEvents' : 'portal.goUpEvents');
+    print(`${wizardName()} ${through ? 'goes up the tower to the portal' : 'climbs the tower to look from the top'}`);
+    pickRandomBackgroundForCurrentZone(() => { addXP(0.5); nextEvent(); });
+}
 
 // He has stayed in this zone for zoneStayMax events (never while zone changes are switched off).
 function restless() {
@@ -361,7 +382,7 @@ function exploreOn() {
     const portalLeave = run.towerWalk && run.walkLeaves ? !!run.walkLeaves(state.zone.current + state.zone.stage) : null;      // the dev portal walks decide it themselves (src/dev/portalWalk.js)
     const walkIn = portalLeave ?? (run.towerWalk && state.zone.current !== 'la_Torre');      // a dev Tower walk first enters the Tower, then never leaves it
     const canLeave = portalLeave ?? (!(run.towerWalk && !walkIn) && destinations(state.zone.current + state.zone.stage).length > 0);      // a Tower room has no way out of the zone: he leaves from the exterior only
-    if (canLeave && (walkIn || questMode === 'leave' || (!questMode && YesOrNot(changeZoneChance(), 0)))) {
+    if (canLeave && (walkIn || questMode === 'leave' || (!questMode && !(isPortalTop(state.zone.current + state.zone.stage) && run.portalTrip !== 'portal') && YesOrNot(changeZoneChance(), 0)) || (!questMode && run.portalTrip === 'portal' && isPortalTop(state.zone.current + state.zone.stage)))) {
         const leaveLine = quests.exploreLine();
         print(leaveLine ? `${wizardName()}${leaveLine}` : `${wizardName()} is exploring...`);
         startEvent(changeLocality);

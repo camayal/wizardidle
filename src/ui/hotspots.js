@@ -50,12 +50,15 @@ export function clearFindSpot() {
     if (layer) layer.querySelectorAll('.found').forEach((n) => n.remove());
 }
 
+// The exit arrow points up, except when the way out lies on or below the walk line (cave stairs going down): then it points down (author, 2026-12-09).
+// BODY_LEVEL: scene row of his body centre (walk line row 28 + 16).
+const BODY_LEVEL = 44;
 function tap(e, node, spot, scene) {
     const blocked = fight.enemy || /altar/i.test(String(scene)) || run.disablePjBtn;      // those scenes keep their own touches
     const used = blocked ? false : touchSpot(spot);
     if (used) {
         const door = used == 'done' && (spot.kind == 'exit' || spot.kind == 'mouth') && run.nudge && run.nudge.fresh;      // he follows it: the way out glows (one spell canvas, so it replaces Providence)
-        if (door) { spell('spellDoorGlow', true, 0, 0, { x: Math.round(spot.x + spot.w / 2 - 16), y: Math.round(spot.y + spot.h - 32) }, true); stats.count('nudge.doorGlow'); return; }
+        if (door) { spell('spellDoorGlow', true, 0, 0, { x: Math.round(spot.x + spot.w / 2 - 16), y: Math.round(spot.y + spot.h - 32), flipY: spot.y + spot.h / 2 >= BODY_LEVEL }, true); stats.count('nudge.doorGlow'); return; }
         if (used == 'done') spell(`spellProvidence_${'abc'[Math.floor(Math.random() * 3)]}`, true, 0, 0, { x: Math.round(spot.x + spot.w / 2 - 15), y: Math.round(spot.y + spot.h / 2 - 15), scale: 3 }, true);      // three times its size: it has to be seen in the scene (author, 2026-12-08)     // Providence (one of its three looks) only after a real nudge
         return;
     }

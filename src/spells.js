@@ -96,7 +96,8 @@ function spell(img, pj, critic = 0, center = 0, at = null, silent = false){
             side = frameWidth * unit; sideH = frameHeight * unit; pad = 0; padY = 0;
             if (!at) { x = ui.squareSide * 6 + (ui.squareSide - side) / 2; y = lift - (SCENE_ROWS - 64) * unit; }
         }
-        context.drawImage(cell, x + pad, y + padY, side, sideH);
+        if (at && at.flipY) { context.save(); context.translate(0, 2 * (y + padY) + sideH); context.scale(1, -1); context.drawImage(cell, x + pad, y + padY, side, sideH); context.restore(); }      // flipY: an arrow that points down
+        else context.drawImage(cell, x + pad, y + padY, side, sideH);
         shift += frameWidth + gap;
         currentFrame++;
         requestAnimationFrame(animate);
