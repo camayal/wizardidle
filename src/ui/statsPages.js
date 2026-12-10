@@ -405,7 +405,7 @@ function slotHtml(name, sprite, count, temporary, key) {
     const box = Math.round(em * 3.5);
     return `<span title='${name}' data-item='${key}' style='cursor:pointer;display:inline-block;position:relative;width:${box}px;height:${box}px;` +
         `margin:2px;border:2px ${temporary ? 'dashed' : 'solid'} #6b4a1e;background:${temporary ? 'rgba(60,110,160,0.28)' : 'rgba(80,50,20,0.18)'};vertical-align:top;text-align:center'>` +
-        `<img class='imgInConsole' height='${em * 2}' src='${art(sprite)}' style='margin-top:${Math.round((box - em * 2) / 2 - 2)}px'/>` +
+        `<img class='imgInConsole' width='${em * 2}' height='${em * 2}' src='${art(sprite)}' style='margin-top:${Math.round((box - em * 2) / 2 - 2)}px'/>` +
         (count ? `<span style='position:absolute;right:2px;bottom:0;font-size:${Math.round(em * 0.7)}px'>${count}</span>` : '') +
         '</span>';
 }

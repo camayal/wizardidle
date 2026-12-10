@@ -93,3 +93,7 @@ Console (newest first):
 Date: 2026-12-09 20:02
 Author's note: the legend of that pot say lies by tthe road, he is in the beach, no road, we need to modivy it to be more general
 ```
+
+
+
+

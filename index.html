@@ -463,10 +463,10 @@
                 display: block;
             }
             .questOrders{ display:flex; flex-wrap:wrap; justify-content:center; gap:0.5em; margin:0.4em 0 0.6em; }
-            .orderBtn{ position:relative; flex:none; width:4.2em; aspect-ratio:1; box-sizing:border-box; padding:0; border:0.525em solid transparent; border-image:var(--n) 5 fill / 0.525em stretch; image-rendering:pixelated; cursor:pointer; background:none; }
+            .orderBtn{ position:relative; flex:none; width:max(4.2em, 52px); aspect-ratio:1; box-sizing:border-box; padding:0; border:0.525em solid transparent; border-image:var(--n) 5 fill / 0.525em stretch; image-rendering:pixelated; cursor:pointer; background:none; }
             .orderBtn:active:not(:disabled){ border-image-source:var(--p); } .orderBtn:disabled{ border-image-source:var(--d); cursor:default; filter:grayscale(1) brightness(0.7); }
-            .orderBtn .orderIcon{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:3.15em; image-rendering:pixelated; } .orderBtn:active:not(:disabled) .orderIcon{ transform:translate(-50%,calc(-50% + 0.105em)); }
-            .stoneBtn{ width:2.6em; height:2.6em; flex:none; border:0; padding:0; background:var(--n) center/100% 100% no-repeat; image-rendering:pixelated; cursor:pointer; }
+            .orderBtn .orderIcon{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:75%; image-rendering:pixelated; } .orderBtn:active:not(:disabled) .orderIcon{ transform:translate(-50%,calc(-50% + 0.105em)); }
+            .stoneBtn{ width:max(2.6em, 34px); height:max(2.6em, 34px); flex:none; border:0; padding:0; background:var(--n) center/100% 100% no-repeat; image-rendering:pixelated; cursor:pointer; }
             .stoneBtn:active:not(:disabled){ background-image:var(--p); } .stoneBtn:disabled{ background-image:var(--d); cursor:default; }
             .questText .parcel{ height:2em; float:left; margin-right:0.4em; image-rendering:pixelated; }
             .trophyShelf{ display:flex; flex-wrap:wrap; gap:0.3em; margin-top:0.3em; }

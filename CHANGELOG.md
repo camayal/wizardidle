@@ -1,5 +1,6 @@
 # Changelog
 
+- The inventory starts with his first robe (the brown one from the Tower). Item pictures in the inventory have a fixed size, so they no longer show tiny and then grow. The errand and order buttons keep a usable size in the compact layout. On the map, while he walks a filling or crossing scene, the route line now starts at the wizard's marker, not at the stage behind or ahead.
 - The Prologue now also asks for two rares or bosses beaten, besides three zones seen and five falls: ten points in all. The quest card shows the progress as a percentage instead of 'x of y'. The Stats page counts the rares and bosses that went toward it.
 - Dev tools: the Capture moment note now names the background on show and, on a filling scene, what made it: its region, the road leg and how far along it sits, the floor, every prop with its place, whether it has a front layer, and the wizard's seed. The crossing he is walking is listed too, so a wrong scene is easy to trace.
 - The top of a portal tower is no longer a scene he can wander into by chance. At the base of such a tower he now has an event of his own: climbing it to look from the top, always the first time he is there, then now and then. An awake portal is used only as a step of a route when he travels to a target. A quest can still send him up. The Stats page counts the climbs.

@@ -3617,3 +3617,25 @@ Author's note: when wizard set himlesf a questgoes to ta inn by himself to searc
 ```
 
 (dev 2026-12-09: inn-seeking rejection fixed; exit arrow sent to art-notes)
+
+```
+Date: 2026-12-09 20:09
+Author's note: robe is missing when he start the game in the inventoru
+```
+
+```
+Date: 2026-12-09 20:10
+Author's note: sometimes when i open the inventory the images of each object is so tiny, then regrow to the actual size, can you fix that
+```
+
+```
+Date: 2026-12-09 20:11
+Author's note: in compact layout the errand buttons are super small, make them to respect the size
+```
+
+```
+Date: 2026-12-09 20:16
+Author's note: when wizard uses filling scenes unfortutanlley the read arrow do not move to the wizard position, rather it just stays in the next real scene, which is weird, can you make that when the wizards is in a filling, the line not only starts in the next real scene but also in the current wizard position?
+```
+
+(handled 2026-12-09, dev)

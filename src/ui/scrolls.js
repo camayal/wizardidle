@@ -226,12 +226,15 @@ function drawQuestPath(page){
     }
     // Walking through filling or connector scenes the state already names the next stage, so a fresh route would lose its first leg
     // while the marker is still on it: keep the line drawn from the last stage he arrived at (same goal) until the next stage is reached.
-    let path = offTheMap() ? null : questPath();
+    let path = offTheMap() ? null : questPath(), fromKept = false;
     const bg = ui.currentBackGround, walking = !!(fillingSpot(bg) || connectorSceneInfo(bg));
     if (path && walking && keptRoute && keptRoute.length > 1) {
         const a = keptRoute[keptRoute.length - 1], b = path[path.length - 1];
-        if (a.layer == b.layer && a.x == b.x && a.y == b.y) path = keptRoute;
+        if (a.layer == b.layer && a.x == b.x && a.y == b.y) { path = keptRoute; fromKept = true; }
     }
+    // in a filling or connector scene the line starts at the wizard himself, not at the stage behind him or the one ahead
+    const info = connectorSceneInfo(bg), spot = walking && ((info && pointSpot(info.point)) || fillingSpot(bg));
+    if (path && spot) path = [{ layer: spot.layer, x: spot.x, y: spot.y }, ...(fromKept ? path.slice(1) : path)];
     if (path && !walking) keptRoute = path;
     const img = el("backMapa"), w = img.offsetWidth || parseFloat(img.style.width), h = img.offsetHeight || w;
     if (!path || !w) { svg.innerHTML = ""; return; }

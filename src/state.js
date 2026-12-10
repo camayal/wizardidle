@@ -65,7 +65,7 @@ function newState() {
         hydraMysteryResolved: false,
         towerSeen: false,             // he has seen the Tower's camera pan on his first arrival (src/ui/towerPan.js)
         petrifiedOnce: false,         // Medusa turned him to stone at least once (src/bossEffects.js)
-        artefacts: [],                // what he carries: { sprite, name } of each artefact found (the inventory page)
+        artefacts: [{ sprite: 'item_robe_tier0', name: 'His first robe', text: 'The brown robe of his years in the Tower. It still smells of ink and dust. He was exiled in it.' }],                // what he carries: { sprite, name } of each artefact found (the inventory page)
         petrifyImmune: false,         // he found the artefact against her gaze
         fragments: { broken: false, killed: [] },   // the six fragments of Etymos (src/fragments.js): broken once per wizard
         spectra: { killed: [], met: 0, quest: false, prism: false, fused: false },   // the seven secret spectra of the Tundra (src/spectra.js)
