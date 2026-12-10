@@ -101,55 +101,6 @@ Author's note: the buttons of divine orders should have subtitle, i thikn we hav
 
 ```
 Game test
-Wizard: level 1, HP 7 / 13, gold 38, faith 58
-Zone: Desert, stage 2
-Background: filling_el_desierto_el_desierto2_el_desierto3_1
-Filling scene: filling_el_desierto_el_desierto2_el_desierto3_1
-Region: el_Desierto, off-road leg (el_Desierto2 to el_Desierto3), 50% along it
-Floor: desierto_floor_off_4, mirrored
-Props (2): desierto_prop_cactus at x181, y45; desierto_prop_oasis at x19, y46
-Made: yes; wizard seed 1707589254
-On the scene: runa6
-Speed x1
-Console (newest first):
-  The rune is read once more...
-  The rune is studied slowly...
-  A rune lies in the way.
-  Something stirs ahead...
-  Krekhed sees something interesting and goes on into the Desert
-  Dexucr the Cornovit was defeated and looted 5
-  A critical strike! ( 3) × 2 - 0
-  A critical strike! ( 3) × 2 - 3
-  fire explosion hits ( 2) - 8
-  Dexucr the Cornovit attacks ( 2)
-Date: 2026-12-09 20:53
-Author's note: water prop need to improve to show a little pond of water, better
-```
-
-```
-Game test
-Wizard: level 1, HP 13 / 13, gold 25, faith 71
-Zone: Mine, stage 1
-Background: la_Mina1
-On the scene: runa4
-Speed x1
-Console (newest first):
-  The rune is studied slowly...
-  Another rune.
-  Something catches the eye...
-  Krekhed advances through the Mine
-  The rune is studied slowly...
-  A rune lies in the way.
-  Something stirs ahead...
-  Krekhed continues exploring the Mine
-  Krekhed is entering the Mine,
-  The Desert lies behind.
-Date: 2026-12-09 21:00
-Author's note: artist move the blue gem as overlay and dev remove that hotspot as obstacle
-```
-
-```
-Game test
 Wizard: level 2, HP 28 / 28, gold 25, faith 34
 Zone: Dunes, stage 4
 Background: las_Dunas4
@@ -213,4 +164,49 @@ Console (newest first):
   A rest is due.
 Date: 2026-12-09 22:17
 Author's note: the tree has some floating branches
+```
+
+```
+Date: 2026-12-09 22:19
+Author's note: when the rune or book event is already concluded, divine touch does notthing, that is waste of faith
+```
+
+```
+Date: 2026-12-09 22:20
+Author's note: chapter quest progress bar can be a little narrow,
+```
+
+```
+Game test
+Wizard: level 4, HP 42 / 60, gold -5, faith 417
+Zone: Prairie, stage 1
+Background: la_Pradera1
+On the scene: animalejo32
+Speed x1
+Console (newest first):
+  A critical strike! ( 12) × 2 - 18
+  sonic boom hits ( 9) - 42
+  A wild dog attacks ( 12)
+  A wild dog attacks ( 6)
+  shock hits ( 11) - 51
+  arcane blast hits ( 6) - 62
+  A healing light mends ( 1).
+  A healing light mends ( 6).
+  Wounds close ( 4).
+  A wild dog raises its guard ( 68)
+Date: 2026-12-09 22:21
+Author's note: wild dog is appearing before the quest of the dog in the dice houses, this is incorrect acording wiht the plans, right?
+```
+
+```
+Date: 2026-12-09 22:26
+Author's note: the info about the quest location and legend is not looking nice, i would prefere to have:
+
+The regions (no change)
+
+X or region_square Active_quest 
+
+active quest need to be no underlined and the clic will open the information card (no exact target or active quest inforamtion.
+
+we can think on adding all the quest and if the user clic he can see the route rather than the card, even for the active (the active is the only one that show the optimap path)
 ```

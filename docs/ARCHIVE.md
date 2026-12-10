@@ -3677,3 +3677,51 @@ Author's note: the names of the proofs are too large,  in the card i think juset
 Date: 2026-12-09 20:50
 Author's note: th ewhisper says walk . anywere but the tower, it is weird capitalization altso, we need to include out of the zones where Midas can be influential until the conmotions is disiped or simething
 ```
+
+```
+Game test
+Wizard: level 1, HP 7 / 13, gold 38, faith 58
+Zone: Desert, stage 2
+Background: filling_el_desierto_el_desierto2_el_desierto3_1
+Filling scene: filling_el_desierto_el_desierto2_el_desierto3_1
+Region: el_Desierto, off-road leg (el_Desierto2 to el_Desierto3), 50% along it
+Floor: desierto_floor_off_4, mirrored
+Props (2): desierto_prop_cactus at x181, y45; desierto_prop_oasis at x19, y46
+Made: yes; wizard seed 1707589254
+On the scene: runa6
+Speed x1
+Console (newest first):
+  The rune is read once more...
+  The rune is studied slowly...
+  A rune lies in the way.
+  Something stirs ahead...
+  Krekhed sees something interesting and goes on into the Desert
+  Dexucr the Cornovit was defeated and looted 5
+  A critical strike! ( 3) × 2 - 0
+  A critical strike! ( 3) × 2 - 3
+  fire explosion hits ( 2) - 8
+  Dexucr the Cornovit attacks ( 2)
+Date: 2026-12-09 20:53
+Author's note: water prop need to improve to show a little pond of water, better
+```
+```
+Game test
+Wizard: level 1, HP 13 / 13, gold 25, faith 71
+Zone: Mine, stage 1
+Background: la_Mina1
+On the scene: runa4
+Speed x1
+Console (newest first):
+  The rune is studied slowly...
+  Another rune.
+  Something catches the eye...
+  Krekhed advances through the Mine
+  The rune is studied slowly...
+  A rune lies in the way.
+  Something stirs ahead...
+  Krekhed continues exploring the Mine
+  Krekhed is entering the Mine,
+  The Desert lies behind.
+Date: 2026-12-09 21:00
+Author's note: artist move the blue gem as overlay and dev remove that hotspot as obstacle
+```
