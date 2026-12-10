@@ -267,6 +267,11 @@ const GAMBLER = { la_Ciudad: "jugon", el_Poblado: "jugon_poblado", el_Desierto: 
 // A restless wizard (see restless) goes straight to another zone.
 function exploreEV() {
     if (run.towerWalk || isPortalTop(state.zone.current + state.zone.stage)) return exploreOn();      // dev Tower walks: no board, loot, dice or pier, only the walk
+    if (quests.mainCaravanerDue()) {        // Chapter I: the lost caravaner turns up on the road (the escort starts when he agrees)
+        print(`${wizardName()} sees a stranger who seems lost`);
+        npcWalk(pickRandomItem(quests.HUMANS), "in", () => startEvent(meetCaravaner, config.quests.stepTime));
+        return;
+    }
     const giver = quests.giverHere();       // a board or a wanted post stands here and he reads it (src/quests.js)
     if (giver) {
         run.questMeet = giver;
@@ -376,6 +381,18 @@ function readBoard() {
     case 5:
         finish();
     }
+}
+
+// The lost caravaner (Chapter I, path A): he says he lost his caravan, the wizard takes him; the escort quest starts and he walks behind the wizard.
+function meetCaravaner() {
+    run.multipleEventsCounter += 1;
+    if (run.multipleEventsCounter == 1) { print(`<i>The stranger says he lost his caravan and cannot find the way back to the camp</i>`); return; }
+    print(`${wizardName()} offers to walk him back to the camp`);
+    const who = state.npc;
+    endEvent();
+    clearNPC();
+    quests.startMainEscort(who);
+    nextEvent();
 }
 
 // Explore: now and then change zone, otherwise walk on to another stage of this one (from where he stands).

@@ -248,7 +248,7 @@ function drawEscort(ctx, dir, bob = 0, hidden = false) {
     if (hidden || !(img.complete && img.naturalWidth > 0)) return;
     const x = escortSpot(dir), y = ui.headLevel - bob * ui.charHeight / 32;
     ctx.save();
-    if ((dir || 1) < 0) { ctx.translate(x + ui.charWidth, y); ctx.scale(-1, 1); } else ctx.translate(x, y);
+    if ((dir || 1) > 0) { ctx.translate(x + ui.charWidth, y); ctx.scale(-1, 1); } else ctx.translate(x, y);       // strangers' art faces left, the wizard's right: he walks right (dir 1) -> the traveller is mirrored to face right too
     drawFrame(ctx, img, 0, 0, 32, 32, 0, 0, ui.charWidth, ui.charHeight);
     ctx.restore();
 }

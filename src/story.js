@@ -265,6 +265,9 @@ function openHistory(){
     }
 }
 
+// A chapter's scroll is open or waiting: story events (the lost caravaner) hold back until it is closed.
+const chapterOpen = () => chapterQueue.length > 0;
+
 // Chapter I's scroll opens when Fork 1 is decided (src/mainQuest.js completeStep), not at a level: the text names his path. The game waits until it is closed.
 function openChapterOne(){
     if (run.simulation) return;
@@ -336,6 +339,7 @@ function afterChapter(){
 }
 
 export {
+    chapterOpen,
     afterChapter,
     chapter,
     chapterHtml,
