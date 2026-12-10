@@ -20,6 +20,7 @@ import { faithPageHtml, inventoryPageHtml, questsPageHtml, statsPageHtml } from 
 import { questAreaZone, questCardHtml, questNamesPlace, questPath, godDrop, godMove, godOrder, isSecretAt } from '../quests.js';
 import { pushStep } from '../mainQuest.js';
 import { DEV } from '../config.js';
+import { walkWay } from '../mapWalk.js';
 import { bestiaryPageHtml, paintInkStains } from './bestiary.js';
 import { cemeteryPageHtml, paintCemetery } from './cemetery.js';
 import { alertScroll } from './scrollCards.js';
@@ -215,6 +216,15 @@ function smoothRoute(pts, steps = 10){
     }
     return out;
 }
+// A run of the route with the way between each two of its points kept on walkable ground (src/mapWalk.js), as points in fractions of the map.
+function walkRun(run) {
+    const out = [run[0]];
+    for (let i = 1; i < run.length; i++) {
+        const a = run[i - 1], b = run[i];
+        for (const p of walkWay(a.layer, a.x * 250, a.y * 250, b.x * 250, b.y * 250).slice(1)) out.push({ layer: a.layer, x: p.x / 250, y: p.y / 250 });
+    }
+    return out;
+}
 let keptRoute = null;
 function drawQuestPath(page){
     let svg = el("questPath");
@@ -254,7 +264,7 @@ function drawQuestPath(page){
     }
     // the dotted way is a developer option
     if (DEV) runs.forEach((run, i) => {
-        const on = LAYER_PAGE[run[0].layer] == page ? run : [];
+        const on = LAYER_PAGE[run[0].layer] == page ? walkRun(run) : [];
         if (on.length > 1) html += `<polyline points="${(SMOOTH_ROUTE ? smoothRoute(on) : on).map((p) => `${p.x.toFixed(4)},${p.y.toFixed(4)}`).join(" ")}" fill="none" stroke="#c0392b" stroke-width="0.008" stroke-dasharray="0.012 0.014" stroke-linecap="round" stroke-linejoin="round"/>`;
         // where the line goes in (the run before a jump) and comes out (the run after one): a dark mouth ringed in red
         const mouth = (p) => `<circle cx="${p.x.toFixed(4)}" cy="${p.y.toFixed(4)}" r="0.011" fill="#2a1a14" stroke="#c0392b" stroke-width="0.004"/>`;

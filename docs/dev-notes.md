@@ -125,3 +125,26 @@ Author's note: bucket and sac are over the wall, in the poblado props cannot go 
 Date: 2026-12-10 05:43
 Author's note: when wizard is exploring in a given region we dont need to show the red dooted line in the map
 ```
+
+```
+Game test
+Wizard: level 6, HP 0 / 94, gold 324, faith 718
+Zone: Town, stage 5
+Background: el_Poblado5
+On the scene: nothing (boss fight)
+Speed x10
+Loop: {"frozen":0,"frozenFor":0,"simulated":false,"speed":10,"hidden":false,"clocks":[{"name":"watchdog","ms":5000,"dueIn":46},{"name":"silence","ms":60000,"dueIn":546},{"name":"selfRevive","ms":120000,"dueIn":6139},{"name":"stats","ms":1500,"dueIn":27}]}; last event boss, step 0
+Console (newest first):
+  Mradis has fallen in battle
+  Poor little creature
+  KKCK attacks ( 49)
+  Mradis performs a critical strike! ( 21) × 3 - 179
+  Mradis cast arcane blast ( 10) - 231
+  Mradis casts minor healing ( 6)
+  Mradis performs a critical strike! ( 21) × 3 - 241
+  Mradis attacks with toxic strike ( 10) - 293
+  KKCK unleashes its power and attacks! ( 303)
+  Mradis starts a fight with a Boss!
+Date: 2026-12-10 06:31
+Author's note: for some reason he was able to enter into the town during the prologue
+```

@@ -9,6 +9,7 @@ import { art } from './media.js';
 import { byName, dynamicScenes, legLength, pointSpot, roadNodes as roadLeg, routeIds } from './travelGraph.js';
 import { places } from './data/zones.js';
 import { floors as realFloors, noFilling, props, propsPerScene, WALK_BAND } from './data/filling.js';
+import { walkWay, pointAlong } from './mapWalk.js';
 
 const PREFIX = 'filling_';
 const W = 256, H = 96;
@@ -90,7 +91,8 @@ export function fillingSpot(scene) {
     if (!m) return undefined;
     const a = pointSpot(m.lo), b = pointSpot(m.hi);
     if (!a || !b) return a || b;
-    return { layer: a.layer, x: a.x + (b.x - a.x) * m.t, y: a.y + (b.y - a.y) * m.t };
+    const p = pointAlong(walkWay(a.layer, a.x * 250, a.y * 250, b.x * 250, b.y * 250), m.t);      // along the walkable way between the two nodes (src/mapWalk.js)
+    return { layer: a.layer, x: p.x / 250, y: p.y / 250 };
 }
 
 // What a scene is made of, decided by the seed alone: { floor, mirror, props: [{art, x, y, front}] }.
