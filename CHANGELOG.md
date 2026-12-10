@@ -1,5 +1,6 @@
 # Changelog
 
+- New art: the bare tree in Prairie 5 no longer has floating branches; they are joined to the trunk.
 - The map legend under the world map drops its explanatory 'Quest area' and 'Exact target' texts: only the active quest's line stays, with its marker (region square or X) and its name.
 - The console no longer repeats itself: when a line comes again with only its numbers changed (or exactly the same), the line on top is updated instead of a new one added.
 - The Quests page has a "Divine orders" subheading above the order buttons, and the past quests list and the chapter progress bar have more room at the sides. The Settings section "Text in the console" starts folded. On the map, the active quest is one plain line (its marker, then its name; no underline) and a tap opens its card.
