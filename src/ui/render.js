@@ -436,12 +436,26 @@ function walkLeftThroughScene(changeScene, onArrive) {
     });
 }
 
+// Safety net (events.js watchdog): the game stayed frozen for good, so every walk and fade is dropped and he stands in his place in the scene he is in.
+function unstick() {
+    walkToken++;
+    for (const name of ["walkPJ", "fade", "crossPause"]) loop.stop(name);
+    walkHeld = false; fadeHeld = false;
+    loop.forceThaw();
+    if (fadeCanvas) fadeCanvas.getContext("2d").clearRect(0, 0, fadeCanvas.width, fadeCanvas.height);
+    if (run.simulation) return;
+    ui.wizardOffset = 0;
+    loadBackground(state.zone.current + state.zone.stage);
+    drawWizard();
+}
+
 // The god's nudge arrived while he walks out of the scene: he stops where he stands, in the same scene. True when it stopped a walk.
 function cancelWalkOut() {
     if (!ui.walkOut || !loop.isRunning("walkPJ")) return false;
     ui.walkOut = false;
     walkToken++;
     loop.stop("walkPJ");
+    walkHeld = false;
     loop.thawGame();
     if (!run.simulation) drawWizard();
     return true;
@@ -593,11 +607,15 @@ function blinkAhead(from, to, dir, target) {
 // Walk to an offset (sprite px), playing the walk strip (mirrored when going back), then call
 // onArrive. Without drawing (simulation, page in the background) he is simply there.
 let walkToken = 0;
+// The freeze a walk in progress holds. A walk that starts (or arrives) over another one ends the other's clock, so the other one's own thaw
+// never runs: whoever takes its place gives the freeze back (otherwise the game stayed frozen for good in the middle of a crossing).
+let walkHeld = false;
+const releaseWalk = () => { if (walkHeld) { walkHeld = false; loop.thawGame(); } };
 function walkWizardTo(target, onArrive, stepPx = WALK_STEP) {
     let froze = false;
     const arrive = () => {
         loop.stop("walkPJ");
-        if (froze) loop.thawGame();
+        if (froze) { walkHeld = false; loop.thawGame(); } else releaseWalk();
         ui.wizardOffset = target;
         if (!run.simulation) drawWizard();
         if (onArrive) onArrive();
@@ -607,8 +625,10 @@ function walkWizardTo(target, onArrive, stepPx = WALK_STEP) {
     if (run.simulation || !document.hasFocus() || !dir) return arrive();
     loop.stop("animPJ");
     wizardAnim = "";
+    releaseWalk();
     loop.freezeGame();
     froze = true;
+    walkHeld = true;
     const tier = wizardTier();
     let step = 0;
     // (no wipe here: the canvas was blank until the first frame, the author's flicker when he
@@ -744,13 +764,16 @@ const FADES = {
     soft: { steps: [0.12, 0.25, 0.4, 0.5, 0.35, 0.2, 0.08, 0], ms: 55 },
     slow: { steps: [0.08, 0.2, 0.35, 0.5, 0.68, 0.85, 1, 1, 0.85, 0.68, 0.5, 0.35, 0.2, 0.08, 0], ms: 100 },
 };
+let fadeHeld = false;      // the freeze a fade in progress holds
 function fadeScene(change, done, ready, kind = "") {
     if (run.simulation || !document.hasFocus()) {
         change();
         if (done) done();
         return;
     }
+    if (fadeHeld) loop.thawGame();      // a fade started over another one replaced its clock: the other one's thaw will never run
     loop.freezeGame();
+    fadeHeld = true;
     const layer = fadeLayer(), ctx = layer.getContext("2d");
     const { steps, ms } = FADES[kind] || FADES[""], peak = steps.indexOf(Math.max(...steps)) + (steps[steps.indexOf(Math.max(...steps)) + 1] === Math.max(...steps) ? 1 : 0);
     let k = 0, waited = 0;
@@ -763,6 +786,7 @@ function fadeScene(change, done, ready, kind = "") {
         if (++k >= steps.length) {
             loop.stop("fade");
             ctx.clearRect(0, 0, layer.width, layer.height);
+            fadeHeld = false;
             loop.thawGame();
             if (done) done();
         }
@@ -1411,6 +1435,7 @@ function printIn(cat) { return (data, minor, release, c) => print(data, minor, r
 
 export {
     cancelWalkOut,
+    unstick,
     behindWizard,
     printIn,
     consoleNotice,

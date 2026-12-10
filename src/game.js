@@ -23,7 +23,7 @@ import { faithChange } from './faith.js';
 import { logro } from './achievements.js';
 import { silenceTick } from './milestones.js';
 
-const version = "2.20.1439"; // 2.<big changes>.<commits>, kept by tools/version.py (docs/VERSIONS.md); v1: "02nov2020_10pm"
+const version = "2.20.1440"; // 2.<big changes>.<commits>, kept by tools/version.py (docs/VERSIONS.md); v1: "02nov2020_10pm"
 let uniqueID;
 ui.objectSize = defineObjectSize();
 ui.headLevel = ui.objectSize * headLevelShare(ui.currentBackGround);      // row 28 of 256; row 24 in the connector scenes
@@ -124,7 +124,7 @@ function pauseToggle(){
         run.pause = false;
         // an event still running (a guild report that levelled him up and opened a chapter) ends by itself and picks the next one:
         // a second event started over it shared its step counter and froze the game for good
-        if (!loop.isRunning("event")) nextEvent();
+        if (!["event", "master", "walkPJ", "fade", "crossPause"].some((c) => loop.isRunning(c))) nextEvent();      // a walk or a fade in progress hands on to the picker by itself
     }else{
         run.pause = true;
     }

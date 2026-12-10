@@ -17,7 +17,7 @@ import { logro } from './achievements.js';
 import { spell } from './spells.js';
 import { playSound } from './audio.js';
 import { TROPHY_ROOM, hang, wizardStop } from './ui/trophyWall.js';
-import { clearBubble, cancelWalkOut, fx, clearFrontProp, clearNPC, drawWizard, enterPlace, leavePlace, loadBackground, loadNPC, looksRandom, npcWalk, playWizardAnim, printIn, showBlink, showBubble, showStage, sleepInDark, updateHeading, walkBackThroughScene, walkThroughScene, walkToWall, walkWizardTo, wizardName } from './ui/render.js';
+import { clearBubble, cancelWalkOut, unstick, fx, clearFrontProp, clearNPC, drawWizard, enterPlace, leavePlace, loadBackground, loadNPC, looksRandom, npcWalk, playWizardAnim, printIn, showBlink, showBubble, showStage, sleepInDark, updateHeading, walkBackThroughScene, walkThroughScene, walkToWall, walkWizardTo, wizardName } from './ui/render.js';
 const print = printIn('journey');      // the console category (Settings: Text in the console)
 import { counterText } from './ui/scrolls.js';
 import { playExit } from './ui/entrances.js';
@@ -156,10 +156,17 @@ function nextEvent(){
 // Safety net (a long idle session once ended with no clock running at all, the wizard alive and
 // nothing scheduled): if nothing is scheduled for WATCHDOG_BEATS beats and he is not waiting for the
 // god (fallen, paused), the event picker starts again, and the console says so.
-const WATCHDOG_BEATS = 4;
+const WATCHDOG_BEATS = 4, FROZEN_LIMIT_MS = 45000;
 let watchdogIdle = 0;
 function startWatchdog() {
     loop.every("watchdog", () => {
+        if (!document.hidden && document.hasFocus() && loop.frozenFor() > FROZEN_LIMIT_MS) {      // a freeze nobody thawed: the clocks would wait forever (and idle() never says so)
+            console.warn('[watchdog] the game stayed frozen for ' + Math.round(loop.frozenFor() / 1000) + ' s: thawed (last event ' + run.previousEvent + ', ' + loop.clockNames() + ')');
+            stats.count("world.stuckFreezes");
+            unstick();
+            nextEvent();
+            return;
+        }
         const waiting = run.pause || fight.pjDead || run.softDead || state.meta.softDead;
         watchdogIdle = !waiting && loop.idle("watchdog") ? watchdogIdle + 1 : 0;
         if (watchdogIdle < WATCHDOG_BEATS) return;

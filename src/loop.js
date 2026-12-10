@@ -31,6 +31,15 @@ const GAME_CLOCKS = new Set(["master", "event", "selfRevive"]);
 export function freezeGame() {
     if (frozen++ == 0) frozenAt = now();
 }
+// How long the game has been frozen without a break (ms; 0 when it is not): a freeze nobody thaws shows here.
+export const frozenFor = () => frozen ? now() - frozenAt : 0;
+// Safety net (events.js watchdog): drop every freeze at once, the game's clocks go on from where they were.
+export function forceThaw() {
+    if (!frozen) return;
+    frozen = 0;
+    const paused = now() - frozenAt;
+    for (const [name, clock] of clocks) if (GAME_CLOCKS.has(name)) clock.due += paused;
+}
 export function thawGame() {
     if (frozen == 0) return;
     if (--frozen == 0) {
@@ -142,6 +151,6 @@ export function clockNames() {
 // Debugging: the whole loop state (frozen depth, each clock and how late it is).
 export function loopInfo() {
     const t = now();
-    return { frozen, simulated, speed, hidden: document.hidden,
+    return { frozen, frozenFor: frozenFor(), simulated, speed, hidden: document.hidden,
         clocks: [...clocks].map(([name, c]) => ({ name, ms: c.ms, dueIn: Math.round(c.due - t) })) };
 }

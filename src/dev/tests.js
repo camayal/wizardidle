@@ -727,6 +727,7 @@ function gameDetails() {
         ...(cross ? [cross] : []),
         `On the scene: ${state.npc || 'nothing'}${fight.bossCombat ? ' (boss fight)' : fight.hydraCombat ? ' (hydra fight)' : ''}`,
         `Speed x${loop.getSpeed()}${run.pause ? ', paused' : ''}`,
+        `Loop: ${JSON.stringify(loop.loopInfo())}; last event ${run.previousEvent}, step ${run.multipleEventsCounter}`,
         'Console (newest first):',
         ...consoleLines(10),
     ].join(String.fromCharCode(10));
