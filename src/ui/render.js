@@ -24,7 +24,7 @@ import { arrivalScene, connectorSceneInfo, headLevelShare } from '../data/connec
 import { markup } from './text.js';
 import { showTrophyWall } from './trophyWall.js';
 import { CAMP_OVERLAY, campShowing } from './camp.js';
-import { homeKindAt, homeArt, composeHome } from '../homes.js';
+import { homeKindAt, homeArt, composeHome, homeBase } from '../homes.js';
 import { showHotspots } from './hotspots.js';
 import { hotspots } from '../data/hotspots.js';
 import { config } from '../config.js';
@@ -133,7 +133,7 @@ function loadBackground(back, mirror = false) {
     showHotspots(back);             // its clickable spots (a new scene visit)
     // the old background stays until the new image has loaded (no flash of the page behind)
     const file = back.toLowerCase(), made = fillingArt(file);
-    const picture = made ? made.url : roomArt(file) || cabinArt(file) || (homeKind && homeArt(homeKind, file)) || art(file);
+    const picture = made ? made.url : roomArt(file) || cabinArt(file) || (homeKind && homeArt(homeKind, file)) || art(homeBase(file));      // (the caravan's camp has no art of its own: its bare floor if the wagon could not be drawn)
     withImage("background", picture, () => {
         // drawn from the bottom: an interior (96 rows) leaves black above
         esceneCanvas.style.background = `url('${picture}') no-repeat bottom / 100% auto #000`;
@@ -914,13 +914,15 @@ const STREET_DOORS = {
     la_ciudad_taberna: ["la_Ciudad4", 52], la_ciudad_casadados: ["la_Ciudad1", 149],
     las_dunas_taberna: ["las_Dunas2", 243],         // the stone arch at the right edge of las_dunas2 (x about 243): the underground inn
     el_bosque_tarot: ["el_Bosque10", 132],          // the old reader's cabin (src/tarot.js): her door in the Forest scene config.tarot.scene (her clearing)
+    curanderobg_shelter: ["el_Bosque2", 130],       // the old shelter (Path B's home, src/homes.js: prop x 34 + door 96): he rests inside
+    curanderobg_shaman: ["el_Pantano3", 148],       // the shaman's hut (Path C's home: prop x 40 + door 108)
     el_desierto_taberna: ["el_Desierto1", 180],     // the tent of el_desierto1: he stops at its door (the dark opening, x about 180) and goes in
 };
 const DOOR_PAUSE_MS = 400;
 
 function enterPlace(bg, npc, done, fade = false) {
     const street = STREET_DOORS[bg.toLowerCase()];
-    if (street && !run.simulation && document.hasFocus()) {
+    if (street && !fade && !run.simulation && document.hasFocus()) {      // fade = he wakes inside (the healer's hut): no walk to the door
         const [streetBg, x] = street;
         const toDoor = () => walkWizardTo(x - 48, () => {
             loop.freezeGame();                      // a short stop at the door, then in

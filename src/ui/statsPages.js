@@ -240,7 +240,6 @@ function restSection() {
         line('Nights camped', n(stats.get('inn.campings'))) +
         (stats.get('revive.cabin') ? line("Woke in the healer's hideaway", n(stats.get('revive.cabin'))) : '') +
         (stats.get('revive.escorted') ? line('Helped up by the one he escorted', n(stats.get('revive.escorted'))) : '') +
-        (stats.get('revive.home') ? line('Woke at his home', n(stats.get('revive.home'))) : '') +
         (stats.get('home.rests') ? line('Nights at his home', n(stats.get('home.rests'))) : '') +
         (stats.get('home.buffs') ? line('Hearth buffs gained', n(stats.get('home.buffs'))) : '');
 }

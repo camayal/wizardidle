@@ -40,7 +40,7 @@ export const qs = () => (state.quests = state.quests || { queue: [], log: [], pe
 // ---- the places a quest can name ----
 
 const hasStages = (z) => byName[`${z}1`] !== undefined && !wallsClosed(z);      // a zone the story keeps shut (Chapter I walls) is never named by an errand
-const stagesOf = (z) => Object.keys(places).filter((n) => places[n].zone === z && byName[n] !== undefined);
+const stagesOf = (z) => Object.keys(places).filter((n) => places[n].zone === z && byName[n] !== undefined && !places[n].transitory);      // never the caravan's camp (it moves)
 const ZONES = () => Object.keys(zones).filter(hasStages);
 const SHRINE_ZONES = () => ZONES().filter((z) => places[`${z}_altar`]);
 const INN_ZONES = () => ['la_Ciudad', 'el_Poblado', 'el_Desierto', ...(config.balance.dunesInn ? ['las_Dunas'] : [])];      // the inns that exist (the Dunes one is the old man's)

@@ -53,7 +53,8 @@ export const run = {
     artefactName: undefined,       // the artefact against Medusa's gaze he just found
     restAtInn: undefined,
     restAtHome: false,         // camping in the land of his home (events.js): a full rest and the hearth buff
-    tentDice: false,               // a dice visit to the desert tent: its bone table is on the scene (ui/diceTable.js)
+    homeInside: false,         // he went into his hut or shelter to rest (events.js): he leaves by its door
+    tentDice: false,              // a dice visit to the desert tent: its bone table is on the scene (ui/diceTable.js)
     afterChapterExe: undefined,
     disablePjBtn: undefined,       // divine buttons temporarily blocked
     disableCenterBtn: undefined,

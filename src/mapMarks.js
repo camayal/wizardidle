@@ -8,19 +8,24 @@
 import { config } from './config.js';
 import { SECRET_ROUTES } from './data/secretRoutes.js';
 import { portalOn } from './secretRoutes.js';
+import { campStage } from './caravanCamp.js';
 
 const TOWER = { art: 'map_mark_tower', w: 7, h: 10, dx: 0.5, dy: 1 };
 const CABIN = { art: 'map_mark_cabin', w: 7, h: 10, dx: 0.5, dy: 1 };
-// the caravan's camp and the shaman's hut once he has helped them: `rescuer_<kind>@<scene>`; the cabin picture stands in until the artist draws them
-const CAMP = { ...CABIN };
+// the caravan's camp, the shaman's hut and the old shelter (approved 2026-12-10): `home_<kind>@<scene>` for his home, `rescuer_<kind>@<scene>` once he has helped them
+const CAMP = { art: 'map_mark_camp', w: 7, h: 10, dx: 0.5, dy: 1 };
+const HUT = { art: 'map_mark_hut', w: 7, h: 10, dx: 0.5, dy: 1 };
+const SHELTER = { art: 'map_mark_shelter', w: 7, h: 10, dx: 0.5, dy: 1 };
+const markOf = (key) => { const kind = key.split('@')[0].replace(/^(home|rescuer)_/, ''); return kind == 'shelter' ? SHELTER : (kind == 'hut' || kind == 'shaman') ? HUT : CAMP; };
 
 const FLASH = { w: 15, h: 15, dx: 0.5, dy: -3, twinkle: true };      // its middle sits 2 px above the tower's top-centre (drawn at spot -7, -18); dx .5 keeps odd sizes on whole pixels
 
 const KINDS = [
     // the old reader's cabin once he has found it (src/tarot.js)
     { owns: (key) => key === 'tarot_cabin', resolve: () => ({ point: config.tarot.scene, sprites: [CABIN] }) },
-    { owns: (key) => key.startsWith('home_'), resolve: (key) => ({ point: key.split('@')[1], sprites: [CAMP] }) },      // the old shelter (Path B)
-    { owns: (key) => key.startsWith('rescuer_'), resolve: (key) => ({ point: key.split('@')[1], sprites: [CAMP] }) },
+    // his home: wagon (camp), hut or shelter; `home_wagon@camp` is the caravan's camp wherever it is pitched now (src/caravanCamp.js)
+    { owns: (key) => key.startsWith('home_'), resolve: (key) => ({ point: key.split('@')[1] === 'camp' ? campStage() : key.split('@')[1], sprites: [markOf(key)] }) },
+    { owns: (key) => key.startsWith('rescuer_'), resolve: (key) => ({ point: key.split('@')[1], sprites: [markOf(key)] }) },
     { owns: (key) => key.startsWith('portal_') && !!SECRET_ROUTES[key],
       resolve(key) {
           const id = key.replace('portal_', '');

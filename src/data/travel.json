@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-08 19:21:57.165034",
+ "saved": "2026-12-10 13:21:25.848616",
  "verdicts": {
   "border_bosque_tundra|el_Bosque3": "move",
   "border_bosque_tundra|la_Tundra2": "move",
@@ -59,9 +59,10 @@
   "bridge_swamp|el_Pantano1": "move",
   "bridge_swamp|el_Pantano2": "move",
   "bridge_swamp|el_Pantano8": "move",
+  "el_Bosque11|el_Bosque3": "move",
+  "el_Bosque1|el_Bosque10": "move",
   "el_Bosque1|el_Bosque2": "move",
   "el_Bosque1|el_Bosque8": "move",
-  "el_Bosque1|el_Bosque10": "move",
   "el_Bosque1|el_Bosque9": "move",
   "el_Bosque1|la_Ciudad1": "move",
   "el_Bosque1|la_Ciudad2": "move",
@@ -240,10 +241,12 @@
   "el_Heidan8|stairs_above": "move",
   "el_Heidan9|stairs_above": "move",
   "el_Pantano10|el_Pantano4": "move",
+  "el_Pantano11|el_Pantano3": "move",
   "el_Pantano1|el_Pantano2": "move",
   "el_Pantano1|el_Pantano8": "move",
   "el_Pantano1|mouth_pantano_cueva": "move",
   "el_Pantano2|el_Pantano3": "move",
+  "el_Pantano2|el_Pantano4": "move",
   "el_Pantano2|el_Pantano8": "move",
   "el_Pantano2|mouth_pantano_cueva": "move",
   "el_Pantano3|el_Pantano4": "move",
@@ -524,6 +527,10 @@
   "stairs|stairs_above": "move"
  },
  "positions": {
+  "el_Bosque11": [
+   103,
+   120
+  ],
   "el_Bosque6": [
    138,
    133
@@ -552,6 +559,10 @@
    134,
    67
   ],
+  "el_Pantano11": [
+   116,
+   30
+  ],
   "el_Pantano8": [
    169,
    57
@@ -576,6 +587,22 @@
    102,
    107
   ],
+  "la_Tundra2": [
+   113,
+   106
+  ],
+  "la_Tundra7": [
+   145,
+   98
+  ],
+  "la_Tundra8": [
+   139,
+   104
+  ],
+  "la_Tundra9": [
+   136,
+   97
+  ],
   "mouth_gruta_cueva": [
    103,
    169
@@ -583,6 +610,10 @@
   "mouth_pantano_cisterna": [
    102,
    77
+  ],
+  "mouth_tundra_hielo": [
+   128,
+   101
   ]
  },
  "points": {

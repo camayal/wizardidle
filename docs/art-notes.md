@@ -336,3 +336,11 @@ New achievements without an icon yet (53x53 picture layer, `logro_<name>.png` in
 
 - **Exit nudge (author, 2026-12-09):** the glow that shows when a nudge sends him through an exit (spellDoorGlow, 6 frames of 32x32, img/effects/spells/) should be a golden, angelical arrow, not an arch.
 
+
+## Map marks for the Chapter I homes (artist, 2026-12-10, for dev once the author approves)
+
+In the review drop: map_mark_camp_a.png (caravan wagon, Path A), map_mark_hut_a.png (shaman's hut, Path C), map_mark_shelter_a.png (old shelter, Path B: hobbit house, low round mound with dark round door and chimney, NOT a lean-to). Each 7x10, same palette and bottom shadow row as map_mark_cabin, so w 7, h 10, dx 0.5, dy 1 as CABIN. Copy to img/ui/ without the _a (map_mark_camp, map_mark_hut, map_mark_shelter). Wire in src/mapMarks.js: `home_*` keys -> shelter; `rescuer_<kind>@<scene>` -> camp for the caravan kind, hut for the shaman kind (replace the CAMP = CABIN stand-in).
+
+**Shelter look (author, 2026-12-10):** the old shelter (Path B) is a HOBBIT-STYLE house: a round grassy mound with a round wooden door, stone surround and a small chimney. The wired prop is img/objects/prop_shelter_out.png (option B in wizardidle-old-ideas/art-options/mainquest/). The camp and hut map marks (map_mark_camp_a, map_mark_hut_a) are approved; the shelter mark is redrawn as the mound (2026-12-10; the lean-to is in wizardidle-old-ideas/during version 2 dev/map_mark_shelter_a_leanto.png). Map ink has no green, so the dome reads by shape (same 4 colours as map_mark_cabin).
+
+**Wired 2026-12-10:** map_mark_camp, map_mark_hut and map_mark_shelter are in img/ui and used by src/mapMarks.js. Nothing left for the artist here.

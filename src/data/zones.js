@@ -58,6 +58,7 @@ export const places = {
     el_Bosque1: {zone:"el_Bosque",x:0.292,y:0.404,moves:"el_Bosque2,el_Bosque3,el_Bosque8,el_Bosque9",destinations:"la_Ciudad1,la_Ciudad2,la_Ciudad3,la_Ciudad4,la_Ciudad5,la_Ciudad10,la_Ciudad9,la_Ciudad8,la_Pradera1,la_Tundra1"},
     el_Bosque9: {zone:"el_Bosque",x:0.278,y:0.418,moves:"el_Bosque2,el_Bosque3,el_Bosque8,el_Bosque1",destinations:"la_Ciudad1,la_Ciudad2,la_Ciudad3,la_Ciudad4,la_Ciudad5,la_Ciudad10,la_Ciudad9,la_Ciudad8,la_Pradera1,la_Tundra1"},      // explore scene (author, 2026-12-08): same map spot as el_Bosque1
     el_Bosque10: {zone:"el_Bosque",x:0.322,y:0.33,moves:"el_Bosque1",destinations:""},      // the old reader's clearing (docs/plans/TAROT.md, src/tarot.js): her cabin stands here once found; reached from el_Bosque1
+    el_Bosque11: {zone:"el_Bosque",x:0.35,y:0.36,moves:"",destinations:""},      // spare scene (lean-to, interior el_bosque11_in): not linked yet, the author links it in Modes > Travel
     el_Bosque8: {zone:"el_Bosque",x:0.306,y:0.39,moves:"el_Bosque2,el_Bosque3,el_Bosque1,el_Bosque9",destinations:"la_Ciudad1,la_Ciudad2,la_Ciudad3,la_Ciudad4,la_Ciudad5,la_Ciudad10,la_Ciudad9,la_Ciudad8,la_Pradera1,la_Tundra1"},      // explore scene (author, 2026-12-08): same map spot as el_Bosque1
     el_Bosque2: {zone:"el_Bosque",x:0.332,y:0.32,moves:"el_Bosque1,el_Bosque9,el_Bosque8",destinations:"el_Heidan1,el_Heidan2,el_Heidan3,el_Pantano4,el_Pantano10,el_Pantano5,la_Tundra1"},
     el_Bosque3: {zone:"el_Bosque",x:0.428,y:0.524,moves:"el_Bosque1,el_Bosque9,el_Bosque8,el_Bosque4",destinations:"la_Ciudad1,la_Ciudad2,la_Ciudad3,la_Ciudad4,la_Ciudad5,la_Ciudad10,la_Ciudad9,la_Ciudad8,la_Gruta4,la_Gruta7,la_Gruta5,la_Pradera4,la_Tundra1,la_Tundra2,la_Tundra5"},
@@ -123,6 +124,7 @@ export const places = {
     el_Pantano4: {zone:"el_Pantano",x:0.476,y:0.244,moves:"el_Pantano2,el_Pantano3,el_Pantano5,el_Pantano10",destinations:"el_Heidan1,el_Heidan2,el_Heidan3,la_Cueva1,el_Bosque2"},
     el_Pantano10: {zone:"el_Pantano",x:0.49,y:0.256,moves:"el_Pantano2,el_Pantano3,el_Pantano5,el_Pantano4",destinations:"el_Heidan1,el_Heidan2,el_Heidan3,la_Cueva1,el_Bosque2"},      // explore scene (author, 2026-12-08): same map spot as el_Pantano4
     el_Pantano5: {zone:"el_Pantano",x:0.488,y:0.296,moves:"el_Pantano2,el_Pantano3,el_Pantano4,el_Pantano10",destinations:"el_Bosque2,la_Tundra2"},
+    el_Pantano11: {zone:"el_Pantano",x:0.53,y:0.19,moves:"",destinations:""},      // spare scene (hollow-tree hut, interior el_pantano11_in): not linked yet, the author links it in Modes > Travel
     el_Pantano6: {zone:"el_Pantano",x:0.656,y:0.348,moves:"",destinations:""},
     el_Pantano7: {zone:"el_Pantano",x:0.668,y:0.276,moves:"",destinations:""},
     el_Pantano8: {zone:"el_Pantano",x:0.7,y:0.215,moves:"el_Pantano9",destinations:""},      // portal tower base (data/portals.js)
@@ -237,3 +239,12 @@ export const places = {
     las_Dunas5: {zone:"las_Dunas",x:0.14,y:0.688,moves:"las_Dunas2,las_Dunas4,las_Dunas6",destinations:"el_Duenon1,la_Gruta1,la_Gruta2,la_Gruta3,la_Gruta6,la_Gruta4,la_Gruta7,la_Pradera4"},
     las_Dunas6: {zone:"las_Dunas",x:0.152,y:0.702,moves:"las_Dunas2,las_Dunas4,las_Dunas5",destinations:"el_Duenon1,la_Gruta1,la_Gruta2,la_Gruta3,la_Gruta6,la_Gruta4,la_Gruta7,la_Pradera4"},      // explore scene (author, 2026-12-08): same map spot as las_Dunas5
 };
+
+// The caravan's camp as his home (Chapter I, Path A; author, 2026-12-10): a TRANSITORY stage, one per region the caravan travels (Prairie, Desert, Tundra, Dunes).
+// Added here by a loop, not as lines of the table above, so tools/travel_graph.py never puts it in the generated graph: travelGraph.js adds its node at run time,
+// sets it beside the stage the camp is pitched at (state.main.camp, src/caravanCamp.js) and links it to that stage only. Only the camp's region has it; the others are hidden.
+export const CAMP_ZONES = ['la_Pradera', 'el_Desierto', 'la_Tundra', 'las_Dunas'];
+export const CAMP_NO = 90;
+export const campStageOf = (zone) => `${zone}${CAMP_NO}`;
+export const CAMP_STAGES = CAMP_ZONES.map(campStageOf);
+for (const zone of CAMP_ZONES) places[campStageOf(zone)] = { zone, x: 0, y: 0, moves: '', destinations: '', transitory: true };

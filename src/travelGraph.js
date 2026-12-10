@@ -11,7 +11,7 @@
 
 import { travelGraph as g } from './data/travelGraph.js';
 import { towerStairFloor } from './data/connectors.js';
-import { places } from './data/zones.js';
+import { places, CAMP_STAGES } from './data/zones.js';
 import { noFilling } from './data/filling.js';
 import { config } from './config.js';
 import { travelOverrides, travelRoads } from './data/travelOverrides.js';
@@ -40,7 +40,12 @@ const secretEnds = () => new Set([...secretLinks().flat(), ...activeIds().flatMa
 // Manual links (travel.json) touching a point of a route that is not active do not exist for the game.
 // Places that exist for the game only once he has found them (the old reader's clearing, src/tarot.js: state.tarot.found); the travel console shows them all (showAll).
 const FOUND_ONLY = { el_Bosque10: () => !!(state.tarot && state.tarot.found) };
-const hiddenStages = () => showAll ? [] : Object.keys(FOUND_ONLY).filter((n) => !FOUND_ONLY[n]());
+// The caravan's camp (src/caravanCamp.js): `state.main.camp = { stage, anchor, layer, x, y, floor }` while the camp is his home. Its stage exists only where it is
+// pitched (the other camp stages are hidden, even in the travel console) and is linked to its anchor stage only. Read straight from the state, like the flags.
+const campNow = () => { const m = state.main, c = m && m.home === 'wagon' && m.camp; return c && CAMP_STAGES.includes(c.stage) && byName[c.anchor] !== undefined ? c : null; };
+const campLinks = () => { const c = campNow(); return c ? [[c.stage, c.anchor]] : []; };
+const campKey = () => { const c = campNow(); return c ? `${c.stage}@${c.anchor}:${c.x},${c.y}` : ''; };
+const hiddenStages = () => [...(showAll ? [] : Object.keys(FOUND_ONLY).filter((n) => !FOUND_ONLY[n]())), ...CAMP_STAGES.filter((s) => !campNow() || campNow().stage !== s)];
 const hiddenPoints = () => new Set([...Object.keys(SECRET_ROUTES).filter((id) => !active(id)).flatMap((id) => SECRET_ROUTES[id].points || []), ...hiddenStages()]);
 const hiddenKey = (k, hidden) => hidden.size > 0 && k.split('|').some((x) => hidden.has(x));
 function setSecretsShown(on) { showAll = !!on; rebuild(); }
@@ -48,15 +53,26 @@ function setSecretsShown(on) { showAll = !!on; rebuild(); }
 const SIZE = 250;
 const byName = { ...g.anchors };     // stage names and the waypoints' names (bridges, pier, cave mouths, stairs) -> node
 g.nodes.forEach((n, i) => { if (n[4]) byName[n[4]] = i; });
+for (const stage of CAMP_STAGES) { byName[stage] = g.nodes.length; g.nodes.push(['none', 0, 0, 'scene', '']); }      // the camp stages' nodes (not in the generated graph): placed by syncCamp
 const cache = new Map();            // source node -> {dist, prev}; cleared when the graph changes
 let adj = [];
 const nameOf = [];                  // node -> its name (a stage, or a connector or border point)
 for (const [name, i] of Object.entries(byName)) if (nameOf[i] === undefined) nameOf[i] = name;
+// The camp's node stands where state.main.camp says (asked before anything reads node places: the state is loaded after this module).
+function syncCamp() {
+    const c = campNow();
+    for (const s of CAMP_STAGES) if (!c || c.stage !== s) g.nodes[byName[s]][0] = 'none';      // the camps not pitched: on no map, so no free point ever snaps to them
+    if (!c) return;
+    const n = g.nodes[byName[c.stage]];
+    n[0] = c.layer; n[1] = c.x; n[2] = c.y;
+    places[c.stage].x = c.x / SIZE; places[c.stage].y = c.y / SIZE;      // (after a reload too: the place's own spot is the camp's)
+}
 
 // The adjacency lists: the manual verdicts only (a pair set Accessible gets a cheap edge, Difficult a dear one,
 // Impossible none), so a quest route never uses a step that moves() and destinations() would not take. The dev tools call this after changing the verdicts.
 function rebuild() {
     const edges = new Map(), t = config.travel;      // only the author's links: the generated edges are walls he could not walk
+    syncCamp();
     const hidden = hiddenPoints();
     for (const [k, v] of Object.entries(overrides)) {
         if (hiddenKey(k, hidden)) continue;
@@ -67,7 +83,7 @@ function rebuild() {
         else if (v === 'move') edges.set(key, t.accessibleCost);
         else edges.set(key, t.difficultMin);
     }
-    for (const [x, y] of secretLinks()) {        // a known secret route is an accessible link
+    for (const [x, y] of [...secretLinks(), ...campLinks()]) {        // a known secret route is an accessible link; so is the way into the caravan's camp
         const a = byName[x], b = byName[y];
         if (a !== undefined && b !== undefined && a !== b) edges.set(a < b ? `${a},${b}` : `${b},${a}`, t.accessibleCost);
     }
@@ -94,7 +110,7 @@ let cacheLvl = -1, cacheRoutes = '';                  // the level the cache was
 // A stage of a zone the story walls off is no way for a quest route (the walk itself never enters it: destinations()).
 const walled = (v) => { const n = nameOf[v]; return !!places[n] && wallsClosed(areaOf(n)); };
 function from(src) {
-    const known = `${activeIds().join()}|${hiddenStages().join()}|${state.main && state.main.step}`;
+    const known = `${activeIds().join()}|${hiddenStages().join()}|${state.main && state.main.step}|${campKey()}`;
     if (known !== cacheRoutes) { cacheRoutes = known; rebuild(); }           // a new wizard or a route learned
     if (cacheLvl !== state.player.lvl) { cache.clear(); cacheLvl = state.player.lvl; }
     if (cache.has(src)) return cache.get(src);
@@ -133,6 +149,7 @@ function routeIds(a, b) {
 
 // The real length of a leg, in map pixels (straight line between its two nodes; 0 between layers: a mouth or the stairs are not distance).
 function legLength(a, b) {
+    syncCamp();
     const A = g.nodes[nodeOf(a)], B = g.nodes[nodeOf(b)];
     return A && B && A[0] === B[0] ? Math.hypot(A[1] - B[1], A[2] - B[2]) : 0;
 }
@@ -170,7 +187,7 @@ function linkMap() {
         if (v === 'far' || hiddenKey(k, hidden)) continue;
         add(...k.split('|'));
     }
-    for (const [a, b] of secretLinks()) add(a, b);
+    for (const [a, b] of [...secretLinks(), ...campLinks()]) add(a, b);
     return nb;
 }
 
@@ -243,6 +260,7 @@ function spotX(name) {
 function pointSpot(name) {
     const i = byName[name];
     if (i === undefined) return undefined;
+    syncCamp();
     const [layer, x, y] = g.nodes[i];
     return { layer, x: x / SIZE, y: y / SIZE };
 }
@@ -264,6 +282,7 @@ function moves(stage) {
 
 // The typed strings of zones.js (kept for stages not linked yet); a new stage with none borrows its zone's first stage.
 function oldList(stage, key) {
+    if (places[stage].transitory) return [];       // the caravan's camp has its one link and never borrows a typed list
     const own = places[stage][key], first = places[`${places[stage].zone}1`][key];
     return (own || ((places[stage].zone === 'la_Torre' && stage !== 'la_Torre1') || isCastleRoom(stage) ? '' : first)).split(',').filter(Boolean);      // a Tower room never borrows the exterior's way out to the Tundra: only the exterior leaves the zone; the same for the castle rooms 6 and up (the five old stages are the way in and out)
 }
@@ -273,4 +292,4 @@ rebuild();
 // The direct links of a spot: [[node, cost], ...], after the manual verdicts (the dev tools draw them).
 const neighbors = (spot) => adj[nodeOf(spot)] || [];
 
-export { setSecretsShown, dynamicScenes, fillingsOnLeg, legLength, reachesPoint, connectorsBetween, spotX, pointSpot, neighbors, byName, rebuild, travelCost, route, routeIds, destinations, moves, overrides, roads, roadNodes, pairKey, verdict, SIZE };
+export { campNow, setSecretsShown, dynamicScenes, fillingsOnLeg, legLength, reachesPoint, connectorsBetween, spotX, pointSpot, neighbors, byName, rebuild, travelCost, route, routeIds, destinations, moves, overrides, roads, roadNodes, pairKey, verdict, SIZE };

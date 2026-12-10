@@ -56,7 +56,7 @@ def read_config():
 def read_places():
     s = open(os.path.join(REPO, 'src/data/zones.js'), encoding='utf-8').read()
     out = {}
-    for m in re.finditer(r'(\w+): \{zone:"(\w+)",x:([\d.]+),y:([\d.]+),moves:"([^"]*)",destinations:"([^"]*)"\}', s):
+    for m in re.finditer(r'(\w+): \{zone:"(\w+)",(?:\w+:"[^"]*",)*x:([\d.]+),y:([\d.]+),moves:"([^"]*)",destinations:"([^"]*)"\}', s):
         name, zone, x, y, moves, dest = m.groups()
         out[name] = dict(zone=zone, x=round(float(x) * SIZE), y=round(float(y) * SIZE),
                          moves=[v for v in moves.split(',') if v], dest=[v for v in dest.split(',') if v])

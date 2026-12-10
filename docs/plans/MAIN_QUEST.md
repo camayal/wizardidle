@@ -6,8 +6,8 @@ The author's main quest line (`wizardidle-review/Main Quest Structure.txt`, 2026
 
 | Part | Shape | Core |
 |---|---|---|
-| Prologue: The Whisper | linear | starts in the City, just exiled |
-| I: The Exile | **Fork 1** (Road / Wilderness / Shaman), picked by his personality | survive; walled zones avoided; ends with a **home** (better rest, home buff) |
+| Prologue: The Whisper | linear | starts in the Prairie, just exiled from the Tower |
+| I: The Exile | **Fork 1** (Road / Wilderness / Shaman), picked by his personality | survive; walled zones avoided; ends with a **home** (full rest, hearth buff; never a revive spot) |
 | II: Devotion | linear | find a shrine, pray, offer; shrines and divine orders open here; visiting the shrine ends the chapter, a belief goal is a bonus |
 | III: Knowledge | **Fork 2**, picked by a tarot reading | A: the Tower library (nested A1 entrance fight / A2 underground) with a librarian guardian; Midas met, escapes; B: the seer's old apprentice |
 | IV: The Forbidden | linear | the cracked staff wakes in a hard zone (Dueñon); its hunger then sends him to the City, Town and Desert for the rampage, a kill count to feed the staff (Decisions 18 and 26) |
@@ -47,7 +47,7 @@ Plus one rule over everything: **he changes his robe by magic at story moments, 
 10. **VI as a long library hunt** versus STORY.md 129: *"He can't leave until the mountain gives back what it hid"* and the Tower drag at 139. Not asked yet (Suggestion 7; Follow-ups).
 11. **Mages in VII.** *Decided (Q12): none in the City or the Tower; hunters everywhere else.* Matches STORY.md.
 12. **Who reads "the seer".** STORY.md already uses "seer" three ways (the red wax mark, the red-eyed sorceress, the seer of Heidan; TAROT.md gap 3). The main quest adds the seer's apprentice and makes the card reader story-relevant. Write it down once: the red wax is the seer's mark, the sorceress of VIII is the seer, she goes to Heidan. The apprentice and the reader are other people.
-13. **The Chapter I scroll.** *"Every time he falls, a hooded healer carries him to a cabin he can never find again."* *Decided for Path C (Q13): an active revive always returns him to the shaman's hut, never to the healer.* STORY.md's I scroll now has a path slot. *Decided for Path A (Q22):* the same as Path C, he wakes at the caravan camp, no healer. The healer carries him only in Path B. STORY.md edited.
+13. **The Chapter I scroll.** *"Every time he falls, a hooded healer carries him to a cabin he can never find again."* True in every path (REVIVE RULE): your touch always means the healer's cabin, a home is only for rest. STORY.md's I scroll has a `⟨path⟩` slot for the path's name only.
 14. **"Spectrum" in VII.** The game already has the seven **spectra** of the Tundra (spectra.js, the prism quest) and a **ghost** rescuer. The castle figure needs another word: *the bound shade*, or a name.
 15. **The massacre without pilgrims.** *Decided (Q18): a rampage in the City, the Town and the Desert.* Strangers appear as enemies, fall to one spell each and feed the staff's count; any humanoid outside Heidan and Dueñon counts too. The staff is a corrupt thing of the underworld. No pilgrims, no camp. STORY.md V rewritten: he wakes where the screaming stopped and buries strangers.
 16. **Dueñon left out of the count.** *Decided (Q26): the staff wakes in Dueñon (the hard zone, *Code needs* 19), then its hunger sends him to the City, the Town and the Desert for the rampage.* Dueñon's humanoids still do not count. STORY.md IV: its place is now fixed (Dueñon is a *deep* zone), so the place slot is gone.
@@ -58,7 +58,7 @@ Plus one rule over everything: **he changes his robe by magic at story moments, 
 ## Gaps
 
 - ~~Path B's rescuers~~ (Decisions 17 and 25: no true death until he finds one).
-- **Who lifts him when no one comes** and true death is off (before Fork 1 ends, Path B with no rescuer): he cannot lie there forever on an idle screen. Dev question 17 first, then a design question if needed. A ready option for Path B: the hooded healer carries him, as the Chapter I scroll already says.
+- ~~Who lifts him when no one comes~~ (built: your touch is always the healer's cabin; with no rescuer and no touch he gets up alone after the dark, and `noRescuerAtAll()` in mainQuest.js keeps him from true death while away, Decisions 25 and 28).
 - ~~The ghost rescuer~~ (Decision 28: it counts).
 - **The other rescuers:** the faith plan also lists the gravedigger, the potion and "alone". If any of them can lift a Path B wizard, Decision 25's protection is rare or never holds. Say which ones count as "a rescuer" for Decision 25 (not asked yet).
 - ~~XI's unnamed curse~~ (Decision 20: a ward against the seer's no-heal curse).
@@ -123,7 +123,7 @@ Questions 1 to 29 were answered on 2026-12-09 (see *Decisions*). Not asked yet: 
 | 2026-12-09 | 10. "Fork 4" in VIII | **Linear; the word fork dropped** |
 | 2026-12-09 | 11. Where king activities live | **A Crown tab inside the Faith scroll** (the author's choice) |
 | 2026-12-09 | 12. Mages in the City during VII | **None in the City or the Tower; hunters everywhere else** |
-| 2026-12-09 | 13. The unfinished lines | Path B: "Hunt for food **for a while**". Path C: **an active player revive always returns him to the shaman's hut, never to the mysterious healer** |
+| 2026-12-09 | 13. The unfinished lines | Path B: "Hunt for food **for a while**" |
 | 2026-12-09 | 14. Robe changes | **The tiers follow quest steps, AND each robe becomes an inventory item that carries story or achievement narration** (the author's sample: a blue robe icon) |
 | 2026-12-09 | 15. The riot lever | **Yes, but the wizard's choice, not the god's (author, 2026-12-09): he spares hunters by his own nature, which slows the riot, never reverses it; the god only helps kill, and the player speeds the revolt by killing more mages** |
 | 2026-12-09 | 16. IX talks | **Fixed dialogue, no reply choices** |
@@ -132,7 +132,6 @@ Questions 1 to 29 were answered on 2026-12-09 (see *Decisions*). Not asked yet: 
 | 2026-12-09 | 19. Robes | **One robe per distinct colour: nine plain robes** (review drop: robes/robe_tier0, 2 to 9; robes/robe_groups.txt). **Where tiers share a colour, he does not change robe at that chapter; dev wires robe changes to story moments. Old robes are keepsakes in the inventory only, never worn again.** Supersedes "one per tier" and "two tier changes per chapter" |
 | 2026-12-09 | 20. XI's secret | **A ward from the voice below against the seer's no-heal curse** |
 | 2026-12-09 | 21. IX | **Fixed talks plus its own steps:** errands with the healer, shrines that do not answer |
-| 2026-12-09 | 22. Path A revive | **A player revive works like the shaman's in Path C, but he wakes at the caravan camp** (no healer in Path A) |
 | 2026-12-09 | 23. Fork 3 | **By belief: confirmed** |
 | 2026-12-09 | Home buff icon | **The campfire, approved** (review drop: ui/home/home_buff_b.png) |
 | 2026-12-09 | 24. Returning robe colours | **The ritual makes that colour again as a NEW robe; that colour's inventory card gets a second story line.** Old robes are still never worn again. Named: grey (tiers 2 and 10), purple (6 and 12 to 14), cyan (4 and 18 to 20); assumed the same for brown, green, white and cream |
@@ -144,6 +143,10 @@ Questions 1 to 29 were answered on 2026-12-09 (see *Decisions*). Not asked yet: 
 | 2026-12-09 | Protection escorts | **Who: any road stranger (the same escort quests as the side ones). A fall during a Protection escort fails it (unlike Path A's, where the escorted helps him up); he must then do another escort, the same retry rule as the other two atonements (Penance, Restitution).** Dev note: today a main escort is never lost on a fall (`target.main`), so Fork 3's escorts need a flag that tells them apart from Path A's |
 | 2026-12-09 | Chapter III details | **The heist library is the Tower's floor 3 Library (floor 5's Grand library is close by at that moment). Fork 2 B, the apprentice: any mage or sorceress, hiding in the Castle. Task chain: help her by killing some enemies there to finish a spell study, then fetch a fungus from the Swamp, then escort her out of the Castle.** |
 | 2026-12-09 | 29. How the seer knows | **Through a survivor she found: one stranger lived through the rampage and told her.** A story beat, no new sprite planned |
+| 2026-12-10 | Camp defence revive | **A second story exception to the revive rule: during the camp defence (Path A, step `defend`) the caravan's healers lift him in the camp once per wave, and your touch is taken for them (no cabin, no belief change). A second fall in the same wave with no touch loses the camp: Path B** |
+| 2026-12-10 | Caravan home moves | **The caravan camp is a moving home, shown on the map wherever it is.** Author's answers (2026-12-10):<br>- The escort and the five waves stay at la_Pradera4.<br>- The home camp is a transitory node: a place set beside one stage and linked to it only. It can be any stage with a link, in the Prairie, Desert, Tundra or Dunes.<br>- Its picture is a bare filling floor of that region (no props) with the house wagon (the lived-in wagon, not the goods cart).<br>- Resting anywhere in its region walks him there.<br>- It moves every 3 days once the day system exists; until then it stays where it was pitched, with no stand-in timer.<br>**Built 2026-12-10** (src/caravanCamp.js). |
+
+**Standing rule, 2026-12-10:** REVIVE RULE (author, 2026-12-10, FINAL; do not reopen): a revive is NEVER at a home. The player's touch ALWAYS means the mysterious healer's cabin (the default, every path, every chapter). If the player does not touch him, the neglected-revival rescuers act (src/rescuers.js pickRescuer), chosen by what he has unlocked and where he is. A home (caravan camp, shaman's hut, old shelter) is only for RESTING: full rest + the hearth buff, plus its picture and map mark. Code: cabin.js and events.js reviveEV have no home branch; mainQuest.js has no homeSpot/questHomeSpot (removed). The story exceptions, neither of them a home: the Path A escort fall (the escorted helps him up, no cabin) and the Path A camp defence (the caravan's healers lift him in the camp, once per wave; your touch there is taken for them too, no cabin, no belief change; author, 2026-12-10).
 
 ## The robes as inventory items (Decisions 14 and 19)
 
@@ -166,15 +169,16 @@ Tags: **wired** (drawn and in the game), **exists** (drawn, maybe not wired), **
 | All | Robe ritual effect strip | new | one strip over the wizard as the robe recolours; fx_* size, artist's choice; plays only on a colour change |
 | All | Robe inventory icons | wired | nine, one per colour, 32×32 plain; wired as data (commit b3fe578: `img/objects/item_robe_tier<N>.png`, `giveRobe` in `src/robes.js`); a returning colour reuses its icon (Decision 24) |
 | All | Tier sprites lvl0 to 200, fallen, dead, hands-down | exists | remapped to quest steps (Decision 14); check the staff in each tier against the story staff |
-| All | Map marks: home (caravan, shelter, hut), libraries, sealed Volcano entrances | new | match the existing mapMarks.js pictures |
+| All | I | Map marks for the homes (camp, shelter, hut) | wired | img/ui/map_mark_camp, map_mark_shelter, map_mark_hut (src/mapMarks.js) |
+| All | Map marks: libraries, sealed Volcano entrances | new | match the existing mapMarks.js pictures |
 | I-A | Caravan folk, mule, camp overlay | exists | rescuer art |
 | I-A | Lost caravaner (a road stranger, escorted back to the camp) | reuse | any `stranger_*` sprite, walks with the code hop (no strip) |
-| I-A | Supply wagon under attack | new | prop over open scenes, also used as a moving home |
+| I-A | Supply wagon under attack, and the wagon as home | wired | img/objects/prop_wagon_attack, prop_wagon_home; no interior. To move with the camp (Decisions: *Caravan home moves*) |
 | I-A, later | The caravan parked (random find for non-A wizards) | reuse | caravan folk, mule and camp overlay set down in any scene (Decision 17) |
 | I-B | Sleeping bag | exists | |
-| I-B | The old shelter: outside prop and interior | new | Path B's home (Decision 17); wood family, own look (not the healer's or the reader's cabin) |
+| I-B | The old shelter: outside prop and interior | wired | Path B's home (Decision 17); a HOBBIT-STYLE grassy mound house (author 2026-12-10, option B, img/objects/prop_shelter_out.png), not a wooden cabin |
 | I-C | Shaman | exists | rescuer art |
-| I-C, later | Shaman's hut: outside in a Swamp scene, interior | new | Path C's home, and the random find in the Swamp for non-C wizards (Decision 17); maybe the same as the planned alchemist's hut |
+| I-C, later | Shaman's hut: outside in a Swamp scene, interior | wired | Path C's home, and the random find in the Swamp for non-C wizards (Decision 17); maybe the same as the planned alchemist's hut |
 | I | Home buff icon | wired | the campfire, approved; wired as data (`img/ui/home_buff.png`) |
 | II | Your ankh shrine, candle frames | exists | story art, waiting to be wired |
 | III | Reader's cabin, the old woman, cards | reuse | TAROT.md artist list (pending there) |
@@ -228,7 +232,7 @@ What dev must build (no order yet; the build order comes after the open question
 1. **A main quest chain:** steps, forks, convergences, a fallback whisper per step; one uncancellable slot beside the current quest and the divine orders, shown on the quest scroll and map. Saved per wizard. **The push button** (author, 2026-12-06): when a step is done, a button on the main quest card lets you push him to the next one; its text changes with his belief, the result is the same.
 2. **Chapters from quest steps only** (no level floors); the console beats move to steps; tiers follow steps.
 3. **Fork choice:** Fork 1 from his personality (`state.quests` personality); Fork 2 from a scripted tarot reading; Fork 3 from his belief level (confirmed).
-4. **Chapter I rules:** the walk avoids City, Town, Castle and Tower; a player revive lands **at the caravan camp in Path A and at the shaman's hut in Path C, never the healer's cabin**; in Path B the healer carries him as today; the caravan locked until Path A, the shaman until Path C; **no true death until Fork 1 is done, and after it none while he has no rescuer at all** (Path B until a random find or until a ghost rescuer can come, Decisions 25 and 28); a home per path (A the caravan, moving; B the old shelter; C the shaman's hut): rest there, the home buff (campfire icon, approved), a map mark.
+4. **Chapter I rules** (built 2026-12-09/10): the walk avoids City, Town, Castle and Tower (`wallsClosed`); your revive is always the healer's cabin (REVIVE RULE; story exceptions: the escort fall and the camp defence); the caravan locked until Path A, the shaman until Path C; **no true death until Fork 1 is done, and after it none while he has no rescuer at all** (Path B until a random find or until a ghost rescuer can come, Decisions 25 and 28); a home per path (A the caravan camp, B the old shelter, C the shaman's hut): rest there, the hearth buff (campfire icon), a map mark. **Still open:** the caravan camp as a moving home in bare filling Prairie scenes (Decisions: *Caravan home moves*).
 4b. **Rescuers found at random** (Decision 17): a wizard who did not take Path A can meet the caravan parked in any scene; one who did not take Path C can find the shaman's hut walking the Swamp. Helping them with gold enables them as rescuers. Assumed: only after Fork 1 ends. Gold amount and find chance from playtests. Path B with no rescuer yet: no true death until the first find (Decision 25), or until a ghost rescuer can come for him (Decision 28: the ghost counts).
 5. **Shrine and order gating** before Chapter II; II ends at the shrine visit, the belief goal is a bonus; re-run the belief sims and the true death sims.
 6. **Tarot hooks:** in III the quest leads him to the reader's cabin (no rare search), scripted readings (III picks Fork 2, VIII the false omen, IX/X the reveal), all outside today's flavour build.
@@ -243,7 +247,7 @@ What dev must build (no order yet; the build order comes after the open question
 15. **The healer as companion** in IX with fixed bubble talks, **plus IX's own steps** (Decision 21): errands with the healer beside him, shrines that do not answer; the tarot revealed.
 16. **X and XI:** the hymn book, the shrine walk (STORY.md notes), the Last Escape, **the ward from the voice below that blocks the seer's no-heal curse** (Decision 20), a **real battle with the seer at Heidan** that ends with her yielding (she stays alive: echo games need her), the staff back, the crown of ash.
 17. **Robe rituals and inventory robes:** robe changes wired to story moments, a ritual only where the colour changes (nine robes); the old robe becomes a keepsake item with its narration card on the Inventory page, never worn again (see *The robes as inventory items*). A returning colour plays its own ritual and makes a new robe; leaving it behind adds a second line to that colour's card (Decision 24). The icons and `giveRobe` are wired as data (commit b3fe578); the rituals, the story-moment triggers and the card lines are not yet.
-18. **Stats per step and path** (`mainquest.*`), achievements per path for the author's approval, and the playtest bots advancing the chain.
+18. **Stats per step and path** (`mainquest.*`), achievements per path for the author's approval. (Bots advancing the chain: dropped by the author, 2026-12-10.)
 19. **Zone difficulty** that starts high and fades as he levels (Dueñon for IV; the 12-06 note: Castle, Dueñon, Grotto, Heidan), never a locked entry.
 
 **Questions for dev** (the author pastes them):
@@ -251,10 +255,9 @@ What dev must build (no order yet; the build order comes after the open question
 1. Can `state.quest` hold a multi-step chain that cannot be cancelled, beside the side quests and orders, or does the main quest need its own slot and card?
 2. What does killing Midas do today: does he return like other bosses, set any flag, or open the VII scroll?
 3. Can the travel graph block a zone (el_Volcan) behind a flag, and add a new link (an underground passage into the Tower) with no effect on the other routes?
-4. Can your revive land him at a fixed place (the caravan camp in Path A, always the shaman's hut in Path C) instead of the healer's cabin, using cabin.js?
 5. Can shrines and the divine order buttons be switched off by a story flag, and are the caravan and shaman rescuers available from the first level today?
 6. Do the Tower rooms (TOWER_ROOMS) already include a library, a throne room, a torture chamber or a pentagram room? Which floors are locked now and by what?
-7. Can the sim bots advance a quest chain, so later chapters can be balanced in playtests?
+7. ~~Can the sim bots advance a quest chain?~~ Dropped by the author, 2026-12-10: no bots.
 8. Do enemies scale only with the wizard's level, or can a zone carry its own difficulty?
 9. What personality traits does `state.quests` keep today, and could they pick one of three paths?
 10. Is there a delivery quest kind today? Could a quest have someone walk beside him from place to place (an escort), using the companion idea of IX?

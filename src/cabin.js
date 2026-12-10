@@ -11,7 +11,7 @@ import { state } from './state.js';
 import { MAXSTAGES } from './config.js';
 import { pickRandomItem } from './utils.js';
 import { byName, travelCost } from './travelGraph.js';
-import { questHomeSpot, wallsClosed } from './mainQuest.js';
+import { wallsClosed } from './mainQuest.js';
 
 const NO_CABIN = new Set(['el_Duenon', 'el_Heidan', 'el_Castillo', 'la_Torre']);
 const CAVE_ZONES = new Set(['la_Cueva', 'la_Mina', 'la_Gruta']);
@@ -29,7 +29,7 @@ function nearestCabinStage(fellAt) {
     if (byName[fellAt] === undefined) return '';
     let best = '', bestCost = Infinity;
     for (const [name, p] of Object.entries(places)) {
-        if (!p.zone || !cabinAllowed(p.zone) || byName[name] === undefined) continue;
+        if (!p.zone || p.transitory || !cabinAllowed(p.zone) || byName[name] === undefined) continue;      // (not the caravan's camp: REVIVE RULE, never at a home)
         const c = travelCost(fellAt, name);
         if (c < bestCost) { best = name; bestCost = c; }
     }
@@ -38,8 +38,7 @@ function nearestCabinStage(fellAt) {
 
 // { zone, stage, bg } of the cabin for the wizard who has just fallen where state.zone says.
 function cabinSpot() {
-    const home = questHomeSpot();       // only during the Path A and C quests: the camp or the hut takes the cabin's place; the shaman's hut has its own inside (src/mainQuest.js)
-    if (home) return { zone: home.zone, stage: home.stage, bg: home.home === 'hut' ? 'curanderobg_shaman' : backgroundOf(home.zone) };
+    // The player's touch ALWAYS ends in the mysterious healer's cabin, never at a home (the author, 2026-12-10): homes are for rest and the hearth buff only.
     if (onQuest() || CAVE_ZONES.has(state.zone.current)) {      // on a quest, or fallen underground: the hideout stands near where he fell (the cave look)
         const name = nearestCabinStage(`${state.zone.current}${state.zone.stage}`);
         if (name) { const zone = places[name].zone; return { zone, stage: Number(name.slice(zone.length)), bg: backgroundOf(zone) }; }

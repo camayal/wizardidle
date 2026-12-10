@@ -34,7 +34,9 @@ import * as secretRoutes from './secretRoutes.js';
 import { isPortalTop, portalAtBase } from './secretRoutes.js';
 import { connectorsBetween, destinations, moves } from './travelGraph.js';
 import { gateDoors, towerStairFloor } from './data/connectors.js';
-import { questHomeSpot, homeKind, atHome, homeName, startHomeBuff, flag, noteMet } from './mainQuest.js';
+import { HOMES } from './homes.js';
+import { walkToCamp } from './caravanCamp.js';
+import { homeKind, atHome, homeName, startHomeBuff, flag, noteMet } from './mainQuest.js';
 import { beliefMoment, isAtheist, isDoubting, shrineChance } from './belief.js';
 import { faithChange } from './faith.js';
 import { ownPrayer } from './milestones.js';
@@ -443,7 +445,7 @@ function reviveEV(){
         run.previousEvent = "reviveInCabin"
             break;
         case 2:
-            print(`${wizardName()} is treated by ${questHomeSpot() ? (questHomeSpot().home == "hut" ? "the shaman" : "the caravan's healer") : "a mysterious healer"}`);
+            print(`${wizardName()} is treated by a mysterious healer`);
             playSound("heal");
             spell("spellHeal_8",true);
             break;
@@ -454,17 +456,16 @@ function reviveEV(){
             updateHeading();
             break;
         case 4:
-        const home = questHomeSpot();       // during the Path A and C quests only: the revive lands at the caravan's camp or the shaman's hut, never the cabin (src/mainQuest.js)
-        const cabin = home || run.cabin || cabinSpot();       // chosen when he was taken in; near his path on a quest (src/cabin.js)
+        const cabin = run.cabin || cabinSpot();       // the player's touch: always the healer's cabin, chosen when he was taken in; near his path on a quest (src/cabin.js). Never a home.
         run.cabin = null;
-        stats.count(home ? "revive.home" : "revive.cabin");
+        stats.count("revive.cabin");
         const randomLocality = cabin.zone;
         state.zone.current = randomLocality;
         state.zone.stage = cabin.stage;
         state.zone.stay = 0;
         stats.count("explore.zoneChanges");
         stats.count(`explore.zone.${randomLocality}`);
-        print(home ? `${wizardName()} rests at ${home.home == "hut" ? "the shaman's hut" : "the caravan's camp"}` : `${wizardName()} leaves the healer's hideaway`)
+        print(`${wizardName()} leaves the healer's hideaway`)
         stats.count("death.healer");
         run.fallBy = "healer";
         endEvent();
@@ -580,6 +581,7 @@ function innEV(){
            }
            print(`${wizardName()} ${pickRandomItem(textInn)}`) 
            run.previousEvent = "innEV"
+           run.innForQuest = questInn;      // a delivery to this inn: he goes in, even where the caravan camps (searchInn)
            startEvent(searchInn);
     }else{
         const textNoInn = "feels good and continues his journey, goes on with his trip, wants to explore a little more,has the energy to go on"
@@ -834,7 +836,9 @@ function findRuneOrBook(){
 
 // Steps of resting: arrive (inn in some towns, otherwise camp), sleep, wake up.
 function searchInn(){
-    const placesWithInn = state.zone.current == "la_Ciudad" || state.zone.current == "el_Poblado" || state.zone.current == "el_Desierto" || (state.zone.current == "las_Dunas" && config.balance.dunesInn == 1);
+    if (!run.multipleEventsCounter) run.campRest = !run.innForQuest && homeKind() === "wagon" && atHome();       // in the land where the caravan camps he sleeps at the camp, even where there is an inn (the Desert's tent), unless an errand sends him to that inn
+    const campRest = run.campRest;
+    const placesWithInn = !campRest && (state.zone.current == "la_Ciudad" || state.zone.current == "el_Poblado" || state.zone.current == "el_Desierto" || (state.zone.current == "las_Dunas" && config.balance.dunesInn == 1));
     run.multipleEventsCounter += 1;
     switch (run.multipleEventsCounter) {
         case 1:
@@ -864,7 +868,13 @@ function arriveToRest(placesWithInn) {
     } else {
         const textCamping = "looks for a safe place to rest,hides to rest,falls asleep";
         run.restAtHome = atHome();       // camping in the land of his home: he goes back to it (a full rest and the hearth buff, wakeUp)
-        if (run.restAtHome) { print(`${wizardName()} goes back to ${homeName()} to rest`); stats.count("home.rests"); }
+        run.homeInside = false;
+        if (run.restAtHome) {
+            print(`${wizardName()} goes back to ${homeName()} to rest`); stats.count("home.rests");
+            const inside = HOMES[homeKind()] && HOMES[homeKind()].inside;      // the hut and the shelter have an inside: he walks to the door and goes in (the camp has none)
+            if (inside) { run.homeInside = true; enterPlace(inside); }
+            else if (homeKind() === "wagon") walkToCamp(walkThroughScene);      // the caravan's camp: he walks into its scene and sleeps by the wagon (src/caravanCamp.js), then walks on from there
+        }
         else print(`${wizardName()} ${pickRandomItem(textCamping)}`);
         stats.count("inn.campings");
     }
@@ -930,6 +940,8 @@ function wakeUp(placesWithInn) {
     let rested, textRecover;
     const atHomeNow = !placesWithInn && run.restAtHome;
     run.restAtHome = false;
+    const wentInside = !placesWithInn && run.homeInside;       // slept in the hut or the shelter: he leaves by its door
+    run.homeInside = false;
     if ((placesWithInn && run.restAtInn) || atHomeNow) {
         rested = state.player.hpBase - state.player.hp;
     } else {
@@ -952,8 +964,8 @@ function wakeUp(placesWithInn) {
     run.restAtInn = false;
     ownPrayer();
     endEvent();
-    if (placesWithInn) leavePlace(showStage, nextEvent);    // out through the door
-    else exploreOn();                                      // camping: he does not go back to his place, he walks on from where he woke
+    if (placesWithInn || wentInside) leavePlace(showStage, nextEvent);    // out through the door
+    else exploreOn();                                     // camping: he does not go back to his place, he walks on from where he woke
 }
 
 

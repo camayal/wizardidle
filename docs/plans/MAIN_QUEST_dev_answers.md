@@ -6,7 +6,7 @@
 4. Yes. cabin.js decides where the cabin stands; reviveEV (events.js) and `pickRescuer` (rescuers.js) take a fixed place with a few lines. `composeHome` (homes.js) already draws the shelter, hut and wagon scenes.
 5. Shrines are gated by belief (`isAtheist`), orders by belief level; a story flag check is a one-line add in each. Rescuers are by ZONE today (BY_ZONE), all available from level 1, no locks.
 6. TOWER_ROOMS has library, pentagram, torture, crypt, throne room, dungeons, portals (sealed one too). No floor is locked by a flag today; the upper floors need a gate.
-7. Not yet. bots.js only plays the god; a chain needs a bot step per quest kind.
+7. Dropped by the author (2026-12-10): no bots for the chain.
 8. Enemies scale with the zone's data and the wizard level; no per-zone difficulty number. A multiplier per zone is one new field.
 9. `state.quests` keeps `personality` (a number tilting greedy, pious, curious). Three traits can pick a path; the staff of the choice is a new rule.
 10. Delivery exists (parcel to an inn or a stranger, quests.js). No escort: a companion that walks with him is new (steer, bubbles).
@@ -19,17 +19,19 @@
 17. With no rescuer (`pickRescuer` returns null) he gets up alone after the dark; today a dead wizard with no rescuer lies until his death rolls, so the new rule must clamp that.
 18. Yes: card text is free HTML; two lines is a list in the item, shown together.
 
+## STANDING RULES (author, 2026-12-10)
+- REVIVE RULE (author, 2026-12-10, FINAL; do not reopen): a revive is NEVER at a home. The player's touch ALWAYS means the mysterious healer's cabin (the default, every path, every chapter). If the player does not touch him, the neglected-revival rescuers act (src/rescuers.js pickRescuer), chosen by what he has unlocked and where he is. A home (caravan camp, shaman's hut, old shelter) is only for RESTING: full rest + the hearth buff, plus its picture and map mark. Code: cabin.js and events.js reviveEV have no home branch; mainQuest.js has no homeSpot/questHomeSpot (removed). The story exceptions, neither of them a home: the Path A escort fall (the escorted helps him up, no cabin) and the Path A camp defence (the caravan's healers lift him in the camp, once per wave; your touch there is taken for them too, no cabin, no belief change; author, 2026-12-10).
+- Bots: no work on bots or playtest scenarios (not useful); ignore every bot todo below.
+
 ## Dev todos to retake (2026-12-09)
 
 - **Prop scenes:** `HOME_SCENES` in src/homes.js lists the scenes that may carry each prop (wagon on a meadow looked wrong: scale and perspective). The author picks scenes by eye; look at each with Art mode or `composeHome` before adding it. Wagon first: it needs a scene with room (a camp clearing), not a plain meadow.
-- **Spare scenes:** link el_pantano11 and el_bosque11 in Modes > Travel and put something in them.
+- **Spare scenes:** el_Bosque11 and el_Pantano11 are in zones.js and the travel graph as unlinked dots (2026-12-10): the author links them in Modes > Travel; then put something in them.
 - **Path setting:** nothing calls `setPath`, `setFlag('shrinesClosed' | 'ordersClosed' | 'towerUpper' | 'towerB2')` yet: the chain (Code need 1) does.
-- **Home interiors:** the hut interior shows when a Path C revive rests; the wagon and the shelter have no revive look yet (the shelter is Path B's home).
-- **Still open from the 18 answers:** Q1 main slot and card, Q3 Volcano flag block, Q7 bots, Q8 zone difficulty, Q9 path from personality, Q10 escort, Q12 spared enemies, Q13 story slots, Q14 humanoid tag, Q15 stranger enemy, Q16 rescuer locks and finds, Q17 no true death without a rescuer.
+- **Still open from the 18 answers:** Q1 main slot and card, Q3 Volcano flag block, Q8 zone difficulty, Q9 path from personality, Q10 escort, Q12 spared enemies, Q13 story slots, Q14 humanoid tag, Q15 stranger enemy, Q16 rescuer locks and finds, Q17 no true death without a rescuer.
 
 ## Author's answer, 2026-12-09: the healer's cabin
-- The healer's cabin works from the first fall, as today. Path B keeps it (revive in the healer's cabin). Paths A and C replace it with their homes (done in code: `homeSpot()`).
-- The rule behind the locked paths: the wizard must not be teleported to a random cabin while he does his quests (cabin.js already keeps it near the path on a quest). Thinker: record it in MAIN_QUEST.md.
+- The rule behind it: the wizard must not be teleported to a random cabin while he does his quests (cabin.js keeps the cabin near the path on a quest). Your touch is always the healer's cabin (REVIVE RULE).
 
 ## Next session (2026-12-09, updated at the end of the day): where dev stopped
 
@@ -48,7 +50,7 @@
 3. **Q13 story slots:** done for Chapter I (story.js chapterOneText); step keys for other chapters wait for their texts.
 4. **Q12 spare:** built 2026-12-09 as the WIZARD's choice (not the god's touch): `spareable` flag, `spareChance()`; the riot link waits for hunters (thinker must fix Decision 15). **Q15 citizen enemy:** built 2026-12-09 (flag `rampage`, family `ciudadano`, placeholder sprite; the artist's 20 citizens replace it; Chapter IV's chain sets the flag).
 
-**Other todos:** `HOME_SCENES` in src/homes.js needs the author's scene picks (wagon first); link spare scenes el_pantano11 and el_bosque11 in Modes > Travel; map marks for found caravan/hut; Mine wall and surface mouth two-state art; real chain steps per chapter (author texts); thinker to record the healer-cabin rule in MAIN_QUEST.md; achievements still waiting for the author's yes: none besides Safe passage (approved).
+**Other todos:** `HOME_SCENES` in src/homes.js needs the author's scene picks (wagon first); spare scenes el_Bosque11 and el_Pantano11 (now unlinked dots in Modes > Travel); map marks for found caravan/hut (wired 2026-12-10); Mine wall and surface mouth two-state art; real chain steps per chapter (author texts); thinker to record the healer-cabin rule in MAIN_QUEST.md; achievements still waiting for the author's yes: none besides Safe passage (approved).
 
 ## Author's answer, 2026-12-09: who is escorted in Protection
 - Any stranger on the road. The main-quest escorts are the same escort quests as the side ones (quests.js kind `escort`, the asking stranger walks behind him). Still open: what a failed main-quest escort does (a main escort has `target.main` and is not lost on a fall yet).
@@ -71,19 +73,22 @@
 1. Provisions item given at the end of the Path A escort (mainEscortDone only prints now); decide what it is (bread? a travel bag artefact via robes.js-like data?) and ask the author with options.
 2. Does a fall in a Protection (Fork 3) escort follow the same rule (the escorted helps him)? Ask with options.
 3. Chapter IV steps: set flag `rampage` after the Dueñon wake, clear it at V (the chain), blackout, V wake; Chapter I steps for Paths B and C (author texts needed); real steps per chapter in mainSteps.js.
-4. Still from the 18 answers: Q3 Volcano flag block set by the chain, Q5 shrines/orders closed by the chain, Q6 Tower floors gate by flag (set by the chain), Q7 bots per quest kind, Q11 item card second line (robe duplicate guard).
-5. Other todos: HOME_SCENES picks (wagon first), spare scenes el_pantano11 and el_bosque11, map marks for found caravan/hut, Mine wall and surface mouth two-state art, bots to play the Path A escort (`story=1`).
+4. Still from the 18 answers: Q3 Volcano flag block set by the chain, Q5 shrines/orders closed by the chain, Q6 Tower floors gate by flag (set by the chain), Q11 item card second line (robe duplicate guard).
+5. Other todos: HOME_SCENES picks (done: el_bosque2, el_pantano3, la_pradera4), spare scenes el_Bosque11 and el_Pantano11 (unlinked dots in Modes > Travel), map marks for found caravan/hut (wired 2026-12-10), Mine wall and surface mouth two-state art.
 
-## NEXT SESSION (written 2026-12-09, the author clears the context): finish Chapter I, nothing left pending
+## Chapter I: what is left (updated 2026-12-10)
 
-Goal: Chapter I complete, no stand-ins. Read docs/plans/MAIN_QUEST_STATUS.md first. Chapter I todos, in order:
-1. **Paths B and C real tasks.** Today `shelter` and `hut` end by walking into the Forest or Swamp. Design each as a task like Path A's (ask the author with options, or take the author's Main Quest Structure.txt in the review drop if it says), with its scroll/card text; Path C's step unlocks the shaman, Path B has no rescuer (finds one later at random).
-2. **Home buff** (campfire icon `rescuer_campfire` in ui/camp.js exists, approved): rest at the home gives a buff; what it gives needs the author's answer (options). Stats and map mark for home are part of it.
-3. **Revive looks** for the wagon (Path A) and the shelter (Path B); the hut interior is done (src/homes.js composeHome).
-4. **Home scenes:** `HOME_SCENES` (src/homes.js) needs the author's picks, wagon first; the author picks by eye with Art mode or composeHome.
-5. **Spare scenes** el_pantano11 and el_bosque11: the author links them in Modes > Travel; put something in them (a camp for the wagon, the shelter?).
-6. **Map marks:** art for the found caravan and the hut (cabin picture is the stand-in in src/mapMarks.js CAMP): ask the artist.
-7. **Chapter I's scroll text** exists (story.js chapterOneText); open it by the step, not by level 10 (the story.js lvl10 entry still triggers by level).
-8. **Provisions:** parked by the author until the eating system; leave it, it is in dev-notes.
-9. Bots (`story=1`) pass B and C steps; add a test line to TO_TEST_IN_BROWSER.md for each new thing.
-Not for Chapter I: Chapters II to V gaps are in MAIN_QUEST_STATUS.md (the author's decisions for III are in MAIN_QUEST.md Decisions: heist = Tower floor 3 Library, Fork 2 B = the apprentice hiding in the Castle).
+Chapter I is complete in code (MAIN_QUEST_STATUS.md has the detail). Done since the 2026-12-09 list: Paths B and C real tasks, the hearth buff, HOME_SCENES (author approved), map marks (wired), the scroll opened by Fork 1, the home interiors. Revive looks for the homes are dropped (REVIVE RULE). Left:
+1. **The caravan camp as a moving home: BUILT 2026-12-10, not run in a browser.** Author's design, answered 2026-12-10:
+   - The escort and the five waves stay at la_Pradera4.
+   - Once won, the camp is a TRANSITORY node: one stage per caravan region (la_Pradera90, el_Desierto90, la_Tundra90, las_Dunas90, `transitory: true`, added by a loop in data/zones.js so tools/travel_graph.py never sees them). travelGraph.js adds their nodes at run time, places the active one 9 map px along one of its anchor's roads, and links it to the anchor only; the others are hidden.
+   - The camp may sit at any leg of its region. Its picture is a bare filling floor of the region (road or off) with the home wagon `prop_wagon_house` (author, 2026-12-10: the covered wagon, option A, `mainquest/spare/wagon_home_a.png`; option B, the red-roofed house wagon, went to wizardidle-old-ideas). The attack at la_Pradera4 shows two wagons: the burning house wagon `prop_wagon_house_attack` (option B attack) at x 0 and the goods cart `prop_wagon_attack` at x 128, one behind the other like a caravan (HOMES.wagonAttack.also in src/homes.js).
+   - The map mark is `home_wagon@camp`.
+   - Rest: tired anywhere in the camp's region, he walks into the camp (walkThroughScene), skipping even the Desert tent inn.
+   - Moves every `config.home.campDays` (3) days through `campDayPassed()` (src/caravanCamp.js). The day system calls it; nothing does yet, so the camp stays where it was first pitched (author: no stand-in timer).
+   - Old saves get their camp pitched beside la_Pradera4 (ensureCamp in mainTick).
+2. **Spare scenes** el_Bosque11 and el_Pantano11: LINKED by the author (travel.json: el_Bosque11-el_Bosque3, el_Pantano11-el_Pantano3). They play as plain stages now. Optional idea for later (dev note, not decided): someone living in them (alchemist, hermit...) using their unused interiors el_bosque11_in and el_pantano11_in.
+3. **Provisions:** parked by the author until the eating system (dev-notes).
+4. **Placeholder numbers** (hearth buff, persona pairing, defence waves, hunt counts, late-find gold): for future playtest sims, not now.
+5. **Browser test** of everything (TO_TEST_IN_BROWSER.md).
+Not for Chapter I: Chapters II to V gaps are in MAIN_QUEST_STATUS.md.

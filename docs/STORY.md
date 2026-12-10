@@ -64,7 +64,7 @@ Decided by the author on 2026-11-12, one question at a time.
 
 | Where | Sighting |
 |---|---|
-| I (10) | A hooded healer carries him to a cabin he can never find again; he never sees his face (only in the Wilderness path; in the Road path he wakes at the caravan camp, in the Shaman path at the shaman's hut) |
+| I (10) | A hooded healer carries him to a cabin he can never find again; he never sees his face (always, in every path: homes are only for rest) |
 | II (30) | Bandages his arm, smiles as if he already knew your name |
 | 40, 70 | Watches from the forest; leaves bread and bandages |
 | V (110) | "Guilt is a kind of prayer. Who are you praying to now?" |
@@ -125,7 +125,7 @@ A slot whose variant is "—" prints nothing. Faith slots are left out where the
 
 **Text:** `src/data/chapterTexts.js` (`prologueEcho`).
 
-### Chapter I: The Exile (lvl 10)
+### Chapter I: The Exile (opens with Fork 1, when the Prologue ends)
 
 **Text:** `src/data/chapterTexts.js` (`ch1`).
 
@@ -223,7 +223,7 @@ A slot whose variant is "—" prints nothing. Faith slots are left out where the
 | Moment | Lines |
 |---|---|
 | He falls (any time) | {name} falls, broken, somewhere in the {zone}. |
-| Your touch | A hooded healer lifts him and carries him away. *(then the cabin event, as today; in Chapter I he wakes at the caravan camp in the Road path and at the shaman's hut in the Shaman path instead, plans/MAIN_QUEST.md)* |
+| Your touch | A hooded healer lifts him and carries him away. *(then the cabin event, as today, ALWAYS: no home takes the cabin's place, plans/MAIN_QUEST.md REVIVE RULE)* |
 | A rescuer comes | One line per rescuer, in plans/for_implementation_faith.md (caravan, shaman, gravedigger, ghost, potion, alone). |
 | He falls in VI | The staff drags {name} up before he touches the ground. |
 | He falls in X | The Last Escape scroll (see Chapter X). |

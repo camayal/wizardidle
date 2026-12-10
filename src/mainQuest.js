@@ -10,7 +10,8 @@
 //   towerUpper     the Tower's floors 4 to 7 and the throne room are open, whatever his level  towerB2  Basement 2 is open (data/towerFloors.js)
 // The chain (src/data/mainSteps.js) sets the path (Fork 1) and, from Chapter IV on, the rampage and zoneHard flags; the other flags are still to be set by their chapters.
 import { state, world } from './state.js';
-import { zones } from './data/zones.js';
+import { zones, places } from './data/zones.js';
+import { setCamp, ensureCamp } from './caravanCamp.js';
 
 const main = () => state.main || (state.main = { path: '', flags: {} });
 export const flag = (name) => !!main().flags[name];
@@ -26,13 +27,9 @@ export function wallsClosed(zone) {
     return !!s && (s.chapter.startsWith('Chapter I:') || s.chapter.startsWith('Prologue')) && WALLED.includes(zone);
 }
 
-// Where a revive lands for a path with a home that moves him (the caravan's camp in A, the shaman's hut in C); null for B and for no path.
-// The scenes are the placeholders of src/homes.js.
-const HOME_SPOT = { A: { zone: 'la_Pradera', stage: 4, home: 'wagon', rescuer: 'pagan' }, C: { zone: 'el_Pantano', stage: 3, home: 'hut', rescuer: 'shaman' } };
-export const homeSpot = () => HOME_SPOT[mainPath()] || null;
-// The player's revive (the mysterious healer, always there) is replaced by the path's own people only while he does the quests of Path A (the road) or C (the shaman).
-export const pathQuestOn = () => { const s = mainStep(); return !!s && /^Chapter I:.*\((the road|the shaman)\)/.test(s.chapter); };
-export const questHomeSpot = () => pathQuestOn() ? homeSpot() : null;
+// REVIVE RULE (author, 2026-12-10, final): a revive NEVER takes him to a home. The player's touch = the mysterious healer's cabin (src/cabin.js, events.js reviveEV), always.
+// If the player does not touch him, the neglected-revival rescuers decide, by what he has unlocked and where he is (src/rescuers.js pickRescuer). A home (camp, hut, shelter)
+// is only for resting (events.js searchInn/wakeUp: full rest and the hearth buff) and for its picture and map mark.
 
 // The home he has made (Chapter I's convergence): 'wagon' (A, the caravan's camp), 'shelter' (B, the old shelter in the Forest), 'hut' (C, the shaman's hut);
 // '' until the path's last step is done. Camping in the zone of his home is a full rest and gives the hearth buff (events.js wakeUp).
@@ -43,7 +40,9 @@ export function setHome(kind) { main().home = kind; stats.count(`home.made.${kin
 export const showProp = (kind) => { const p = main().props || (main().props = []); if (!p.includes(kind)) p.push(kind); };
 export const hideProp = (kind) => { main().props = (main().props || []).filter((k) => k !== kind); };
 export const propShown = (kind) => (main().props || []).includes(kind);
-export const atHome = () => !!homeKind() && state.zone.current === HOME_ZONE[homeKind()];
+// The caravan's camp moves (src/caravanCamp.js): its land is the region it is pitched in now.
+const homeZone = () => homeKind() === 'wagon' ? (main().camp && places[main().camp.stage] ? places[main().camp.stage].zone : '') : HOME_ZONE[homeKind()];
+export const atHome = () => !!homeKind() && state.zone.current === homeZone();
 export const homeName = () => ({ wagon: "the caravan's camp", shelter: 'the old shelter', hut: "the shaman's hut" }[homeKind()] || 'home');
 // The hearth buff: after a night at home, for config.home.buffMin minutes of real time, more XP and harder blows (config.home xp and dmg shares).
 export function startHomeBuff() { main().buffUntil = Date.now() + config.home.buffMin * 60000; stats.count('home.buffs'); }
@@ -153,6 +152,7 @@ function stepProgress(s) {
 export const hasGoal = (s) => !!(s.escort || s.defend || s.explore || s.enter || s.at || s.hunt || s.kills || s.shrine);      // a step with a goal has no push button
 // Called on each scene step (quests.js onStep): a step with a goal finishes itself when the goal is met.
 export function mainTick() {
+    ensureCamp();       // a wizard saved before the camp moved gets his camp pitched (src/caravanCamp.js)
     const s = mainStep();
     if (!s) return;
     if (s.explore) { noteZone(); if (exploreDone()) completeStep(); }
@@ -197,6 +197,7 @@ export function completeStep(pick) {
         if ((d.prop || d.unprop) && !run.simulation) showStage();       // the picture stands in the scene he is in
         if (d.mark) markOnMap(d.mark);
         if (d.home) setHome(d.home);
+        if (d.camp) setCamp(d.camp);       // the caravan's camp is pitched beside where it was won, and its map mark follows it from now on
         if (d.say) print(`<i>${d.say.replace('{name}', wizardName())}</i>`);
     }
     if (cur.unlock) unlockRescuer(cur.unlock);
