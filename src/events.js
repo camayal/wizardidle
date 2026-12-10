@@ -34,7 +34,7 @@ import * as secretRoutes from './secretRoutes.js';
 import { isPortalTop, portalAtBase } from './secretRoutes.js';
 import { connectorsBetween, destinations, moves } from './travelGraph.js';
 import { gateDoors, towerStairFloor } from './data/connectors.js';
-import { homeSpot, homeKind, atHome, homeName, startHomeBuff, flag } from './mainQuest.js';
+import { questHomeSpot, homeKind, atHome, homeName, startHomeBuff, flag } from './mainQuest.js';
 import { beliefMoment, isAtheist, isDoubting, shrineChance } from './belief.js';
 import { faithChange } from './faith.js';
 import { ownPrayer } from './milestones.js';
@@ -443,7 +443,7 @@ function reviveEV(){
         run.previousEvent = "reviveInCabin"
             break;
         case 2:
-            print(`${wizardName()} is treated by ${homeSpot() ? (homeSpot().home == "hut" ? "the shaman" : "the caravan's healer") : "a mysterious healer"}`);
+            print(`${wizardName()} is treated by ${questHomeSpot() ? (questHomeSpot().home == "hut" ? "the shaman" : "the caravan's healer") : "a mysterious healer"}`);
             playSound("heal");
             spell("spellHeal_8",true);
             break;
@@ -454,7 +454,7 @@ function reviveEV(){
             updateHeading();
             break;
         case 4:
-        const home = homeSpot();       // Path A and C: the revive lands at the caravan's camp or the shaman's hut, never the cabin (src/mainQuest.js)
+        const home = questHomeSpot();       // during the Path A and C quests only: the revive lands at the caravan's camp or the shaman's hut, never the cabin (src/mainQuest.js)
         const cabin = home || run.cabin || cabinSpot();       // chosen when he was taken in; near his path on a quest (src/cabin.js)
         run.cabin = null;
         stats.count(home ? "revive.home" : "revive.cabin");

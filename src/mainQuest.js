@@ -30,6 +30,9 @@ export function wallsClosed(zone) {
 // The scenes are the placeholders of src/homes.js.
 const HOME_SPOT = { A: { zone: 'la_Pradera', stage: 4, home: 'wagon', rescuer: 'pagan' }, C: { zone: 'el_Pantano', stage: 3, home: 'hut', rescuer: 'shaman' } };
 export const homeSpot = () => HOME_SPOT[mainPath()] || null;
+// The player's revive (the mysterious healer, always there) is replaced by the path's own people only while he does the quests of Path A (the road) or C (the shaman).
+export const pathQuestOn = () => { const s = mainStep(); return !!s && /^Chapter I:.*\((the road|the shaman)\)/.test(s.chapter); };
+export const questHomeSpot = () => pathQuestOn() ? homeSpot() : null;
 
 // The home he has made (Chapter I's convergence): 'wagon' (A, the caravan's camp), 'shelter' (B, the old shelter in the Forest), 'hut' (C, the shaman's hut);
 // '' until the path's last step is done. Camping in the zone of his home is a full rest and gives the hearth buff (events.js wakeUp).

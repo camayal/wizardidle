@@ -35,7 +35,7 @@ import { fixesCloseCall, fixesFightEnd, fixesFightReset, fixesWatchHp } from './
 import { milestone } from './milestones.js';
 import { cleanseTaint, isTainted, taintedEnemy, taintWizard } from './taint.js';
 import { relicFromBoss } from './relics.js';
-import { carryAway, goHome, pickRescuer, rescueScene, CARAVAN_HEALER } from './rescuers.js';
+import { carryAway, pickRescuer, rescueScene, CARAVAN_HEALER } from './rescuers.js';
 import { flag, setFlag, zoneHardness, homeBuff, mainFall, defenceFallPlan, useDefenceHealer, failDefence } from './mainQuest.js';
 import { clearPrayer, despairCheck, hardened } from './prayers.js';
 
@@ -338,7 +338,6 @@ function scheduleSelfRevive() {
             fight.pjDead = false;
             if (rescuer) state.player.hp = Math.max(state.player.hp, state.player.hpBase * rescuer.hp);       // a rescuer heals him; getting up alone does not
             if (rescuer && rescuer.carry) carryAway();       // the caravan moves him on
-            else if (rescuer && rescuer.who == "shaman") goHome();       // Path C: the shaman's hut (src/mainQuest.js)
             if (rescuer && rescuer.who == "digger") taintWizard();       // the gravedigger raises him tainted (src/taint.js)
             drawWizard();
         };

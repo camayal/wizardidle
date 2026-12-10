@@ -1,5 +1,5 @@
 // Wizard Idle - who gets him up when the god doesn't (docs/plans/for_implementation_faith.md, section 9, step 7).
-// Picked by the zone where he fell: pagan caravan, shaman, gravedigger, or a ghost of the cemetery (rare, anywhere);
+// Picked by the zone where he fell: the caravan (Prairie, deserts, dunes, beach) and the shaman (Forest, Swamp, Tundra) once unlocked, the castle's gravedigger always, or a ghost of the cemetery (rare, anywhere, only once an echo exists);
 // otherwise he gets up alone. Text only for now (no scenes or art yet). `hp` is the share of his HP he stands up with (getting up alone leaves him as he fell, near 0), `share` scales the faith the self-revive costs
 // (1 = today's), `fellow` is what the console says. Numbers: config.rescuer (placeholders).
 
@@ -26,10 +26,9 @@ const STAY_MS = { pagan: 5000, ghost: 4500 };     // how long the rescuer stays 
 const CAMP_ZONES = new Set(["la_Pradera", "el_Desierto", "las_Dunas", "el_Bosque", "la_Tundra"]);     // open scenes where the caravan's camp fits (no swamp firepit, castle, caves, mines)
 
 const BY_ZONE = {
-    la_Pradera: "pagan", el_Desierto: "pagan", las_Dunas: "pagan",
+    la_Pradera: "pagan", el_Desierto: "pagan", las_Dunas: "pagan", la_playa: "pagan",
     el_Bosque: "shaman", el_Pantano: "shaman", la_Tundra: "shaman",
-    el_Castillo: "digger", el_Duenon: "digger", la_Gruta: "digger",
-};
+};      // anywhere else he gets up alone (the gravedigger is the castle's and always comes there, pickRescuer)
 
 const RESCUERS = {
     pagan: { share: 1, hp: 0.7, carry: true, text: "A pagan caravan revives him" },
@@ -58,14 +57,15 @@ export function pickRescuer() {
     const story = storyRescuer();
     if (story) return story;
     if (mainEscortOn()) return { ...ESCORTED };
+    if (state.zone.current == "el_Castillo") return { who: "digger", ...RESCUERS.digger };      // the castle's gravedigger always comes when the player does not (neglected_revival)
     const dead = world.cemetery.filter((w) => w.name);
-    if (dead.length && YesOrNot(config.rescuer.ghostChance, 0)) {
+    const echo = !!world.erasures && world.erasures.length > 0;      // ghosts only walk once the world has been erased at least once
+    if (echo && dead.length && YesOrNot(config.rescuer.ghostChance, 0)) {
         const ghost = dead[Math.floor(Math.random() * dead.length)];
         return { who: "ghost", share: 0, hp: 0.25, text: `The ghost of ${ghost.name} floats in and lifts him up` };
     }
-    const home = homeSpot();        // Path A: always the caravan, Path C: always the shaman (src/mainQuest.js)
-    const kind = home ? home.rescuer : BY_ZONE[state.zone.current];
-    if (kind && !home && rescuerLocked(kind)) return null;      // the story keeps them locked until he helped them
+    const kind = BY_ZONE[state.zone.current];
+    if (kind && rescuerLocked(kind)) return null;      // the story keeps them locked until he helped them or finished their path
     return kind ? { who: kind, ...RESCUERS[kind] } : null;
 }
 
