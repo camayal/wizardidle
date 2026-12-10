@@ -98,14 +98,21 @@ function from(src) {
     if (known !== cacheRoutes) { cacheRoutes = known; rebuild(); }           // a new wizard or a route learned
     if (cacheLvl !== state.player.lvl) { cache.clear(); cacheLvl = state.player.lvl; }
     if (cache.has(src)) return cache.get(src);
-    const dist = g.nodes.map(() => Infinity), prev = g.nodes.map(() => -1), done = g.nodes.map(() => false);
+    const dist = g.nodes.map(() => Infinity), prev = g.nodes.map(() => -1), done = g.nodes.map(() => false), lastStage = g.nodes.map(() => '');      // lastStage: the stage a path through connectors set out from
     dist[src] = 0;
+    lastStage[src] = places[nameOf[src]] ? nameOf[src] : '';
     for (;;) {                      // a plain scan: with this few nodes a heap buys nothing
         let u = -1;
         for (let i = 0; i < dist.length; i++) if (!done[i] && (u < 0 || dist[i] < dist[u])) u = i;
         if (u < 0 || dist[u] === Infinity) break;
         done[u] = true;
-        for (const [v, c] of adj[u]) if (dist[u] + c < dist[v] && !(g.nodes[v][4] && shut(g.nodes[v][4])) && !walled(v)) { dist[v] = dist[u] + c; prev[v] = u; }
+        for (const [v, c] of adj[u]) {
+            if (dist[u] + c >= dist[v] || (g.nodes[v][4] && shut(g.nodes[v][4])) || walled(v)) continue;
+            // a pair of stages the author set Impossible is no walk even through a border or bridge that joins them (linked() drops it): the quest route must not use it either
+            // (otherwise it steers him to a stage whose only way on is a step he cannot take: he paced Swamp 4 and 5 forever)
+            if (places[nameOf[v]] && lastStage[u] && lastStage[u] !== nameOf[v] && verdict(lastStage[u], nameOf[v]) === 'far') continue;
+            dist[v] = dist[u] + c; prev[v] = u; lastStage[v] = places[nameOf[v]] ? nameOf[v] : lastStage[u];
+        }
     }
     const r = { dist, prev };
     cache.set(src, r);
