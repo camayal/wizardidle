@@ -70,11 +70,6 @@ Author's note: I think the journal way to have the console is not good, it is qu
 
 
 ```
-Date: 2026-12-09 20:30
-Author's note: the names of the proofs are too large,  in the card i think juset with the enemy name (capitalized)  proof, is fine, also add a little space between the title and the text
-```
-
-```
 Game test
 Wizard: level 1, HP 13 / 13, gold 24, faith 52
 Zone: Prairie, stage 3
@@ -92,11 +87,6 @@ Console (newest first):
   The road is still waiting.
 Date: 2026-12-09 20:48
 Author's note: props need improvmeent, far forrests or grasses are clipled
-```
-
-```
-Date: 2026-12-09 20:50
-Author's note: th ewhisper says walk . anywere but the tower, it is weird capitalization altso, we need to include out of the zones where Midas can be influential until the conmotions is disiped or simething
 ```
 
 ```

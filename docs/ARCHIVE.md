@@ -3668,3 +3668,12 @@ Date: 2026-12-09 20:02
 Author's note: the legend of that pot say lies by tthe road, he is in the beach, no road, we need to modivy it to be more general
 ```
 (handled 2026-12-09, dev)
+
+```
+Date: 2026-12-09 20:30
+Author's note: the names of the proofs are too large,  in the card i think juset with the enemy name (capitalized)  proof, is fine, also add a little space between the title and the text
+```
+```
+Date: 2026-12-09 20:50
+Author's note: th ewhisper says walk . anywere but the tower, it is weird capitalization altso, we need to include out of the zones where Midas can be influential until the conmotions is disiped or simething
+```
