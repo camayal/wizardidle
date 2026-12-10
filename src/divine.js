@@ -8,6 +8,7 @@ import { fight, run, ui } from './runtime.js';
 import * as loop from './loop.js';
 import { endEvent, nextEvent, reviveEV, startEvent } from './events.js';
 import { mainEscortOn } from './rescuers.js';
+import { defenceOn } from './mainQuest.js';
 import { getSpell, spell } from './spells.js';
 import { playSound } from './audio.js';
 import { logro } from './achievements.js';
@@ -70,7 +71,7 @@ function reviveByTouch() {
     fight.pjDead = false;
     const atheist = isAtheist();      // winning him back: his free revive is worth double (belief and faith)
     faithChange(Math.round(calculateFe() * config.faith.reviveFe * (atheist ? 2 : 1)), "revive");
-    beliefMoment(atheist ? "reviveAtheist" : "revive");
+    if (!defenceOn()) beliefMoment(atheist ? "reviveAtheist" : "revive");       // under the camp's defence he takes it for the caravan's healers: no belief change
     // Chapter I's main escort is with him: no hooded healer and no cabin, the stranger he was escorting helps him up where he fell (src/rescuers.js)
     const escortedHelps = () => {
         stats.count("revive.escorted");
@@ -82,7 +83,17 @@ function reviveByTouch() {
         updateHeading();
         nextEvent();
     };
-    const toCabin = mainEscortOn() ? escortedHelps : () => enterPlace((run.cabin = cabinSpot()).bg, "healer_hooded", () => startEvent(reviveEV), true);   // he wakes up there, with the hooded healer (the god in disguise; art by the artist)
+    const healerHelps = () => {
+        stats.count("revive.defenceHealer");
+        endEvent();
+        spell("spellHeal_8", true);
+        playSound("heal");
+        printDivine(`${wizardName()} wakes among the caravan's people, whose healer tended him where he fell`);
+        run.disablePjBtn = false;
+        updateHeading();
+        nextEvent();
+    };
+    const toCabin = defenceOn() ? healerHelps : mainEscortOn() ? escortedHelps : () => enterPlace((run.cabin = cabinSpot()).bg, "healer_hooded", () => startEvent(reviveEV), true);   // he wakes up there, with the hooded healer (the god in disguise; art by the artist)
     if (run.simulation || !document.hasFocus()) return toCabin();
     loop.freezeGame();                          // nothing moves on while the rings play
     loop.every("reviveRings", () => {

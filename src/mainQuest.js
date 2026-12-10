@@ -131,7 +131,6 @@ function noteZone() {
 // He fell (combat.js): the Prologue counts it.
 export function mainFall() {
     const s = mainStep();
-    if (s && s.defend && main().def && inDefenceScene(s)) { failDefence(); return; }
     if (s && s.explore) { main().falls = (main().falls || 0) + 1; stats.count('mainquest.prologueFalls'); mainTick(); }
 }
 // A kill (quests.js onKill): a hunt goal counts it when he stands in one of its zones.
@@ -208,7 +207,15 @@ function defenceKill(s) {
     if (d.wave >= d.waves.length) { stats.count('mainquest.defended'); completeStep(); return; }
     print(`<i>Wave ${d.wave} is broken. The caravaners cheer, but more are coming.</i>`);
 }
-function failDefence() {
+// A fall in the camp (combat.js scheduleSelfRevive, divine.js): the caravan's healers lift him once per wave, and the god's revive is taken for them too (he does not
+// think of a god: no belief change). Only when he falls again in the same wave with nobody lifting him, and the god does not revive him, is the camp lost.
+export const defenceOn = () => { const s = mainStep(); return !!s && !!s.defend && !!main().def && inDefenceScene(s); };
+export function defenceFallPlan() {
+    if (!defenceOn()) return null;
+    return main().def.healedWave === main().def.wave ? 'lost' : 'healer';
+}
+export function useDefenceHealer() { main().def.healedWave = main().def.wave; stats.count('mainquest.defenceHealed'); }
+export function failDefence() {
     stats.count('mainquest.defenceFailed');
     main().def = null;
     hideProp('wagonAttack');

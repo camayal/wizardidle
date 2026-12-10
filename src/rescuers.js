@@ -50,6 +50,7 @@ function storyRescuer() {
 
 // The stranger of Chapter I's main escort (Path A) is with him: if he falls, the escorted is the one who helps him up (author, 2026-12-09).
 export const mainEscortOn = () => !!state.quest && state.quest.kind === "escort" && !!state.quest.target.main;
+export const CARAVAN_HEALER = { who: "healer", share: 0, hp: 0.7, text: "A healer of the caravan tends him and gets him back on his feet" };
 const ESCORTED = { who: "escorted", share: 0, hp: 0.6, text: "The stranger he was escorting kneels beside him and helps him up" };
 
 // { who, share, text } of the rescuer, or null when he gets up alone.
@@ -96,10 +97,13 @@ export function rescuerFind() {
         updateHeading();
         unlockRescuer(kind);
         print(`<i>${wizardName()} comes upon ${NAMES[kind]} and helps them with ${cost} gold. They will take him in if he falls</i>`);
-        return true;
+        return kind;
     }
-    return false;
+    return "";
 }
+// The still that stands at the enemy's place while he meets them (events.js meetRescuer): the caravan's elder, the shaman.
+export const FIND_SPRITE = { pagan: "rescuer_pagan_elder", shaman: "rescuer_shaman" };
+export const rescuerOpen = (kind) => !rescuerLocked(kind);
 
 // Path A and C: the revive lands at the caravan's camp or the shaman's hut. False when the path has no such home.
 export function goHome() {

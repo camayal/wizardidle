@@ -378,6 +378,8 @@ function robesSection() {
         (stats.get('mainquest.reunited') ? line('Caravaners walked home', n(stats.get('mainquest.reunited'))) : '') +
         (stats.get('mainquest.defenceWaves') ? line("Waves beaten at the caravan's camp", n(stats.get('mainquest.defenceWaves'))) : '') +
         (stats.get('mainquest.defenceKills') ? line('Creatures killed defending the camp', n(stats.get('mainquest.defenceKills'))) : '') +
+        (stats.get('mainquest.defenceHealed') ? line("Lifted by the caravan's healers", n(stats.get('mainquest.defenceHealed'))) : '') +
+        (stats.get('revive.defenceHealer') ? line("Revived by you, taken for the caravan's healers", n(stats.get('revive.defenceHealer'))) : '') +
         (stats.get('mainquest.defended') ? line("Caravan's camp defended", n(stats.get('mainquest.defended'))) : '') +
         (stats.get('mainquest.defenceFailed') ? line("Caravan's camp lost", n(stats.get('mainquest.defenceFailed'))) : '') +
         (stats.get('mainquest.pushed') ? line('Pushed on by you', n(stats.get('mainquest.pushed'))) : '') +

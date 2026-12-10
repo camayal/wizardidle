@@ -35,8 +35,8 @@ import { fixesCloseCall, fixesFightEnd, fixesFightReset, fixesWatchHp } from './
 import { milestone } from './milestones.js';
 import { cleanseTaint, isTainted, taintedEnemy, taintWizard } from './taint.js';
 import { relicFromBoss } from './relics.js';
-import { carryAway, goHome, pickRescuer, rescueScene } from './rescuers.js';
-import { flag, setFlag, zoneHardness, homeBuff, mainFall } from './mainQuest.js';
+import { carryAway, goHome, pickRescuer, rescueScene, CARAVAN_HEALER } from './rescuers.js';
+import { flag, setFlag, zoneHardness, homeBuff, mainFall, defenceFallPlan, useDefenceHealer, failDefence } from './mainQuest.js';
 import { clearPrayer, despairCheck, hardened } from './prayers.js';
 
 
@@ -319,14 +319,17 @@ function wizardFalls() {
 function scheduleSelfRevive() {
     // a loop clock that runs once (v1: a setTimeout), so the simulation's clock drives it too
     fight.autorevive = true;
-    const rescuer = pickRescuer();       // null: he gets up alone
+    const plan = defenceFallPlan();      // the camp is under attack (Chapter I, Path A): a caravan healer once per wave, else the camp is lost when he rises
+    let rescuer = plan === 'healer' ? { ...CARAVAN_HEALER } : plan === 'lost' ? null : pickRescuer();       // null: he gets up alone
     loop.every("selfRevive", function () {
         loop.stop("selfRevive");
         run.previousEvent = "autorevive";
         fight.autorevive = "";
+        if (plan === 'healer') useDefenceHealer();
+        if (plan === 'lost') { failDefence(); rescuer = pickRescuer(); }       // nobody lifted him and the wave's healer is spent: the camp falls, he takes Path B
         run.fallBy = rescuer ? "rescuer" : "alone";
         run.disablePjBtn = true;      // somebody else is reviving him: the god's touch on the wizard waits until it is over (finish)
-        if (!rescuer || rescuer.who != "escorted") beliefMoment(isDoubting() ? "roseAloneDoubting" : "roseAlone");      // he got up without the god (not when the escorted stranger helped him: he thinks it was the stranger, author 2026-12-09)
+        if (!rescuer || (rescuer.who != "escorted" && rescuer.who != "healer")) beliefMoment(isDoubting() ? "roseAloneDoubting" : "roseAlone");      // he got up without the god (not when the escorted stranger helped him: he thinks it was the stranger, author 2026-12-09)
         const faithLost = isDoubting() ? 0 : state.player.hpBase * 1.2454654 * config.milestone.driftOnShrineSkipShare * (rescuer ? rescuer.share : 1);       // softer drain
         const taken = -faithChange(-faithLost, "gotUpAlone");       // what it really cost: faith can't go below 0
         const cost = taken > 0 ? ` (${ui.spiritIcon}-${roundNumbertoLetter(taken)})` : "";
