@@ -241,7 +241,7 @@ function costTo(q, from = here()) {
     for (const t of targetStages(q)) best = Math.min(best, travelCost(from, t));
     return best;
 }
-const targetStages = (q) => (q.target.scene ? [q.target.scene] : q.target.zone ? stagesOf(q.target.zone) : []);
+const targetStages = (q) => (q.target.report ? [GUILD_SCENE] : q.target.scene ? [q.target.scene] : q.target.zone ? stagesOf(q.target.zone) : []);
 // An explore quest with a named scene keeps travelling (never searches) until he stands in that very scene.
 const startPhase = (q) => (!q.target.scene && state.zone.current === q.target.zone ? 'search' : 'travel');
 
@@ -501,7 +501,8 @@ export function steer(origin, list) {
 
 // ---- finding the target ----
 
-export const GUILD_ZONE = 'el_Poblado';       // the hunters' guild stands in the Town
+export const GUILD_ZONE = 'el_Poblado';       // the hunters' guild is the Town's, but its hut is a district of its own outside the walls
+export const GUILD_SCENE = 'el_Poblado6';       // (data/zones.js district): the Town's walls do not shut it
 const FORCED = { prism: 5, medusa: 5, rune: 5, wanted: 1, shrine: 3, pilgrimage: 3, hidden: 3, delivery: 4, study: 5, seek: 2 };
 
 // Each event tick (events.js event()): arrival, the search, wishes. Returns an event number to force, or 0.
@@ -525,7 +526,7 @@ export function eventPick() {
     if (!state.quest) { wish(); return 0; }
     const q = state.quest;
     if (q.target.report) {          // a hunt to report: in the Town he goes to the guild (event 6), otherwise he travels there
-        if (state.zone.current === GUILD_ZONE) { stats.count('quest.arrived'); return 6; }
+        if (here() === GUILD_SCENE) { stats.count('quest.arrived'); return 6; }
         return YesOrNot(config.quests.pTravelExplore, 0) ? 2 : 0;
     }
     if (q.target.scene && here() === q.target.scene) { stats.count('quest.arrived'); complete(q); return 0; }     // the named scene
@@ -606,6 +607,7 @@ export function onKill(name, boss) {
     if (boss ? q.target.boss === name : q.target.enemy === name) {       // the hunt is done: he goes to the guild in the Town to report it
         q.target.huntZone = q.target.zone;
         q.target.zone = GUILD_ZONE;
+        q.target.scene = GUILD_SCENE;      // the hut itself, outside the walls
         q.target.report = true;
         q.phase = 'travel';
         q.searched = 0;

@@ -91,8 +91,10 @@ function nodeOf(spot) {
 }
 
 let cacheLvl = -1, cacheRoutes = '';                  // the level the cache was made at: the story locks change with it
+// A stage of a zone the story walls off is no way for a quest route (the walk itself never enters it: destinations()).
+const walled = (v) => { const n = nameOf[v]; return !!places[n] && wallsClosed(areaOf(n)); };
 function from(src) {
-    const known = `${activeIds().join()}|${hiddenStages().join()}`;
+    const known = `${activeIds().join()}|${hiddenStages().join()}|${state.main && state.main.step}`;
     if (known !== cacheRoutes) { cacheRoutes = known; rebuild(); }           // a new wizard or a route learned
     if (cacheLvl !== state.player.lvl) { cache.clear(); cacheLvl = state.player.lvl; }
     if (cache.has(src)) return cache.get(src);
@@ -103,7 +105,7 @@ function from(src) {
         for (let i = 0; i < dist.length; i++) if (!done[i] && (u < 0 || dist[i] < dist[u])) u = i;
         if (u < 0 || dist[u] === Infinity) break;
         done[u] = true;
-        for (const [v, c] of adj[u]) if (dist[u] + c < dist[v] && !(g.nodes[v][4] && shut(g.nodes[v][4]))) { dist[v] = dist[u] + c; prev[v] = u; }
+        for (const [v, c] of adj[u]) if (dist[u] + c < dist[v] && !(g.nodes[v][4] && shut(g.nodes[v][4])) && !walled(v)) { dist[v] = dist[u] + c; prev[v] = u; }
     }
     const r = { dist, prev };
     cache.set(src, r);
@@ -166,6 +168,9 @@ function linkMap() {
 const PORTAL_LOOKS = [TOWER_STAGE.la_torre_portales, TOWER_STAGE.la_torre_portales_sellado];
 // Places the main quest seals by a story flag (src/mainQuest.js): the Volcano while `volcanoSealed` is on (the Mine's wall and the surface mouth stay
 // shut until the story clears it). Off by default, so the Volcano is open until the story seals it.
+// A stage with a `district` (data/zones.js) is its own place in the walking: not a stage of its zone's walk, but a way in or out of it (the hunters' hut stands outside the
+// Town's walls: it is a district of its own, so the walls that shut the Town do not shut it). Its zone stays the one of its pictures and events.
+const areaOf = (n) => places[n].district || places[n].zone;
 const sealed = (n) => !!(places[n] && places[n].zone === 'el_Volcan' && state.main && state.main.flags && state.main.flags.volcanoSealed);
 const shut = (n) => sealed(n) || !secretEnds().has(n) && towerLocked(n, state.player.lvl, state.main && state.main.flags) || (PORTAL_LOOKS.includes(n) && n !== portalScene(state.player.lvl));
 
@@ -233,14 +238,14 @@ function pointSpot(name) {
 
 // The stages he may go to in another zone, from the manual links; none linked yet: the old typed list.
 function destinations(stage) {
-    const z = places[stage].zone, list = linked(stage).filter(n => places[n].zone !== z);
-    return (list.length ? list : oldList(stage, 'destinations')).filter((n) => !sealed(n) && !wallsClosed(places[n].zone));
+    const z = areaOf(stage), list = linked(stage).filter(n => areaOf(n) !== z);
+    return (list.length ? list : oldList(stage, 'destinations')).filter((n) => !sealed(n) && !wallsClosed(areaOf(n)));
 }
 
 // The stages he may walk to inside his zone, from the manual links; none linked yet: the old typed list.
 function moves(stage) {
-    const z = places[stage].zone, list = linked(stage).filter(n => places[n].zone === z);
-    return (list.length ? list : oldList(stage, 'moves')).filter((n) => !sealed(n));
+    const z = areaOf(stage), list = linked(stage).filter(n => areaOf(n) === z);
+    return (list.length ? list : oldList(stage, 'moves')).filter((n) => !sealed(n) && areaOf(n) === z);
 }
 
 // The typed strings of zones.js (kept for stages not linked yet); a new stage with none borrows its zone's first stage.
