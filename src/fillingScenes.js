@@ -3,6 +3,7 @@
 // (the same trip always looks the same) but differ from another wizard's.
 
 import { state } from './state.js';
+import { run } from './runtime.js';
 import { config } from './config.js';
 import { stats } from './stats.js';
 import { art } from './media.js';
@@ -65,6 +66,7 @@ function zoneOfLeg(a, b) {
 // Returns { before, after }: before = the legs up to the first connector or border point, after = the legs from the last one on. A trip with
 // no such point is all `before`. Each scene is { scene, filling: true }, without a direction (the caller gives it).
 export function fillingLegs(origin, target) {
+    if (run.noFillings) return { before: [], after: [] };      // dev tools (src/dev/switches.js): filling scenes switched off
     const ids = routeIds(origin, target);
     if (ids.length < 2) return { before: [], after: [] };
     const names = ids.map((n) => nodeNames[n]), stage = (n) => !!places[n];

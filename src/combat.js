@@ -584,6 +584,7 @@ function hopEnemy() {
 
 // Take damage off the enemy, never below 0.
 function damageEnemy(damage) {
+    if (run.devHit) { damage = run.devHit; run.devHit = 0; }      // dev tools (src/dev/switches.js): the next spell hits this hard
     damage *= 1 + homeBuff('dmg');       // the hearth buff (src/mainQuest.js)
     stats.max("combat.biggestHit", Math.round(damage));
     stats.add("combat.damageDealt", Math.round(Math.min(damage, Math.max(0, fight.enemyHP))));
@@ -669,6 +670,7 @@ function enemyAttack() {
     enemyHit = sanctuaryAbsorb(enemyHit);       // a Mercy god's Sanctuary takes the hit whole
     enemyHit = providenceHit(enemyHit);         // a Distant god's Providence at Devout
     enemyHit = grazeHit(enemyHit);      // an Atheist's invisible hand may turn a killing hit into a graze
+    if (run.devEnemyHit !== undefined) { enemyHit = run.devEnemyHit; run.devEnemyHit = undefined; }      // dev tools (src/dev/switches.js): the next enemy attack hits this hard
     // belief: the god's last heal saved him if this hit would have killed him without it
     if (fight.healedFrom && enemyHit >= fight.healedFrom && state.player.hp - enemyHit > 0) beliefMoment("savedFromKillingBlow");
     fight.healedFrom = 0;

@@ -110,9 +110,9 @@ export function buildNotesBox(container) {
         <div class="devSub">Author notes</div>
         <textarea data-n="details" readonly title="Filled in by itself"></textarea>
         <textarea data-n="comment" placeholder="Your comment"></textarea>
-        <div class="row"><button data-n="capture">Capture moment</button><button data-n="copy">Copy</button>
+        <div class="row"><button data-n="capture" style="min-width:11em">Capture moment</button><button data-n="copy">Copy</button>
             <button data-n="save">Save to file</button><button data-n="clear">Clear</button>
-            <span class="muted" data-n="status"></span></div>`;
+            </div><div class="muted" data-n="status" style="min-height:1.4em"></div>`;
     container.appendChild(area);
     const n = (name) => area.querySelector(`[data-n=${name}]`);
     details = n('details'); comment = n('comment'); status = n('status'); captureBtn = n('capture');

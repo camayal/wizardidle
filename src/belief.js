@@ -82,6 +82,14 @@ export function beliefMoment(kind, floor) {
     updateLevel();
 }
 
+// Dev tools (src/dev/wizardTools.js): put belief at a value and let the level follow the real way (margin, announce line). Nothing once the story has locked it.
+export function setBeliefDev(value) {
+    if (state.player.beliefLost) return false;
+    state.player.belief = Math.max(b().min, Math.min(b().max, value));
+    updateLevel();
+    return true;
+}
+
 function updateLevel() {
     const p = state.player, now = beliefLevel(), raw = rawLevel(p.belief);
     let next = now;
