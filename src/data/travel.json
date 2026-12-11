@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-10 13:21:25.848616",
+ "saved": "2026-12-11 09:09:44.791799",
  "verdicts": {
   "border_bosque_tundra|el_Bosque3": "move",
   "border_bosque_tundra|la_Tundra2": "move",
@@ -19,8 +19,9 @@
   "border_gruta_duenon|el_Duenon2": "move",
   "border_gruta_duenon|la_Gruta2": "move",
   "border_gruta_duenon|la_Gruta3": "move",
+  "border_pantano_pradera|bridge_swamp": "move",
   "border_pantano_pradera|el_Pantano1": "move",
-  "border_pantano_pradera|el_Pantano8": "move",
+  "border_pantano_pradera|el_Pantano8": "far",
   "border_pantano_pradera|la_Pradera3": "move",
   "border_pantano_tundra|el_Pantano5": "move",
   "border_pantano_tundra|la_Tundra2": "move",
@@ -240,8 +241,13 @@
   "el_Heidan8|el_Heidan9": "move",
   "el_Heidan8|stairs_above": "move",
   "el_Heidan9|stairs_above": "move",
-  "el_Pantano10|el_Pantano4": "move",
-  "el_Pantano11|el_Pantano3": "move",
+  "el_Pantano10|el_Pantano2": "move",
+  "el_Pantano10|el_Pantano4": "far",
+  "el_Pantano10|el_Pantano6": "move",
+  "el_Pantano10|el_Pantano7": "move",
+  "el_Pantano10|el_Pantano8": "move",
+  "el_Pantano11|el_Pantano3": "far",
+  "el_Pantano11|el_Pantano7": "move",
   "el_Pantano1|el_Pantano2": "move",
   "el_Pantano1|el_Pantano8": "move",
   "el_Pantano1|mouth_pantano_cueva": "move",
@@ -253,7 +259,7 @@
   "el_Pantano3|el_Pantano5": "far",
   "el_Pantano3|mouth_pantano_cueva": "move",
   "el_Pantano4|el_Pantano5": "move",
-  "el_Pantano5|el_Pantano6": "move",
+  "el_Pantano5|el_Pantano6": "far",
   "el_Pantano5|la_Tundra2": "far",
   "el_Pantano5|mouth_pantano_cisterna": "move",
   "el_Pantano6|el_Pantano7": "move",
@@ -527,6 +533,10 @@
   "stairs|stairs_above": "move"
  },
  "positions": {
+  "bridge_swamp": [
+   184,
+   50
+  ],
   "el_Bosque11": [
    103,
    120
@@ -555,13 +565,25 @@
    38,
    88
   ],
+  "el_Pantano1": [
+   174,
+   37
+  ],
   "el_Pantano10": [
-   134,
-   67
+   168,
+   66
   ],
   "el_Pantano11": [
-   116,
-   30
+   142,
+   86
+  ],
+  "el_Pantano2": [
+   156,
+   47
+  ],
+  "el_Pantano7": [
+   155,
+   77
   ],
   "el_Pantano8": [
    169,
