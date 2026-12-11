@@ -475,8 +475,8 @@ function meetShaman() {
     run.multipleEventsCounter += 1;
     const name = wizardName();
     if (run.multipleEventsCounter == 1) {
-        if (quests.handLetter()) print(`<i>${name} hands over the letter. The shaman reads it and nods: "So they send me a wizard. Then make yourself useful: bring me bones, hides and reeds from the Swamp, and you will have food and a corner to sleep in"</i>`);
-        else print(`<i>The shaman speaks: "A wizard, alone in the reeds. Do me a favour: bring me bones, hides and reeds from the Swamp's creatures, and you will have food and a corner to sleep in"</i>`);
+        if (quests.handLetter()) print(`<i>${name} hands over the letter. The shaman reads it and nods: "So they send me a wizard. Then make yourself useful: bring me herbs, bones and reeds from the Swamp, and you will have food and a corner to sleep in"</i>`);
+        else print(`<i>The shaman speaks: "A wizard, alone in the reeds. Do me a favour: bring me herbs, bones and reeds from the Swamp's creatures, and you will have food and a corner to sleep in"</i>`);
         return;
     }
     print(`${name} agrees`);

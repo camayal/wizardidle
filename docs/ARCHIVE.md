@@ -4325,3 +4325,48 @@ Console (newest first):
 Date: 2026-12-11 06:47
 Author's note: with etymos we need to change the line that going to the hunter with the trophy, etymos do not have trophy that is the part of the etymos history
 ```
+
+## dev-notes cut 2026-12-11 (elidoy herbs; el_pantano11 roots and hut map mark sent to art-notes)
+
+```
+Date: 2026-12-11 08:59
+Author's note: i dont like that elidoy provide materials that is quite gore
+```
+
+```
+Game test
+Wizard: level 7, HP 80 / 112, gold 440, faith 404 / 1121
+Belief: 27 (believer), persona pious
+Chapter: Chapter I: The Exile (the shaman)
+Step: materials: Materials for the shaman
+Path: C   Persona: pious
+Goal: kill 8 in el_Pantano
+Progress: 4 / 9 (bar)
+Home: none   Rescuers: none
+Flags on: shrinesClosed, ordersClosed, rescuersLocked
+Walls closed (City, Town, Castle, Tower): yes
+Story log (newest first):
+Zone: Swamp, stage 11
+Background: el_Pantano11
+On the scene: runa4
+Speed x1
+Loop: {"frozen":0,"frozenFor":0,"simulated":false,"speed":1,"hidden":false,"clocks":[{"name":"watchdog","ms":5000,"dueIn":878},{"name":"silence","ms":60000,"dueIn":30421},{"name":"event","ms":1500,"dueIn":-955}]}; last event findRuneorBook, step 4
+Console (newest first):
+  Letrod does not understand the language in the rune
+  Letrod reads the glyphs in the rune
+  Letrod finds another rune
+  Sees something...
+  Leaves the rune and continues
+  Letrod does not find any pattern in the rune
+  Letrod continues reading the rune
+  Letrod finds a rune
+  Sees something...
+  Sees something interesting and goes on into the Swamp
+Date: 2026-12-11 09:02
+Author's note: the big old tree house is over other stuff like that little small tree this need to be corrected.
+```
+
+```
+Date: 2026-12-11 09:02
+Author's note: ask artist to create a new map-marker for the shaman hut that is related with the actual shape
+```

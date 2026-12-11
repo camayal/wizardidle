@@ -8,7 +8,6 @@ earlier one.
 
 ## Open items from the old play-test list (2026-11-18)
 
-
 ## Castle and tower (kept from the connectors section, 2026-11-26)
 
 - Dice house (2026-11-24): the iso round table with five tiny dice is wired in the City and Town houses (src/ui/diceTable.js; the wizard walks to the table and away; the throw is mirrored for the gambler); untested in a browser. The desert tent plays dice too (see the Desert tent item), with a gambler look per house (jugon, jugon_poblado, jugon_desierto). Dice games (docs/plans/GAMES.md): the picker, Sevens and Shut the box are built (2026-12-09, untested in a browser; the Shut the box rules were never run, no node here); the sim, the achievements and the bonus numbers (sevensBonus, boxBonus) are open.
@@ -29,8 +28,6 @@ earlier one.
 - Quests review (dev, 2026-11-24), read from the code, nothing run. FIXED: postponing a quest after a long search (it was re-picked at once; now demoted, dropped on the 3rd time or when alone, then a wish). STILL OPEN: (2) fixed 2026-11-25: paused quests sort first; (3) done: a named spot is a scene the quest walks to; (4) done 2026-11-25: the giver hands him the parcel, a delivery goes to an inn host or to a stranger waiting on the road (config.quests.pDeliverStranger .5), untested in a browser; (5) dropped by the author 2026-11-25: no cemetery note for an unfinished quest; (6) small jobs fading near the last levels, targets respecting story movement limits, secrets for zones with no giver: not built; (7) no automated quest tests (dev/tests.js has only manual offer buttons): a headless quest simulation would help; (8) split zones (crossing another zone to reach a cut-off stage) unchecked; (9) the 8 new strangers in wizardidle-review/guild/strangers/ await the author; (10) tuning guesses untested in a browser: pStop, studyBoost, stepTime, pKnownPlace, offerKinds, inn bubble spot with no keeper, guild door x, READ_SPOT, info card text positions; offers are rare (pHuman .004, pBoard .03), wishes only fire with an empty queue (pWish .02); hunt XP is flat (xpMult 12) for rare and boss alike; level 60 took ~22 h instead of ~15 h in a 3-seed sim; (11) old option files in the review drop can be cleaned.
 - Quests round 2 (author, 2026-11-24), STILL TO BUILD: (a) explore spots: DONE, every spot has its scene (2026-12-08); (b) delivery rework: DONE in part (stranger waiting in the next scene of a safe zone, parcel only; letters and scrolls, and the populated scenes City, Town, tent, pier, bridges, are still to do); (c) hunt trophy: DONE for the 15 bosses (shown in the quest row while carried to the guild; zone rares have none yet, pieces to be picked; the trophy wall idea is in ideas.md); (d) balance run (the lost detector and a reachability dev test are built; the headless run itself is still to do): a simple headless run of the quest values (offer rates, queue use, XP/gold per quest vs normal play); (e) INVESTIGATE LATER, split zones: a quest aimed at a stage cut off behind another zone's crossing (bridge, mouth): does quest routing (steer/bestOf, one step at a time) walk the right crossings or loop? The headless run should test it. Slowdown goal waits for the story's target time.
 
-
-
 ## Next session (dev), 2026-11-25 handoff
 Read first: docs/plans/for_implementation_faith.md (section 13 build order) and docs/plans/HOTSPOTS.md (Decisions at the end). Do not re-read the code; this is where things stand.
 - Faith built so far: step 1 (src/faith.js, cap), step 2 code part (self-reliance, weaker Doubter heal, equal touch cost). The candle is wired (2026-11-25, untested in a browser). Next steps: 3 invisible hand for Atheists and the winning-back actions; 4 prayers, milestones, softer drains, belief drift; 5 unanswered prayers, miracle tolerance, the god's face (the signature miracles are BACK, the author reinstated them 2026-11-25: Sanctuary, Smite, Providence); 7 rescuers; 8 story locks. Playtest with `python tools/playtest.py` (bots in src/dev/bots.js, `nudge=1` makes a nudging god).
@@ -45,24 +42,18 @@ Read first: docs/plans/for_implementation_faith.md (section 13 build order) and 
 
 - Handoff 2026-11-26 (dev, end of session): rescuers are DONE except the own potion (needs a potion item and loot hooks); the gravedigger's sin push is the taint (built 2026-12-04), with the Cleanse order left (brief below).
 
-
 ```
 Date: 2026-11-27 09:33
 Author's note (POSTPONED to the week of 2026-12-15, author 2026-12-08): i need a play test dev console, i already create x1000, but i would like to see plots of every important parameter to follow in the right
 ```
 
-
 Dev check 2026-12-08, by reading: zones el_Castillo, el_Duenon and la_Gruta do pick him (BY_ZONE), the art rescuer_digger.png exists, the taint is wired in combat.js and the scene is src/rescuers.js fall(); nothing found wrong. Needs the author's description (what he sees, which zone) or the Faith > Rescue scene: digger test.
 
-
 - Faith leftovers (own potion for rescuers, Cleanse order, relic leftovers: crosier shard, letter) POSTPONED until 2026-12-21 (author, 2026-12-08). Do not list as todo before then.
-
-
 
 - Tarot idea (author, 2026-12-08): later, cards could give boosts for a period of time or curses (lower critical, more attack, noticeable effects). It reverses the "flavour only" decision of docs/plans/TAROT.md, so it is for thinker: which effects, how long, per card or per suit, how it ties to the story and balance. Today's reading text: templates only (data/tarot.js).
 
 - Tower-top walk glitch (author, 2026-12-09, Desert): the wizard walked from the bottom to the top of a portal tower using the right side of the scene and showed walking on top of the tower. Dev could not find it by reading (door spots Desierto6 x118-138, Desierto7 x142-188); needs the scene and a screenshot.
-
 
 ```
 Game test
@@ -178,3 +169,9 @@ Author's note: the leak to entering the town during ch1 still exists
 Date: 2026-12-11 06:42
 Author's note: in the mine there are two scenes that are identical, one is consider normal scene and th other is the coneccion with the vulvano chmber, i thin k that is an error, we need to explore this
 ```
+
+```
+Date: 2026-12-11 08:58
+Author's note: mouth names and borders are too long in the map scroll and we dont need them, i think we can just put the zone he is comming from
+```
+

@@ -185,7 +185,7 @@ export function mainFall() {
 // Chapter I, Path C's gathering (step `materials`, a hunt with `last`; author, 2026-12-11): each kill in the Swamp gives the shaman an ingredient of that creature,
 // carried in the inventory until the step is done (quests.js carried); the last one comes only from the `last` rare (the Divine polypoid), which then turns up
 // more often (quests.js eventPick, lastWanted). [the console line, the inventory name, the picture (the proofs' containers for now)]
-const INGREDIENTS = { baba: ['a lump of slime', 'Slime', 'proof_jar_teal'], polipoide: ["a polyp's tendril", 'Polyp tendril', 'proof_jar_pink'], el_elidoy: ['a scaled hide', 'Scaled hide', 'proof_bag_brown'],
+const INGREDIENTS = { baba: ['a lump of slime', 'Slime', 'proof_jar_teal'], polipoide: ["a polyp's tendril", 'Polyp tendril', 'proof_jar_pink'], el_elidoy: ['a pouch of marsh herbs from its belt', 'Marsh herbs', 'proof_bag_brown'],
     el_purbipco: ['a hollow bone', 'Hollow bone', 'proof_box_grey'], la_hidra: ['a hydra scale', 'Hydra scale', 'proof_bottle_violet'] };
 const REEDS = ['a bundle of reeds', 'Reeds', 'proof_bundle_green'];
 const LAST_INGREDIENT = ['the heart of the Divine polypoid', 'Heart of the Divine polypoid', 'proof_vial_blue'];

@@ -344,3 +344,8 @@ In the review drop: map_mark_camp_a.png (caravan wagon, Path A), map_mark_hut_a.
 **Shelter look (author, 2026-12-10):** the old shelter (Path B) is a HOBBIT-STYLE house: a round grassy mound with a round wooden door, stone surround and a small chimney. The wired prop is img/objects/prop_shelter_out.png (option B in wizardidle-old-ideas/art-options/mainquest/). The camp and hut map marks (map_mark_camp_a, map_mark_hut_a) are approved; the shelter mark is redrawn as the mound (2026-12-10; the lean-to is in wizardidle-old-ideas/during version 2 dev/map_mark_shelter_a_leanto.png). Map ink has no green, so the dome reads by shape (same 4 colours as map_mark_cabin).
 
 **Wired 2026-12-10:** map_mark_camp, map_mark_hut and map_mark_shelter are in img/ui and used by src/mapMarks.js. Nothing left for the artist here.
+
+## Shaman's hut: new map mark and el_pantano11 (author, 2026-12-11)
+
+- **New map mark for the shaman's hut:** img/ui/map_mark_hut.png no longer matches the hut in the game. Redraw it after the real prop, img/objects/prop_shaman_hut_out.png: a low wide dome of hides with an arched dark door, with the striped totem pole beside it on the left. Same rules as the other marks: 7x10, the 4 map-ink colours and the bottom shadow row of map_mark_cabin. Put it in the review drop as map_mark_hut_b.png; dev copies it over img/ui/map_mark_hut.png (no code change).
+- **el_pantano11 (big hollow-tree house):** the big tree's roots are drawn over the smaller trees of the scene (the thin trunk and the stump on its left, the stump under its right roots), so they look buried in it. Clean them away under the roots, or move them clear of the tree. File: img/places/el_pantano/el_pantano11.png; give the fixed one in the review drop as el_pantano11_b.png.
