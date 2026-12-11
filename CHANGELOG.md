@@ -1,3 +1,4 @@
+- Swamp scene 11: the big hollow-tree house no longer sits on top of the small trees; the stumps and the little dead tree in front are gone. The achievement "What the Swamp keeps" has its picture.
 - The shaman's ingredients now have their own inventory pictures (slime, polyp tendril, marsh herbs, hollow bone, hydra scale, reeds and the glowing heart of the Divine polypoid), and the shaman's hut has a new map mark shaped like the real hut.
 - Chapter I, Path C: once he has every ingredient, the wizard walks back to the shaman's hut. The shaman thanks him and offers him a night's rest; at dawn he tells him the hut is his to rest in, safe, any time. That first night is a full rest and starts the hearth buff, like the caravan's camp night. Only then is the hut his home and the shaman a rescuer.
 - The hearth buff now shows as a campfire icon after the wizard's name while it lasts.
