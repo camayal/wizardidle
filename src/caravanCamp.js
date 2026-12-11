@@ -8,7 +8,7 @@ import { config } from './config.js';
 import { places, zones, CAMP_ZONES, campStageOf } from './data/zones.js';
 import { floors } from './data/filling.js';
 import { byName, campNow, moves, neighbors, pointSpot, SIZE } from './travelGraph.js';
-import { wallsClosed } from './mainQuest.js';
+import { wallsClosed, mainStep } from './mainQuest.js';
 import { stats } from './stats.js';
 import { run } from './runtime.js';
 import { printIn, showStage } from './ui/render.js';
@@ -28,6 +28,13 @@ const pick = (rnd, list) => list[Math.floor(rnd() * list.length)];
 
 // The camp's stage while it is his home, or ''.
 export const campStage = () => { ensureCamp(); const c = campNow(); return c ? c.stage : ''; };
+// The caravan's scenes belong to the story (author, 2026-12-10): la_Pradera4 while the escort and the defence are on, and the camp's own stage once it is his home.
+// Nothing random happens there: no errand names them, the random walk does not pick them, and the events are only the story's own (the escort's arrival, the
+// defence waves, the farewell) and resting at home (events.js event(), exploreEV; travel.js randomPool; quests.js stagesOf).
+export const storyScene = (scene) => {
+    const s = mainStep(), id = s ? s.id : '';
+    return !!scene && (isCampStage(scene) || ((id === 'reunite' || id === 'defend') && String(scene).toLowerCase() === FIRST_ANCHOR.toLowerCase()));
+};
 export const isCampStage = (scene) => !!scene && String(scene).toLowerCase() === campStage().toLowerCase();
 // The floor its picture is made on (an art name), or '' when the scene is not the camp.
 export const campFloor = (scene) => isCampStage(scene) ? campNow().floor : '';

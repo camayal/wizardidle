@@ -31,6 +31,7 @@ import { PORTALS, PORTAL_OPENS_AT } from './data/portals.js';
 import { activatePortal, portalOn } from './secretRoutes.js';
 import { secondaryScrollHtml } from './ui/scrollCards.js';
 import { chapterOpen } from './story.js';
+import { storyScene } from './caravanCamp.js';
 import { showProp, defenceFight, flag, mainStep, pushText, completeStep, wallsClosed, mainTick, mainProgress, hasGoal, mainKill } from './mainQuest.js';
 
 const here = () => state.zone.current + state.zone.stage;
@@ -40,7 +41,7 @@ export const qs = () => (state.quests = state.quests || { queue: [], log: [], pe
 // ---- the places a quest can name ----
 
 const hasStages = (z) => byName[`${z}1`] !== undefined && !wallsClosed(z);      // a zone the story keeps shut (Chapter I walls) is never named by an errand
-const stagesOf = (z) => Object.keys(places).filter((n) => places[n].zone === z && byName[n] !== undefined && !places[n].transitory);      // never the caravan's camp (it moves)
+const stagesOf = (z) => Object.keys(places).filter((n) => places[n].zone === z && byName[n] !== undefined && !places[n].transitory && !storyScene(n));      // never the caravan's camp (it moves)
 const ZONES = () => Object.keys(zones).filter(hasStages);
 const SHRINE_ZONES = () => ZONES().filter((z) => places[`${z}_altar`]);
 const INN_ZONES = () => ['la_Ciudad', 'el_Poblado', 'el_Desierto', ...(config.balance.dunesInn ? ['las_Dunas'] : [])];      // the inns that exist (the Dunes one is the old man's)
@@ -249,7 +250,7 @@ const startPhase = (q) => (!q.target.scene && state.zone.current === q.target.zo
 // Take the next quest from the queue: secrets first, then the nearest by travel cost.
 function promote() {
     const list = qs().queue;
-    if (!list.length) return;
+    if (!list.length || defending()) return;       // (the camp under attack: the queued errands wait)
     if (!qs().manual) list.sort((a, b) => urgent(a) - urgent(b) || (b.paused ? 1 : 0) - (a.paused ? 1 : 0) || costTo(a) - costTo(b));   // once the god reorders, his order stands
     const q = list.shift();
     q.paused = false;
@@ -551,7 +552,7 @@ export function eventPick() {
     }
     if (defenceFight()) return 1;       // the camp is under attack (Chapter I, Path A): the next fight is the next wave, whatever errand he has (it waits)
     if (state.quest && state.quest.phase === 'search' && startPhase(state.quest) === 'travel') state.quest.phase = 'travel';      // a detour took him out of the quest's zone
-    if (!state.quest) { wish(); return 0; }
+    if (!state.quest) { if (qs().queue.length) { if (!defending()) promote(); } else wish(); return 0; }       // (a queued errand waits while the camp is under attack)
     const q = state.quest;
     if (q.target.report) {          // a hunt to report: in the Town he goes to the guild (event 6), otherwise he travels there
         if (here() === GUILD_SCENE) { stats.count('quest.arrived'); return 6; }
@@ -764,6 +765,7 @@ export function wishKind() {
 
 // Alone he only ever goes to an inn to ask for work (the board and the posts he finds by chance, never on purpose).
 function wish(force = false) {
+    if (defending()) return;       // the camp is under attack: no new errand of his own
     if (qs().queue.length || (!force && !YesOrNot(config.quests.pWish, 0))) return;
     const q = makeQuest('seek', 'himself');
     if (!q) return;

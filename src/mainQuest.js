@@ -73,7 +73,7 @@ import { stats } from './stats.js';
 import { config } from './config.js';
 import { printIn, showStage } from './ui/render.js';
 import { run } from './runtime.js';
-import { enemySprites } from './data/enemies.js';
+import { enemySprites, enemyTypes } from './data/enemies.js';
 import { pickRandomItem } from './utils.js';
 const print = (t) => printIn('quests')(t);      // looked up on use: render.js and this file import each other
 import { unlockRescuer } from './rescuers.js';
@@ -100,7 +100,7 @@ function openStep(id) {
     main().count = 0;
     main().met = false;
     if (s.defend) startDefence(s.defend);
-    if (s.say) print(`<i>${s.say}</i>`);
+    if (s.say) print(`<i>${s.say.replaceAll('{name}', wizardName())}</i>`);
     stats.count(`mainquest.step.${id}`);
     if (s.auto) completeStep();
 }
@@ -198,7 +198,7 @@ export function completeStep(pick) {
         if (d.mark) markOnMap(d.mark);
         if (d.home) setHome(d.home);
         if (d.camp) setCamp(d.camp);       // the caravan's camp is pitched beside where it was won, and its map mark follows it from now on
-        if (d.say) print(`<i>${d.say.replace('{name}', wizardName())}</i>`);
+        if (d.say) print(`<i>${d.say.replaceAll('{name}', wizardName())}</i>`);
     }
     if (cur.unlock) unlockRescuer(cur.unlock);
     if (cur.id == 'devotion') openChapterTwo();      // Chapter II's scroll: he has just prayed at your shrine
@@ -224,7 +224,8 @@ export function pushStep() {
 // quests.js eventPick (defenceFight). All waves beaten: the step finishes (the camp is his home, the caravan unlocks). A fall in the camp: the camp is lost and he takes Path B.
 const inDefenceScene = (s) => state.zone.current + state.zone.stage === s.defend.scene;
 function startDefence(d) {
-    const family = pickRandomItem(zones[d.zone].enemies).toLowerCase();
+    const humans = zones[d.zone].enemies.split(',').filter((f) => enemyTypes[f.toLowerCase()] && enemyTypes[f.toLowerCase()].humanoid);      // the attackers are humanoids (the Prairie's: shorties)
+    const family = pickRandomItem((humans.length ? humans : zones[d.zone].enemies.split(',')).join(',')).toLowerCase();
     const sprites = Object.keys(enemySprites).filter((k) => k.replace(/\d+$/, '') === family && !enemySprites[k].rare && !/^animalejo(2[7-9]|3[0-2])$/.test(k));
     main().def = { species: pickRandomItem(sprites.join(',')), waves: d.waves, wave: 0, inWave: 0, killed: 0, announced: false };
     stats.count('mainquest.defenceStarted');

@@ -35,8 +35,8 @@ import { isPortalTop, portalAtBase } from './secretRoutes.js';
 import { connectorsBetween, destinations, moves } from './travelGraph.js';
 import { gateDoors, towerStairFloor } from './data/connectors.js';
 import { HOMES } from './homes.js';
-import { walkToCamp } from './caravanCamp.js';
-import { hideProp, homeKind, atHome, homeName, startHomeBuff, flag, noteMet } from './mainQuest.js';
+import { walkToCamp, storyScene, isCampStage } from './caravanCamp.js';
+import { defenceOn, hideProp, homeKind, atHome, homeName, startHomeBuff, flag, noteMet } from './mainQuest.js';
 import { beliefMoment, isAtheist, isDoubting, shrineChance } from './belief.js';
 import { faithChange } from './faith.js';
 import { ownPrayer } from './milestones.js';
@@ -208,6 +208,11 @@ function event() {
         else if (questOption) masterOption = questOption;
         else if (portalEventPick()) masterOption = portalEventPick.last;
         else if (restless()) masterOption = 2;        // stayed too long: explore takes him away
+        if (storyScene(state.zone.current + state.zone.stage)) {      // the caravan's scenes keep to the story: the waves, the farewell, resting at home; nothing random
+            const o = storyOption(masterOption);
+            if (!o) return nextEvent();
+            masterOption = o;
+        }
     }
     state.zone.stay = (state.zone.stay || 0) + 1;
     switch (masterOption) {
@@ -276,6 +281,13 @@ const GAMBLER = { la_Ciudad: "jugon", el_Poblado: "jugon_poblado", el_Desierto: 
 
 // Explore: maybe loot, maybe a dice house in town, maybe change zone, otherwise walk on.
 // A restless wizard (see restless) goes straight to another zone.
+// In the caravan's story scenes (src/caravanCamp.js storyScene) only the story's events run: the defence's waves (the rest wait for them), resting at home, else he walks on.
+function storyOption(option) {
+    if (defenceOn()) return option === 1 ? 1 : 0;
+    if (isCampStage(state.zone.current + state.zone.stage) && option === 4) return 4;
+    return 2;
+}
+
 function exploreEV() {
     if (run.towerWalk || isPortalTop(state.zone.current + state.zone.stage)) return exploreOn();      // dev Tower walks: no board, loot, dice or pier, only the walk
     if (quests.mainCaravanerDue()) {        // Chapter I: the lost caravaner turns up on the road (the escort starts when he agrees)
@@ -283,6 +295,7 @@ function exploreEV() {
         npcWalk(pickRandomItem(quests.HUMANS), "in", () => startEvent(meetCaravaner, config.quests.stepTime));
         return;
     }
+    if (storyScene(state.zone.current + state.zone.stage)) return exploreOn();      // no board, loot, dice or stranger in the caravan's scenes: he only walks on
     const giver = quests.giverHere();       // a board or a wanted post stands here and he reads it (src/quests.js)
     if (giver) {
         run.questMeet = giver;
@@ -397,7 +410,7 @@ function readBoard() {
 
 // The end of the camp's defence (Chapter I, Path A): the wagons stay in the scene while two caravaners and the elder walk up to the wizard, thank him and say he may stay
 // with them whenever he wants; then he walks off and the picture of the attacked wagons goes (the camp is pitched a short walk away; src/mainQuest.js).
-const FAREWELL_SPRITES = ['rescuer_pagan_elder', 'rescuer_pagan_singer', 'rescuer_pagan_bearer'];       // the caravan's own people from the rescue scene (placeholders for the farewell: no art of its own yet)
+const FAREWELL_SPRITES = ['rescuer_pagan_elder', 'rescuer_pagan_singer', 'rescuer_pagan_bearer'];       // the caravan's own people from the rescue scene
 function campFarewellEV() {
     const name = wizardName();
     caravanFarewell(FAREWELL_SPRITES, () => {

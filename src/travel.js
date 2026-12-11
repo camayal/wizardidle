@@ -6,6 +6,7 @@ import { deadEndAt, discover, isPortalTop, portalAtBase, sleepingVisit, toll } f
 import { connectorsBetween, destinations, moves, reachesPoint, spotX } from './travelGraph.js';
 import { castleStair, arrivalScene, crossroadsStages, borderScenes, bridgeLeftZone, connectorScenes, DOOR_STOP, gateDoors, mouthDoors, pierSteps, STAIR_DOOR, STAIR_MID, stairDoors, stairScenes, towerStairFloor } from './data/connectors.js';
 import { fillingLegs } from './fillingScenes.js';
+import { storyScene } from './caravanCamp.js';
 import { pickRandomItem, YesOrNot } from './utils.js';
 import { state } from './state.js';
 import { stats } from './stats.js';
@@ -315,6 +316,8 @@ function visitPier(onArrive) {
 // A portal tower's top is never a random pick (author, 2026-12-09): he goes up only by the goUp and usePortal events (run.portalTrip, set in events.js),
 // or because a quest steers him there. On the top, the portal room is a choice only for usePortal; goUp takes him back down.
 function randomPool(origin, list) {
+    const free = list.filter((o) => !storyScene(o));      // the caravan's story scenes are never picked by chance (src/caravanCamp.js storyScene)
+    if (free.length) list = free;
     if (portalAtBase(origin)) return list.filter((o) => o !== portalAtBase(origin).top);
     if (isPortalTop(origin)) return list.filter((o) => o !== PORTAL_ROOM);      // the portal is used only on a route (steer), never by a random pick
     return list;
