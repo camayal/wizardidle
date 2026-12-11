@@ -2,7 +2,7 @@
 // Code from v1 (hand-written by Carlos Alonso Maya Lastra), split into modules in phase 3.
 
 import { getRandomInt } from './utils.js';
-import { state, world } from './state.js';
+import { state, world, saveGame } from './state.js';
 import { zones } from './data/zones.js';
 import { CHAPTER_TEXTS } from './data/chapterTexts.js';
 import { markup } from './ui/text.js';
@@ -14,6 +14,7 @@ const print = printIn('journey');      // the console category (Settings: Text i
 import { counterText, scrollClose, scrollOpen } from './ui/scrolls.js';
 import { el } from './ui/dom.js';
 import { beliefLevel } from './belief.js';
+import { milestone } from './milestones.js';
 
 //////////////////////////////////////////////////////////
 //██╗  ██╗██╗███████╗████████╗ ██████╗ ██████╗ ██╗   ██╗//
@@ -247,47 +248,65 @@ let shownChapter;
 // once) each get their own scroll instead of the second replacing the first.
 const chapterQueue = [];
 
-// A chapter was reached: run its event and, if it has text, show it in the scroll.
-function openHistory(){
-    const reached = chapter[`lvl${state.player.lvl}`];
-    // run the chapter's event
-    run.afterChapterExe = true;//activate post chapter event
+// A chapter is not his until the player closes its scroll (author, 2026-12-10): reaching it only queues the scroll; its event, its milestone and its
+// gifts come in chapterRead. The queue is kept in the save (state.scrollsPending, by key): a game closed with a scroll open shows it again on the
+// next start (resumeScrolls), again and again until its X is pressed. Keys: 'lvl<N>' (a level's chapter) or a CHAPTER_TEXTS key ('ch1', 'ch2').
+const pending = () => state.scrollsPending || (state.scrollsPending = []);
+const entryOf = (key) => key.startsWith('lvl') ? { key, text: chapter[key] && chapter[key].text } : { key, text: () => chapterHtml(key) };
+function queueScroll(key) {
+    if (run.simulation) return applyChapter(key);       // nobody reads in a simulation: the chapter is his at once
+    run.pause = true;       // the game waits from now on (no event starts behind it)
+    pending().push(key);
+    saveGame();      // kept at once: a tab closed now still owes this scroll
+    chapterQueue.push(entryOf(key));
+    if (chapterQueue.length == 1) showNextChapter();
+}
+// What a chapter gives once it is read: the level chapter's event and the god's milestone; Chapter II's crosier.
+function applyChapter(key) {
     run.storyDream = "chapter";     // the next rest dreams of it (docs/plans/SLEEP.md)
-    reached.event()
-
-    // queue the scroll if the chapter has text; the game waits from now on (no event starts behind it)
-    if (reached.text != "NA"){
-        run.pause = true;
-        chapterQueue.push(reached);
-        if (chapterQueue.length == 1) showNextChapter();
+    if (key.startsWith('lvl')) {
+        const reached = chapter[key];
+        milestone("chapter");
+        run.afterChapterExe = true;//activate post chapter event
+        if (reached) reached.event();
+    } else if (key == 'ch2') {
+        state.player.faithMultiplier = 2;
+        const gifts = Number(counterText("god.touches")) + Number(counterText("god.heals")) + Number(counterText("god.hits"));
+        const text = gifts > 200 ? "decides to devote himself to you, to repay all your help" : "decides to devote himself to you, hoping for more of your attention";
+        print(`${wizardName()} ${text}, and receives a divine crosier`);
     }
+}
+
+// A chapter was reached (wizard.js levelUP): a chapter with text waits for its scroll; one without ('NA') is his at once.
+function openHistory(){
+    const key = `lvl${state.player.lvl}`;
+    if (chapter[key].text == "NA") return applyChapter(key);
+    queueScroll(key);
 }
 
 // A chapter's scroll is open or waiting: story events (the lost caravaner) hold back until it is closed.
 const chapterOpen = () => chapterQueue.length > 0;
 
-// Chapter I's scroll opens when Fork 1 is decided (src/mainQuest.js completeStep), not at a level: the text names his path. The game waits until it is closed.
+// Chapter I's scroll opens when Fork 1 is decided (src/mainQuest.js completeStep), not at a level: the text names his path.
 function openChapterOne(){
-    if (run.simulation) return;
     stats.count("story.chapterOne");
-    run.storyDream = "chapter";
-    run.pause = true;
-    chapterQueue.push({ text: () => chapterHtml('ch1') });
-    if (chapterQueue.length == 1) showNextChapter();
+    queueScroll('ch1');
 }
 
 // Chapter II opens when his first prayer at a shrine ends the step 'devotion' (src/mainQuest.js completeStep), not at a level: he is already in the shrine.
 function openChapterTwo() {
-    if (run.simulation) return;
     stats.count("story.chapterTwo");
-    state.player.faithMultiplier = 2;
-    const gifts = Number(counterText("god.touches")) + Number(counterText("god.heals")) + Number(counterText("god.hits"));
-    const text = gifts > 200 ? "decides to devote himself to you, to repay all your help" : "decides to devote himself to you, hoping for more of your attention";
-    print(`${wizardName()} ${text}, and receives a divine crosier`);
-    run.storyDream = "chapter";
+    queueScroll('ch2');
+}
+
+// The game starts (game.js start): scrolls left unread when the game was closed come back, oldest first.
+function resumeScrolls() {
+    if (chapterQueue.length || !pending().length) return;
+    state.scrollsPending = pending().filter((k) => !k.startsWith('lvl') || (chapter[k] && chapter[k].text != "NA"));
+    if (!pending().length) return;
     run.pause = true;
-    chapterQueue.push({ text: () => chapterHtml('ch2') });
-    if (chapterQueue.length == 1) showNextChapter();
+    chapterQueue.push(...pending().map(entryOf));
+    showNextChapter();
 }
 
 // Open the scroll for the first queued chapter, once the scene has loaded (the Prologue comes as
@@ -308,7 +327,8 @@ function showNextChapter(){
 // next and the game keeps waiting), false when the queue is empty and the game can go on.
 function chapterRead(){
     stats.count("story.chaptersRead");
-    chapterQueue.shift();
+    const done = chapterQueue.shift();
+    if (done && done.key) { const i = pending().indexOf(done.key); if (i >= 0) pending().splice(i, 1); applyChapter(done.key); saveGame(); }      // read: now the chapter is his
     if (chapterQueue.length == 0) return false;
     showNextChapter();
     return true;
@@ -337,6 +357,7 @@ function afterChapter(){
 }
 
 export {
+    resumeScrolls,
     chapterOpen,
     afterChapter,
     chapter,

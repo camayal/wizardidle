@@ -99,8 +99,7 @@ function levelUP() {
 
     //call history if exists
     if(chapter[`lvl${state.player.lvl}`]){
-        milestone("chapter");
-        openHistory()
+        openHistory()      // (its milestone comes when its scroll is closed: src/story.js applyChapter)
     }else{//avoid change lvl skin automatically, for levels that needs some previous change (before get corruption staff, en 149, etc)
         drawWizard();
     }

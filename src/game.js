@@ -11,6 +11,7 @@ import { fight, run, ui } from './runtime.js';
 import { randomName } from './combat.js';
 import { event, nextEvent, startWatchdog } from './events.js';
 import { levelUP } from './wizard.js';
+import { resumeScrolls } from './story.js';
 import { playSound } from './audio.js';
 import { fx, drawWizard, printIn, showStage, updateHeading, wizardName } from './ui/render.js';
 const print = printIn('journey');      // the console category (Settings: Text in the console)
@@ -23,7 +24,7 @@ import { faithChange } from './faith.js';
 import { logro } from './achievements.js';
 import { silenceTick } from './milestones.js';
 
-const version = "2.20.1472"; // 2.<big changes>.<commits>, kept by tools/version.py (docs/VERSIONS.md); v1: "02nov2020_10pm"
+const version = "2.20.1473"; // 2.<big changes>.<commits>, kept by tools/version.py (docs/VERSIONS.md); v1: "02nov2020_10pm"
 let uniqueID;
 ui.objectSize = defineObjectSize();
 ui.headLevel = ui.objectSize * headLevelShare(ui.currentBackGround);      // row 28 of 256; row 24 in the connector scenes
@@ -110,6 +111,7 @@ function start() {
     updateHeading();
     drawWizard();
     showStage();
+    resumeScrolls();        // a story scroll left unread when the game was closed comes back until its X is pressed (src/story.js)
     //load previous locality random scenery
     if ((away == "none" || away == "drift") && !fledBoss) nextEvent();    // fallen (soft): waits for the god's touch; dead: the poem
     startWatchdog();
@@ -124,7 +126,7 @@ function pauseToggle(){
         run.pause = false;
         // an event still running (a guild report that levelled him up and opened a chapter) ends by itself and picks the next one:
         // a second event started over it shared its step counter and froze the game for good
-        if (!["event", "master", "walkPJ", "fade", "crossPause"].some((c) => loop.isRunning(c))) nextEvent();      // a walk or a fade in progress hands on to the picker by itself
+        if (!fight.pjDead && !run.softDead && !state.meta.softDead && !["event", "master", "walkPJ", "fade", "crossPause"].some((c) => loop.isRunning(c))) nextEvent();      // (fallen: he waits for the god's touch, a closed scroll does not stand him up)      // a walk or a fade in progress hands on to the picker by itself
     }else{
         run.pause = true;
     }
