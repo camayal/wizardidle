@@ -195,7 +195,7 @@ export function completeStep(pick) {
     if (!cur) return false;
     if (cur.fork == 'persona' && !main().path) { setPath(pick || pathFromPersona()); setFlag('rescuersLocked'); stats.count(`mainquest.path.${main().path}`); openChapterOne(); }
     main().done.push(cur.id);
-    if (FORK_LOGRO[cur.id]) logro.set(logro[FORK_LOGRO[cur.id]]);      // the end of a Chapter I path
+    if (FORK_LOGRO[cur.id] && (cur.id != 'defend' || run.simulation)) logro.set(logro[FORK_LOGRO[cur.id]]);      // the end of a Chapter I path (Path A's comes at dawn after the camp night, events.js campFarewellEV; author, 2026-12-10)
     const d = cur.finish;       // what finishing gives: a picture in its scene, a mark on the map, a home, a console line
     if (d) {
         if (d.unprop) hideProp(d.unprop);

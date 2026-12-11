@@ -442,6 +442,7 @@ function campFarewellEV() {
             startHomeBuff();
             updateHeading();
             print(`<i>At dawn, ${elderName()} offers ${name} a place in the caravan, and his humble wagon as a home. ${name} wakes rested, the fire's warmth still with him.</i>`);
+            logro.set(logro.logro_pathcaravan);      // Path A's achievement once the night is over (author, 2026-12-10)
             next();
         }, () => drawWizard());
     });

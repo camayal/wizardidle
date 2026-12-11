@@ -4157,3 +4157,8 @@ Author's note: remember to meke no visible or disable the buttons faith ach, all
 Date: 2026-12-10 20:59
 Author's note: in the quest info box can you add the specific counters?
 ```
+
+```
+Date: 2026-12-10 22:28
+Author's note: the ach of ch1 path a should be given after the rest
+```

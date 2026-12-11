@@ -91,3 +91,90 @@ Console (newest first):
 Date: 2026-12-09 23:51
 Author's note: bucket and sac are over the wall, in the poblado props cannot go that high
 ```
+
+```
+Game test
+Wizard: level 2, HP 28 / 28, gold 7, faith 204 / 282
+Belief: 30 (believer), persona greedy
+Chapter: Prologue: The Whisper
+Step: prologue: Exiled
+Path: (not chosen: Fork 1 not passed)   Persona: greedy
+Goal: set foot in 3 zones, fall 5 times, beat 2 rares or bosses
+Progress: 8 / 10 (bar)
+Home: none   Rescuers: none
+Flags on: shrinesClosed, ordersClosed
+Walls closed (City, Town, Castle, Tower): yes
+Story log (newest first):
+Zone: Desert, stage 2
+Background: el_Desierto_taberna
+On the scene: stranger_traveller
+Speed x1
+Loop: {"frozen":1,"frozenFor":198.20000004768372,"simulated":false,"speed":1,"hidden":false,"clocks":[{"name":"watchdog","ms":5000,"dueIn":481},{"name":"silence","ms":60000,"dueIn":25481},{"name":"event","ms":1500,"dueIn":1301},{"name":"walkPJ","ms":100,"dueIn":2}]}; last event innEV, step 4
+Console (newest first):
+  Bemritro rests ( -18)
+  Bemritro takes the job he came for
+  The innkeeper has a job for Bemritro: Delivery
+  Bemritro comes to the inn of the Desert asking for work, and the host looks him up and down. He has learned a great deal on the way.
+  Bemritro says a short prayer
+  Level UP!
+  Bemritro enters an inn
+  Bemritro is falling asleep
+  Bemritro has reached the Desert and looks around.
+  A double-headed eagle (RARE) was defeated
+Date: 2026-12-10 21:01
+Author's note: the quest giver line in this is too long
+```
+
+```
+Date: 2026-12-10 21:13
+Author's note: in ch2 pause the game before he leaves the shrine, and the game wait for the scroll is close
+```
+
+```
+Date: 2026-12-10 21:34
+Author's note: the line for quest travel (red dotted) is getting updated before time, i see, for example before the map changed to undergrown the read showed the undergrown route
+```
+
+```
+Date: 2026-12-10 22:19
+Author's note: when wizard go down the portal towers, it is better to leave the base of the tower scene
+```
+
+```
+Game test
+Wizard: level 3, HP 44 / 44, gold 39, faith 154 / 441
+Belief: 36 (believer), persona greedy
+Chapter: Chapter I: The Exile (the road)
+Step: reunite: A lost caravaner
+Path: A   Persona: greedy
+Goal: meet the lost stranger on the road (explore), take him, walk him to the camp (Prairie 4)
+Progress: 2 / 11 (bar)
+Home: none   Rescuers: none
+Flags on: shrinesClosed, ordersClosed, rescuersLocked
+Walls closed (City, Town, Castle, Tower): yes
+Story log (newest first):
+  22:19:08 picture shown: wagonAttack
+Zone: Town, stage 2
+Background: el_Poblado2
+On the scene: nothing
+Speed x1
+Loop: {"frozen":1,"frozenFor":1158.7999999523163,"simulated":false,"speed":1,"hidden":false,"clocks":[{"name":"watchdog","ms":5000,"dueIn":2684},{"name":"silence","ms":60000,"dueIn":52684},{"name":"walkPJ","ms":100,"dueIn":42}]}; last event getBotin, step 0
+Console (newest first):
+  Ouzrazro says a short prayer
+  Ouzrazro levels up
+  Breaks the barrel and finds 21
+  Sees a barrel
+  Ouzrazro is searching...
+  Leaves the book and continues
+  Ouzrazro is struck by a sudden inspiration reading the book and increases the avarice
+  Ouzrazro thinks it over: "A good idea." He studies the book with care.
+  Ouzrazro reads the glyphs in the book
+  Ouzrazro finds another book
+Date: 2026-12-10 22:22
+Author's note: the leak to entering the town during ch1 still exists
+```
+
+```
+Date: 2026-12-10 22:26
+Author's note: when escorting if the wizard walks right to left when he stops, the scourted need to move to behind the wizard, now he just stands infront.
+```
