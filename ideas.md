@@ -722,3 +722,4 @@ All scenes are tall now: short art archived in wizardidle-old-ideas/short-scenes
 - 2026-12-10 (dev): camp night: render.js caravanFarewell(night), events.js campFarewellEV sleeps (pickDream with run.storyDream 'caravan', dreams.js pool caravan x3), elder line split thanks/dawn offer; stat mainquest.campNight (playtest only, not on the stats page). Not run.
 - 2026-12-10 (dev): fork achievements logro_pathcaravan/pathshelter/pathshaman (mainQuest.js completeStep FORK_LOGRO) and logro_camplost (failDefence); rarity placeholders; icons for the artist. Not run.
 - 2026-12-10 (dev): map click = run.devTeleport {stage, go: switches.teleport}, run first thing in events.js event() (after pause, unless forceOnce or fallen); devTravel removed. Not run.
+- 2026-12-10 (dev): main escort skips pTravelExplore in quests.js eventPick (author chose). Open idea: shrine events (3) are wasted while shrinesClosed (events.js prayEV just nextEvent), could re-roll instead.

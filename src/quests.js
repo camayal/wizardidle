@@ -585,7 +585,7 @@ export function eventPick() {
         if (q.kind === 'explore' || q.kind === 'escort') { complete(q); return 0; }
         print(`<i>${wizardName()} has reached the ${zoneName(q.target.zone)} and looks around.</i>`);
     }
-    if (q.phase === 'travel') return YesOrNot(config.quests.pTravelExplore, 0) ? 2 : 0;     // on the road he mostly keeps walking (2 = explore)
+    if (q.phase === 'travel') return !q.target.main && YesOrNot(config.quests.pTravelExplore, 0) ? 2 : 0;     // on the road he mostly keeps walking (2 = explore); the caravaner's escort keeps the normal mix (author, 2026-12-10: no fights on Path A), its walks still head to the camp
     if (q.phase !== 'search') return 0;
     q.searched++;
     const c = config.quests;
