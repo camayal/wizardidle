@@ -54,6 +54,7 @@ New idea: one line here, its text in the matching file. Nothing here is a commit
 - Wandering events: wandering merchant (odd items), wishing wells (castle, city), fairy circle (lose time or another realm's boss), mysterious book (spells, hidden places) (author 2026-11-29)
 - The 13 placeholder achievements · real offline mode · background notifications · levelling pace (XP per enemy)
 - Unused sprites (card game, town, shops, boss crowns) · pixel-art UI tiles · ideas from the v1 code comments · what's already built
+- Names by species (author, 2026-12-10): the name engine (combat.js randomName) gets a sound for each species or people (orcs, elves, humans, caravaners...), so a name hints where the creature comes from; design for thinker
 
 ---
 
