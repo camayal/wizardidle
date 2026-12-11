@@ -17,7 +17,7 @@ import { logro } from './achievements.js';
 import { spell } from './spells.js';
 import { playSound } from './audio.js';
 import { TROPHY_ROOM, hang, wizardStop } from './ui/trophyWall.js';
-import { clearBubble, cancelWalkOut, unstick, fx, clearFrontProp, clearNPC, drawWizard, enterPlace, leavePlace, loadBackground, loadNPC, looksRandom, npcWalk, playWizardAnim, printIn, showBlink, showBubble, showStage, sleepInDark, updateHeading, walkBackThroughScene, walkThroughScene, walkToWall, walkWizardTo, wizardName } from './ui/render.js';
+import { clearBubble, cancelWalkOut, unstick, fx, clearFrontProp, clearNPC, drawWizard, enterPlace, leavePlace, loadBackground, loadNPC, looksRandom, npcWalk, escortJoin, caravanFarewell, playWizardAnim, printIn, showBlink, showBubble, showStage, sleepInDark, updateHeading, walkBackThroughScene, walkThroughScene, walkToWall, walkWizardTo, wizardName } from './ui/render.js';
 const print = printIn('journey');      // the console category (Settings: Text in the console)
 import { counterText } from './ui/scrolls.js';
 import { playExit } from './ui/entrances.js';
@@ -36,7 +36,7 @@ import { connectorsBetween, destinations, moves } from './travelGraph.js';
 import { gateDoors, towerStairFloor } from './data/connectors.js';
 import { HOMES } from './homes.js';
 import { walkToCamp } from './caravanCamp.js';
-import { homeKind, atHome, homeName, startHomeBuff, flag, noteMet } from './mainQuest.js';
+import { hideProp, homeKind, atHome, homeName, startHomeBuff, flag, noteMet } from './mainQuest.js';
 import { beliefMoment, isAtheist, isDoubting, shrineChance } from './belief.js';
 import { faithChange } from './faith.js';
 import { ownPrayer } from './milestones.js';
@@ -184,6 +184,8 @@ function event() {
     if(run.pause){return}//detect pause command
     if (run.relicPending && run.simulation) claimRelic();
     else if (run.relicPending && !fight.enemy) return takeRelic(nextEvent);      // a relic from a quest or a boss: he takes it before the next event
+
+    if (run.campFarewell && !fight.enemy && !fight.pjDead) { run.campFarewell = false; return campFarewellEV(); }      // the defence is won: the caravaners thank him (below)
 
     if (run.afterChapterExe){
     afterChapter()//call special events after history
@@ -393,6 +395,18 @@ function readBoard() {
     }
 }
 
+// The end of the camp's defence (Chapter I, Path A): the wagons stay in the scene while two caravaners and the elder walk up to the wizard, thank him and say he may stay
+// with them whenever he wants; then he walks off and the picture of the attacked wagons goes (the camp is pitched a short walk away; src/mainQuest.js).
+const FAREWELL_SPRITES = ['rescuer_pagan_elder', 'rescuer_pagan_singer', 'rescuer_pagan_bearer'];       // the caravan's own people from the rescue scene (placeholders for the farewell: no art of its own yet)
+function campFarewellEV() {
+    const name = wizardName();
+    caravanFarewell(FAREWELL_SPRITES, () => {
+        print(`<i>The caravaners come out from behind the wagons, the elder first.</i>`);
+        print(`<i>"We owe you the wagons, and our lives," says the elder. The others nod, and the singer takes his hand.</i>`);
+        print(`<i>"You are welcome to stay with us whenever you want," she says. "There is always a blanket by our fire for ${name}."</i>`);
+    }, () => { hideProp('wagonAttack'); showStage(); }, () => nextEvent());
+}
+
 // The lost caravaner (Chapter I, path A): he says he lost his caravan, the wizard takes him; the escort quest starts and he walks behind the wizard.
 function meetCaravaner() {
     run.multipleEventsCounter += 1;
@@ -400,9 +414,12 @@ function meetCaravaner() {
     print(`${wizardName()} offers to walk him back to the camp`);
     const who = state.npc;
     endEvent();
-    clearNPC();
-    quests.startMainEscort(who);
-    nextEvent();
+    escortJoin(who, () => {      // he walks to his place behind the wizard, then the escort errand starts
+        clearNPC();
+        quests.startMainEscort(who);
+        drawWizard();
+        nextEvent();
+    });
 }
 
 // He comes upon the caravan or the shaman (rescuers.js rescuerFind already said the line and took the gold): they stand there, his answer shows, they are left behind.

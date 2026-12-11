@@ -708,3 +708,5 @@ All scenes are tall now: short art archived in wizardidle-old-ideas/short-scenes
 - 2026-12-10 (dev): map marks camp, hut, shelter (author-approved) copied to img/ui and wired in src/mapMarks.js (markOf: home_*/rescuer_* by kind). Untested in a browser.
 
 - 2026-12-10 (dev): new dev panel of simple switches (src/dev/switches.js, wizardTools.js, saves.js, chapterTools.js read-only status/map/story log; hooks run.devHit, run.devEnemyHit in combat.js, run.noFillings in fillingScenes.js). The automated chapter speed run was tried and dropped by the author (it skipped missions); old tools in git tag devtools-v1.
+
+- 2026-12-10 (dev): Chapter I Path A fixes (escort walk-in, flee and return, wagons before arrival, 3 waves, quick revive config.rescuer.quickMs, defence outranks side errands in quests.js mainTarget/mode/steer/eventPick, farewell scene events.js campFarewellEV + render.js caravanFarewell). Code-read only, not run in a browser after the last edits. Art missing: a farewell sprite set of its own (placeholders: rescuer_pagan_elder/singer/bearer).

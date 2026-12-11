@@ -147,6 +147,8 @@ function stepProgress(s) {
     if (!s || !s.kills) return null;
     return { have: Math.max(0, (stats.get(s.kills.stat) || 0) - (main().base || 0)), need: config.rampage.count };
 }
+// Chapter I's caravan (reunite, defend) and shaman (hut, materials) quests: a fall is quickly lifted (combat.js scheduleSelfRevive waits config.rescuer.quickMs). Path B and the rest keep the usual wait.
+export const quickRevive = () => { const s = mainStep(); return !!s && ['reunite', 'defend', 'hut', 'materials'].includes(s.id); };
 export const hasGoal = (s) => !!(s.escort || s.defend || s.explore || s.enter || s.at || s.hunt || s.kills || s.shrine);      // a step with a goal has no push button
 // Called on each scene step (quests.js onStep): a step with a goal finishes itself when the goal is met.
 export function mainTick() {
@@ -243,7 +245,7 @@ function defenceKill(s) {
     if (d.inWave < d.waves[d.wave]) return;
     d.wave++; d.inWave = 0; d.announced = false;
     stats.count('mainquest.defenceWaves');
-    if (d.wave >= d.waves.length) { stats.count('mainquest.defended'); completeStep(); return; }
+    if (d.wave >= d.waves.length) { stats.count('mainquest.defended'); completeStep(); if (run.simulation) hideProp('wagonAttack'); else run.campFarewell = true; return; }      // the wagons stay for the caravaners' farewell (events.js campFarewellEV hides them)
     print(`<i>Wave ${d.wave} is broken. The caravaners cheer, but more are coming.</i>`);
 }
 // A fall in the camp (combat.js scheduleSelfRevive, divine.js): the caravan's healers lift him once per wave, and the god's revive is taken for them too (he does not

@@ -236,17 +236,26 @@ function whenSceneReady(ready) {
 // The traveller he escorts (quest kind 'escort', docs/plans/MAIN_QUEST.md): drawn on the wizard's own canvas a few sprite px behind him (the side he came from),
 // so everything that happens to the wizard's canvas happens to them too: the fade, the portal's dot, the Blink bursts. Hidden while a fight is on (they hide
 // until it is over) or he lies fallen. The walk is the same code step as the strangers' and enemies' arrival (entrances.js pose 'walk': a hop of 2 sprite px), no strip. `off` moves them as the wizard moves (the walk draws them at his offset); a still for now (img/story/stranger_*.png).
-const ESCORT_GAP = 18;
-const escortWho = () => (state.quest && state.quest.kind === 'escort' && !fight.enemy && !fight.pjDead && !run.simulation) ? state.quest.target.who : '';
-function escortSpot(dir, off = ui.wizardOffset || 0) { return ui.squareSide + (off - (dir || 1) * ESCORT_GAP) * ui.charWidth / 32; }
+const ESCORT_GAP = 32;      // sprite px between them: a body's width, not on his heels
+const escortWho = () => (state.quest && state.quest.kind === 'escort' && !fight.pjDead && !run.simulation) ? state.quest.target.who : '';
+// While a fight is on he walks away off the scene, and walks back in when it is over: `ui.escortAway` is how far he has gone (sprite px beyond his place), 0 to ESCORT_AWAY.
+const ESCORT_AWAY = 56;
+function escortSpot(dir, off = ui.wizardOffset || 0) { return ui.squareSide + (off - (dir || 1) * (ESCORT_GAP + (ui.escortAway || 0))) * ui.charWidth / 32; }
+setInterval(() => {
+    if (!escortWho()) { ui.escortAway = 0; return; }
+    const goal = fight.enemy ? ESCORT_AWAY : 0, a = ui.escortAway || 0;
+    if (a === goal) return;
+    ui.escortAway = a + Math.sign(goal - a) * Math.min(Math.abs(goal - a), WALK_STEP);
+    if (!wizardAnim && !loop.isRunning("walkPJ") && !ui.petrified) loadCanvasChar(state.player.lvl, wizardX(), ui.headLevel);      // the walking: redrawn on its own while no animation or walk redraws him
+}, 100);
 function drawEscort(ctx, dir, bob = 0, hidden = false) {
     const who = escortWho();
     if (!who) return;
     const src = art(who);
     let img = imageCache.get(src);
     if (!img) { img = new Image(); img.src = src; imageCache.set(src, img); img.addEventListener("load", () => { if (escortWho() == who) drawWizard(); }, { once: true }); }
-    if (hidden || !(img.complete && img.naturalWidth > 0)) return;
-    const x = escortSpot(dir), y = ui.headLevel - bob * ui.charHeight / 32;
+    if (hidden || (ui.escortAway || 0) >= ESCORT_AWAY || !(img.complete && img.naturalWidth > 0)) return;
+    const moving = (ui.escortAway || 0) > 0 && (ui.escortAway || 0) < ESCORT_AWAY, x = escortSpot(dir), y = ui.headLevel - (bob || (moving ? (Math.round(performance.now() / 100) % 2) * 1 : 0)) * ui.charHeight / 32;
     ctx.save();
     if ((dir || 1) > 0) { ctx.translate(x + ui.charWidth, y); ctx.scale(-1, 1); } else ctx.translate(x, y);       // strangers' art faces left, the wizard's right: he walks right (dir 1) -> the traveller is mirrored to face right too
     drawFrame(ctx, img, 0, 0, 32, 32, 0, 0, ui.charWidth, ui.charHeight);
@@ -372,6 +381,7 @@ function playWizardAnim(name, spellId) {
         withImage("pj", art(`anim_${name}${tier}`), (img) => {
             const ctx = pixelContext(pjCanvas);
             ctx.clearRect(0, 0, pjCanvas.width, pjCanvas.height);
+            drawEscort(ctx, ui.walkDir);        // the traveller he escorts stays on the scene while he casts or prays
             drawFrame(ctx, img, frame * 32, 0, 32, 32, wizardX(), ui.headLevel, ui.charWidth, ui.charHeight);
             if (name == "cast") castEffect(ctx, frame, img, tier, spellId);
         });
@@ -1188,6 +1198,60 @@ function npcWalk(npc, way, done) {
     });
 }
 
+// The lost caravaner joins him (events.js meetCaravaner): the stranger walks from his spot across the scene to his place behind the wizard (the left, where the escort is drawn),
+// then he is cleared and the escort takes over on the wizard's canvas. Not drawn (simulation, page in the background): he is simply there.
+function escortJoin(npc, done) {
+    ui.walkDir = 1;
+    if (run.simulation || !document.hasFocus()) { clearNPC(); return done && done(); }
+    loop.freezeGame();
+    withImage("npc", art(npc), (img) => {
+        const unit = ui.charWidth / 32, [spot, y, w, h] = npcBox(npc);
+        npcCanvas.width = npcCanvas.offsetWidth; npcCanvas.height = npcCanvas.offsetHeight;
+        const ctx = pixelContext(npcCanvas), goal = escortSpot(1);
+        let x = spot, tick = 0;
+        const end = () => { loop.stop("npcWalk"); clearNPC(); loop.thawGame(); if (done) done(); };
+        loop.every("npcWalk", () => {
+            if (state.npc != npc) return end();
+            tick++;
+            x -= WALK_STEP * unit;
+            ctx.clearRect(0, 0, npcCanvas.width, npcCanvas.height);
+            if (x <= goal) return end();
+            ctx.drawImage(img, x, y - (tick % 2) * unit, w, h);
+        }, 100);
+    });
+}
+
+// The camp's farewell (events.js campFarewellEV, the end of the defence): the caravaners walk in from the right to the wizard, `onThanks` says what they say (console),
+// they stand a moment, then he walks out to the left (the way the camp's scenes are left) and `changeScene` runs as the screen fades; `done` when he is back in.
+// The wagons stay in the scene the whole time (it is only changed in the fade). Not drawn (simulation, page in the background): the lines, the change, done.
+function caravanFarewell(sprites, onThanks, changeScene, done) {
+    if (run.simulation || !document.hasFocus()) { onThanks(); changeScene(); return done && done(); }
+    clearBubble();
+    loop.freezeGame();
+    const imgs = sprites.map((n) => { const i = new Image(); i.src = art(n); return i; });
+    const go = () => {
+        const unit = ui.charWidth / 32, [, y, w, h] = npcBox('stranger_farmer'), W = npcCanvas.width = npcCanvas.offsetWidth;
+        npcCanvas.height = npcCanvas.offsetHeight;
+        const ctx = pixelContext(npcCanvas), spots = imgs.map((_, i) => ui.charWidth * (2.8 + 1.1 * i));
+        const xs = imgs.map((_, i) => W + i * 14 * unit);
+        let tick = 0;
+        const draw = () => { ctx.clearRect(0, 0, npcCanvas.width, npcCanvas.height); imgs.forEach((img, i) => { if (img.naturalWidth) ctx.drawImage(img, xs[i], y - (xs[i] > spots[i] ? (tick % 2) * unit : 0), w, h); }); };
+        loop.every("npcWalk", () => {
+            tick++;
+            let moving = false;
+            xs.forEach((x, i) => { if (x > spots[i]) { xs[i] = Math.max(spots[i], x - WALK_STEP * unit); moving = true; } });
+            draw();
+            if (moving) return;
+            loop.stop("npcWalk");
+            loop.thawGame();
+            onThanks();
+            setTimeout(() => walkLeftThroughScene(() => { clearNPC(); changeScene(); }, done), 3500);
+        }, 100);
+    };
+    let left = imgs.length;
+    imgs.forEach((i) => { const one = () => { if (--left == 0) go(); }; if (i.complete) one(); else { i.onload = one; i.onerror = one; } });
+}
+
 // The guild hunter turns and walks: "out" from his spot to the right edge facing right (then he is cleared), "in" from the left edge to
 // his spot facing right, where he turns to face the wizard (drawn as loaded). A still sprite, a little bob for the steps. Not drawn
 // (simulation, page in the background): he is simply gone or there.
@@ -1464,6 +1528,8 @@ export {
     clearBubble,
     npcBox,
     npcWalk,
+    escortJoin,
+    caravanFarewell,
     walkToWall,
     cancelNPCDraw,
     looksRandom,

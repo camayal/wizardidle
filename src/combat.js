@@ -36,7 +36,7 @@ import { milestone } from './milestones.js';
 import { cleanseTaint, isTainted, taintedEnemy, taintWizard } from './taint.js';
 import { relicFromBoss } from './relics.js';
 import { carryAway, pickRescuer, rescueScene, CARAVAN_HEALER } from './rescuers.js';
-import { flag, setFlag, zoneHardness, homeBuff, mainFall, defenceFallPlan, useDefenceHealer, failDefence } from './mainQuest.js';
+import { mainStep, quickRevive, flag, setFlag, zoneHardness, homeBuff, mainFall, defenceFallPlan, useDefenceHealer, failDefence } from './mainQuest.js';
 import { clearPrayer, despairCheck, hardened } from './prayers.js';
 
 
@@ -349,9 +349,10 @@ function scheduleSelfRevive() {
             updateHeading();
             nextEvent();
         };
-        if (rescuer) rescueScene(rescuer, rise, finish);     // fade, the dream, and he wakes beside the rescuer
+        const caravanQuest = ['reunite', 'defend'].includes((mainStep() || {}).id);      // Chapter I, the caravan's quests: no fade and no dream, he just stands up and carries on
+        if (rescuer && !caravanQuest) rescueScene(rescuer, rise, finish);     // fade, the dream, and he wakes beside the rescuer
         else { rise(); finish(); }
-    }, isAtheist() ? config.rescuer.atheistMs : selfrevivetime);
+    }, quickRevive() ? config.rescuer.quickMs : isAtheist() ? config.rescuer.atheistMs : selfrevivetime);
 }
 
 // Keep the longest streak of fights won in a row.

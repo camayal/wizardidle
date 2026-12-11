@@ -31,7 +31,7 @@ import { PORTALS, PORTAL_OPENS_AT } from './data/portals.js';
 import { activatePortal, portalOn } from './secretRoutes.js';
 import { secondaryScrollHtml } from './ui/scrollCards.js';
 import { chapterOpen } from './story.js';
-import { defenceFight, flag, mainStep, pushText, completeStep, wallsClosed, mainTick, mainProgress, hasGoal, mainKill } from './mainQuest.js';
+import { showProp, defenceFight, flag, mainStep, pushText, completeStep, wallsClosed, mainTick, mainProgress, hasGoal, mainKill } from './mainQuest.js';
 
 const here = () => state.zone.current + state.zone.stage;
 const zoneName = (z) => zones[z].name;
@@ -451,6 +451,7 @@ export function mainCaravanerDue() {
 export function startMainEscort(who) {
     const q = base('escort', 'main', 'Walk a lost caravaner back to his caravan', { zone: 'la_Pradera', scene: 'la_Pradera4', who: HUMANS.split(',').includes(who) ? who : pickRandomItem(HUMANS), main: true }, 'gold');
     offer(q, { secret: true });
+    showProp('wagonAttack');      // the wagons already stand in the camp's scene when he walks in (the picture is only the scenery)
     stats.count('mainquest.escortStarted');
     print(`<i>The stranger has lost his caravan. ${wizardName()} will take him back to the camp.</i>`);
 }
@@ -479,10 +480,12 @@ const nudgeArrived = (t) => (t.scene ? here() === t.scene : state.zone.current =
 
 // The main quest's own pull toward a step's goal (an `enter` zone, or the rampage's zones for a kill count). Only while no errand is on, so the side
 // quests still run; null when nothing pulls or he is already there (then he roams the zone as usual).
+const defending = () => { const s = mainStep(); return !!s && !!s.defend; };
 function mainTarget() {
-    if (state.quest || byName[here()] === undefined) return null;
+    if (byName[here()] === undefined) return null;
     const s = mainStep();
-    if (s && s.defend) return here() === s.defend.scene ? null : { scene: s.defend.scene };       // the camp under attack
+    if (s && s.defend) return here() === s.defend.scene ? null : { scene: s.defend.scene };       // the camp under attack: it comes before any errand of his own
+    if (state.quest) return null;
     if (s && s.at) return here() === s.at ? null : { scene: s.at };       // a place to find: walk to its scene
     const zs = s && (s.enter ? [s.enter] : s.hunt ? s.hunt.zones : s.kills ? config.rampage.zones : null);
     if (!zs || zs.includes(state.zone.current)) return null;
@@ -498,6 +501,10 @@ export function mode() {
         if (best) return places[best].zone === state.zone.current ? 'move' : 'leave';
     }
     const q = state.quest;
+    if (q && defending()) {      // the camp under attack outranks his errand: he walks back to it
+        const mt = mainTarget(), best = mt && bestOf({ target: mt }, stepsFrom(here()));
+        if (best) return places[best].zone === state.zone.current ? 'move' : 'leave';
+    }
     if (!q) {
         const mt = mainTarget(), best = mt && bestOf({ target: mt }, stepsFrom(here()));
         return best ? (places[best].zone === state.zone.current ? 'move' : 'leave') : null;
@@ -513,6 +520,7 @@ export function steer(origin, list) {
     const nt = nudgeTarget();
     if (nt && !nudgeArrived(nt)) { const best = bestOf({ target: nt }, list); if (best) return best; }
     const q = state.quest;
+    if (q && defending()) { const mt = mainTarget(); const best = mt && bestOf({ target: mt }, list); if (best) return best; }
     if (!q) { const mt = mainTarget(); return mt ? bestOf({ target: mt }, list) : null; }
     if (q.phase === 'search') return null;
     return bestOf(q, list);
@@ -541,7 +549,7 @@ export function eventPick() {
             return YesOrNot(config.quests.pTravelExplore, 0) ? 2 : 0;
         }
     }
-    if (!state.quest && defenceFight()) return 1;       // the camp is under attack (Chapter I, Path A): the next fight is the next wave
+    if (defenceFight()) return 1;       // the camp is under attack (Chapter I, Path A): the next fight is the next wave, whatever errand he has (it waits)
     if (state.quest && state.quest.phase === 'search' && startPhase(state.quest) === 'travel') state.quest.phase = 'travel';      // a detour took him out of the quest's zone
     if (!state.quest) { wish(); return 0; }
     const q = state.quest;

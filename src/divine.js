@@ -12,7 +12,7 @@ import { defenceOn } from './mainQuest.js';
 import { getSpell, spell } from './spells.js';
 import { playSound } from './audio.js';
 import { logro } from './achievements.js';
-import { enterPlace, loadBackground, loadNPC, printIn, printDivine, updateHeading, updateHeartNPC, wizardName } from './ui/render.js';
+import { drawWizard, enterPlace, loadBackground, loadNPC, printIn, printDivine, updateHeading, updateHeartNPC, wizardName } from './ui/render.js';
 const print = printIn('divine');      // the console category (Settings: Text in the console)
 import { interruptMidasHeal } from './bossEffects.js';
 import { config } from './config.js';
@@ -79,6 +79,7 @@ function reviveByTouch() {
         spell("spellHeal_8", true);
         playSound("heal");
         printDivine(`${wizardName()} wakes with the stranger he was escorting kneeling beside him, who helps him to his feet`);
+        drawWizard();      // he stands again (the fallen pose stayed on the canvas)
         run.disablePjBtn = false;
         updateHeading();
         nextEvent();
@@ -89,6 +90,7 @@ function reviveByTouch() {
         spell("spellHeal_8", true);
         playSound("heal");
         printDivine(`${wizardName()} wakes among the caravan's people, whose healer tended him where he fell`);
+        drawWizard();      // he stands again (the fallen pose stayed on the canvas)
         run.disablePjBtn = false;
         updateHeading();
         nextEvent();
