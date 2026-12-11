@@ -175,3 +175,27 @@ Date: 2026-12-11 08:58
 Author's note: mouth names and borders are too long in the map scroll and we dont need them, i think we can just put the zone he is comming from
 ```
 
+
+```
+Date: 2026-12-11 14:40
+Author's note: when the wizard is in the zone of his home when caravaner or shaman, self-revival time can be half time.
+
+important thing, if wizard fells in front of the shaman hut, shaman will not walk right to left, he will go out the hut, heal and then go inside again
+```
+
+```
+Date: 2026-12-11 14:41
+Author's note: i think developer telepor tclic is not working at all, i clic  with the option on an di do not see the wizard telepor when he move to another scene, sometimes it teleport after multiple scene (potential fillings)  check that
+```
+
+```
+Date: 2026-12-11
+Author's decision: toolbar reorganisation, proposal A (decided with dev and thinker). Six buttons, ribbons in order:
+1 Wizard (portrait per tier, artist drawing options): Character (new: name, level, age, robe, staff, relics) | Inventory (moved from Stats) | Faith (moved from its own button)
+2 Journal: Quests | Quest log (split from Quests) | Chapters (new: reread chapter scrolls; text is rebuilt each time today, ask thinker whether to save the text as first shown)
+3 Records (stats picture): Stats | Achievements | Other wizards (only when earlier wizards earned some; moved from the Achievements button)
+4 Map: unchanged
+5 Beyond (die/skull picture): Bestiary | Cemetery | Kill (Kill last, the scroll no longer opens on it)
+6 Settings: unchanged
+Only new button picture: the Wizard portrait. Journal reuses an existing picture until decided. New ribbon icons: Character, Quest log, Chapters.
+```

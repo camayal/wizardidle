@@ -344,3 +344,7 @@ In the review drop: map_mark_camp_a.png (caravan wagon, Path A), map_mark_hut_a.
 **Shelter look (author, 2026-12-10):** the old shelter (Path B) is a HOBBIT-STYLE house: a round grassy mound with a round wooden door, stone surround and a small chimney. The wired prop is img/objects/prop_shelter_out.png (option B in wizardidle-old-ideas/art-options/mainquest/). The camp and hut map marks (map_mark_camp_a, map_mark_hut_a) are approved; the shelter mark is redrawn as the mound (2026-12-10; the lean-to is in wizardidle-old-ideas/during version 2 dev/map_mark_shelter_a_leanto.png). Map ink has no green, so the dome reads by shape (same 4 colours as map_mark_cabin).
 
 **Wired 2026-12-10:** map_mark_camp, map_mark_hut and map_mark_shelter are in img/ui and used by src/mapMarks.js. Nothing left for the artist here.
+
+## Toolbar: Wizard portrait button (author, 2026-12-11, for artist)
+
+The toolbar is being reorganised; the new first button is **Wizard** (character, inventory, faith pages) and its picture is the wizard's **portrait**, one per tier so the button follows his look. Draw **three different tier 1 portrait options** in the review drop, same size and frame style as img/ui/plegariabtn.png and the other toolbar buttons, so the author picks one; then the other tiers follow the picked style.
