@@ -62,6 +62,7 @@ function hideScrollContent(){
     el("innerTextScroll").style.display = "none"
     el('innerTextScroll').innerHTML='';
     ui.pageHtml = '';
+    ui.itemInfo = null;      // an inventory card left open does not catch another scroll's card close
     delete el("scrollText").dataset.page;
     el("scroll").style.zIndex = 0;
     el("scrollBackCenter").removeEventListener("transitionend", hideScrollContent)

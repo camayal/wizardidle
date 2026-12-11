@@ -30,6 +30,7 @@ import { art } from '../media.js';
 
 // Toolbar: open the Beyond scroll (Bestiary, Cemetery, Kill).
 function killBtn(){
+    if (ui.scrollViews.kill == "kill") ui.scrollViews.kill = "bestiary";      // never opens straight on the Kill page
     updateKill();
     el("innerTextScroll").style.display = "block";
     scrollOpen("kill");    
