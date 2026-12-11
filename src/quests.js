@@ -385,7 +385,8 @@ export function exploreLine() {
     const t = q.target || {}, here = zones[state.zone.current] ? zones[state.zone.current].name : 'land', goal = t.zone && zones[t.zone] ? zones[t.zone].name : '';
     const prey = t.boss && enemyTypes[t.boss] ? enemyTypes[t.boss].name : t.enemy && enemySprites[t.enemy] ? enemySprites[t.enemy].altName : '';
     const by = {
-        wanted: t.report ? [` walks on through the ${here} with the proof of the hunt in his bag, bound for the hunters' guild`, ` keeps the hunt's proof close and goes on through the ${here}, to report at the guild`, ` carries the proof of the hunt across the ${here}, the guild is not far`, ` crosses the ${here} with his trophy, thinking of the guild`]
+        wanted: t.report && t.boss === 'etymos' ? [` walks on through the ${here}, bound for the hunters' guild with no trophy, only what the boss held`, ` goes on through the ${here}, turning over what Etymos was, to tell it at the guild`, ` crosses the ${here} with nothing in his bag but the tale of the six fragments, bound for the guild`]      // Etymos leaves no trophy: it was a prison of six fragments (author, 2026-12-11; docs/plans/ETYMOS.md)
+            : t.report ? [` walks on through the ${here} with the proof of the hunt in his bag, bound for the hunters' guild`, ` keeps the hunt's proof close and goes on through the ${here}, to report at the guild`, ` carries the proof of the hunt across the ${here}, the guild is not far`, ` crosses the ${here} with his trophy, thinking of the guild`]
             : goal && t.zone !== state.zone.current ? [` goes on through the ${here}, bound for the ${goal}, where ${prey} is said to lurk`, ` crosses the ${here} on the hunt for ${prey}, who dwells in the ${goal}`, ` leaves the ${here} behind, the trail of ${prey} leads to the ${goal}`]
             : [` goes on through the ${here}, watching for ${t.boss ? 'any trace of ' : 'the '}${prey}`, ` keeps his eyes open in the ${here} for ${prey}, as the hunt asks`, ` searches the ${here} for tracks of ${prey}`],
         explore: [` goes on through the ${here}, looking for ${goal ? 'the way to the ' + goal : 'the place he was told of'}`, ` follows his errand through the ${here}${goal ? ', towards the ' + goal : ''}`],
@@ -714,7 +715,8 @@ export function onKill(name, boss) {
         q.phase = 'travel';
         q.searched = 0;
         stats.count('quest.hunted');
-        print(`<i>${wizardName()} has done the hunt, and sets out to report it at the hunters' guild in the ${zoneName(GUILD_ZONE)}.</i>`);
+        print(q.target.boss === 'etymos' ? `<i>${wizardName()} has nothing to carry back but what he saw, and sets out to tell it at the hunters' guild in the ${zoneName(GUILD_ZONE)}.</i>`      // no trophy for Etymos (author, 2026-12-11)
+            : `<i>${wizardName()} has done the hunt, and sets out to report it at the hunters' guild in the ${zoneName(GUILD_ZONE)}.</i>`);
     }
 }
 
@@ -740,7 +742,7 @@ export const guildReady = () => !!state.quest && !!state.quest.target.report;
 export function guildTell() {
     const q = state.quest;
     if (!q || !q.target.report) return false;
-    print(`<i>${pickFrom(GUILD_TELL).replace(/\{(\w+)\}/g, (m, k) => ({ name: wizardName(), who: hunted(q), where: zoneName(q.target.huntZone) }[k]))}</i>`);
+    print(`<i>${pickFrom(q.target.boss === 'etymos' ? GUILD_TELL.filter((l) => !l.includes('proof')) : GUILD_TELL).replace(/\{(\w+)\}/g, (m, k) => ({ name: wizardName(), who: hunted(q), where: zoneName(q.target.huntZone) }[k]))}</i>`);
     return true;
 }
 export const trophyBoss = () => { const q = state.quest; return q && q.target.report && TROPHIES.includes(q.target.boss) ? q.target.boss : ''; };     // the boss whose trophy he hangs in the trophy room
