@@ -4269,3 +4269,15 @@ For thinker to decide (as options for the author):
 - The caravan camp moves every config.home.campDays days through campDayPassed() (src/caravanCamp.js); it is waiting for this day clock.
 - Stats to track (days passed, nights seen, weather seen...).
 ```
+
+## Dev notes done 2026-12-11 (Path C: hut already there, gathering first)
+
+```
+Date: 2026-12-11 06:57
+Author's note: the shamman and ht just appeared in a scne, that is bad, what is supposed to do is arrive to the scene and both of them arealdy should be there.
+```
+
+```
+Date: 2026-12-11 06:58
+Author's note: gathering materials is not hapening wizard prefer other quest rather than the quest the shaman gave him, i think we need to scalate that quest and he try to complete as soon as the shamna geve it to him
+```

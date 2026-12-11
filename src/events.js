@@ -36,7 +36,7 @@ import { connectorsBetween, destinations, moves } from './travelGraph.js';
 import { gateDoors, towerStairFloor } from './data/connectors.js';
 import { HOMES } from './homes.js';
 import { walkToCamp, storyScene, isCampStage } from './caravanCamp.js';
-import { elderName, defenceOn, hideProp, showProp, completeStep, homeKind, atHome, homeName, startHomeBuff, flag, noteMet } from './mainQuest.js';
+import { elderName, defenceOn, hideProp, showProp, propShown, completeStep, homeKind, atHome, homeName, startHomeBuff, flag, noteMet } from './mainQuest.js';
 import { beliefMoment, isAtheist, isDoubting, shrineChance } from './belief.js';
 import { faithChange } from './faith.js';
 import { ownPrayer } from './milestones.js';
@@ -298,10 +298,9 @@ function exploreEV() {
         return;
     }
     if (quests.meetDue()) {        // Chapter I, Path C: the first time he finds the hut, the shaman steps out to meet him (author, 2026-12-11)
-        showProp('hut');
-        if (!run.simulation) showStage();      // the hut stands behind him before the shaman comes out
-        loadNPC(shamanSprite());
-        print(`<i>${wizardName()} finds the hut by its smoke. The shaman steps out and looks him over</i>`);
+        if (!propShown('hut')) { showProp('hut'); if (!run.simulation) showStage(); }      // the hut already stands there since the step opened (mainQuest.js meetProp); only a stray case draws it now
+        if (state.npc !== shamanSprite()) loadNPC(shamanSprite());      // he is already standing at the hut when the wizard walks in (quests.js onStep)
+        print(`<i>${wizardName()} finds the hut by its smoke. The shaman stands at its door and looks him over</i>`);
         return startEvent(meetShaman, config.quests.stepTime);
     }
     if (storyScene(state.zone.current + state.zone.stage)) return exploreOn();      // no board, loot, dice or stranger in the caravan's scenes: he only walks on

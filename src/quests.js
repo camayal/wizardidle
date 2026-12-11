@@ -20,7 +20,8 @@ import { run, ui } from './runtime.js';
 import { pickRandomItem, YesOrNot } from './utils.js';
 import { byName, destinations, moves, route, travelCost, SIZE } from './travelGraph.js';
 import { addXP, calculateFe } from './wizard.js';
-import { printIn, updateHeading, wizardName } from './ui/render.js';
+import { loadNPC, printIn, updateHeading, wizardName } from './ui/render.js';
+import { shamanSprite } from './rescuers.js';
 const print = printIn('quests');      // the console category (Settings: Text in the console)
 import { beliefLevel } from './belief.js';
 import { faithChange } from './faith.js';
@@ -271,7 +272,7 @@ const startPhase = (q) => (!q.target.scene && state.zone.current === q.target.zo
 // Take the next quest from the queue: secrets first, then the nearest by travel cost.
 function promote() {
     const list = qs().queue;
-    if (!list.length || defending()) return;       // (the camp under attack: the queued errands wait)
+    if (!list.length || mainFirst()) return;       // (the camp under attack: the queued errands wait)
     if (!qs().manual) list.sort((a, b) => urgent(a) - urgent(b) || (b.paused ? 1 : 0) - (a.paused ? 1 : 0) || costTo(a) - costTo(b));   // once the god reorders, his order stands
     const q = list.shift();
     q.paused = false;
@@ -291,7 +292,7 @@ export function offer(q, { secret = false } = {}) {
     q.secret = secret;
     const Q = qs();
     if (!secret && (state.quest || Q.queue.length < config.quests.queueMax)) noteSubject(q);
-    if (!state.quest) {
+    if (!state.quest && !(mainFirst() && !q.target.main)) {      // (the camp's defence or the shaman's gathering first: a new errand queues behind it)
         state.quest = q;
         q.phase = startPhase(q);
         stats.count('quest.started');
@@ -454,6 +455,8 @@ const stepsFrom = (origin) => [...moves(origin), ...destinations(origin)];
 export function onStep() {
     mainTick();
     mainLetterTick();
+    if (meetDue() && !run.simulation) loadNPC(shamanSprite());      // the shaman already stands at his hut when the wizard walks in (author, 2026-12-11: he popped up after the arrival)
+    gatherFirst();
     const q = state.quest;
     if (!q || q.phase !== 'travel') return;
     q.walked = (q.walked || 0) + 1;
@@ -530,6 +533,20 @@ const nudgeArrived = (t) => (t.scene ? here() === t.scene : state.zone.current =
 // The main quest's own pull toward a step's goal (an `enter` zone, or the rampage's zones for a kill count). Only while no errand is on, so the side
 // quests still run; null when nothing pulls or he is already there (then he roams the zone as usual).
 const defending = () => { const s = mainStep(); return !!s && !!s.defend; };
+// Chapter I, Path C's gathering (step `materials`, flagged `first` in data/mainSteps.js; author, 2026-12-11: he kept choosing other errands): from the moment
+// the shaman gives it, it comes before any errand of his own, as the camp's defence does. The errand he carries waits at the front of the queue, new ones queue
+// behind it, and he walks to the Swamp and roams it until the gathering is done.
+const mainFirst = () => { const s = mainStep(); return !!s && (!!s.defend || !!s.first); };
+function gatherFirst() {
+    const s = mainStep(), q = state.quest;
+    if (!s || !s.first || !q || q.target.main) return;
+    q.phase = 'travel';
+    q.paused = true;
+    qs().queue.unshift(q);
+    state.quest = null;
+    stats.count('mainquest.errandsPaused');
+    print(`<i>${wizardName()} puts his errand aside (${lc(q.text)}): the shaman's work comes first.</i>`);
+}
 function mainTarget() {
     if (byName[here()] === undefined) return null;
     const s = mainStep();
@@ -556,7 +573,9 @@ export function mode() {
     }
     if (!q) {
         const mt = mainTarget(), best = mt && bestOf({ target: mt }, stepsFrom(here()));
-        return best ? (places[best].zone === state.zone.current ? 'move' : 'leave') : null;
+        if (best) return places[best].zone === state.zone.current ? 'move' : 'leave';
+        const s = mainStep();
+        return s && s.first && s.hunt && s.hunt.zones.includes(state.zone.current) ? 'move' : null;      // the shaman's gathering: he stays and roams the Swamp until it is done
     }
     if (q.phase === 'search') return 'move';
     const best = bestOf(q, stepsFrom(here()));
@@ -602,7 +621,7 @@ export function eventPick() {
     if (lastWanted() && YesOrNot(config.shamanLetter.pLast, 0)) { run.forceEnemy = lastWanted(); return 1; }      // Path C's last ingredient: the Divine polypoid turns up more often
     if (defenceFight()) return 1;       // the camp is under attack (Chapter I, Path A): the next fight is the next wave, whatever errand he has (it waits)
     if (state.quest && state.quest.phase === 'search' && startPhase(state.quest) === 'travel') state.quest.phase = 'travel';      // a detour took him out of the quest's zone
-    if (!state.quest) { if (qs().queue.length) { if (!defending()) promote(); } else wish(); return 0; }       // (a queued errand waits while the camp is under attack)
+    if (!state.quest) { if (qs().queue.length) { if (!mainFirst()) promote(); } else wish(); return 0; }       // (a queued errand waits while the camp is under attack)
     const q = state.quest;
     if (q.target.report) {          // a hunt to report: in the Town he goes to the guild (event 6), otherwise he travels there
         if (here() === GUILD_SCENE) { stats.count('quest.arrived'); return 6; }
@@ -819,7 +838,7 @@ export function wishKind() {
 
 // Alone he only ever goes to an inn to ask for work (the board and the posts he finds by chance, never on purpose).
 function wish(force = false) {
-    if (defending()) return;       // the camp is under attack: no new errand of his own
+    if (mainFirst()) return;       // the camp is under attack or the shaman waits: no new errand of his own
     if (qs().queue.length || (!force && !YesOrNot(config.quests.pWish, 0))) return;
     const q = makeQuest('seek', 'himself');
     if (!q) return;

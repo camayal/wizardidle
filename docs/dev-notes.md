@@ -173,3 +173,50 @@ Console (newest first):
 Date: 2026-12-10 22:22
 Author's note: the leak to entering the town during ch1 still exists
 ```
+
+```
+Date: 2026-12-11 06:42
+Author's note: in the mine there are two scenes that are identical, one is consider normal scene and th other is the coneccion with the vulvano chmber, i thin k that is an error, we need to explore this
+```
+
+```
+Game test
+Wizard: level 3, HP 22 / 44, gold 193, faith 158 / 441
+Belief: 46 (believer), persona pious
+Chapter: Chapter I: The Exile (the shaman)
+Step: hut: The shaman's hut
+Path: C   Persona: pious
+Goal: stand in el_Pantano3
+Progress: 0 / 9 (bar)
+Home: none   Rescuers: none
+Flags on: shrinesClosed, ordersClosed, rescuersLocked
+Walls closed (City, Town, Castle, Tower): yes
+Story log (newest first):
+  06:38:56 path chosen: C
+  06:38:56 step opened: hut (The shaman's hut)
+  06:38:56 step closed: fork1
+  06:38:56 step closed: prologue
+Zone: Cave, stage 2
+Background: filling_la_cueva_la_cueva2_la_cueva5_3
+Filling scene: filling_la_cueva_la_cueva2_la_cueva5_3
+Region: la_Cueva, off-road leg (la_Cueva2 to la_Cueva5), 75% along it
+Floor: cueva_floor_off_4
+Props (2): cueva_prop_pool at x167, y54; cueva_prop_bones at x164, y58
+Made: yes; wizard seed 801649920
+On the scene: nothing (boss fight)
+Speed x1
+Loop: {"frozen":1,"frozenFor":2143.800000000745,"simulated":false,"speed":1,"hidden":false,"clocks":[{"name":"watchdog","ms":5000,"dueIn":4002},{"name":"silence","ms":60000,"dueIn":33479},{"name":"walkPJ","ms":100,"dueIn":-44}]}; last event changeLocality, step 0
+Console (newest first):
+  Letrod walks on...
+  Is entering the Cave,
+  Has left the Duenon behind
+  Letrod sets out to leave the Duenon, bound for the Cave
+  Crosses the Duenon with his trophy, thinking of the guild
+  The boss was never one being. It was a prison containing six elemental fragments. Defeating it releases them back into the world.
+  Letrod has done the hunt, and sets out to report it at the hunters' guild in the Town.
+  A rival god loses its champion: +43
+  ETYMOS was defeated
+  Letrod feels the god's quiet approval
+Date: 2026-12-11 06:47
+Author's note: with etymos we need to change the line that going to the hunter with the trophy, etymos do not have trophy that is the part of the etymos history
+```

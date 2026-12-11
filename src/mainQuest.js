@@ -42,6 +42,8 @@ export function setHome(kind) { main().home = kind; stats.count(`home.made.${kin
 export const showProp = (kind) => { const p = main().props || (main().props = []); if (!p.includes(kind)) p.push(kind); };
 export const hideProp = (kind) => { main().props = (main().props || []).filter((k) => k !== kind); };
 export const propShown = (kind) => (main().props || []).includes(kind);
+// A `meet` step's picture (the shaman's hut) stands in its scene from the moment the step opens, so he walks into a scene that already has it (author, 2026-12-11: the hut popped up after he arrived).
+const meetProp = (s) => { if (s && s.meet && s.finish && s.finish.prop) showProp(s.finish.prop); };
 // The caravan's camp moves (src/caravanCamp.js): its land is the region it is pitched in now.
 const homeZone = () => homeKind() === 'wagon' ? (main().camp && places[main().camp.stage] ? places[main().camp.stage].zone : '') : HOME_ZONE[homeKind()];
 export const atHome = () => !!homeKind() && state.zone.current === homeZone();
@@ -104,6 +106,7 @@ function openStep(id, hush = false) {      // hush: the step opens without its l
     main().count = 0;
     main().met = false;
     if (s.defend) startDefence(s.defend);
+    meetProp(s);
     if (s.say && !hush) print(`<i>${s.say.replaceAll('{name}', wizardName())}</i>`);
     stats.count(`mainquest.step.${id}`);
     if (s.auto) completeStep();
@@ -159,6 +162,7 @@ export function mainTick() {
     ensureCamp();       // a wizard saved before the camp moved gets his camp pitched (src/caravanCamp.js)
     const s = mainStep();
     if (!s) return;
+    meetProp(s);        // (a wizard already on the step gets it too)
     if (s.explore) { noteZone(); if (exploreDone()) completeStep(); }
     else if (s.enter && state.zone.current === s.enter) completeStep();
     else if (s.at && !s.meet && state.zone.current + state.zone.stage === s.at) completeStep();      // a step with `meet` ends with the meeting there (quests.js meetDue)
