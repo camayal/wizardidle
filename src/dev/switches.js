@@ -66,7 +66,7 @@ const rareIn = (zone) => {
 export function html() {
     return `<div class="row"><b>Next spell hits for</b> <input type="number" data-k="hit" value="99999999" style="width:8em"><button data-act="armHit">Arm</button><span class="muted" data-k="hitOn" style="display:inline-block;min-width:11em"></span></div>
         <div class="row"><b>Next enemy attack hits for</b> <input type="number" data-k="ehit" value="99999999" style="width:8em"><button data-act="armEHit">Arm</button>
-            <button data-act="armEHit0" title="harmless">0</button><span class="muted" data-k="ehitOn" style="display:inline-block;min-width:11em"></span></div>
+            <button data-act="armEHit0" title="harmless">0</button><button data-act="enemyKills" title="the next enemy blow kills him (a fight starts if none is on): the real fall follows, healers, rescuers and revive included">kills him</button><span class="muted" data-k="ehitOn" style="display:inline-block;min-width:11em"></span></div>
         <div class="row"><b>Next fight is</b> <button data-act="nextBoss">a boss of this zone</button><button data-act="nextRare">a rare of this zone</button><button data-act="nextPlain">a plain enemy</button></div>
         <div class="row"><label><input type="checkbox" data-k="fill" checked> <b>Filling scenes on</b></label> <span class="muted">off: trips go straight from stage to stage</span></div>
         <div class="row"><label><input type="checkbox" data-k="tp"> <b>Click the map to teleport</b></label> <span class="muted">open the map scroll, click a scene (the nearest one on that page; teleport shows the scene itself, never filling scenes)</span></div>`;
@@ -83,6 +83,11 @@ export function wire(root) {
         armHit: () => { run.devHit = Number(k('hit').value) || 99999999; say(`the next spell hits for ${run.devHit}`); },
         armEHit: () => { run.devEnemyHit = Number(k('ehit').value) || 99999999; say(`the next enemy attack hits for ${run.devEnemyHit}`); },
         armEHit0: () => { run.devEnemyHit = 0; say('the next enemy attack does nothing'); },
+        enemyKills: () => {      // an enemy kills the wizard: a killing blow armed, and a fight forced when none is on (the fall goes through combat.js as in play)
+            run.devEnemyHit = 99999999;
+            if (!fight.enemy) run.forceOnce = 1;
+            say(fight.enemy ? 'the next enemy attack kills him' : 'the next event is a fight, and its first enemy attack kills him');
+        },
         nextBoss: () => {
             const z = zones[state.zone.current], boss = z && bossesOf(z)[0];
             if (!boss) return say('this zone has no boss', true);
