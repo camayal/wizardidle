@@ -3,7 +3,7 @@
 // speed (1x > 3x > 10x > pause, rotating), the next event forced (>F fight, >E explore, >S shrine, >I inn, >B study),
 // map-click teleport and filling scenes on/off (the same switches as the dev panel's), quick save S and quick load L
 // (a dev checkpoint named "quick").
-// With Ultragod on (Settings, dev only): touching the wizard arms the next enemy attack for 1M, touching the enemy
+// The bar is always there in dev; its Ultragod tick (2026-12-11, replacing a Settings switch) turns the touches on: touching the wizard arms the next enemy attack for 1M, touching the enemy
 // arms the next spell for 1M (run.devEnemyHit, run.devHit in combat.js). A fallen wizard's touch still revives him,
 // and a touch on the scene with no enemy (a job giver) works as in play.
 
@@ -43,10 +43,12 @@ function build() {
         tick('tp', 'T', 'click the map scroll to teleport (as the next event)') +
         tick('fill', 'Fl', 'filling scenes on') +
         btn('qs', 'S', 'quick save (dev checkpoint "quick")') + btn('ql', 'L', 'quick load (reloads the page)') +
-        `<span data-u="god" style="margin-left:auto; padding:0 3px" title="Ultragod (Settings): touch the wizard = next enemy attack 1M, touch the enemy = next spell 1M"></span>`;
+        `<label style="margin-left:auto; display:flex; align-items:center; gap:2px; padding:0 3px" title="Ultragod: touch the wizard = next enemy attack 1M, touch the enemy = next spell 1M">` +
+        `<input type="checkbox" data-u="godOn" style="margin:0">ULTRAGOD<span data-u="god"></span></label>`;
     document.body.appendChild(strip);
     const u = (k) => strip.querySelector(`[data-u="${k}"]`);
     strip.onclick = (e) => {
+        if (e.target.closest('label')) return;       // the ticks: their change handlers do it (a repaint here would undo the tick)
         const k = e.target.dataset && e.target.dataset.u;
         if (k == 'speed') rotateSpeed();
         else if (k && k.startsWith('ev')) { const [, n, name] = EVENTS.find((x) => 'ev' + x[0] == k); run.forceOnce = n; say(`the next event is forced: ${name}`); }
@@ -56,6 +58,7 @@ function build() {
     };
     u('tp').onchange = () => switches.setTeleport(u('tp').checked);
     u('fill').onchange = () => switches.setFillings(u('fill').checked);
+    u('godOn').onchange = () => { setOn(u('godOn').checked); say(on ? 'ultragod on' : 'ultragod off'); };
     paint();
     setInterval(paint, 300);
 }
@@ -71,7 +74,8 @@ function paint() {
     for (const [k, n] of EVENTS) u('ev' + k).style.outline = run.forceOnce == n ? '2px solid #fc4' : '';
     if (document.activeElement != u('tp')) u('tp').checked = switches.teleportIsOn();
     if (document.activeElement != u('fill')) u('fill').checked = !run.noFillings;
-    u('god').textContent = on ? `ULTRAGOD${run.devEnemyHit !== undefined ? ' wiz' : ''}${run.devHit ? ' foe' : ''}` : '';
+    u('godOn').checked = on;
+    u('god').textContent = `${run.devEnemyHit !== undefined ? ' wiz' : ''}${run.devHit ? ' foe' : ''}`;
 }
 
 // The god's touches, caught before the game's own handlers (capture phase).
@@ -90,7 +94,6 @@ function touch(e) {
 
 function setOn(value) {
     on = !!value;
-    document.body.dataset.ultragod = on ? 'on' : 'off';     // read by the Settings switch
     try { localStorage.setItem(ON_KEY, on ? '1' : '0'); } catch (e) { /* private mode */ }
     if (strip) paint();
 }
@@ -101,6 +104,5 @@ export function init(tools) {
     try { on = localStorage.getItem(ON_KEY) == '1'; } catch (e) { /* private mode */ }
     setOn(on);
     document.addEventListener('click', touch, true);
-    document.addEventListener('wizardidle:toggleUltragod', () => { setOn(!on); say(on ? 'ultragod on' : 'ultragod off'); });
     build();
 }
