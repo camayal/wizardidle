@@ -323,7 +323,7 @@ Author's note: relics are like finding a status but permanent, and their boost i
 10. Pilgrim's medallion: devotion (a round medallion on a cord, also a belief relic).
 Also two story relics, same two pictures each, quieter and older looking: Shard of the Divine crosier (a broken gold staff tip) and Letter from a fallen wizard (a folded, sealed letter). Dev will wire them when approved; the ids are relic_<name> (e.g. relic_gauntlet), icon_ prefix for the inventory version if the media rules need one: tell dev the final names.
 
-- el_bosque8 (firefly clearing) is a night scene: redo it as a day/night pair when day and night exist (author, 2026-12-08).
+- el_bosque8 (firefly clearing) is a night scene: redo it as a plain day scene, with the glowing insects on their own layer that the game shows only at night (author, 2026-12-08; changed 2026-12-11 in docs/plans/DAYNIGHT.md, it is the only scene with the night flag).
 
 ## Dice achievements: icons (dev, 2026-12-09)
 
