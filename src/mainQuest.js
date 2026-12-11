@@ -37,8 +37,7 @@ export function wallsClosed(zone) {
 const HOME_ZONE = { wagon: 'la_Pradera', shelter: 'el_Bosque', hut: 'el_Pantano' };
 export const homeKind = () => main().home || '';
 // The caravan's elder has a name (the god knows every name, author 2026-12-10): made once per wizard and kept.
-const SYL1 = 'B,D,G,H,K,M,N,R,T,V,Z,Th,Kh,Br,Gr', SYL2 = 'a,e,o,u,i', SYL3 = 'b,d,g,l,m,n,r,s,v,z,th,rn,ld';
-export const elderName = () => main().elder || (main().elder = pickRandomItem(SYL1) + pickRandomItem(SYL2) + pickRandomItem(SYL3) + pickRandomItem(SYL2) + pickRandomItem('n,r,s,k,,,'));
+export const elderName = () => main().elder || (main().elder = randomName(false));      // every person of the world is named by the game's name engine (combat.js; author, 2026-12-10); a name already kept stays
 export function setHome(kind) { main().home = kind; stats.count(`home.made.${kind}`); }
 export const showProp = (kind) => { const p = main().props || (main().props = []); if (!p.includes(kind)) p.push(kind); };
 export const hideProp = (kind) => { main().props = (main().props || []).filter((k) => k !== kind); };
@@ -78,6 +77,7 @@ import { printIn, showStage } from './ui/render.js';
 import { run } from './runtime.js';
 import { enemySprites, enemyTypes } from './data/enemies.js';
 import { pickRandomItem } from './utils.js';
+import { randomName } from './combat.js';
 import { logro } from './achievements.js';
 const print = (t) => printIn('quests')(t);      // looked up on use: render.js and this file import each other
 import { unlockRescuer } from './rescuers.js';
