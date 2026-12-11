@@ -240,12 +240,15 @@ const ESCORT_GAP = 32;      // sprite px between them: a body's width, not on hi
 const escortWho = () => (state.quest && state.quest.kind === 'escort' && !fight.pjDead && !run.simulation) ? state.quest.target.who : '';
 // While a fight is on he walks away off the scene, and walks back in when it is over: `ui.escortAway` is how far he has gone (sprite px beyond his place), 0 to ESCORT_AWAY.
 const ESCORT_AWAY = 56;
-function escortSpot(dir, off = ui.wizardOffset || 0) { return ui.squareSide + (off - (dir || 1) * (ESCORT_GAP + (ui.escortAway || 0))) * ui.charWidth / 32; }
+// When he stops after walking right to left, the traveller (then on his right, in front of his still) walks round to his back: `ui.escortShift` is how far
+// (sprite px) he still has to go to his place on the left, counted down by the beat below (author, 2026-12-10). A new walk ends it at once (walkWizardTo).
+function escortSpot(dir, off = ui.wizardOffset || 0) { return ui.squareSide + (off - (dir || 1) * (ESCORT_GAP + (ui.escortAway || 0)) + (ui.escortShift || 0)) * ui.charWidth / 32; }
 setInterval(() => {
-    if (!escortWho()) { ui.escortAway = 0; return; }
-    const goal = fight.enemy ? ESCORT_AWAY : 0, a = ui.escortAway || 0;
-    if (a === goal) return;
+    if (!escortWho()) { ui.escortAway = 0; ui.escortShift = 0; return; }
+    const goal = fight.enemy ? ESCORT_AWAY : 0, a = ui.escortAway || 0, shift = ui.escortShift || 0;
+    if (a === goal && !shift) return;
     ui.escortAway = a + Math.sign(goal - a) * Math.min(Math.abs(goal - a), WALK_STEP);
+    ui.escortShift = Math.max(0, shift - WALK_STEP);
     if (!wizardAnim && !loop.isRunning("walkPJ") && !ui.petrified) loadCanvasChar(state.player.lvl, wizardX(), ui.headLevel);      // the walking: redrawn on its own while no animation or walk redraws him
 }, 100);
 function drawEscort(ctx, dir, bob = 0, hidden = false) {
@@ -255,9 +258,9 @@ function drawEscort(ctx, dir, bob = 0, hidden = false) {
     let img = imageCache.get(src);
     if (!img) { img = new Image(); img.src = src; imageCache.set(src, img); img.addEventListener("load", () => { if (escortWho() == who) drawWizard(); }, { once: true }); }
     if (hidden || (ui.escortAway || 0) >= ESCORT_AWAY || !(img.complete && img.naturalWidth > 0)) return;
-    const moving = (ui.escortAway || 0) > 0 && (ui.escortAway || 0) < ESCORT_AWAY, x = escortSpot(dir), y = ui.headLevel - (bob || (moving ? (Math.round(performance.now() / 100) % 2) * 1 : 0)) * ui.charHeight / 32;
+    const crossing = (ui.escortShift || 0) > 0, moving = crossing || (ui.escortAway || 0) > 0 && (ui.escortAway || 0) < ESCORT_AWAY, x = escortSpot(dir), y = ui.headLevel - (bob || (moving ? (Math.round(performance.now() / 100) % 2) * 1 : 0)) * ui.charHeight / 32;
     ctx.save();
-    if ((dir || 1) > 0) { ctx.translate(x + ui.charWidth, y); ctx.scale(-1, 1); } else ctx.translate(x, y);       // strangers' art faces left, the wizard's right: he walks right (dir 1) -> the traveller is mirrored to face right too
+    if ((dir || 1) > 0 && !crossing) { ctx.translate(x + ui.charWidth, y); ctx.scale(-1, 1); } else ctx.translate(x, y);       // strangers' art faces left, the wizard's right: he walks right (dir 1) -> the traveller is mirrored to face right too
     drawFrame(ctx, img, 0, 0, 32, 32, 0, 0, ui.charWidth, ui.charHeight);
     ctx.restore();
 }
@@ -629,11 +632,12 @@ function walkWizardTo(target, onArrive, stepPx = WALK_STEP) {
         loop.stop("walkPJ");
         if (froze) { walkHeld = false; loop.thawGame(); } else releaseWalk();
         ui.wizardOffset = target;
+        if (ui.walkDir < 0 && escortWho()) { ui.walkDir = 1; ui.escortShift = run.simulation ? 0 : 2 * ESCORT_GAP; }      // he stands facing right: the traveller walks round to his back (escortSpot)
         if (!run.simulation) drawWizard();
         if (onArrive) onArrive();
     };
     const from = ui.wizardOffset || 0, dir = Math.sign(target - from);
-    if (dir) ui.walkDir = dir;      // the traveller he escorts walks behind him, and stays on that side when he stops
+    if (dir) { ui.walkDir = dir; ui.escortShift = 0; }      // the traveller he escorts walks behind him (when he stops after a walk back, he walks round to the left: arrive)
     if (run.simulation || !document.hasFocus() || !dir) return arrive();
     loop.stop("animPJ");
     wizardAnim = "";

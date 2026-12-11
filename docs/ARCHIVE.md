@@ -4162,3 +4162,8 @@ Author's note: in the quest info box can you add the specific counters?
 Date: 2026-12-10 22:28
 Author's note: the ach of ch1 path a should be given after the rest
 ```
+
+```
+Date: 2026-12-10 22:26
+Author's note: when escorting if the wizard walks right to left when he stops, the scourted need to move to behind the wizard, now he just stands infront.
+```

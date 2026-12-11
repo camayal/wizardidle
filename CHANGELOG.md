@@ -1,4 +1,5 @@
 - Chapter I, Path A: the caravan's scene is kept for the story (no random events, errands, walks or enemies in it during the escort and defence, nor at the camp once it is home); the attackers are now raiders (shorties), the step text greets the wizard by name, and no new errand starts while the camp is under attack. The farewell uses the caravan's own rescue sprites.
+- Escorts: when the wizard stops after walking right to left, the person he escorts now walks round to his back instead of standing in front of him.
 - The caravan's elder is now named by the game's name engine too, so every person of the world (wizards, enemies, road people, the elder) gets a name from the same engine. A wizard who already met the elder keeps his name.
 - People on the road (strangers with jobs, those waiting for a parcel, the travellers he escorts, the lost caravaner) now get their names from the game's own name engine, like enemies and wizards, in the female form for women, instead of a fixed list (Ramon, Benito, Elvira...).
 - Chapter I, Path A: the achievement "A blanket by the fire" now comes at dawn, after the night in the caravan camp, instead of right after the last wave.
