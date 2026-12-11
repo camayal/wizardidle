@@ -4019,8 +4019,6 @@ considering you are revieing this, i see this text now is not following the stan
 
 ## dev-notes, handled 2026-12-10 (dev): Chapter I Path A console text, wave sprites, escort edge, double map marker
 ```
-
-```
 Date: 2026-12-10 20:38
 Author's note: while escourting  and the wizard walks to the right, before the transition to the next scene it is easy to see some pixels of the escorted for one second or so, any possible solution?
 ```
