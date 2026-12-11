@@ -35,6 +35,8 @@ import { storyScene } from './caravanCamp.js';
 import { showProp, defenceFight, flag, mainStep, pushText, completeStep, wallsClosed, mainTick, mainProgress, hasGoal, mainKill } from './mainQuest.js';
 
 const here = () => state.zone.current + state.zone.stage;
+// Someone walks behind him on an escort's road: his walks stay plain (events.js exploreEV: no board, stranger, dice, pier, tarot or rescuer).
+export const escorting = () => !!(state.quest && state.quest.kind === 'escort' && state.quest.phase === 'travel');
 const zoneName = (z) => zones[z].name;
 export const qs = () => (state.quests = state.quests || { queue: [], log: [], persona: pickRandomItem('greedy,pious,curious'), orderWait: 0 });
 
@@ -585,7 +587,11 @@ export function eventPick() {
         if (q.kind === 'explore' || q.kind === 'escort') { complete(q); return 0; }
         print(`<i>${wizardName()} has reached the ${zoneName(q.target.zone)} and looks around.</i>`);
     }
-    if (q.phase === 'travel') return !q.target.main && YesOrNot(config.quests.pTravelExplore, 0) ? 2 : 0;     // on the road he mostly keeps walking (2 = explore); the caravaner's escort keeps the normal mix (author, 2026-12-10: no fights on Path A), its walks still head to the camp
+    if (q.phase === 'travel' && q.kind === 'escort') {      // someone walks behind him (author, 2026-12-10): mostly walking on (2), else a fight (1), a find (5) very rarely; never a shrine, an inn or the dice
+        if (YesOrNot(config.quests.pTravelExplore, 0)) return 2;
+        return YesOrNot(config.quests.pEscortFind, 0) ? 5 : 1;
+    }
+    if (q.phase === 'travel') return YesOrNot(config.quests.pTravelExplore, 0) ? 2 : 0;     // on the road he mostly keeps walking (2 = explore)
     if (q.phase !== 'search') return 0;
     q.searched++;
     const c = config.quests;

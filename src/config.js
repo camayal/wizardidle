@@ -236,6 +236,7 @@ export const config = {
         fadeTo: 140,
         pPost: 0.06,               // chance an explore event in a region with a post reads it
         pTravelExplore: 0.75,      // on the way to a quest's target, chance each event is just exploring (walking on) instead of a random event
+        pEscortFind: 0.1,          // on an escort's road, when he does not just walk on: chance the event is a find (book, rune, statue; very rare, about 1 in 40 events) instead of a fight (placeholder)
         turnUpCooldown: 8,         // events after the target turned up (a wanted enemy, a boss) before it can turn up again
         offerKinds: {              // how likely each kind is when a giver offers a job (weights, placeholders for the playtests)
             inn:   { rare: 3, boss: 1, delivery: 4, escort: 1, explore: 2, study: 1 },

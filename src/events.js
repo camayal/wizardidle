@@ -298,6 +298,12 @@ function exploreEV() {
         return;
     }
     if (storyScene(state.zone.current + state.zone.stage)) return exploreOn();      // no board, loot, dice or stranger in the caravan's scenes: he only walks on
+    const escort = quests.escorting();      // someone walks behind him: loot or walking on, nothing that stops for a meeting, a game or a view (author, 2026-12-10)
+    if (escort) {
+        if (restless()) { stats.count("explore.restlessLeaves"); print(`${wizardName()} ${pickRandomItem("has seen enough of this place,feels the call of the road,wants to see other lands")}`); return startEvent(changeLocality); }
+        if (YesOrNot(stat("pBotin"), 0)) { run.objectToBreak = ""; print(`${wizardName()} is searching...`); return startEvent(getBotin); }
+        return exploreOn();
+    }
     const giver = quests.giverHere();       // a board or a wanted post stands here and he reads it (src/quests.js)
     if (giver) {
         run.questMeet = giver;
