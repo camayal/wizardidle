@@ -78,6 +78,7 @@ import { printIn, showStage } from './ui/render.js';
 import { run } from './runtime.js';
 import { enemySprites, enemyTypes } from './data/enemies.js';
 import { pickRandomItem } from './utils.js';
+import { logro } from './achievements.js';
 const print = (t) => printIn('quests')(t);      // looked up on use: render.js and this file import each other
 import { unlockRescuer } from './rescuers.js';
 import { openChapterOne, openChapterTwo } from './story.js';
@@ -187,12 +188,14 @@ export function mainKill(special) {
 // pious the shaman (C). The pairing is a placeholder (the author's call). Read straight from state.quests: no import of quests.js (it imports this file).
 const PERSONA_PATH = { greedy: 'A', curious: 'B', pious: 'C' };
 export const pathFromPersona = () => PERSONA_PATH[state.quests && state.quests.persona] || 'B';
+const FORK_LOGRO = { defend: 'logro_pathcaravan', shelter: 'logro_pathshelter', materials: 'logro_pathshaman' };
 // A step is done: the next one follows (`pick` names the branch when the step forks), or the chain ends.
 export function completeStep(pick) {
     const cur = mainStep();
     if (!cur) return false;
     if (cur.fork == 'persona' && !main().path) { setPath(pick || pathFromPersona()); setFlag('rescuersLocked'); stats.count(`mainquest.path.${main().path}`); openChapterOne(); }
     main().done.push(cur.id);
+    if (FORK_LOGRO[cur.id]) logro.set(logro[FORK_LOGRO[cur.id]]);      // the end of a Chapter I path
     const d = cur.finish;       // what finishing gives: a picture in its scene, a mark on the map, a home, a console line
     if (d) {
         if (d.unprop) hideProp(d.unprop);
@@ -263,6 +266,7 @@ export function defenceFallPlan() {
 export function useDefenceHealer() { main().def.healedWave = main().def.wave; stats.count('mainquest.defenceHealed'); }
 export function failDefence() {
     stats.count('mainquest.defenceFailed');
+    logro.set(logro.logro_camplost);
     main().def = null;
     hideProp('wagonAttack');
     if (state.marks) state.marks = state.marks.filter((k) => k !== 'home_wagon@la_Pradera4');
