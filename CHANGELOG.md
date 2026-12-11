@@ -1,3 +1,4 @@
+- Fixed: after a find (a bag, a chest, a book...) at the foot of a portal tower, the wizard could walk on straight onto the tower's top from the left edge. He now gets up there only by climbing the tower.
 - Chapter I: the quick self-revive now applies only during the lost caravaner's escort and the camp's defence waves (Path A) and while gathering the shaman's materials (Path C). On the way to the shaman's hut he gets up after the usual wait.
 - Chapter I, Path A: the caravan's scene is kept for the story (no random events, errands, walks or enemies in it during the escort and defence, nor at the camp once it is home); the attackers are now raiders (shorties), the step text greets the wizard by name, and no new errand starts while the camp is under attack. The farewell uses the caravan's own rescue sprites.
 - Escorts: when the wizard stops after walking right to left, the person he escorts now walks round to his back instead of standing in front of him.

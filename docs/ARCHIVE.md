@@ -4178,3 +4178,41 @@ Author's note: the reduction of the time for self revive in ch1 is only in speci
 
 other thatn that self revival times are the usual
 ```
+
+## dev, 2026-12-10: walked onto the Desert tower top from the left (fixed in events.js newStage)
+```
+Game test
+Wizard: level 2, HP 16 / 28, gold 53, faith 106 / 282
+Belief: 5 (believer), persona pious
+Chapter: Chapter I: The Exile (the shaman)
+Step: hut: The shaman's hut
+Path: C   Persona: pious
+Goal: stand in el_Pantano3
+Progress: 0 / 9 (bar)
+Home: none   Rescuers: none
+Flags on: shrinesClosed, ordersClosed, rescuersLocked
+Walls closed (City, Town, Castle, Tower): yes
+Story log (newest first):
+  22:40:18 path chosen: C
+  22:40:18 step opened: hut (The shaman's hut)
+  22:40:18 step closed: fork1
+  22:40:18 step closed: prologue
+Zone: Desert, stage 7
+Background: el_Desierto7
+On the scene: nothing
+Speed x1
+Loop: {"frozen":0,"frozenFor":0,"simulated":false,"speed":1,"hidden":false,"clocks":[{"name":"watchdog","ms":5000,"dueIn":2467},{"name":"silence","ms":60000,"dueIn":5244},{"name":"event","ms":1500,"dueIn":401}]}; last event getBotin, step 2
+Console (newest first):
+  Takes the bag and finds 17
+  Sees a bag
+  Gezruy is searching...
+  Goes on through the Desert, looking for an inn that needs a hand
+  What is this? He wonders if it still works.
+  He marks the Desert tower on his map.
+  Gezruy climbs the tower to look from the top
+  Gezruy keeps combing the Desert for what his quest asks.
+  Leaves the rune and continues
+  Gezruy does not find any pattern in the rune
+Date: 2026-12-10 22:45
+Author's note: wizard arrived to the top of the tower just by walking from the left, bug, we need to fix it
+```

@@ -685,8 +685,8 @@ function newStage() {
         // a stage he can walk to from here along the author's links (a quest steers it), so the route is not lost;
         // none linked: any other of the zone's stages 1..5 that exist (the Beach has no 5), skipping his
         const own = state.zone.current, origin = own + state.zone.stage;
-        const next = places[origin] ? moves(origin).filter((n) => places[n] && places[n].zone === own && n !== origin
-            && !connectorsBetween(origin, n).some((c) => towerStairFloor(c) >= 0 || gateDoors[c] !== undefined)) : [];      // not through the Tower's stairs or gate: this change of scene has no walk, so it would jump floors
+        const next = places[origin] ? moves(origin).filter((n) => places[n] && places[n].zone === own && n !== origin && !isPortalTop(n)
+            && !connectorsBetween(origin, n).some((c) => towerStairFloor(c) >= 0 || gateDoors[c] !== undefined)) : [];      // not through the Tower's stairs or gate: this change of scene has no walk, so it would jump floors; never onto a portal tower's top either (he goes up only by the climb, travel.js; author 2026-12-10: he walked onto the Desert top from the left)
         const pick = quests.steer(origin, next) || next[Math.floor(looksRandom() * next.length)];
         if (pick) state.zone.stage = Number(pick.match(/\d+$/));
         else if (own === "la_Torre" && places[origin] && moves(origin).length) { /* only gate or stair links lead on (the Tower's exterior): he stays in the scene */ }
