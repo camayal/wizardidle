@@ -33,6 +33,7 @@ import { ROOM_AT, floorOfLayer } from '../data/towerFloors.js';
 import { castleFloorOfLayer } from '../data/castleFloors.js';
 import { showTowerPile, openTowerPile, towerPileClosed, tappedBuilding } from './towerMap.js';
 import { areas } from '../data/areas.js';
+import { feedbackHtml, wireFeedback } from './feedback.js';
 
 let scrollIDContent;
 let scrollClosing = false;
@@ -762,6 +763,7 @@ function updateHelp(){
         (canVibrate() ? switchRow('buzzToggle', 'Vibration') : '') +
         (canWake() ? switchRow('wakeToggle', 'Keep the screen awake') : '') +
         '<div class="setRow buttons"><button class="setBtn" id="exportBtn">Export save</button><button class="setBtn" id="importBtn">Import save</button><button class="setBtn" id="resetBtn">Reset settings</button></div>' +
+        feedbackHtml() +
         (DEV ? switchRow('devToggle', 'Developer panel') : '') +
         '<div class="setRow version">Version ' + version + '</div></div>';
 
@@ -826,6 +828,7 @@ function updateHelp(){
         if (el("wakeToggle")) drawToggle(el("wakeToggle"), su, () => prefs.wake, () => setWake(!prefs.wake));
         if (el("devToggle")) drawToggle(el("devToggle"), su, () => document.body.dataset.devPanel != "off",
             () => document.dispatchEvent(new Event("wizardidle:toggleDevBar")));
+        wireFeedback(updateHelp);
         for (const b of el("settings").querySelectorAll(".setBtn")) b.style.setProperty("--bu", `${ui.em * 0.11}px`);      // not snapped: the label grows smoothly with the text size
         // like the Kill button: the first press opens a small parchment note over the buttons, the same button again does it
         let asked = null;
