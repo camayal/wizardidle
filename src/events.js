@@ -23,7 +23,7 @@ import { counterText } from './ui/scrolls.js';
 import { playExit } from './ui/entrances.js';
 import { beginDiceVisit, enterDiceHouse } from './minigames/diceHouse.js';
 import { tarotVisit } from './tarot.js';
-import { rescuerFind, FIND_SPRITE, rescuerOpen } from './rescuers.js';
+import { rescuerFind, FIND_SPRITE, rescuerOpen, shamanSprite } from './rescuers.js';
 import { artefactFound } from './bossEffects.js';
 import { prismFound } from './spectra.js';
 import { cabinSpot } from './cabin.js';
@@ -36,7 +36,7 @@ import { connectorsBetween, destinations, moves } from './travelGraph.js';
 import { gateDoors, towerStairFloor } from './data/connectors.js';
 import { HOMES } from './homes.js';
 import { walkToCamp, storyScene, isCampStage } from './caravanCamp.js';
-import { elderName, defenceOn, hideProp, homeKind, atHome, homeName, startHomeBuff, flag, noteMet } from './mainQuest.js';
+import { elderName, defenceOn, hideProp, showProp, completeStep, homeKind, atHome, homeName, startHomeBuff, flag, noteMet } from './mainQuest.js';
 import { beliefMoment, isAtheist, isDoubting, shrineChance } from './belief.js';
 import { faithChange } from './faith.js';
 import { ownPrayer } from './milestones.js';
@@ -297,6 +297,13 @@ function exploreEV() {
         npcWalk(who, "in", () => startEvent(meetCaravaner, config.quests.stepTime));
         return;
     }
+    if (quests.meetDue()) {        // Chapter I, Path C: the first time he finds the hut, the shaman steps out to meet him (author, 2026-12-11)
+        showProp('hut');
+        if (!run.simulation) showStage();      // the hut stands behind him before the shaman comes out
+        loadNPC(shamanSprite());
+        print(`<i>${wizardName()} finds the hut by its smoke. The shaman steps out and looks him over</i>`);
+        return startEvent(meetShaman, config.quests.stepTime);
+    }
     if (storyScene(state.zone.current + state.zone.stage)) return exploreOn();      // no board, loot, dice or stranger in the caravan's scenes: he only walks on
     const escort = quests.escorting();      // someone walks behind him: loot or walking on, nothing that stops for a meeting, a game or a view (author, 2026-12-10)
     if (escort) {
@@ -461,6 +468,24 @@ function meetCaravaner() {
         drawWizard();
         nextEvent();
     });
+}
+
+// The shaman at the hut's door (step `hut`): with the letter he hands it over, otherwise the shaman asks him the favour himself; either way the
+// shaman asks for the Swamp's ingredients, for food and a corner to sleep in. Then the step is done (the next, `materials`, is that gathering).
+function meetShaman() {
+    run.multipleEventsCounter += 1;
+    const name = wizardName();
+    if (run.multipleEventsCounter == 1) {
+        if (quests.handLetter()) print(`<i>${name} hands over the letter. The shaman reads it and nods: "So they send me a wizard. Then make yourself useful: bring me bones, hides and reeds from the Swamp, and you will have food and a corner to sleep in"</i>`);
+        else print(`<i>The shaman speaks: "A wizard, alone in the reeds. Do me a favour: bring me bones, hides and reeds from the Swamp's creatures, and you will have food and a corner to sleep in"</i>`);
+        return;
+    }
+    print(`${name} agrees`);
+    stats.count("mainquest.shamanMet");
+    endEvent();
+    clearNPC();
+    completeStep();
+    nextEvent();
 }
 
 // He comes upon the caravan or the shaman (rescuers.js rescuerFind already said the line and took the gold): they stand there, his answer shows, they are left behind.

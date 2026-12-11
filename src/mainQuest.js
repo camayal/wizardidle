@@ -161,7 +161,7 @@ export function mainTick() {
     if (!s) return;
     if (s.explore) { noteZone(); if (exploreDone()) completeStep(); }
     else if (s.enter && state.zone.current === s.enter) completeStep();
-    else if (s.at && state.zone.current + state.zone.stage === s.at) completeStep();
+    else if (s.at && !s.meet && state.zone.current + state.zone.stage === s.at) completeStep();      // a step with `meet` ends with the meeting there (quests.js meetDue)
     else if (s.hunt) { if ((main().count || 0) >= s.hunt.n) completeStep(); }
     else if (s.kills) { const p = mainProgress(); if (p.have >= p.need) completeStep(); }
 }

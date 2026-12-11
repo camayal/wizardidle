@@ -376,6 +376,7 @@ function robesSection() {
         (stats.get('mainquest.hunted') ? line('Hunted for his keep', n(stats.get('mainquest.hunted'))) : '') +
         (stats.get('mainquest.reunited') ? line('Caravaners walked home', n(stats.get('mainquest.reunited'))) : '') +
         (stats.get('mainquest.shamanLetters') ? line('Letters for the shaman', n(stats.get('mainquest.shamanLetters'))) : '') +
+        (stats.get('mainquest.shamanLettersHanded') ? line('Letters handed to the shaman', n(stats.get('mainquest.shamanLettersHanded'))) : '') +
         (stats.get('mainquest.defenceWaves') ? line("Waves beaten at the caravan's camp", n(stats.get('mainquest.defenceWaves'))) : '') +
         (stats.get('mainquest.defenceKills') ? line('Creatures killed defending the camp', n(stats.get('mainquest.defenceKills'))) : '') +
         (stats.get('mainquest.defenceHealed') ? line("Lifted by the caravan's healers", n(stats.get('mainquest.defenceHealed'))) : '') +

@@ -371,7 +371,6 @@ function complete(q, extra = {}) {
     if (q.target.boss === 'etymos' && q.target.report) print(`<i>At the guild he tells what the boss held: ${lc(FRAGMENT_LINE)} The hunters write it down in silence.</i>`);       // the Etymos report (no trophy, docs/plans/ETYMOS.md)
     relicFromQuest();
     if (q.kind === 'escort') logro.set(logro.logro_escort);
-    if (q.target.main && q.target.to === 'shaman') print(`<i>${wizardName()} hands the shaman the letter.</i>`);
     if (q.target.main && q.kind === 'escort') mainEscortDone();      // first: the camp's defence opens, so no queued errand is announced over it
     finish(q, 'done');
 }
@@ -484,6 +483,18 @@ export function startMainEscort(who) {
 // config.shamanLetter.after scenes on the step, each scene change may bring a letter for the shaman: a main delivery with the hut's scene as its target that
 // jumps the queue and steers him there. The step finishes on arrival (mainTick), then the letter is handed over (complete). A lost or cancelled one comes back.
 const LETTER_FROM = ['A herb gatherer on the road', 'A limping trapper', 'A boy with muddy boots', 'An old woman by the path', 'A ferryman from the reeds'];
+// He stands in a `meet` step's scene (the shaman's hut): the meeting is due (events.js exploreEV starts it, and it finishes the step).
+export function meetDue() { const s = mainStep(); return !!s && !!s.meet && here() === s.at && !chapterOpen(); }
+// The shaman's letter he carries (on or waiting), or null; handLetter gives it over: the errand is done. True when he had one.
+const shamanLetter = () => [state.quest, ...qs().queue].find((x) => x && x.target.main && x.target.to === 'shaman') || null;
+export function handLetter() {
+    const q = shamanLetter();
+    if (!q) return false;
+    if (q === state.quest) complete(q);
+    else { qs().queue.splice(qs().queue.indexOf(q), 1); stats.count('quest.done'); stats.count('quest.delivery.done'); }
+    stats.count('mainquest.shamanLettersHanded');
+    return true;
+}
 function mainLetterTick() {
     const s = mainStep();
     if (!s || s.id !== 'hut' || chapterOpen() || [state.quest, ...qs().queue].some((x) => x && x.target.main)) return;
@@ -587,6 +598,7 @@ export function eventPick() {
             return YesOrNot(config.quests.pTravelExplore, 0) ? 2 : 0;
         }
     }
+    if (meetDue()) return 2;        // Chapter I, Path C: he stands at the shaman's hut, the shaman steps out (events.js exploreEV meetShaman)
     if (defenceFight()) return 1;       // the camp is under attack (Chapter I, Path A): the next fight is the next wave, whatever errand he has (it waits)
     if (state.quest && state.quest.phase === 'search' && startPhase(state.quest) === 'travel') state.quest.phase = 'travel';      // a detour took him out of the quest's zone
     if (!state.quest) { if (qs().queue.length) { if (!defending()) promote(); } else wish(); return 0; }       // (a queued errand waits while the camp is under attack)
