@@ -355,9 +355,9 @@ The toolbar is being reorganised; the new first button is **Wizard** (character,
 - **Chapters:** the roman numeral I in the game's gothic font (pixeled_english_fontregular, the scroll titles' font).
 - **Drawn (artist, 2026-12-11):**
   - Portraits a/b/c (hand-drawn busts) rejected, moved to wizardidle-old-ideas/art-options/toolbar/. Author wants a crop of the real sprite, face not redrawn.
-  - toolbar_wizard_t1_d.png: lvl0 sprite crop, head+shoulders 1x (awaiting pick)
-  - toolbar_wizard_t1_e.png: lvl10 sprite crop, head only 2x (awaiting pick)
-  - toolbar_wizard_t1_f.png: lvl10 sprite crop, head+shoulders 1x (awaiting pick)
+  - Option D APPROVED (crop of the real sprite; e, f rejected and moved to art-options/toolbar/).
+  - Every tier is done, in the review drop: toolbar_wizard_<tier>.png for tier 0,10,...,200 (21 files). Each is a crop of img/wizard/poses/lvl<tier>.png, box x9-24 y0-15 at 1x, pasted at 8,9 on the plegariabtn.png frame (inside cleared to 17,17,17). Nothing redrawn. Crowned looks are 140 and 200.
+  - For dev: copy them to img/ui/ (or img/ui/wizard/). The first toolbar button (Wizard) shows toolbar_wizard_<tier>.png for the wizard's current tier/look (same tier key as poses/lvl<tier>.png) and updates when the tier changes.
   - icon_wizard_character_b.png: hat with brim. APPROVED (a, c rejected, moved to art-options/toolbar/)
   - icon_journal_log_a.png: quill. APPROVED
   - icon_journal_chapters_a.png: gothic I. APPROVED
