@@ -67,7 +67,7 @@ This answers "some nights are longer than others": night length follows the smal
 
 The two moons go round in opposite directions (author). Real worlds have moons like that (Neptune's Triton goes backwards). In the sky:
 - **One moon** rises in the east and sets in the west, a little later each night, like ours.
-- **The other moon** goes backwards: it rises in the west and sets in the east, and drifts against the stars the other way.
+- **The small moon** is the fast one that goes backwards (author): it rises in the west and sets in the east, and drifts against the stars the other way. The big moon is the slow one that rises in the east.
 - Because they travel towards each other, **they meet in the sky often**: a visible moment when one passes the other. Each meeting happens with different phases, at a different hour.
 - **Phases** follow each moon's angle to the suns, as with a real moon. When the two suns stand apart, a moon could show a faint second sliver lit by the small sun (optional art detail, later).
 - **Night brightness** follows the moons: both full, a pale silver night (the darkness layer is light); both new, **the dark night** (the darkest; the staff and lamps matter most).
@@ -113,11 +113,15 @@ At night the darkness layer gets soft holes:
 
 ## Rest and the clock
 
+**Today** (dev, 2026-12-11): the event picker sometimes rolls the inn event, and he rests only if his HP is below max (or a delivery's inn turns up). No HP threshold, no timer. In a zone with an inn (la_Ciudad, el_Poblado, el_Desierto) he looks for the inn; anywhere else he camps. An inn or a home heals all the missing HP; a camp heals the missing HP divided by a random 1 to 5 (about half on average).
+
 Decided (author, 2026-12-11): **a rest moves the clock**, under new rules.
-- **Camping happens only late at night** and lasts a few in-game hours. It is never a super-well rest. How much less it gives than an inn is a playtest value, not set here.
-- During the rest's dark fade the clock jumps forward, so he wakes to a later sky (often dawn after a camp).
+- **A night at an inn moves the clock to the next dawn.**
+- **Camping happens only late at night** and lasts a few in-game hours. It is never a super-well rest (today's camp heal already fits: about half the missing HP). The camping branch of the inn event fires only late at night.
+- **Worn out before late night:** he keeps going, healing after fights, and camps when late night comes.
+- During the rest's dark fade the clock jumps forward, so he wakes to a later sky.
 - Dreams already come on rests (completed SLEEP plan); with camping only at night, dreams stay night things.
-- Open: how long an inn rest moves the clock, and what he does when he is worn out before late night (decisions below).
+- Open: what an inn rest does when the inn event rolls by day (decision below).
 - **For later:** wizards get physiological cycles, circadian rhythm included (author). This joins the author's 2026-11-29 20:47 note on eating, fatigue and hobbies.
 
 ## Stats to track
@@ -138,7 +142,7 @@ Dev owns stats and names. Proposed (world = lifetime, wizard = one life):
 2. Sky flags: roofed by rule plus the short list; the night flag on el_bosque8.
 3. Layer 2, the colour overlay, first on two or three scenes (plans/SCENES.md warned that tinting pixel art can muddy it); the author approves in the console, then all scenes.
 4. Layer 3, darkness and light: staff glow by staff state, the lantern without the staff, the "light" hotspot kind, fires, spell flashes.
-5. Rest and the clock: rests move the clock; camping only late at night, a few hours, a lesser rest.
+5. Rest and the clock (events.js inn event, wakeUp): a night at an inn jumps to the next dawn; the camping branch fires only late at night and moves the clock a few hours; the soft-dead line replaced (src/data/awayTexts.js).
 6. The sky model as plain data: the four clocks to sun, small sun and moon positions, phases, night length, rare events. Checked in the play-test tool (how often each rare event comes up).
 7. Layer 1, the sky drawn by code: gradient, sun and small sun, moons, stars, light strength.
 8. The region air layers: tint plus drifting cloud strips (Dueñon first, then Swamp and Tundra).
@@ -156,9 +160,7 @@ Dev owns stats and names. Proposed (world = lifetime, wizard = one life):
 
 ## Questions for dev
 
-Answered 2026-12-11 (Decisions). One new question, for the author to paste:
-
-5. What makes him camp today (low HP, a timer, no inn near), and how much does a camp heal compared with an inn? Camping becomes late-night only and a lesser rest.
+All five answered 2026-12-11 (Decisions).
 
 ## Story gaps found
 
@@ -191,7 +193,7 @@ Answered 2026-12-11 (Decisions). One new question, for the author to paste:
 | 2026-12-11 | Dueñon | Open sky, rancid green by day, murky green-black at night (author) |
 | 2026-12-11 | 1. Clock base | **Play time** (author) |
 | 2026-12-11 | 2. Day length | **A full day within one session.** Start guess 15 real minutes, a config value set in playtests (author) |
-| 2026-12-11 | 3. Soft-dead line | **Replace it with one line that names no time of day** (author). The new line is open below |
+| 2026-12-11 | 3. Soft-dead line | **Replace it with one line that names no time of day** (author). The line is chosen below |
 | 2026-12-11 | 4. Away time | **The sky moves by away time / 108** (author) |
 | 2026-12-11 | 5. Sky flags | **Only "roofed" and "night".** Open is the default; no per-scene override. el_bosque8 is the only painted-night scene, a placeholder: glowing insects only at night, a plain scene by day (author) |
 | 2026-12-11 | 6. Staff light | **The glow follows the staff's state; a dimmer lantern while the seer has the staff (about levels 150-199)** (author) |
@@ -204,4 +206,10 @@ Answered 2026-12-11 (Decisions). One new question, for the author to paste:
 | 2026-12-11 | Dev Q3, camp | `config.home.campDays` = 3; nothing calls campDayPassed() yet (dev) |
 | 2026-12-11 | Dev Q4, roofed | `_in` names, Castle rooms, Tower rooms, la_Cueva, la_Mina, la_Gruta and the healer cabins are roofed by rule; the rest (taverns, dice houses, odd scenes) on one short list (dev) |
 
-Open (asked in this order): 1 the new soft-dead line; 2 inn rest length; 3 worn out before late night; 4 which moon goes backwards.
+| 2026-12-11 | Soft-dead line | **"{name} opens one eye. 'If you are coming,' he whispers, 'come now.'"** Replaces candidate 1 (author) |
+| 2026-12-11 | Inn rest | **A night at an inn moves the clock to the next dawn** (author) |
+| 2026-12-11 | Worn out before late night | **He keeps going, healing after fights, and camps when late night comes** (author) |
+| 2026-12-11 | Backward moon | **The small moon is the fast one that crosses the sky backwards** (author) |
+| 2026-12-11 | Dev Q5, camping today | The inn event is rolled by the event picker; he rests only if HP is below max (or a delivery's inn). Inn zones (la_Ciudad, el_Poblado, el_Desierto) look for the inn, elsewhere he camps. Inn or home heals all missing HP; a camp heals missing HP / random 1-5. With the new rule the camping branch fires only late at night (dev) |
+
+Open: the inn event by day (does he sleep at an inn by day, and until when).
