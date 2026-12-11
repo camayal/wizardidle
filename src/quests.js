@@ -33,7 +33,7 @@ import { secondaryScrollHtml } from './ui/scrollCards.js';
 import { chapterOpen } from './story.js';
 import { storyScene } from './caravanCamp.js';
 import { randomName } from './combat.js';
-import { showProp, defenceFight, flag, mainStep, pushText, completeStep, wallsClosed, mainTick, mainProgress, hasGoal, mainKill } from './mainQuest.js';
+import { showProp, defenceFight, flag, mainStep, pushText, completeStep, wallsClosed, mainTick, mainProgress, hasGoal, mainKill, ingredients, lastWanted } from './mainQuest.js';
 
 const here = () => state.zone.current + state.zone.stage;
 // Someone walks behind him on an escort's road: his walks stay plain (events.js exploreEV: no board, stranger, dice, pier, tarot or rescuer).
@@ -599,6 +599,7 @@ export function eventPick() {
         }
     }
     if (meetDue()) return 2;        // Chapter I, Path C: he stands at the shaman's hut, the shaman steps out (events.js exploreEV meetShaman)
+    if (lastWanted() && YesOrNot(config.shamanLetter.pLast, 0)) { run.forceEnemy = lastWanted(); return 1; }      // Path C's last ingredient: the Divine polypoid turns up more often
     if (defenceFight()) return 1;       // the camp is under attack (Chapter I, Path A): the next fight is the next wave, whatever errand he has (it waits)
     if (state.quest && state.quest.phase === 'search' && startPhase(state.quest) === 'travel') state.quest.phase = 'travel';      // a detour took him out of the quest's zone
     if (!state.quest) { if (qs().queue.length) { if (!defending()) promote(); } else wish(); return 0; }       // (a queued errand waits while the camp is under attack)
@@ -670,7 +671,7 @@ function turnUp(q) {
 
 // What happened in the game: the quest may be done.
 export function onKill(name, boss) {
-    mainKill(!!boss || !!(enemySprites[name] && enemySprites[name].rare));       // a hunt goal of the main quest (Chapter I's Paths B and C); a rare or a boss counts for the Prologue
+    mainKill(!!boss || !!(enemySprites[name] && enemySprites[name].rare), boss ? '' : name);       // a hunt goal of the main quest (Chapter I's Paths B and C); a rare or a boss counts for the Prologue
     const q = state.quest;
     if (q && q.kind === 'hunt' && !boss && state.zone.current === q.target.zone && /^animalejo/.test(name || '')) {       // a creature of the god's hunt
         q.target.count++;
@@ -1073,7 +1074,7 @@ const trophyOf = (q) => {
     return fam === 'el_capricor' ? 'item_trophy_capricor' : PROOFS[fam] ? `proof_${PROOFS[fam]}` : '';
 };
 // What he carries only for a while: the trophy or proof of a finished hunt, until he reports at the guild (the inventory shows it on a different background).
-export const carried = () => [state.quest, ...qs().queue].filter((q) => q && !q.target.handedIn && trophyOf(q)).map((q) => ({ name: `${q.target.boss ? enemyTypes[q.target.boss].name : enemySprites[q.target.enemy].altName}: ${q.target.boss && TROPHIES.includes(q.target.boss) ? 'trophy' : 'proof'} for the guild`, sprite: trophyOf(q) }));
+export const carried = () => [state.quest, ...qs().queue].filter((q) => q && !q.target.handedIn && trophyOf(q)).map((q) => ({ name: `${q.target.boss ? enemyTypes[q.target.boss].name : enemySprites[q.target.enemy].altName}: ${q.target.boss && TROPHIES.includes(q.target.boss) ? 'trophy' : 'proof'} for the guild`, sprite: trophyOf(q) })).concat(ingredients());      // and the shaman's ingredients (Path C)
 const PHASE = { travel: 'on the road', search: 'searching' };
 const ORDER_ICONS = { shrine: 'order_icon_shrine', pilgrimage: 'order_icon_pilgrim', hidden: 'order_icon_hidden', statue: 'order_icon_statue', donation: 'order_icon_donation', donationBig: 'order_icon_donation_big', hunt: 'order_icon_hunt', cleanse: 'order_icon_cleanse', climb: 'order_icon_climb' };   // 30x30 pictures drawn inside the rock of order_plate_*; only the orders in GOD_ORDERS show
 const STATES = (stem) => `style="--n:url(${art(stem + '_normal')});--p:url(${art(stem + '_pressed')});--d:url(${art(stem + '_disabled')})"`;

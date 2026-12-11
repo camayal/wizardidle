@@ -376,6 +376,7 @@ function robesSection() {
         (stats.get('mainquest.hunted') ? line('Hunted for his keep', n(stats.get('mainquest.hunted'))) : '') +
         (stats.get('mainquest.reunited') ? line('Caravaners walked home', n(stats.get('mainquest.reunited'))) : '') +
         (stats.get('mainquest.shamanLetters') ? line('Letters for the shaman', n(stats.get('mainquest.shamanLetters'))) : '') +
+        (stats.get('mainquest.ingredients') ? line('Ingredients gathered for the shaman', n(stats.get('mainquest.ingredients'))) : '') +
         (stats.get('mainquest.shamanLettersHanded') ? line('Letters handed to the shaman', n(stats.get('mainquest.shamanLettersHanded'))) : '') +
         (stats.get('mainquest.defenceWaves') ? line("Waves beaten at the caravan's camp", n(stats.get('mainquest.defenceWaves'))) : '') +
         (stats.get('mainquest.defenceKills') ? line('Creatures killed defending the camp', n(stats.get('mainquest.defenceKills'))) : '') +
@@ -429,6 +430,7 @@ function itemCard(key) {
         if (!a) return '';
         [name, sprite] = [a.name, a.sprite];
         text = kind === 'art' ? a.text || ARTEFACT_TEXT[a.name] || 'Something he found on his travels.'
+            : a.name.endsWith('for the shaman') ? 'An ingredient for the shaman of the Swamp. He carries it until the gathering is done and hands everything over at the hut.'
             : a.name.includes(': trophy') ? 'The trophy of a boss he hunted. He carries it only until he reports at the hunters\' guild, where it is hung on the trophy wall.'
             : 'The proof of a rare he hunted, kept in a small container. He carries it only until he reports at the hunters\' guild, which pays him for it.';
     }

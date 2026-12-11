@@ -178,11 +178,35 @@ export function mainFall() {
     if (s && s.explore) { main().falls = (main().falls || 0) + 1; stats.count('mainquest.prologueFalls'); mainTick(); }
 }
 // A kill (quests.js onKill): a hunt goal counts it when he stands in one of its zones.
-export function mainKill(special) {
+// Chapter I, Path C's gathering (step `materials`, a hunt with `last`; author, 2026-12-11): each kill in the Swamp gives the shaman an ingredient of that creature,
+// carried in the inventory until the step is done (quests.js carried); the last one comes only from the `last` rare (the Divine polypoid), which then turns up
+// more often (quests.js eventPick, lastWanted). [the console line, the inventory name, the picture (the proofs' containers for now)]
+const INGREDIENTS = { baba: ['a lump of slime', 'Slime', 'proof_jar_teal'], polipoide: ["a polyp's tendril", 'Polyp tendril', 'proof_jar_pink'], el_elidoy: ['a scaled hide', 'Scaled hide', 'proof_bag_brown'],
+    el_purbipco: ['a hollow bone', 'Hollow bone', 'proof_box_grey'], la_hidra: ['a hydra scale', 'Hydra scale', 'proof_bottle_violet'] };
+const REEDS = ['a bundle of reeds', 'Reeds', 'proof_bundle_green'];
+const LAST_INGREDIENT = ['the heart of the Divine polypoid', 'Heart of the Divine polypoid', 'proof_vial_blue'];
+export const ingredients = () => main().ingredients || [];
+// The rare sprite the gathering waits for, while he is in its zones (else '').
+export function lastWanted() {
+    const s = mainStep();
+    return s && s.hunt && s.hunt.last && (main().count || 0) >= s.hunt.n - 1 && s.hunt.zones.includes(state.zone.current) ? s.hunt.last : '';
+}
+// An ingredient from the creature `name` (sprite): false when it does not count (only the last rare does at the end).
+function gather(s, name) {
+    const last = (main().count || 0) >= s.hunt.n - 1;
+    if (last && name !== s.hunt.last) return false;
+    const [line, item, sprite] = last ? LAST_INGREDIENT : INGREDIENTS[(name || '').replace(/\d+$/, '')] || REEDS;
+    (main().ingredients = main().ingredients || []).push({ name: `${item} for the shaman`, sprite });
+    print(`<i>${wizardName()} takes ${line} for the shaman</i>`);
+    stats.count('mainquest.ingredients');
+    if (!last && (main().count || 0) + 1 === s.hunt.n - 1) print(`<i>One thing more, the shaman said: the heart of the Divine polypoid, the rarest creature of the Swamp.</i>`);
+    return true;
+}
+export function mainKill(special, name) {
     const s = mainStep();
     if (s && s.explore && special) { main().specials = (main().specials || 0) + 1; stats.count('mainquest.prologueSpecials'); mainTick(); }       // a rare or a boss: the Prologue counts it
     if (s && s.defend) defenceKill(s);
-    if (s && s.hunt && s.hunt.zones.includes(state.zone.current)) { main().count = (main().count || 0) + 1; stats.count('mainquest.hunted'); mainTick(); }
+    if (s && s.hunt && s.hunt.zones.includes(state.zone.current) && (!s.hunt.last || gather(s, name))) { main().count = (main().count || 0) + 1; stats.count('mainquest.hunted'); mainTick(); }
 }
 // Fork 1 is decided by his personality, no player sign (decision 3): greedy takes the road (A, the caravan), curious the wilderness (B, the old shelter),
 // pious the shaman (C). The pairing is a placeholder (the author's call). Read straight from state.quests: no import of quests.js (it imports this file).
@@ -206,6 +230,7 @@ export function completeStep(pick) {
         if (d.camp) setCamp(d.camp);       // the caravan's camp is pitched beside where it was won, and its map mark follows it from now on
         if (d.say) print(`<i>${d.say.replaceAll('{name}', wizardName())}</i>`);
     }
+    if (cur.hunt && cur.hunt.last) delete main().ingredients;      // the shaman's ingredients are handed over
     if (cur.unlock) unlockRescuer(cur.unlock);
     if (cur.id == 'devotion') openChapterTwo();      // Chapter II's scroll: he has just prayed at your shrine
     stats.count('mainquest.steps');
