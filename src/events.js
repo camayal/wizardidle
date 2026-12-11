@@ -419,8 +419,19 @@ const FAREWELL_SPRITES = ['rescuer_pagan_elder', 'rescuer_pagan_singer', 'rescue
 function campFarewellEV() {
     const name = wizardName();
     caravanFarewell(FAREWELL_SPRITES, () => {
-        print(`<i>${elderName()}, the elder, thanks ${name} and offers his humble wagon as a home.</i>`);      // the only line after the defence, once the caravaners stand in place (author, 2026-12-10)
-    }, () => { hideProp('wagonAttack'); showStage(); }, () => nextEvent());
+        print(`<i>${elderName()}, the elder, thanks ${name} for saving the caravan.</i>`);      // the first of two lines, once the caravaners stand in place (author, 2026-12-10)
+    }, () => { hideProp('wagonAttack'); showStage(); }, () => nextEvent(), (next) => {
+        // the night in the camp (author, 2026-12-10, a climax for the path): he sleeps by their fire, a dream of the caravan, and at dawn the elder's offer
+        stats.count('mainquest.campNight');
+        run.storyDream = 'caravan';
+        const dream = pickDream();
+        spell("spellSleep_24", true);
+        if (dream) print(fx('Dream', `${name} dreams: ${markup(dream.lines.join(" "), { name })}`), false, false, 'dreams');
+        sleepInDark(dream, () => {
+            print(`<i>At dawn, ${elderName()} offers ${name} a place in the caravan, and his humble wagon as a home.</i>`);
+            next();
+        }, () => drawWizard());
+    });
 }
 
 // The lost caravaner (Chapter I, path A): he says he lost his caravan, the wizard takes him; the escort quest starts and he walks behind the wizard.

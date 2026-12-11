@@ -1225,8 +1225,9 @@ function escortJoin(npc, done) {
 // The camp's farewell (events.js campFarewellEV, the end of the defence): the caravaners walk in from the right to the wizard, `onThanks` says what they say (console),
 // they stand a moment, then he walks out to the left (the way the camp's scenes are left) and `changeScene` runs as the screen fades; `done` when he is back in.
 // The wagons stay in the scene the whole time (it is only changed in the fade). Not drawn (simulation, page in the background): the lines, the change, done.
-function caravanFarewell(sprites, onThanks, changeScene, done) {
-    if (run.simulation || !document.hasFocus()) { onThanks(); changeScene(); return done && done(); }
+// night (optional): what happens between the thanks and the walk off (the camp's night: events.js campFarewellEV), called with the step that goes on.
+function caravanFarewell(sprites, onThanks, changeScene, done, night = (next) => next()) {
+    if (run.simulation || !document.hasFocus()) { onThanks(); return night(() => { changeScene(); if (done) done(); }); }
     clearBubble();
     loop.freezeGame();
     const imgs = sprites.map((n) => { const i = new Image(); i.src = art(n); return i; });
@@ -1246,7 +1247,7 @@ function caravanFarewell(sprites, onThanks, changeScene, done) {
             loop.stop("npcWalk");
             loop.thawGame();
             onThanks();
-            setTimeout(() => walkLeftThroughScene(() => { clearNPC(); changeScene(); }, done), 3500);
+            setTimeout(() => night(() => setTimeout(() => walkLeftThroughScene(() => { clearNPC(); changeScene(); }, done), 3500)), 3500);
         }, 100);
     };
     let left = imgs.length;

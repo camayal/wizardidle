@@ -46,7 +46,7 @@ export function pickDream() {
         const kind = run.storyDream;
         run.storyDream = "";
         stats.count("dream.story");
-        pool = kind == "fall" ? { healer: "fallHealer", rescuer: "fallRescuer" }[run.fallBy] || "fallAlone" : "chap";
+        pool = kind == "fall" ? { healer: "fallHealer", rescuer: "fallRescuer" }[run.fallBy] || "fallAlone" : kind == "caravan" ? "caravan" : "chap";      // caravan: the night in the camp after the defence (events.js campFarewellEV)
     } else if (run.godDream) {         // the god's touch on a scene spot (src/nudge.js): tonight is a nightmare, whatever the odds
         const doubting = ["doubter", "atheist"].includes(beliefLevel());
         nightmare = run.godDream === "nightmare";

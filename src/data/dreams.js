@@ -3,7 +3,7 @@
 // marks a belief dream (it moves belief by his level's weight, config.belief.weights.dream*).
 // Pools: light (Devout, Believer), call (Doubter, Atheist), night (nightmares), fallHealer,
 // fallRescuer, fallAlone (first rest after a fall, by who got him up), chap (general chapter
-// dreams), echo (only after an erasure). Ids are stable: the shuffle bags save them.
+// dreams), caravan (the night in the caravan camp after the defence), echo (only after an erasure). Ids are stable: the shuffle bags save them.
 
 export const dreams = {
     light: [
@@ -59,6 +59,11 @@ export const dreams = {
     fallRescuer: [
         { id: "fall.cart", lines: ["Cart wheels, and strangers arguing over his weight.", "One of them tucks a blanket under his chin."] },
         { id: "fall.ribs", lines: ["A rough voice counts his ribs out loud.", "All there. All there."] },
+    ],
+    caravan: [      // the night in the caravan's camp after the defence (Chapter I, Path A: events.js campFarewellEV)
+        { id: "caravan.road", lines: ["The wagons roll on through tall grass under a sky full of stars.", "Someone has saved him the seat beside the driver."] },
+        { id: "caravan.song", lines: ["The singer's song goes round the fire,", "and on the last verse it has his name in it."] },
+        { id: "caravan.bread", lines: ["Warm bread passed from hand to hand.", "When it reaches him, there is still the biggest piece."] },
     ],
     fallAlone: [
         { id: "fall.light", lines: ["He crawls toward a light that keeps its distance.", "He wakes where he fell."] },
