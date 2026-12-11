@@ -748,11 +748,13 @@ function cardCombat(){
 
 
 // A random fantasy name for an enemy; the two sacred wizards always keep their first one.
-function randomName() {
+// People met on the road use it too (quests.js meetPerson): `female` true or false says the form, and the enemy of the last fight is left out.
+function randomName(female) {
+    const person = typeof female == "boolean";
     let name = pickRandomItem("B,C,D,F,G,H,J,K,L,M,N,P,Q,R,S,T,V,W,X,Y,Z,Sh,Kh,Th,Br,Tr,Mr,Zr,Xh,Sj,Cr,Kr,Yh,A,E,I,O,U");
     name += pickRandomItem("A,E,I,O,U").toLowerCase();
     name += pickRandomItem("B,C,D,F,G,H,J,K,L,M,N,P,Q,R,S,T,V,W,X,Y,Z,Ss,Kh,Th,Br,Tr,Mr,Zr,Xh,Sj,Cr,Kr,Yh").toLowerCase();
-    if(fight.enemyAndNumber.match("amazona") || fight.enemyAndNumber.match("guerrera") || fight.enemyAndNumber.match("hechicera") || fight.enemyAndNumber.match("pilla")){//feminice name
+    if(person ? female : fight.enemyAndNumber.match("amazona") || fight.enemyAndNumber.match("guerrera") || fight.enemyAndNumber.match("hechicera") || fight.enemyAndNumber.match("pilla")){//feminice name
         name += pickRandomItem("A,E,I").toLowerCase();
         name += pickRandomItem("A,E,I,B,C,D,F,G,H,J,K,L,M,N,P,S,V,W,X,Y,Z,Ss,Kh,Th,Xh,Sj,Yh,'").toLowerCase();
         name += pickRandomItem("E,I,A,,,,,,,,,,").toLowerCase();
@@ -767,7 +769,7 @@ function randomName() {
     };
 
     //avoid rename the two sacred
-    if(fight.enemyAndNumber == "el_hechicero10" || fight.enemyAndNumber == "la_hechicera7" ){
+    if(!person && (fight.enemyAndNumber == "el_hechicero10" || fight.enemyAndNumber == "la_hechicera7")){
         if(!state.sacredNames[fight.enemyAndNumber]){
             state.sacredNames[fight.enemyAndNumber] = name;
         }else{

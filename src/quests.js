@@ -32,6 +32,7 @@ import { activatePortal, portalOn } from './secretRoutes.js';
 import { secondaryScrollHtml } from './ui/scrollCards.js';
 import { chapterOpen } from './story.js';
 import { storyScene } from './caravanCamp.js';
+import { randomName } from './combat.js';
 import { showProp, defenceFight, flag, mainStep, pushText, completeStep, wallsClosed, mainTick, mainProgress, hasGoal, mainKill } from './mainQuest.js';
 
 const here = () => state.zone.current + state.zone.stage;
@@ -56,13 +57,12 @@ export const SAFE_ZONES = ['la_Ciudad', 'el_Poblado', 'la_Pradera', 'el_Bosque',
 // The god knows every name (author, 2026-12-10): each person met on the road gets a name and is called by it, never "the stranger". The first sight
 // says what he looks like (a word by his sprite, or a word for a traveller). run.person is the one on the scene now; an escort keeps his in target.name.
 const FEMALE = new Set(['stranger_woman', 'stranger_oldwoman', 'stranger_dancer']);
-const NAMES_M = 'Ramon,Tomas,Anselm,Bruno,Darin,Edric,Fabian,Goran,Hugo,Ivo,Jorund,Lucan,Marek,Nilo,Osric,Pavel,Rurik,Silas,Teodor,Ulric,Vasco,Wendel,Aldo,Benito,Ciro';
-const NAMES_F = 'Alma,Brisa,Carmen,Dalia,Elvira,Greta,Ines,Liora,Marta,Nadia,Olga,Petra,Rosa,Sela,Tamsin,Vera,Lucia,Ofelia';
 const LOOKS = { stranger_merchant: 'merchant', stranger_farmer: 'farmer', stranger_hunter: 'hunter', stranger_pilgrim: 'pilgrim', stranger_oldwoman: 'old woman', stranger_porter: 'porter', stranger_beggar: 'beggar', stranger_jester: 'jester', stranger_wildman: 'wild man', stranger_dancer: 'dancer', stranger_brawler: 'brawler', stranger_lad: 'lad', stranger_urchin: 'urchin' };
 const WAYFARER = 'traveller,wayfarer,wanderer,passer-by';
 export function meetPerson(sprite) {
     const f = FEMALE.has(sprite);
-    run.person = { sprite, name: pickRandomItem(f ? NAMES_F : NAMES_M), word: LOOKS[sprite] && Math.random() < 0.6 ? LOOKS[sprite] : pickRandomItem(WAYFARER), he: f ? 'she' : 'he', him: f ? 'her' : 'him', his: f ? 'her' : 'his' };
+    run.person = { sprite, name: randomName(f),      // the game's own name engine (combat.js), as enemies and wizards
+        word: LOOKS[sprite] && Math.random() < 0.6 ? LOOKS[sprite] : pickRandomItem(WAYFARER), he: f ? 'she' : 'he', him: f ? 'her' : 'him', his: f ? 'her' : 'his' };
     return run.person;
 }
 // The person on the scene now (a reload in the middle of a meeting gets a new name for the same face).
