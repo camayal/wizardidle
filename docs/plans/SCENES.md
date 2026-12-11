@@ -20,5 +20,5 @@ The world is **fixed places marked in the travel graph** (recognisable scenes wi
 1. **How many floor and prop variants per terrain** (art cost against variety; the author decides per region).
 2. **Rare filling scenes:** can a filling scene come in a rare variant? The 2026-11-13 decision for rare variants still fits if yes: a soft console line the first time (*"{name} has never seen the Forest like this"*), a stat (`explore.rareScenes`, per world) and a few achievements (first rare scene, all of a zone's).
 3. **Off-road legs:** they still use placeholder floors. Do they get real art, or stay plain?
-4. **Light and weather** (not built): day, dusk and night as a tint from the game clock, not real time (none underground); weather per zone (rain in the Forest and Swamp, snow in the Tundra, sand in the Desert and Dunes, ash near the Volcano; none in the Heidan or underground). Test a night tint on two or three scenes first: tinting pixel art can muddy the palette.
+4. **Light and weather:** moved to plans/DAYNIGHT.md (day clock, sky, region air, weather, light sources).
 5. **Fog on the maps** (scene by scene or zone by zone): see docs/ideas/world.md and the MAPS.md "Left to do" list.

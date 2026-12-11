@@ -4223,3 +4223,49 @@ Author's note: we need something that triger find the shamman hut, even in 1000x
 
 additionally, there is only one of the random shammans per wizard you pick one and htat is the one forever. we have several sprites
 ```
+
+## Day, night and weather (cut from thinker-notes 2026-12-11, now in docs/plans/DAYNIGHT.md)
+
+```
+Date: 2026-11-29 11:04
+Author's note: BIG feature, let [[wt to coordinate, weather, day and night.
+
+1. remove all sky and make it transparent
+2. artist create a underlay that is the sky, the sky is the same but some scenes enviroments can change the hue (swamp, tundra, etc.) 
+3. create a sun with minisun and 2 moons rotation cycle. despite it is 2 suns, they are link smaller sun rotate around bigger sun. two moons need something astronomically accurate., for example some nights are longer thatn others????
+
+day and night need to be implemented, perhaps a over over layer can achieve this, think about from code perspective
+light sources need to be reimagine, perhaps at night staff produce constant light for the wizard
+
+then weather, simple like:
+rain
+cloudy sky
+clear sky
+snow in the tundra
+blizzard n the tundra
+sand storms
+high and low tide
+
+for this first phase those are only decoration, in future develoment sessions we need to make this influential
+```
+
+```
+Date: 2026-12-11 (dev, from the author's chat): day and night, the code side
+Goes with the author's note of 2026-11-29 11:04 above (weather, day and night). The author asked dev for the methods; this is the agreed layering. The design decisions are thinker's.
+
+Layers (all three, from back to front):
+1. Sky layer (behind every outdoor scene): a canvas under esceneCanvas. It draws the gradient by time of day, the sun with its small sun, the two moons, stars, and weather clouds. Each region has its own hue. Dueñon has an open sky, but its sky must stay rancid and greenish (putrid air) by day and murky green-black by night (author, 2026-12-11).
+2. Colour overlay (over the scene and the sprites, under the spells): a multiply tint that follows the time (dawn warm, noon none, dusk orange, night dark blue). Interiors (caves, Castle and Tower rooms, cabins, _in scenes) are flagged and skip it. It works on all 424 scenes with no art.
+3. Light sources: at night a darkness layer with soft holes cut out around the staff (a steady glow around the wizard, the author's idea) and around lamps and windows, marked as a new "light" hotspot kind (src/data/hotspots.js).
+
+Sky cut (art): the painted skies become transparent so layer 1 shows through. About 180 scenes clearly show sky, up to 250 with gaps (interiors need none). The artist's script wizardidle-review/_art_scripts/sky_cut.py cut a pilot of 5 (la_pradera1, el_bosque1, la_tundra4, la_ciudad2, la_playa1) with no hand fixes. 70.5k tokens for those 5, about 5k per extra scene; whole set estimated 0.9-1.2M tokens (0.45M at best, 1.6M at worst), in batches of about 25. Open art points: a bluish fringe where the old sky met the land (the artist is fixing it in the script); Tundra haze is nearly opaque (reads as a white band at night); the sea in Beach scenes is painted for daytime and needs the tint; thin-sky scenes (el_bosque1, la_ciudad2) may skip the cut. A Dueñon pilot (cut scene + green day and night sky samples) is in progress.
+Order dev suggests: layers 2 and 3 first (no art), then the sky cut and layer 1 region by region. An uncut scene still works with 2 and 3.
+
+For thinker to decide (as options for the author):
+- Length of a game day; real clock or play time; what happens while the player is away (src/away.js).
+- The sun and small sun and the two moons: cycle lengths, phases, longer and shorter nights (author's question).
+- Weather list (rain, cloudy, clear, snow and blizzard in the Tundra, sandstorms, tides): how it is picked per region and how long it lasts. Decoration only in this first phase (author).
+- Whether night changes play now or later (author: later).
+- The caravan camp moves every config.home.campDays days through campDayPassed() (src/caravanCamp.js); it is waiting for this day clock.
+- Stats to track (days passed, nights seen, weather seen...).
+```

@@ -163,30 +163,6 @@ Author's note: i want a big change with tundra and wizard towwer regions. that s
 
 
 ```
-Date: 2026-11-29 11:04
-Author's note: BIG feature, let [[wt to coordinate, weather, day and night.
-
-1. remove all sky and make it transparent
-2. artist create a underlay that is the sky, the sky is the same but some scenes enviroments can change the hue (swamp, tundra, etc.) 
-3. create a sun with minisun and 2 moons rotation cycle. despite it is 2 suns, they are link smaller sun rotate around bigger sun. two moons need something astronomically accurate., for example some nights are longer thatn others????
-
-day and night need to be implemented, perhaps a over over layer can achieve this, think about from code perspective
-light sources need to be reimagine, perhaps at night staff produce constant light for the wizard
-
-then weather, simple like:
-rain
-cloudy sky
-clear sky
-snow in the tundra
-blizzard n the tundra
-sand storms
-high and low tide
-
-for this first phase those are only decoration, in future develoment sessions we need to make this influential
-```
-
-
-```
 Date: 2026-11-27 10:36
 Author's note: for [[wt  when wizard got a top level when he is king again game play can change, small enemies can fly away, also he will be a little more in his tower, we need a dice house in the tower, the enemy is a magic entity that play games. his quest are only get rares and get bosses. but instead of he traverl to get the quest, hunters go to the tower to ask him it.
 
@@ -224,13 +200,10 @@ Author's note: i think we need to create a battery of god spells, and instead of
 ```
 
 
-
-
 ```
 Date: 2026-12-07 07:05
 Author's note: we need to balance the xp gained for multiple factors, for example hunting quest usually make wizard to go 2 levels, also  in 3 hours he cnan reach 41 levels. considering that probably we will separate  levels from quest progress we can try to balance this better
 ```
-
 
 
 ```
@@ -277,7 +250,6 @@ Rest or hobby (fishing, gather ingredients, gambling, studying, etc)
 ```
 
 
-
 ```
 Date: 2026-11-29 20:55
 Author's note: In order to fit better with some modifications we have in the game, I think it is imperative to have an Alchemist hut in the swamp; this would be a merchant, quest giver, and also an inn.
@@ -301,15 +273,10 @@ Author's note: when Midas is defeated we need to add the event when enters in th
 ```
 
 
-
-
-
-
 ```
 Date: 2026-12-03 (dev, from the author's chat)
 Full right-to-left (for [[wt first, then dev): make walks, battles, events, everything work both ways, so the Tower can be walked clockwise and anticlockwise and trips east to west or north to south get their own scenes. Today only crossings (walkAcross dir -1, mirror) and crossing fights (setFacing) go right to left; plain moves (walkThroughScene), events, shrines, inns, entrances and normal fights are left to right. Needs a trip heading (ui.heading, from map position or Tower room order) that picks the exit side, the entry side and the mirrored fight spot.
 ```
-
 
 
 ```
@@ -324,4 +291,5 @@ options can be simple lines of text, bold when the stat is shown
 Date: 2026-12-06 15:32
 Author's note: develop quest regarding the dog, checknotes
 ```
+
 
