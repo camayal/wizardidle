@@ -1,4 +1,5 @@
 - Chapter I, Path A: the caravan's scene is kept for the story (no random events, errands, walks or enemies in it during the escort and defence, nor at the camp once it is home); the attackers are now raiders (shorties), the step text greets the wizard by name, and no new errand starts while the camp is under attack. The farewell uses the caravan's own rescue sprites.
+- Fixed: a brand new wizard could be rescued by the caravan (or the shaman) during the Prologue. They now start locked from the very first moment, not only after Fork 1, so a new wizard gets up alone (or with your touch) until he has helped them or finished their path. While no one can lift him, he is also safe from dying for good while you are away, as intended.
 # Changelog
 - Chapter I, Path A: the caravaners walk up to thank him more slowly; the night in the camp now counts as a night at home: a full rest and the hearth buff (more XP and harder blows for a while), said in the dawn line.
 - Chapter I, Path A: while he walks the lost caravaner to the camp, events come in the normal mix (fights, loot, the rest) instead of mostly walking on; his walks still head to the camp.
