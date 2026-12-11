@@ -151,8 +151,8 @@ function stepProgress(s) {
     if (!s || !s.kills) return null;
     return { have: Math.max(0, (stats.get(s.kills.stat) || 0) - (main().base || 0)), need: config.rampage.count };
 }
-// Chapter I's caravan (reunite, defend) and shaman (hut, materials) quests: a fall is quickly lifted (combat.js scheduleSelfRevive waits config.rescuer.quickMs). Path B and the rest keep the usual wait.
-export const quickRevive = () => { const s = mainStep(); return !!s && ['reunite', 'defend', 'hut', 'materials'].includes(s.id); };
+// Chapter I's quick self-revive, only during the caravan's escort (A: reunite), the camp's defence waves (A: defend) and the shaman's gathering (C: materials): a fall is quickly lifted (combat.js scheduleSelfRevive waits config.rescuer.quickMs). Travelling to the hut, Path B and the rest keep the usual wait.
+export const quickRevive = () => { const s = mainStep(); return !!s && ['reunite', 'defend', 'materials'].includes(s.id); };
 export const hasGoal = (s) => !!(s.escort || s.defend || s.explore || s.enter || s.at || s.hunt || s.kills || s.shrine);      // a step with a goal has no push button
 // Called on each scene step (quests.js onStep): a step with a goal finishes itself when the goal is met.
 export function mainTick() {

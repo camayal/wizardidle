@@ -4167,3 +4167,14 @@ Author's note: the ach of ch1 path a should be given after the rest
 Date: 2026-12-10 22:26
 Author's note: when escorting if the wizard walks right to left when he stops, the scourted need to move to behind the wizard, now he just stands infront.
 ```
+
+## dev, 2026-12-10: Ch1 quick self-revive only in escort, defence, gathering
+```
+Date: 2026-12-10 22:44
+Author's note: the reduction of the time for self revive in ch1 is only in specific moments:
+1. when escoutr in path a
+2. when wave of enemies in path a
+3, while gattering material in  path c
+
+other thatn that self revival times are the usual
+```

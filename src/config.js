@@ -96,7 +96,7 @@ export const config = {
         thanksShare: 0.05,         // the wizard leaves the pagan caravan this share of his gold when it has saved him (placeholder, at least 1 when he has any)
         pFind: 0.03,               // per explore event, with the rescuers locked (main quest): he meets the caravan or the shaman's hut (placeholder, playtest)
         findShare: 0.1, findMin: 20,    // what helping them costs: this share of his gold, at least findMin (placeholders)
-        quickMs: 4000,             // PLACEHOLDER: while the caravan's (A: reunite, defend) or the shaman's (C: hut, materials) Chapter I quests are on, he gets up after this long instead of selfrevivetime (mainQuest.js quickRevive)
+        quickMs: 4000,             // PLACEHOLDER: while the caravan's (A: reunite, defend) or the shaman's gathering (C: materials) Chapter I steps are on, he gets up after this long instead of selfrevivetime (mainQuest.js quickRevive)
         atheistMs: 60000,          // an Atheist is rescued sooner (the others wait selfrevivetime, 2 minutes)
     },
     milestone: {

@@ -175,16 +175,6 @@ Author's note: the leak to entering the town during ch1 still exists
 ```
 
 ```
-Date: 2026-12-10 22:44
-Author's note: the reduction of the time for self revive in ch1 is only in specific moments:
-1. when escoutr in path a
-2. when wave of enemies in path a
-3, while gattering material in  path c
-
-other thatn that self revival times are the usual
-```
-
-```
 Game test
 Wizard: level 2, HP 16 / 28, gold 53, faith 106 / 282
 Belief: 5 (believer), persona pious
