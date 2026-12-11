@@ -227,7 +227,7 @@ export function pushStep() {
 // quests.js eventPick (defenceFight). All waves beaten: the step finishes (the camp is his home, the caravan unlocks). A fall in the camp: the camp is lost and he takes Path B.
 const inDefenceScene = (s) => state.zone.current + state.zone.stage === s.defend.scene;
 function startDefence(d) {
-    const humans = zones[d.zone].enemies.split(',').filter((f) => enemyTypes[f.toLowerCase()] && enemyTypes[f.toLowerCase()].humanoid);      // the attackers are humanoids (the Prairie's: shorties)
+    const humans = d.family ? [d.family] : zones[d.zone].enemies.split(',').filter((f) => enemyTypes[f.toLowerCase()] && enemyTypes[f.toLowerCase()].humanoid);      // the attackers: the step's family (rogues, el_pillo: author 2026-12-10), else the zone's humanoids
     const family = pickRandomItem((humans.length ? humans : zones[d.zone].enemies.split(',')).join(',')).toLowerCase();
     const sprites = Object.keys(enemySprites).filter((k) => k.replace(/\d+$/, '') === family && !enemySprites[k].rare && !/^animalejo(2[7-9]|3[0-2])$/.test(k));
     main().def = { species: family, sprites, waves: d.waves, wave: 0, inWave: 0, killed: 0, announced: false };      // one species, its looks varied fight by fight (author, 2026-12-10)

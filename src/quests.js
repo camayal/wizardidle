@@ -51,6 +51,23 @@ export const HIDDEN_SHRINE_ZONE = 'el_Volcan';
 export const BOARD_ZONES = ['la_Ciudad'];
 // Random humans met on the road in the safe areas (very rare): a merchant or an old man with a job (sprites from img/story).
 export const SAFE_ZONES = ['la_Ciudad', 'el_Poblado', 'la_Pradera', 'el_Bosque', 'el_Desierto', 'las_Dunas'];
+// The god knows every name (author, 2026-12-10): each person met on the road gets a name and is called by it, never "the stranger". The first sight
+// says what he looks like (a word by his sprite, or a word for a traveller). run.person is the one on the scene now; an escort keeps his in target.name.
+const FEMALE = new Set(['stranger_woman', 'stranger_oldwoman', 'stranger_dancer']);
+const NAMES_M = 'Ramon,Tomas,Anselm,Bruno,Darin,Edric,Fabian,Goran,Hugo,Ivo,Jorund,Lucan,Marek,Nilo,Osric,Pavel,Rurik,Silas,Teodor,Ulric,Vasco,Wendel,Aldo,Benito,Ciro';
+const NAMES_F = 'Alma,Brisa,Carmen,Dalia,Elvira,Greta,Ines,Liora,Marta,Nadia,Olga,Petra,Rosa,Sela,Tamsin,Vera,Lucia,Ofelia';
+const LOOKS = { stranger_merchant: 'merchant', stranger_farmer: 'farmer', stranger_hunter: 'hunter', stranger_pilgrim: 'pilgrim', stranger_oldwoman: 'old woman', stranger_porter: 'porter', stranger_beggar: 'beggar', stranger_jester: 'jester', stranger_wildman: 'wild man', stranger_dancer: 'dancer', stranger_brawler: 'brawler', stranger_lad: 'lad', stranger_urchin: 'urchin' };
+const WAYFARER = 'traveller,wayfarer,wanderer,passer-by';
+export function meetPerson(sprite) {
+    const f = FEMALE.has(sprite);
+    run.person = { sprite, name: pickRandomItem(f ? NAMES_F : NAMES_M), word: LOOKS[sprite] && Math.random() < 0.6 ? LOOKS[sprite] : pickRandomItem(WAYFARER), he: f ? 'she' : 'he', him: f ? 'her' : 'him', his: f ? 'her' : 'his' };
+    return run.person;
+}
+// The person on the scene now (a reload in the middle of a meeting gets a new name for the same face).
+export const person = () => (run.person && run.person.sprite === state.npc) ? run.person : meetPerson(state.npc);
+const aWord = (w) => (/^[aeiou]/.test(w) ? 'an ' : 'a ') + w;
+export const firstSight = (p) => `${p.name}, ${aWord(p.word)}`;
+
 export const HUMANS = 'stranger_merchant,stranger_farmer,stranger_hunter,stranger_pilgrim,stranger_woman,stranger_oldwoman,stranger_traveller,stranger_urchin,stranger_porter,stranger_beggar,stranger_jester,stranger_wildman,stranger_dancer,stranger_brawler,stranger_lad';     // road strangers (img/story); the old man (viejo) stays in the Dunes inn
 export const POST_ZONES = () => ['la_Pradera', 'el_Bosque', 'la_Gruta', 'la_Mina', 'el_Pantano', 'las_Dunas', 'la_Cueva', 'la_Tundra'].filter(hasStages);
 
@@ -132,15 +149,17 @@ const MAKERS = {
         const toStranger = YesOrNot(config.quests.pDeliverStranger, 0);
         const z = pickRandomItem((toStranger ? SAFE_ZONES : INN_ZONES()).filter((x) => x !== state.zone.current && hasStages(x)).join(','));
         if (!z) return null;
-        return toStranger ? base('delivery', giver, `Carry a parcel to a stranger waiting in the ${zoneName(z)}`, { zone: z, to: 'stranger' }, 'gold')
+        return toStranger ? base('delivery', giver, `Carry a parcel to a traveller waiting in the ${zoneName(z)}`, { zone: z, to: 'stranger' }, 'gold')
             : base('delivery', giver, `Deliver a parcel to the inn of the ${zoneName(z)}`, { zone: z, to: 'host' }, 'gold');
     },
     // An escort (author, 2026-12-09): someone walks behind him to a safe place (src/companion.js draws them). Done on arrival in the zone; lost if he falls on the way.
     escort(giver) {
         const z = pickRandomItem(SAFE_ZONES.filter((x) => x !== state.zone.current && hasStages(x)).join(','));
         if (!z) return null;
-        const who = giver === 'human' && HUMANS.split(',').includes(state.npc) ? state.npc : pickRandomItem(HUMANS);       // the stranger who asks walks with him himself
-        return base('escort', giver, `Escort a traveller to the ${zoneName(z)}`, { zone: z, who }, 'gold');
+        const asks = giver === 'human' && HUMANS.split(',').includes(state.npc);
+        const who = asks ? state.npc : pickRandomItem(HUMANS);       // the person who asks walks with him himself
+        const name = asks ? person().name : meetPerson(who).name;
+        return base('escort', giver, `Escort ${name} to the ${zoneName(z)}`, { zone: z, who, name }, 'gold');
     },
     // Looking for work: he only goes to the inns to ask (the board and the posts he finds by chance on his way, never on purpose).
     seek(giver) {
@@ -450,11 +469,12 @@ export function mainCaravanerDue() {
     return !!s && s.id === 'reunite' && !chapterOpen() && ![state.quest, ...qs().queue].some((x) => x && x.target.main);
 }
 export function startMainEscort(who) {
-    const q = base('escort', 'main', 'Walk a lost caravaner back to his caravan', { zone: 'la_Pradera', scene: 'la_Pradera4', who: HUMANS.split(',').includes(who) ? who : pickRandomItem(HUMANS), main: true }, 'gold');
+    who = HUMANS.split(',').includes(who) ? who : pickRandomItem(HUMANS);
+    const name = run.person && run.person.sprite === who ? run.person.name : meetPerson(who).name;
+    const q = base('escort', 'main', `Walk ${name} back to the caravan`, { zone: 'la_Pradera', scene: 'la_Pradera4', who, name, main: true }, 'gold');
     offer(q, { secret: true });
     showProp('wagonAttack');      // the wagons already stand in the camp's scene when he walks in (the picture is only the scenery)
     stats.count('mainquest.escortStarted');
-    print(`<i>The stranger has lost his caravan. ${wizardName()} will take him back to the camp.</i>`);
 }
 function mainEscortDone() {
     completeStep('A');      // the step unlocks the caravan (data/mainSteps.js)
@@ -664,7 +684,7 @@ export function onKill(name, boss) {
 export function onFall(name, boss) {
     const q = state.quest;
     if (q && q.kind === 'escort' && !q.target.main) {       // he fell with someone in his care: the escort is lost (a main quest escort is not lost: to discuss with the author)
-        print(`<i>${wizardName()} fell and the traveller he was escorting is gone. The escort is lost.</i>`);
+        print(`<i>${wizardName()} fell and ${q.target.name || 'the traveller he was escorting'} is gone. The escort is lost.</i>`);
         finish(q, 'failed');
         return;
     }
@@ -841,7 +861,7 @@ export function beginOffer(giver) {
     const name = wizardName();
     const tell = briefOf(q), pic = ` <img src='${art('scroll_' + scrollOf(q))}' style='height:1.3em;vertical-align:middle;image-rendering:pixelated'/>`;       // short line, the scroll (icon at the end) holds the details
     print(giver === 'inn' ? `<i>${oldMan ? 'The old man' : 'The innkeeper'} has a job for ${name}: ${tell}${pic}</i>`
-        : giver === 'human' ? `<i>The stranger explains his trouble to ${name}: ${tell}${pic}</i>`
+        : giver === 'human' ? `<i>${person().name} explains ${person().his} trouble to ${name}: ${tell}${pic}</i>`
         : `<i>${name} reads ${giver === 'board' ? 'a notice on the board' : 'a wanted poster'}: ${tell}${pic}</i>`);
     stats.count(`quest.offers.${giver}`);
     return true;

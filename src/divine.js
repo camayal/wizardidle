@@ -78,7 +78,7 @@ function reviveByTouch() {
         endEvent();
         spell("spellHeal_8", true);
         playSound("heal");
-        printDivine(`${wizardName()} wakes with the stranger he was escorting kneeling beside him, who helps him to his feet`);
+        printDivine(`${wizardName()} wakes with ${(state.quest && state.quest.target.name) || 'the traveller he was escorting'} kneeling beside him, helping him to his feet`);
         drawWizard();      // he stands again (the fallen pose stayed on the canvas)
         run.disablePjBtn = false;
         updateHeading();

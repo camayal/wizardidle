@@ -291,8 +291,9 @@ function storyOption(option) {
 function exploreEV() {
     if (run.towerWalk || isPortalTop(state.zone.current + state.zone.stage)) return exploreOn();      // dev Tower walks: no board, loot, dice or pier, only the walk
     if (quests.mainCaravanerDue()) {        // Chapter I: the lost caravaner turns up on the road (the escort starts when he agrees)
-        print(`${wizardName()} sees a stranger who seems lost`);
-        npcWalk(pickRandomItem(quests.HUMANS), "in", () => startEvent(meetCaravaner, config.quests.stepTime));
+        const who = pickRandomItem(quests.HUMANS.split(',').filter((s) => !['stranger_woman', 'stranger_oldwoman', 'stranger_dancer'].includes(s)).join(','));      // the caravaner is a man (the step's text says "his caravan")
+        print(`${wizardName()} sees ${quests.firstSight(quests.meetPerson(who))} who seems lost`);
+        npcWalk(who, "in", () => startEvent(meetCaravaner, config.quests.stepTime));
         return;
     }
     if (storyScene(state.zone.current + state.zone.stage)) return exploreOn();      // no board, loot, dice or stranger in the caravan's scenes: he only walks on
@@ -300,22 +301,26 @@ function exploreEV() {
     if (giver) {
         run.questMeet = giver;
         if (giver === 'recipient') {
-            print(`${wizardName()} sees a stranger waiting by the road`);
-            npcWalk(pickRandomItem(quests.HUMANS), "in", () => startEvent(readBoard, config.quests.stepTime));
+            const who = pickRandomItem(quests.HUMANS);
+            print(`${wizardName()} sees ${quests.firstSight(quests.meetPerson(who))}, waiting by the road`);
+            npcWalk(who, "in", () => startEvent(readBoard, config.quests.stepTime));
             return;
         }
         if (giver === 'human') {
-            print(`${wizardName()} sees a stranger on the road`);
-            npcWalk(pickRandomItem(quests.HUMANS), "in", () => startEvent(readBoard, config.quests.stepTime));       // a merchant or a pilgrim walks in from the right
+            const who = pickRandomItem(quests.HUMANS);
+            print(`${wizardName()} sees ${quests.firstSight(quests.meetPerson(who))} on the road`);
+            npcWalk(who, "in", () => startEvent(readBoard, config.quests.stepTime));       // a merchant or a pilgrim walks in from the right
             return;
         }
         // a board or a post is already standing in the next scene when he walks in; he goes up to it and reads it
         const prop = giver === 'board' ? 'prop_notice_board' : `prop_wanted_post_${pickRandomItem('a,b,c')}`;
         print(`${wizardName()} walks on...`);
+        const inStory = () => storyScene(state.zone.current + state.zone.stage);      // the walk led into the caravan's story scene (the escort steers there): no board or post in it
         pickRandomBackgroundForCurrentZone(() => {
+            if (inStory()) { run.questMeet = ''; addXP(0.5); return nextEvent(); }
             print(`${wizardName()} sees ${giver === 'board' ? 'the notice board' : 'a wanted post'} and walks up to it`);
             walkWizardTo(READ_SPOT, () => startEvent(readBoard, config.quests.stepTime));
-        }, () => loadNPC(prop));       // it stands there already as he walks in
+        }, () => { if (!inStory()) loadNPC(prop); });       // it stands there already as he walks in
         return;
     }
     if (restless()) {
@@ -378,21 +383,21 @@ function readBoard() {
     };
     switch (run.multipleEventsCounter) {
     case 1:         // the first beat: the stranger calls out (he may be ignored), or he reads what is pinned
-        if (recipient) print(`<i>The stranger looks up: he has been waiting for ${name}'s parcel</i>`);
-        else if (human) { print(`<i>The stranger waves and calls out, trying to get ${name}'s attention</i>`); quests.attentionBegin(); showBubble('quest', 'npc', 'work'); }
+        if (recipient) print(`<i>${quests.person().name} looks up: ${quests.person().he} has been waiting for ${name}'s parcel</i>`);
+        else if (human) { print(`<i>${quests.person().name} waves and calls out, trying to get ${name}'s attention</i>`); quests.attentionBegin(); showBubble('quest', 'npc', 'work'); }
         else print(`${name} looks over ${g === 'board' ? 'the notices pinned on the board' : 'the wanted poster'}`);
         break;
     case 2:         // he stops to help or walks on to the left
-        if (recipient) { print(`${name} walks up to the stranger and takes out the parcel`); showBubble('quest', 'npc', 'parcel'); }
+        if (recipient) { print(`${name} walks up to ${quests.person().name} and takes out the parcel`); showBubble('quest', 'npc', 'parcel'); }
         else if (human) {
             if (!quests.stops()) {
-                print(`${name} ignores the stranger and walks on`);
+                print(`${name} ignores ${quests.person().name} and walks on`);
                 endEvent();
                 clearBubble();
                 npcWalk(state.npc, "out", () => walkBackThroughScene(newStage, nextEvent));      // he leaves first, then the wizard walks on
                 break;
             }
-            print(`${name} stops and asks the stranger what is happening`);
+            print(`${name} stops and asks ${quests.person().name} what is happening`);
         }
         break;
     case 3:         // the job is told in full (the god may suggest an answer while it waits)
@@ -421,8 +426,8 @@ function campFarewellEV() {
 // The lost caravaner (Chapter I, path A): he says he lost his caravan, the wizard takes him; the escort quest starts and he walks behind the wizard.
 function meetCaravaner() {
     run.multipleEventsCounter += 1;
-    if (run.multipleEventsCounter == 1) { noteMet(); print(`<i>The stranger says he lost his caravan and cannot find the way back to the camp</i>`); return; }
-    print(`${wizardName()} offers to walk him back to the camp`);
+    if (run.multipleEventsCounter == 1) { noteMet(); print(`<i>${quests.person().name} says ${quests.person().he} lost ${quests.person().his} caravan and cannot find the way back to the camp</i>`); return; }
+    print(`${wizardName()} offers to walk ${quests.person().him} back to the camp`);
     const who = state.npc;
     endEvent();
     escortJoin(who, () => {      // he walks to his place behind the wizard, then the escort errand starts
