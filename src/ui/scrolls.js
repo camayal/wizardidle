@@ -446,11 +446,12 @@ function updateAchievements(){
 // bookmark with an icon hanging from the scroll's top edge; tapping one brings that page to the
 // front and plays the scroll sound. The open page's ribbon hangs lower and is lighter (the
 // author chose look A and the one-colour ribbons on 2026-11-18, replacing the paper strips).
-const TAB_SETS = { kill: ["kill", "cemetery", "bestiary"], stats: ["stats", "inventory"], faith: ["faith", "quests"], map: ["above", "ground", "underground"], help: ["settings", "faq"] };
-const PAGE_NAMES = { run: "This wizard", all: "Other wizards", kill: "Kill", cemetery: "Cemetery", bestiary: "Bestiary", stats: "Stats", inventory: "Inventory", faith: "Faith", quests: "Quests", above: "Aboveground", ground: "Ground", underground: "Underground", settings: "Settings", faq: "Information" };
+const TAB_SETS = { kill: ["kill", "cemetery", "bestiary"], stats: ["stats", "inventory"], faith: ["faith", "quests"], map: ["above", "ground", "underground"], help: ["settings", "faq", "feedback"] };
+const PAGE_NAMES = { run: "This wizard", all: "Other wizards", kill: "Kill", cemetery: "Cemetery", bestiary: "Bestiary", stats: "Stats", inventory: "Inventory", faith: "Faith", quests: "Quests", above: "Aboveground", ground: "Ground", underground: "Underground", settings: "Settings", faq: "Information", feedback: "Feedback" };
 const RIBBON_ICONS = { kill: "icon_kill_kill", cemetery: "icon_kill_cemetery", bestiary: "icon_kill_bestiary",
     run: "icon_achievements_run", all: "icon_achievements_all", stats: "icon_stats_stats", inventory: "icon_stats_inventory", faith: "icon_faith_faith", quests: "icon_faith_quests",
-    above: "icon_map_above", ground: "icon_map_ground", underground: "icon_map_underground", settings: "icon_help_settings", faq: "icon_help_faq" };
+    above: "icon_map_above", ground: "icon_map_ground", underground: "icon_map_underground", settings: "icon_help_settings", faq: "icon_help_faq",
+    feedback: "icon_faith_quests" };      // feedback: a stand-in until it has its own icon;
 const RIBBON_SIDE = "left";         // "left" or "right" of the top edge; the close button sits at the top right
 const RIBBON_SCALE = 1.5;           // one ribbon pixel = this many pixels of the 320-wide scroll art (2 was too big, 1.5 a bit small)
 const RIBBON_TOP = -5;              // ribbon pixels below the roll's top edge (negative = above it). Test (author): -5, the ribbons start above the roll and hang over it; 3 with the roll over them (ribbon z-index 1) tucks them into it
@@ -763,7 +764,6 @@ function updateHelp(){
         (canVibrate() ? switchRow('buzzToggle', 'Vibration') : '') +
         (canWake() ? switchRow('wakeToggle', 'Keep the screen awake') : '') +
         '<div class="setRow buttons"><button class="setBtn" id="exportBtn">Export save</button><button class="setBtn" id="importBtn">Import save</button><button class="setBtn" id="resetBtn">Reset settings</button></div>' +
-        feedbackHtml() +
         (DEV ? switchRow('devToggle', 'Developer panel') : '') +
         '<div class="setRow version">Version ' + version + '</div></div>';
 
@@ -793,7 +793,7 @@ function updateHelp(){
        faqCategories.map(({ title, items }) => '<div class="faq faqCategory">' + title + '</div><div class="a faqCategoryContent">' + items.map(([question, answer]) => faqItem(question, answer)).join('') + '</div>').join('');
 
     const page = ui.scrollViews.help;
-    const txt = '<div id="help"><span class="titles" id="titleHelp">' + PAGE_NAMES[page] + '</span><br>' + (page == "faq" ? faqBody : settings) + '</div>';
+    const txt = '<div id="help"><span class="titles" id="titleHelp">' + PAGE_NAMES[page] + '</span><br>' + (page == "faq" ? faqBody : page == "feedback" ? '<div id="feedback">' + feedbackHtml() + '</div>' : settings) + '</div>';
 
 
     el('innerTextScroll').innerHTML=txt;
@@ -801,6 +801,12 @@ function updateHelp(){
     el("help").style.lineHeight = `${ui.em}px`;
     el("titleHelp").style.fontSize = `${ui.em * 2.5}px`;
     el("titleHelp").style.lineHeight = `${ui.em * 2.5}px`;  
+    // feedback page (src/ui/feedback.js)
+    if (el("feedback")) {
+        el("feedback").style.fontSize = `${ui.em}px`;
+        for (const b of el("feedback").querySelectorAll(".setBtn")) b.style.setProperty("--bu", `${ui.em * 0.11}px`);
+        wireFeedback(updateHelp);
+    }
     // settings page: the text size slider (the page is not redrawn while dragging, only at the end) and the sound choice
     if (el("settings")) {
         el("settings").style.fontSize = `${ui.em}px`;
@@ -828,7 +834,6 @@ function updateHelp(){
         if (el("wakeToggle")) drawToggle(el("wakeToggle"), su, () => prefs.wake, () => setWake(!prefs.wake));
         if (el("devToggle")) drawToggle(el("devToggle"), su, () => document.body.dataset.devPanel != "off",
             () => document.dispatchEvent(new Event("wizardidle:toggleDevBar")));
-        wireFeedback(updateHelp);
         for (const b of el("settings").querySelectorAll(".setBtn")) b.style.setProperty("--bu", `${ui.em * 0.11}px`);      // not snapped: the label grows smoothly with the text size
         // like the Kill button: the first press opens a small parchment note over the buttons, the same button again does it
         let asked = null;

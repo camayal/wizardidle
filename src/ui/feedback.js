@@ -1,10 +1,11 @@
-// Wizard Idle v2 - the feedback box at the end of the settings scroll (the author's idea, 2026-12-11).
+// Wizard Idle v2 - the Feedback page of the help scroll, a third ribbon after Settings and Information
+// (the author's idea, 2026-12-11; first at the end of Settings, moved to its own page the same day).
 //
 // Like the dev notes box (src/dev/notes.js): the player writes a comment, "Capture moment" freezes the
 // state of the game as it is now, and "Send" opens GitHub's new-issue page with both already filled in;
 // the player checks it and submits it there (a GitHub account is needed). The game holds no token:
 // anything in its code can be read by every player.
-// The comment and the moment live here, so they survive the settings page being drawn again.
+// The comment and the moment live here, so they survive the page being drawn again.
 
 import { state } from '../state.js';
 import { ui, run } from '../runtime.js';
@@ -58,8 +59,7 @@ function issueUrl() {
 
 export function feedbackHtml() {
     const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-    return '<div class="setRow setHead">Feedback</div>' +
-        '<div class="setFeedback"><textarea id="fbText" placeholder="A bug, an idea, a thought...">' + esc(comment) + '</textarea>' +
+    return '<div class="setFeedback"><textarea id="fbText" placeholder="A bug, an idea, a thought...">' + esc(comment) + '</textarea>' +
         (moment ? '<pre id="fbMoment">' + esc(moment.join('\n')) + '</pre>' : '') + '</div>' +
         '<div class="setRow buttons"><button class="setBtn" id="fbCapture">' + (moment ? 'Captured' : 'Capture moment') + '</button>' +
         '<button class="setBtn" id="fbSend">Send</button><button class="setBtn" id="fbClear">Clear</button></div>' +
