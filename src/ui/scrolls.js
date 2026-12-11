@@ -83,6 +83,7 @@ function scrollClose(onClosed){
 	scrollClosing = true;
 	afterScrollClose = onClosed;
     ui.scrollCurrentContent = "";
+    document.body.classList.remove("storyOpen");
     placeScrollTabs(null);
     playSound("scroll");
     el("btnClose").style.display = "none";
@@ -114,6 +115,7 @@ function showCloseButton(){
 // Open the scroll for a page ("stats", "help", ...) with its animation.
 function scrollOpen(currentContent,height = (window.innerHeight - (ui.objectSize * 0.25 + ui.objectSize * (SCENE_ROWS - 64) / 256) * 1.5)){
     ui.scrollCurrentContent = currentContent;
+    document.body.classList.toggle("storyOpen", currentContent === "history");      // a story scroll: no menu buttons until it is closed (index.html css)
     playSound("scroll");
     const content = el("scrollText");
     content.dataset.page = currentContent;   // lets the CSS style one page (the faith border)

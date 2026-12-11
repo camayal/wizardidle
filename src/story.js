@@ -45,7 +45,7 @@ function chapterHtml(key) {
         const found = variants && variants.find(([label]) => label == pick[k]);
         return found ? found[1] : '';
     });
-    const head = `<span class="titles" id="historyTitle">${c.title}</span>${c.sub ? `~~${c.sub.toUpperCase()}~~` : ''}<br>`;
+    const head = `<span class="titles" id="historyTitle">${c.title}</span>${c.sub ? `~~${c.sub.toUpperCase()}~~` : ''}<br><br>`;      // a blank line under the subheading (author, 2026-12-10)
     const name = wizardName();
     return markup(head + c.paras.map(fill).join('<br><br>') + '<br>', {
         name, zone: zone ? zone.name : state.zone.current, shrineZone: shrine ? shrine.name : (zone ? zone.name : ''),

@@ -94,7 +94,7 @@ function levelUP() {
 
     setLevelValues();
     recordLevel();
-    ownPrayer();
+    ownPrayer(!!chapter[`lvl${state.player.lvl}`]);      // a chapter this level: only its line is said (author, 2026-12-10: one console line per event)
     updateHeading();
 
     //call history if exists

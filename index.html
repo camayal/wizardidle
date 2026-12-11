@@ -279,6 +279,8 @@
                 touch-action: manipulation;
             }
             #toolbarToggle:focus-visible { outline: 1px solid #fff0aa; }
+            /* a story scroll is open (src/ui/scrolls.js): the menu buttons are gone until it is closed (author, 2026-12-10) */
+            body.storyOpen #mainButtons, body.storyOpen #toolbarToggle { visibility: hidden !important; pointer-events: none !important; }
 
             #statusText{
                 font-family: munroregular;

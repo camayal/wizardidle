@@ -715,3 +715,4 @@ All scenes are tall now: short art archived in wizardidle-old-ideas/short-scenes
 - 2026-12-10 (dev): switches.js 'kills him' button (run.devEnemyHit 99999999, run.forceOnce when no fight). Not run.
 - 2026-12-10 (dev): Path A: main escort unpaid (quests.js complete), defend finish `hush` skips devotion's opening line, farewell = one named-elder line (mainQuest.js elderName, state.main.elder). Not run.
 - Idea (author, 2026-12-10): the god knows every name: give names to all strangers, the escorted travellers of quests, the givers, etc. (only the caravan's elder has one so far).
+- 2026-12-10 (dev): story scroll open -> body.storyOpen hides #mainButtons/#toolbarToggle (scrolls.js, index.html css); chapterHtml head gets <br><br>; levelUP ownPrayer(quiet) when a chapter opens. Not run.

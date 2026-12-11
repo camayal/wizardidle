@@ -16,12 +16,12 @@ const PRAYS = "says a short prayer,prays a little before going on,thanks the hea
 const MARKS = { boss: "feels the god's quiet approval", chapter: "feels a new chapter has been blessed", zone: "feels the god walking ahead of him in a new land", closeCall: "feels he was not alone in that fight" };
 
 // His own prayer (rest, level up): faith by his level, never for an Atheist.
-export function ownPrayer() {
+export function ownPrayer(quiet = false) {      // quiet: the faith comes, the line is left out (a chapter's own line says it, wizard.js levelUP)
     const level = beliefLevel();
     if (!YesOrNot(config.milestone.prayerChance[level] ?? 0, 0)) return;
     const got = faithChange(calculateFe() * config.milestone.prayerFe, "ownPrayer");
     stats.count("prayer.own");
-    if (got > 0) { print(`<i>${wizardName()} ${pickRandomItem(PRAYS)}</i>`); updateHeading(); }
+    if (got > 0 && !quiet) { print(`<i>${wizardName()} ${pickRandomItem(PRAYS)}</i>`); updateHeading(); }
 }
 
 // A milestone: boss, chapter, zone, closeCall. Faith for everybody (no touch needed), even an Atheist.

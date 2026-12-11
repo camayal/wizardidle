@@ -4110,3 +4110,50 @@ Author's note: same when the waves are done SOOOOO much text, condence it to les
 Date: 2026-12-10 20:44
 Author's note: after caravan path a unfortunately insted of one map marker i see 2
 ```
+
+
+## dev-notes, handled 2026-12-10 (dev): story scroll hides the menu, blank line under the subheading, one console line on a chapter level
+```
+Date: 2026-12-10 12:46
+Author's note: to guide the player for first time, in brand new wizard, when prologue appears, please hide the other buttons. they will be visible only when the prologue scroll is closed
+```
+
+```
+Date: 2026-12-10 20:55
+Author's note: afte the subheading of each story scroll we need a space
+```
+
+```
+Game test
+Wizard: level 1, HP 13 / 13, gold 32, faith 86 / 200
+Belief: 20 (believer), persona greedy
+Chapter: Prologue: The Whisper
+Step: prologue: Exiled
+Path: (not chosen: Fork 1 not passed)   Persona: greedy
+Goal: set foot in 3 zones, fall 5 times, beat 2 rares or bosses
+Progress: 0 / 10 (bar)
+Home: none   Rescuers: none
+Flags on: shrinesClosed, ordersClosed
+Walls closed (City, Town, Castle, Tower): yes
+Story log (newest first):
+Zone: Prairie, stage 3
+Background: la_Pradera3
+On the scene: nothing
+Speed x1, paused
+Loop: {"frozen":0,"frozenFor":0,"simulated":false,"speed":1,"hidden":false,"clocks":[{"name":"watchdog","ms":5000,"dueIn":1584},{"name":"silence","ms":60000,"dueIn":56584}]}; last event undefined, step 0
+Console (newest first):
+  Bemritro feels a new chapter has been blessed
+  Bemritro thanks the heavens quietly
+Date: 2026-12-10 20:55
+Author's note: unify both lconsole lines in one if they are comming fom rthe same event, if not just put one of those
+```
+
+```
+Date: 2026-12-10 20:56
+Author's note: remember to meke no visible or disable the buttons faith ach, all of them to force the player to closer the story scroll
+```
+
+```
+Date: 2026-12-10 20:59
+Author's note: in the quest info box can you add the specific counters?
+```
