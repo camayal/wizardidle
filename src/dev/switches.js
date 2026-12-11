@@ -1,6 +1,6 @@
 // Wizard Idle - dev tools: simple switches on single things of the game (the author's choice instead of an automated chapter run).
 // Next spell / next enemy attack hit for an exact number (two tiny hooks in combat.js: run.devHit, run.devEnemyHit), the next fight is a boss or a rare of the zone,
-// and a click on the map sends the wizard travelling to the nearest scene of that map page by the real road (quests.js devTravelTo; teleport() below is the old jump, no longer wired).
+// and a click on the map teleports the wizard to the nearest scene of that map page as his next event (events.js event(): a decided event or the one under way finishes first).
 import { state } from '../state.js';
 import { fight, run, ui } from '../runtime.js';
 import * as loop from '../loop.js';
@@ -9,7 +9,6 @@ import { enemySprites } from '../data/enemies.js';
 import { travelGraph as g } from '../data/travelGraph.js';
 import { clearNPC, drawWizard, showStage, updateHeading } from '../ui/render.js';
 import { endEvent, nextEvent } from '../events.js';
-import { devTravelTo } from '../quests.js';
 
 let say = () => {};
 export const init = (print) => { say = print; };
@@ -55,8 +54,8 @@ function mapClick(e) {
     for (const s of scenesOnPage(ui.scrollViews.map || 'ground')) { const d = Math.hypot(s.x - x, s.y - y); if (d < bd) { bd = d; best = s; } }
     if (!best || bd > 14) return say('no scene near that spot of this map page');
     e.preventDefault(); e.stopPropagation();
-    const why = devTravelTo(best.stage);      // the real road, not a jump (author, 2026-12-10: the teleport broke things); a decided event comes first
-    say(why || `travelling to ${best.stage}${run.forceOnce ? ' after the decided event' : ''}`, !!why);
+    run.devTeleport = { stage: best.stage, go: teleport };      // the jump is his next event, never in the middle of one (author, 2026-12-10)
+    say(`teleport to ${best.stage} as the next event${run.forceOnce ? ', after the decided one' : ''}`);
 }
 document.addEventListener('click', mapClick, true);
 
@@ -71,16 +70,16 @@ export function html() {
             <button data-act="armEHit0" title="harmless">0</button><button data-act="enemyKills" title="the next enemy blow kills him (a fight starts if none is on): the real fall follows, healers, rescuers and revive included">kills him</button><span class="muted" data-k="ehitOn" style="display:inline-block;min-width:11em"></span></div>
         <div class="row"><b>Next fight is</b> <button data-act="nextBoss">a boss of this zone</button><button data-act="nextRare">a rare of this zone</button><button data-act="nextPlain">a plain enemy</button></div>
         <div class="row"><label><input type="checkbox" data-k="fill" checked> <b>Filling scenes on</b></label> <span class="muted">off: trips go straight from stage to stage</span></div>
-        <div class="row"><label><input type="checkbox" data-k="tp"> <b>Click the map to travel</b></label> <span class="muted">open the map scroll, click a scene (the nearest one on that page): he travels there by the real road, one explore after another; an event already decided comes first</span> <span class="muted" data-k="tripOn"></span></div>`;
+        <div class="row"><label><input type="checkbox" data-k="tp"> <b>Click the map to teleport</b></label> <span class="muted">open the map scroll, click a scene (the nearest one on that page): he jumps there as his next event; the event under way, or one already decided, finishes first</span> <span class="muted" data-k="tripOn"></span></div>`;
 }
 export function wire(root) {
     const k = (n) => root.querySelector(`[data-k="${n}"]`);
     k('fill').onchange = () => { run.noFillings = !k('fill').checked; say(run.noFillings ? 'filling scenes off' : 'filling scenes on'); };
-    k('tp').onchange = () => { teleportOn = k('tp').checked; say(teleportOn ? 'map click travel: on (open the map and click)' : 'map click travel: off'); };
+    k('tp').onchange = () => { teleportOn = k('tp').checked; say(teleportOn ? 'map click teleport: on (open the map and click)' : 'map click teleport: off'); };
     setInterval(() => {
         k('hitOn').textContent = run.devHit ? `armed: ${run.devHit}` : '';
         k('ehitOn').textContent = run.devEnemyHit !== undefined ? `armed: ${run.devEnemyHit}` : '';
-        k('tripOn').textContent = run.devTravel ? `on the way to ${run.devTravel}` : '';
+        k('tripOn').textContent = run.devTeleport ? `next event: teleport to ${run.devTeleport.stage}` : '';
     }, 500);
     return {
         armHit: () => { run.devHit = Number(k('hit').value) || 99999999; say(`the next spell hits for ${run.devHit}`); },

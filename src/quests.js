@@ -488,21 +488,10 @@ export function reachable(start) {
     return seen;
 }
 
-// Dev travel (src/dev/switches.js, map click; author, 2026-12-10: the old teleport broke things): he travels to the scene by the real road, one explore
-// event after another, ahead of quests, nudges and the story's pull. An event already decided (run.forceOnce) or under way finishes first. '' when set, else why not.
-export function devTravelTo(scene) {
-    if (!places[scene]) return `no scene ${scene}`;
-    if (here() === scene) return `already in ${scene}`;
-    if (!bestOf({ target: { scene } }, stepsFrom(here()))) return `no way to ${scene} from ${here()}`;
-    run.devTravel = scene;
-    return '';
-}
-
 // 'leave' (the next stage on the way is in another zone), 'move' (stay in this zone: on the way, or searching), or null (no quest).
 // The god's nudge (src/nudge.js) toward an exit or a mouth: a followed one steers the walk like a quest target does, ahead of
 // the quest (a detour: the quest takes over again on arrival or when the nudge runs out).
 const nudgeTarget = () => {
-    if (run.devTravel) return { scene: run.devTravel };      // a dev trip steers ahead of everything (devTravelTo below)
     const n = run.nudge;
     if (!n || (n.kind !== 'exit' && n.kind !== 'mouth') || !n.to) return null;
     return zones[n.to] ? { zone: n.to } : { scene: n.to };
@@ -569,11 +558,6 @@ export function eventPick() {
     if (Qs.orderWait > 0) Qs.orderWait--;
     volcanoWhisper();
     portalWhisper();
-    if (run.devTravel) {        // a dev trip (devTravelTo): explore until he stands there
-        if (here() === run.devTravel) run.devTravel = null;
-        else if (!bestOf({ target: { scene: run.devTravel } }, stepsFrom(here()))) { console.warn(`[dev travel] no way on to ${run.devTravel} from ${here()}: dropped`); run.devTravel = null; }
-        else return 2;
-    }
     const nt = nudgeTarget();
     if (nt) {
         if (nudgeArrived(nt)) {

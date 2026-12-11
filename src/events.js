@@ -182,6 +182,7 @@ function startWatchdog() {
 function event() {
     loop.stop("master");
     if(run.pause){return}//detect pause command
+    if (run.devTeleport && !run.forceOnce && !fight.pjDead) { const t = run.devTeleport; run.devTeleport = null; return t.go(t.stage); }      // dev map click (src/dev/switches.js): the jump is this event
     if (run.relicPending && run.simulation) claimRelic();
     else if (run.relicPending && !fight.enemy) return takeRelic(nextEvent);      // a relic from a quest or a boss: he takes it before the next event
 
