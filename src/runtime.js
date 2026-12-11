@@ -70,6 +70,7 @@ export const run = {
     signAt: -1e9,
     godDream: '',                // the god's touch on a dream spot: tonight's sleep will be this ('nightmare'), src/dream.js
     studyBook: false,              // a nudge at the shelves: the next study is a book, never a statue
+    devTravel: null,               // dev tools (src/dev/switches.js map click): the scene he travels to by the real road (quests.js devTravelTo)
     nudge: null,                   // a followed nudge of the god waiting for his next decision (src/nudge.js)
     questInn: false,               // the quest's inn turns up: the next inn event goes in
     forceOnce: undefined,          // dev tools: event number for the next event only
