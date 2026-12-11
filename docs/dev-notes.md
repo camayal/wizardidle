@@ -173,10 +173,3 @@ Console (newest first):
 Date: 2026-12-10 22:22
 Author's note: the leak to entering the town during ch1 still exists
 ```
-
-```
-Date: 2026-12-10 22:52
-Author's note: we need something that triger find the shamman hut, even in 1000x  he never arrive to the cave. i thnk one of the ways is that if in some scene changes he is not finding him, we can give the ques in any randome to deliver a letter to the shaman
-
-additionally, there is only one of the random shammans per wizard you pick one and htat is the one forever. we have several sprites
-```

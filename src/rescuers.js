@@ -103,7 +103,10 @@ export function rescuerFind() {
     return "";
 }
 // The still that stands at the enemy's place while he meets them (events.js meetRescuer): the caravan's elder, the shaman.
-export const FIND_SPRITE = { pagan: "rescuer_pagan_elder", shaman: "rescuer_shaman" };
+export const FIND_SPRITE = { pagan: "rescuer_pagan_elder", get shaman() { return shamanSprite(); } };
+// One shaman per wizard (author, 2026-12-10): the first time the shaman shows, one of the four is picked and kept (state.main.shaman).
+const SHAMANS = ["rescuer_shaman", "rescuer_shaman2", "rescuer_shaman3", "rescuer_shaman4"];
+export const shamanSprite = () => state.main.shaman || (state.main.shaman = SHAMANS[Math.floor(Math.random() * SHAMANS.length)]);
 export const rescuerOpen = (kind) => !rescuerLocked(kind);
 
 // The pagan caravan drops him in another zone (a neighbour of the stage where he fell). Nothing happens if the stage has no way out.
@@ -156,7 +159,7 @@ function payShaman() {
 export function rescueScene(rescuer, rise, done) {
     run.fallBy = "rescuer";
     if (rescuer.who == "shaman" && !run.simulation) {      // the author, 2026-11-27: no dream; he walks in from the right, casts a natural healing, walks out
-        npcVisit(`rescuer_shaman${["", "2", "3", "4"][Math.floor(Math.random() * 4)]}`, () => { rise(); payShaman(); }, done);
+        npcVisit(shamanSprite(), () => { rise(); payShaman(); }, done);
         return;
     }
     const kind = rescuer.who, art = RESCUER_ART.has(kind) && !run.simulation;
@@ -185,7 +188,7 @@ function fall(rescuer, rise, done, art) {
         if (art) showTableau(kind, kind == "ghost" ? () => spell("spellHeal_8", true) : null);      // the ghost floats in from the left, heals on arrival and fades away; before the move, so the new scene's front layer already has the camp
         rise();                                  // standing, healed, and the caravan carries him away
         if (art) loadBackground(ui.currentBackGround, ui.mirrored);
-        if (art && (kind == "shaman" || kind == "digger")) loadNPC(`rescuer_${kind}`);       // a still at the enemy's place
+        if (art && (kind == "shaman" || kind == "digger")) loadNPC(kind == "shaman" ? shamanSprite() : `rescuer_${kind}`);       // a still at the enemy's place
     });
     if (dream) print(fx('Dream', `${wizardName()} dreams: ${markup(consoleDream(dream), { name: wizardName() })}`), false, false, 'dreams');
 }

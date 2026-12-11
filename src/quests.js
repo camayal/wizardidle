@@ -371,7 +371,8 @@ function complete(q, extra = {}) {
     if (q.target.boss === 'etymos' && q.target.report) print(`<i>At the guild he tells what the boss held: ${lc(FRAGMENT_LINE)} The hunters write it down in silence.</i>`);       // the Etymos report (no trophy, docs/plans/ETYMOS.md)
     relicFromQuest();
     if (q.kind === 'escort') logro.set(logro.logro_escort);
-    if (q.target.main) mainEscortDone();      // first: the camp's defence opens, so no queued errand is announced over it
+    if (q.target.main && q.target.to === 'shaman') print(`<i>${wizardName()} hands the shaman the letter.</i>`);
+    if (q.target.main && q.kind === 'escort') mainEscortDone();      // first: the camp's defence opens, so no queued errand is announced over it
     finish(q, 'done');
 }
 
@@ -388,7 +389,7 @@ export function exploreLine() {
             : goal && t.zone !== state.zone.current ? [` goes on through the ${here}, bound for the ${goal}, where ${prey} is said to lurk`, ` crosses the ${here} on the hunt for ${prey}, who dwells in the ${goal}`, ` leaves the ${here} behind, the trail of ${prey} leads to the ${goal}`]
             : [` goes on through the ${here}, watching for ${t.boss ? 'any trace of ' : 'the '}${prey}`, ` keeps his eyes open in the ${here} for ${prey}, as the hunt asks`, ` searches the ${here} for tracks of ${prey}`],
         explore: [` goes on through the ${here}, looking for ${goal ? 'the way to the ' + goal : 'the place he was told of'}`, ` follows his errand through the ${here}${goal ? ', towards the ' + goal : ''}`],
-        delivery: [` walks on through the ${here}, careful with the parcel${goal ? ' meant for the ' + goal : ''}`, ` keeps the parcel dry and goes on through the ${here}`, ` crosses the ${here} with the parcel under his arm`],
+        delivery: [` walks on through the ${here}, careful with the ${t.to === 'shaman' ? 'letter' : 'parcel'}${goal ? ' meant for the ' + goal : ''}`, ` keeps the ${t.to === 'shaman' ? 'letter' : 'parcel'} dry and goes on through the ${here}`, ` crosses the ${here} with the ${t.to === 'shaman' ? 'letter' : 'parcel'} under his arm`],
         study: [` goes on through the ${here}, looking for something worth studying`, ` keeps an eye out in the ${here} for a rune, a book or a statue`, ` wanders the ${here}, hoping to stumble on something to learn from`],
         shrine: [` goes on through the ${here}, listening for the quiet of a shrine`], pilgrimage: [` walks on through the ${here}, on his pilgrimage, listening for the next shrine`],
         hidden: [` goes on through the ${here}, searching for the shrine nobody speaks of`],
@@ -453,6 +454,7 @@ const stepsFrom = (origin) => [...moves(origin), ...destinations(origin)];
 // path touches each once); past that he is lost: stat quest.lost, the quest is dropped.
 export function onStep() {
     mainTick();
+    mainLetterTick();
     const q = state.quest;
     if (!q || q.phase !== 'travel') return;
     q.walked = (q.walked || 0) + 1;
@@ -477,6 +479,20 @@ export function startMainEscort(who) {
     offer(q, { secret: true });
     showProp('wagonAttack');      // the wagons already stand in the camp's scene when he walks in (the picture is only the scenery)
     stats.count('mainquest.escortStarted');
+}
+// Chapter I, Path C (author, 2026-12-10): the step `hut` asks him to find the shaman's hut, but his errands kept him from ever walking there. After
+// config.shamanLetter.after scenes on the step, each scene change may bring a letter for the shaman: a main delivery with the hut's scene as its target that
+// jumps the queue and steers him there. The step finishes on arrival (mainTick), then the letter is handed over (complete). A lost or cancelled one comes back.
+const LETTER_FROM = ['A herb gatherer on the road', 'A limping trapper', 'A boy with muddy boots', 'An old woman by the path', 'A ferryman from the reeds'];
+function mainLetterTick() {
+    const s = mainStep();
+    if (!s || s.id !== 'hut' || chapterOpen() || [state.quest, ...qs().queue].some((x) => x && x.target.main)) return;
+    state.main.hutWalk = (state.main.hutWalk || 0) + 1;
+    if (state.main.hutWalk < config.shamanLetter.after || !YesOrNot(config.shamanLetter.p, 0)) return;
+    const q = base('delivery', 'main', 'Carry a letter to the shaman of the Swamp', { zone: s.at.replace(/\d+$/, ''), scene: s.at, to: 'shaman', main: true }, 'gold');
+    print(`<i>${pickRandomItem(LETTER_FROM.join(','))} stops ${wizardName()}: "You walk the wilds? Take this letter to the shaman in the Swamp, the hut with the smoke." He takes it.</i>`);
+    offer(q, { secret: true });
+    stats.count('mainquest.shamanLetters');
 }
 function mainEscortDone() {
     completeStep('A');      // the step unlocks the caravan (data/mainSteps.js)
@@ -732,7 +748,7 @@ export function onStudy(object, again, gain) {
 }
 export function onInn() {
     const q = state.quest;
-    if (q && q.kind === 'delivery' && q.target.to !== 'stranger' && state.zone.current === q.target.zone) complete(q);
+    if (q && q.kind === 'delivery' && q.target.to === 'host' && state.zone.current === q.target.zone) complete(q);
 }
 // The stranger waiting for the parcel: he hands it over (events.js readBoard, giver 'recipient').
 export function handOver() {
@@ -1031,7 +1047,7 @@ export function godDrop(i) {
 // ---- the Faith scroll's quest page (its own ribbon): fixed orders on top, then the list with big touch buttons ----
 
 // each delivery carries one of three parcels (kept by its id, so it never changes on redraw)
-const parcelOf = (q) => `item_parcel_${'abc'[q.id % 3]}`;
+const parcelOf = (q) => (q.target.to === 'shaman' ? 'item_relic_letter' : `item_parcel_${'abc'[q.id % 3]}`);      // the shaman's letter (Path C) is a letter
 // a finished hunt carries the boss's trophy to the guild (img/objects/item_trophy_<boss>.png); etymos, hydras, midas and the rainbow have none
 export const TROPHIES = 'arcangel,bicaptop,cuboq,doria,fenix,goro,greater_naga,herbus,infraespectro,kkck,lamia,medusa,protromus,rojo,skeleton'.split(',');
 // a hunted rare keeps only a proof in a small container, shared by families that look alike (img/objects/proof_<shape>_<colour>.png); el_capricor, a rare rare with a story, gets a real trophy
