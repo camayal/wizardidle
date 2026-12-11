@@ -184,11 +184,11 @@ export function mainFall() {
 // A kill (quests.js onKill): a hunt goal counts it when he stands in one of its zones.
 // Chapter I, Path C's gathering (step `materials`, a hunt with `last`; author, 2026-12-11): each kill in the Swamp gives the shaman an ingredient of that creature,
 // carried in the inventory until the step is done (quests.js carried); the last one comes only from the `last` rare (the Divine polypoid), which then turns up
-// more often (quests.js eventPick, lastWanted). [the console line, the inventory name, the picture (the proofs' containers for now)]
-const INGREDIENTS = { baba: ['a lump of slime', 'Slime', 'proof_jar_teal'], polipoide: ["a polyp's tendril", 'Polyp tendril', 'proof_jar_pink'], el_elidoy: ['a pouch of marsh herbs from its belt', 'Marsh herbs', 'proof_bag_brown'],
-    el_purbipco: ['a hollow bone', 'Hollow bone', 'proof_box_grey'], la_hidra: ['a hydra scale', 'Hydra scale', 'proof_bottle_violet'] };
-const REEDS = ['a bundle of reeds', 'Reeds', 'proof_bundle_green'];
-const LAST_INGREDIENT = ['the heart of the Divine polypoid', 'Heart of the Divine polypoid', 'proof_vial_blue'];
+// more often (quests.js eventPick, lastWanted). [the console line, the inventory name, the picture (img/objects/ingredient_*, approved 2026-12-11)]
+const INGREDIENTS = { baba: ['a lump of slime', 'Slime', 'ingredient_slime'], polipoide: ["a polyp's tendril", 'Polyp tendril', 'ingredient_tendril'], el_elidoy: ['a pouch of marsh herbs from its belt', 'Marsh herbs', 'ingredient_herbs'],
+    el_purbipco: ['a hollow bone', 'Hollow bone', 'ingredient_bone'], la_hidra: ['a hydra scale', 'Hydra scale', 'ingredient_hydra_scale'] };
+const REEDS = ['a bundle of reeds', 'Reeds', 'ingredient_reeds'];
+const LAST_INGREDIENT = ['the heart of the Divine polypoid', 'Heart of the Divine polypoid', 'ingredient_polypoid_heart'];
 export const ingredients = () => main().ingredients || [];
 // The rare sprite the gathering waits for, while he is in its zones (else '').
 export function lastWanted() {
