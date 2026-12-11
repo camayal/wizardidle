@@ -36,6 +36,9 @@ export function wallsClosed(zone) {
 // `props` are the homes whose picture shows in their scene (src/homes.js homeKindAt), added the moment he finds them.
 const HOME_ZONE = { wagon: 'la_Pradera', shelter: 'el_Bosque', hut: 'el_Pantano' };
 export const homeKind = () => main().home || '';
+// The caravan's elder has a name (the god knows every name, author 2026-12-10): made once per wizard and kept.
+const SYL1 = 'B,D,G,H,K,M,N,R,T,V,Z,Th,Kh,Br,Gr', SYL2 = 'a,e,o,u,i', SYL3 = 'b,d,g,l,m,n,r,s,v,z,th,rn,ld';
+export const elderName = () => main().elder || (main().elder = pickRandomItem(SYL1) + pickRandomItem(SYL2) + pickRandomItem(SYL3) + pickRandomItem(SYL2) + pickRandomItem('n,r,s,k,,,'));
 export function setHome(kind) { main().home = kind; stats.count(`home.made.${kind}`); }
 export const showProp = (kind) => { const p = main().props || (main().props = []); if (!p.includes(kind)) p.push(kind); };
 export const hideProp = (kind) => { main().props = (main().props || []).filter((k) => k !== kind); };
@@ -89,7 +92,7 @@ export function startMain(id = FIRST_STEP) {
     return true;
 }
 // A step opens: it becomes current, sets its flags, says its line and notes where its kill count starts.
-function openStep(id) {
+function openStep(id, hush = false) {      // hush: the step opens without its line (the scene that follows speaks instead)
     main().step = id;
     const s = MAIN_STEPS[id];
     if (!s) return;
@@ -100,7 +103,7 @@ function openStep(id) {
     main().count = 0;
     main().met = false;
     if (s.defend) startDefence(s.defend);
-    if (s.say) print(`<i>${s.say.replaceAll('{name}', wizardName())}</i>`);
+    if (s.say && !hush) print(`<i>${s.say.replaceAll('{name}', wizardName())}</i>`);
     stats.count(`mainquest.step.${id}`);
     if (s.auto) completeStep();
 }
@@ -205,7 +208,7 @@ export function completeStep(pick) {
     stats.count('mainquest.steps');
     stats.max('mainquest.furthest', main().done.length);
     const next = typeof cur.next === 'object' ? (cur.next[pick || main().path] || '') : (cur.next || '');
-    if (next) openStep(next); else main().step = '';
+    if (next) openStep(next, !!(d && d.hush)); else main().step = '';
     return true;
 }
 // The push button's words change with his belief; the result is the same (author, 2026-12-06).

@@ -342,7 +342,7 @@ function reward(q) {
 
 function complete(q, extra = {}) {
     if (q.kind === 'portal') activatePortal(q.target.portal, 'quest');      // he stands at the top: the portal wakes
-    const got = reward(q);
+    const got = q.target.main ? '' : reward(q);      // the lost caravaner pays nothing: the caravan's thanks come after the defence (author, 2026-12-10)
     const key = (q.target.report ? 'guild_' : '') + (q.kind === 'wanted' ? (q.target.boss ? 'boss' : 'rare') : q.kind === 'delivery' && q.target.to === 'stranger' ? 'delivery_stranger' : extra.object ? `study_${extra.object === 'book' && Math.random() < 0.4 ? 'text' : extra.object}` : q.kind);
     const who = q.target.boss ? enemyTypes[q.target.boss].name : q.target.enemy ? enemySprites[q.target.enemy].altName : '';
     const tale = doneStory(key, { name: wizardName(), where: zoneName(q.target.huntZone || q.target.zone), who, found: q.target.found, gain: extra.gain });

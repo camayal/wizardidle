@@ -36,7 +36,7 @@ import { connectorsBetween, destinations, moves } from './travelGraph.js';
 import { gateDoors, towerStairFloor } from './data/connectors.js';
 import { HOMES } from './homes.js';
 import { walkToCamp, storyScene, isCampStage } from './caravanCamp.js';
-import { defenceOn, hideProp, homeKind, atHome, homeName, startHomeBuff, flag, noteMet } from './mainQuest.js';
+import { elderName, defenceOn, hideProp, homeKind, atHome, homeName, startHomeBuff, flag, noteMet } from './mainQuest.js';
 import { beliefMoment, isAtheist, isDoubting, shrineChance } from './belief.js';
 import { faithChange } from './faith.js';
 import { ownPrayer } from './milestones.js';
@@ -414,7 +414,7 @@ const FAREWELL_SPRITES = ['rescuer_pagan_elder', 'rescuer_pagan_singer', 'rescue
 function campFarewellEV() {
     const name = wizardName();
     caravanFarewell(FAREWELL_SPRITES, () => {
-        print(`<i>"We owe you our lives," says the elder. "There is always a blanket by our fire for ${name}."</i>`);      // one line (author, 2026-12-10: too much text)
+        print(`<i>${elderName()}, the elder, thanks ${name} and offers his humble wagon as a home.</i>`);      // the only line after the defence, once the caravaners stand in place (author, 2026-12-10)
     }, () => { hideProp('wagonAttack'); showStage(); }, () => nextEvent());
 }
 
