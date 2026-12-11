@@ -172,7 +172,7 @@ Paste to dev; answers go in the Decisions section.
 
 ## Story gaps found
 
-1. **The soft-dead line and the sky.** Candidate 1 ("since dawn … before nightfall") was chosen for a day longer than a month's 7 world hours. A short day makes it false, and on return the sky may show night. Options: let the line read the sky as it is on return (a dawn, day, dusk and night variant), or pick a line with no time of day in it.
+1. **The soft-dead line and the sky.** Candidate 1 ("since dawn … before nightfall") was chosen for a day longer than a month's 7 world hours. A short day makes it false, and on return the sky may show night. Options: let the line read the sky as it is on return (a dawn, day, dusk and night variant; recommended, text and sky agree), or pick a line with no time of day in it.
 2. **Dream texts with one moon or one sun:** `chap.moon` ("The moon turns over like a coin") and `night.sun` ("The sun goes out like a pinched wick") in docs/ideas/dreams.md. With two moons on screen, "the moon" reads as a mistake. "The sun" can stay (the big sun). Fix: "the pale moon", "one of the moons", or keep it as dream logic.
 3. **Blizzard twice:** a boss effect and a weather. Its stats need separate names (above), and the draft achievement "Weather-proof" (boss blizzards and earthquakes) collides with real weather. Rename one of them.
 4. **The staff light and the staffless chapters:** if the glow is the staff's, nights from about level 150 to 199 have no staff light (lantern, above). Check also the staff in the Volcano's lava (docs/ideas/world.md).
@@ -195,4 +195,4 @@ Waiting for the author: the Fence who trades at night (PROFESSIONS.md), fatigue 
 | 2026-12-11 | Dueñon | Open sky, rancid green by day, murky green-black at night (author) |
 | 2026-11 (earlier) | Clock base, prior direction | plans/SCENES.md: tint from the game clock, not real time; none underground. Still open for the author to confirm below |
 
-Open (asked in this order): clock base; day length; away time; the soft-dead line; sky flags; staff light and the staffless chapters; sleep and the clock; night length; cycles and rare events; tides; weather picking; weather additions; sky cut scope; caravan camp days.
+Open (asked in this order): 1 clock base; 2 day length (the caravan camp follows the clock); 3 the soft-dead line; 4 away time; 5 sky flags; 6 staff light and the staffless chapters; 7 sleep and the clock; 8 the sky model (night length from the small sun, cycles, the backward small moon, tides from the moons, rare events); 9 weather picking; 10 sky cut scope.
