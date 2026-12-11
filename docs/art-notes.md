@@ -348,3 +348,8 @@ In the review drop: map_mark_camp_a.png (caravan wagon, Path A), map_mark_hut_a.
 ## Toolbar: Wizard portrait button (author, 2026-12-11, for artist)
 
 The toolbar is being reorganised; the new first button is **Wizard** (character, inventory, faith pages) and its picture is the wizard's **portrait**, one per tier so the button follows his look. Draw **three different tier 1 portrait options** in the review drop, same size and frame style as img/ui/plegariabtn.png and the other toolbar buttons, so the author picks one; then the other tiers follow the picked style.
+
+**Ribbon icons for the new pages (author, 2026-12-11):** same size and style as img/ui/ribbon/ (9 px wide, e.g. icon_stats_inventory.png). Faith and Kill keep their existing icons.
+- **Character:** a head. Draw a few options so the author picks: (a) a head in profile wearing the pointed wizard hat, (b) just the hat with its brim, (c) a front face with hat and beard.
+- **Quest log:** a quill.
+- **Chapters:** the roman numeral I in the game's gothic font (pixeled_english_fontregular, the scroll titles' font).
