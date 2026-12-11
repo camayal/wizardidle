@@ -52,7 +52,7 @@ function pitch(anchor, n) {
         floor: pick(rnd, [...(fl.road || []), ...(fl.off || [])]), moves: n, days: 0 };      // any leg of the region: a road floor or an open one (author)
     Object.assign(places[m.camp.stage], { x: m.camp.x / SIZE, y: m.camp.y / SIZE });      // anything reading the place's own spot finds the camp where it stands
     const marks = state.marks || (state.marks = []);
-    state.marks = marks.filter((k) => k !== MARK_OLD);
+    state.marks = marks.filter((k) => k !== MARK_OLD && !k.startsWith('rescuer_pagan@'));      // the camp's mark stands for the caravan too: one marker, not two (author, 2026-12-10)
     if (!state.marks.includes(MARK)) state.marks.push(MARK);
 }
 
@@ -66,6 +66,7 @@ export function setCamp(anchor = FIRST_ANCHOR) {
 export function ensureCamp() {
     const m = state.main;
     if (m && m.home === 'wagon' && !m.camp && byName[FIRST_ANCHOR] !== undefined) { pitch(FIRST_ANCHOR, 0); m.props = (m.props || []).filter((k) => k !== 'wagon'); }
+    if (m && m.home === 'wagon' && (state.marks || []).some((k) => k.startsWith('rescuer_pagan@'))) state.marks = state.marks.filter((k) => !k.startsWith('rescuer_pagan@'));      // a save with both markers keeps only the camp's
 }
 
 // Where it may go next: any stage of a caravan region with a road of its own in that region, not shut by the story, not where it stands now.

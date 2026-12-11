@@ -220,14 +220,14 @@ export function pushStep() {
 }
 
 // ---- Chapter I, Path A: the camp's defence (step `defend`) ----
-// Waves of ONE species of the zone (picked when the step opens, never rare), each wave a few enemies, fought in the camp's own scene. The fights are forced by
+// Waves of ONE species of the zone (picked when the step opens, never rare; each fight a different sprite of it), each wave a few enemies, fought in the camp's own scene. The fights are forced by
 // quests.js eventPick (defenceFight). All waves beaten: the step finishes (the camp is his home, the caravan unlocks). A fall in the camp: the camp is lost and he takes Path B.
 const inDefenceScene = (s) => state.zone.current + state.zone.stage === s.defend.scene;
 function startDefence(d) {
     const humans = zones[d.zone].enemies.split(',').filter((f) => enemyTypes[f.toLowerCase()] && enemyTypes[f.toLowerCase()].humanoid);      // the attackers are humanoids (the Prairie's: shorties)
     const family = pickRandomItem((humans.length ? humans : zones[d.zone].enemies.split(',')).join(',')).toLowerCase();
     const sprites = Object.keys(enemySprites).filter((k) => k.replace(/\d+$/, '') === family && !enemySprites[k].rare && !/^animalejo(2[7-9]|3[0-2])$/.test(k));
-    main().def = { species: pickRandomItem(sprites.join(',')), waves: d.waves, wave: 0, inWave: 0, killed: 0, announced: false };
+    main().def = { species: family, sprites, waves: d.waves, wave: 0, inWave: 0, killed: 0, announced: false };      // one species, its looks varied fight by fight (author, 2026-12-10)
     stats.count('mainquest.defenceStarted');
 }
 // Called when an event is picked: while the camp is attacked and he stands there, the next fight is the species' (true), else false.
@@ -235,7 +235,8 @@ export function defenceFight() {
     const s = mainStep(), d = main().def;
     if (!s || !s.defend || !d || !inDefenceScene(s)) return false;
     if (!d.announced) { d.announced = true; print(`<i>Wave ${d.wave + 1} of ${d.waves.length} reaches the camp.</i>`); }
-    run.forceEnemy = d.species;
+    const pool = (d.sprites || [d.species]).filter((k) => k !== d.last);      // never the same look twice in a row (an old save keeps its one sprite)
+    run.forceEnemy = d.last = pickRandomItem((pool.length ? pool : [d.species]).join(','));
     return true;
 }
 function defenceKill(s) {

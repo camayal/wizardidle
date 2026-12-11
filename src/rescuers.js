@@ -80,6 +80,7 @@ export function unlockRescuer(kind) {
     if (unlockedRescuers()[kind]) return;
     unlockedRescuers()[kind] = true;
     stats.count(`rescuer.unlocked.${kind}`);
+    if (kind == "pagan" && state.main && state.main.home == "wagon") return;      // the caravan is his home: the camp's own mark shows them (src/caravanCamp.js)
     if (!(state.marks || []).some((k) => k.startsWith(`rescuer_${kind}@`))) (state.marks = state.marks || []).push(`rescuer_${kind}@${state.zone.current}${state.zone.stage}`);      // the map remembers where they are (src/mapMarks.js)
 }
 // Called on each explore event: once Chapter I is over (Fork 1 done and its path finished), a locked rescuer may turn up: the caravan parked by the road or

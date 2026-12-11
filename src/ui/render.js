@@ -623,6 +623,7 @@ let walkToken = 0;
 let walkHeld = false;
 const releaseWalk = () => { if (walkHeld) { walkHeld = false; loop.thawGame(); } };
 function walkWizardTo(target, onArrive, stepPx = WALK_STEP) {
+    if (escortWho() && (target >= OFF_RIGHT || target <= OFF_LEFT)) target += Math.sign(target) * ESCORT_GAP;      // leaving the scene: the traveller behind him walks out too (author, 2026-12-10: his pixels stayed at the edge)
     let froze = false;
     const arrive = () => {
         loop.stop("walkPJ");

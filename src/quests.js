@@ -346,12 +346,12 @@ function complete(q, extra = {}) {
     const key = (q.target.report ? 'guild_' : '') + (q.kind === 'wanted' ? (q.target.boss ? 'boss' : 'rare') : q.kind === 'delivery' && q.target.to === 'stranger' ? 'delivery_stranger' : extra.object ? `study_${extra.object === 'book' && Math.random() < 0.4 ? 'text' : extra.object}` : q.kind);
     const who = q.target.boss ? enemyTypes[q.target.boss].name : q.target.enemy ? enemySprites[q.target.enemy].altName : '';
     const tale = doneStory(key, { name: wizardName(), where: zoneName(q.target.huntZone || q.target.zone), who, found: q.target.found, gain: extra.gain });
-    print(`<i>${tale || `${wizardName()} has finished his quest (${q.text})`}${got ? ' ' + got : ''}</i>`);
+    if (!q.target.main) print(`<i>${tale || `${wizardName()} has finished his quest (${q.text})`}${got ? ' ' + got : ''}</i>`);      // the main escort says only the camp's line (author, 2026-12-10)
     if (q.target.boss === 'etymos' && q.target.report) print(`<i>At the guild he tells what the boss held: ${lc(FRAGMENT_LINE)} The hunters write it down in silence.</i>`);       // the Etymos report (no trophy, docs/plans/ETYMOS.md)
     relicFromQuest();
     if (q.kind === 'escort') logro.set(logro.logro_escort);
+    if (q.target.main) mainEscortDone();      // first: the camp's defence opens, so no queued errand is announced over it
     finish(q, 'done');
-    if (q.target.main) mainEscortDone();
 }
 
 // Does the quest's text name the place (everything but the prism's hunt)? Without an area, only named quests get an X.
@@ -458,8 +458,7 @@ export function startMainEscort(who) {
 }
 function mainEscortDone() {
     completeStep('A');      // the step unlocks the caravan (data/mainSteps.js)
-    stats.count('mainquest.reunited');
-    print(`<i>The caravan takes ${wizardName()} in, with bread and directions. They will lift him if he falls.</i>`);
+    stats.count('mainquest.reunited');      // (no line of its own: the defence step says the one arrival line)
 }
 
 // Every stage that can be walked to from `start` (moves and destinations): for the dev reachability check.

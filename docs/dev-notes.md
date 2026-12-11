@@ -97,4 +97,3 @@ Author's note: bucket and sac are over the wall, in the poblado props cannot go 
 ```
 Date: 2026-12-10 12:46
 Author's note: to guide the player for first time, in brand new wizard, when prologue appears, please hide the other buttons. they will be visible only when the prologue scroll is closed
-```

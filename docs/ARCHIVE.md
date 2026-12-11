@@ -4015,3 +4015,100 @@ Priority quest: as it is today
 
 considering you are revieing this, i see this text now is not following the standard size for scroll text, please do it.
 ```
+
+
+## dev-notes, handled 2026-12-10 (dev): Chapter I Path A console text, wave sprites, escort edge, double map marker
+```
+
+```
+Date: 2026-12-10 20:38
+Author's note: while escourting  and the wizard walks to the right, before the transition to the next scene it is easy to see some pixels of the escorted for one second or so, any possible solution?
+```
+
+```
+Game test
+Wizard: level 2, HP 28 / 28, gold 55, faith 169 / 282
+Belief: 28 (believer), persona greedy
+Chapter: Chapter I: The Exile (the road)
+Step: defend: The camp under attack
+Path: A   Persona: greedy
+Goal: win 3 waves (2, 3, 3) in la_Pradera4; a second fall in a wave loses the camp
+Progress: 3 / 11 (bar)
+Home: none   Rescuers: none
+Flags on: shrinesClosed, ordersClosed, rescuersLocked
+Walls closed (City, Town, Castle, Tower): yes
+Story log (newest first):
+  20:39:30 map mark: home_wagon@la_Pradera4
+  20:39:30 step opened: defend (The camp under attack)
+  20:39:30 step closed: reunite
+  20:37:07 picture shown: wagonAttack
+Zone: Prairie, stage 4
+Background: la_Pradera4
+On the scene: nothing
+Speed x1
+Loop: {"frozen":0,"frozenFor":0,"simulated":false,"speed":1,"hidden":false,"clocks":[{"name":"watchdog","ms":5000,"dueIn":475},{"name":"silence","ms":60000,"dueIn":50475},{"name":"master","ms":1500,"dueIn":-16004}]}; last event changeLocality, step 0
+Console (newest first):
+  The caravan takes Ouzrazro in, with bread and directions. They will lift him if he falls.
+  Raiders come out of the grass, wave after wave. Ouzrazro stands in front of the wagons.
+  The wagons are in sight, and so is smoke: the camp is under attack!
+  Ouzrazro turns to his next errand and will follow the rune's trail to the Beach.
+  Safe passage
+  Ouzrazro has finished his quest (Walk a lost caravaner back to his caravan) He is paid 25 gold, and counts it twice.
+  Is entering the Prairie,
+  Left the Dunes
+  Ouzrazro is exploring...
+  Sees something interesting and goes on into the Dunes
+Date: 2026-12-10 20:40
+Author's note: when arrive to the caravana,camp  the amount of thext is so big that is is difficult to read, I want only one message and hopepully is only one or two lines
+```
+
+```
+Date: 2026-12-10 20:41
+Author's note: try to balance the enemies that are displayes in the battle, in oen test all of them were the same sprite
+```
+
+```
+Game test
+Wizard: level 2, HP 24 / 28, gold 133, faith 0 / 282
+Belief: 36 (believer), persona greedy
+Chapter: Chapter II: Devotion
+Step: devotion: Your shrine
+Path: A   Persona: greedy
+Goal: pray at a shrine
+Progress: none
+Home: wagon   Rescuers: pagan
+Flags on: rescuersLocked
+Walls closed (City, Town, Castle, Tower): no
+Story log (newest first):
+  20:42:34 map mark: rescuer_pagan@la_Pradera4
+  20:42:34 map mark: home_wagon@camp
+  20:42:34 rescuer unlocked: pagan
+  20:42:34 home made: wagon
+  20:42:34 flag ordersClosed: off
+  20:42:34 flag shrinesClosed: off
+  20:42:34 step opened: devotion (Your shrine)
+  20:42:34 step closed: defend
+Zone: Prairie, stage 4
+Background: la_Pradera4
+On the scene: nothing
+Speed x1
+Loop: {"frozen":0,"frozenFor":0,"simulated":false,"speed":1,"hidden":false,"clocks":[{"name":"watchdog","ms":5000,"dueIn":634},{"name":"silence","ms":60000,"dueIn":55634},{"name":"master","ms":1500,"dueIn":-6801}]}; last event enemy, step 0
+Console (newest first):
+  The shrines turn their faces to him again, and the god may listen.
+  The last of them runs. The caravaners load what is left and make camp a short walk away, out of the trampled grass. There is a blanket by their fire for Ouzrazro: a place that is his, wherever the caravan rolls.
+  Mrowazo the Shortie was defeated and looted 10
+  Ouzrazro cast toxic strike ( 4) - 0
+  Ouzrazro casts a healing spell and restores ( 6)
+  Ouzrazro attacks with arcane blast ( 4) - 4
+  Mrowazo the Shortie attacks ( 3)
+  Ouzrazro uses restoration ( 5)
+  Ouzrazro attacks with fire explosion ( 4) - 8
+  Ouzrazro feels a divine power strike the enemy - 12
+Date: 2026-12-10 20:43
+Author's note: same when the waves are done SOOOOO much text, condence it to less text, mor subtantial , remember the console move up to down
+```
+
+```
+Date: 2026-12-10 20:44
+Author's note: after caravan path a unfortunately insted of one map marker i see 2
+```

@@ -414,9 +414,7 @@ const FAREWELL_SPRITES = ['rescuer_pagan_elder', 'rescuer_pagan_singer', 'rescue
 function campFarewellEV() {
     const name = wizardName();
     caravanFarewell(FAREWELL_SPRITES, () => {
-        print(`<i>The caravaners come out from behind the wagons, the elder first.</i>`);
-        print(`<i>"We owe you the wagons, and our lives," says the elder. The others nod, and the singer takes his hand.</i>`);
-        print(`<i>"You are welcome to stay with us whenever you want," she says. "There is always a blanket by our fire for ${name}."</i>`);
+        print(`<i>"We owe you our lives," says the elder. "There is always a blanket by our fire for ${name}."</i>`);      // one line (author, 2026-12-10: too much text)
     }, () => { hideProp('wagonAttack'); showStage(); }, () => nextEvent());
 }
 
