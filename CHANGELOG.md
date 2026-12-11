@@ -1,3 +1,5 @@
+- Chapter I, Path C: once he has every ingredient, the wizard walks back to the shaman's hut. The shaman thanks him and offers him a night's rest; at dawn he tells him the hut is his to rest in, safe, any time. That first night is a full rest and starts the hearth buff, like the caravan's camp night. Only then is the hut his home and the shaman a rescuer.
+- The hearth buff now shows as a campfire icon after the wizard's name while it lasts.
 - Chapter I, Path C: an elidoy killed in the Swamp no longer gives the shaman its scaled hide; the wizard takes a pouch of marsh herbs from its belt instead. The shaman now asks for herbs, bones and reeds.
 - Etymos hunt: after the kill the wizard no longer "carries his trophy" or "the proof of the hunt" to the guild. Etymos leaves no trophy, so the lines on the road and at the guild counter speak of what it held instead.
 - Chapter I, Path C: the shaman's hut stands in its Swamp scene from the moment he sets out to find it, and the shaman is already waiting at the door when the wizard walks in, instead of both popping up after he arrived.

@@ -120,7 +120,7 @@ export function mainProgress() {
 }
 // Chapter I's three paths: one bar for the whole road. Each step counts in units: the escort has three (he meets the stranger, takes him, reaches the camp), every
 // enemy of the defence is one, a hunt counts its kills, finding a place is one.
-const CHAPTER_PATHS = { A: ['reunite', 'defend'], B: ['bag', 'shelter'], C: ['hut', 'materials'] };
+const CHAPTER_PATHS = { A: ['reunite', 'defend'], B: ['bag', 'shelter'], C: ['hut', 'materials', 'thanks'] };
 function stepUnits(id) {
     const s = MAIN_STEPS[id];
     if (s.escort) return 3;
@@ -216,7 +216,7 @@ export function mainKill(special, name) {
 // pious the shaman (C). The pairing is a placeholder (the author's call). Read straight from state.quests: no import of quests.js (it imports this file).
 const PERSONA_PATH = { greedy: 'A', curious: 'B', pious: 'C' };
 export const pathFromPersona = () => PERSONA_PATH[state.quests && state.quests.persona] || 'B';
-const FORK_LOGRO = { defend: 'logro_pathcaravan', shelter: 'logro_pathshelter', materials: 'logro_pathshaman' };
+const FORK_LOGRO = { defend: 'logro_pathcaravan', shelter: 'logro_pathshelter', thanks: 'logro_pathshaman' };
 // A step is done: the next one follows (`pick` names the branch when the step forks), or the chain ends.
 export function completeStep(pick) {
     const cur = mainStep();
@@ -234,7 +234,7 @@ export function completeStep(pick) {
         if (d.camp) setCamp(d.camp);       // the caravan's camp is pitched beside where it was won, and its map mark follows it from now on
         if (d.say) print(`<i>${d.say.replaceAll('{name}', wizardName())}</i>`);
     }
-    if (cur.hunt && cur.hunt.last) delete main().ingredients;      // the shaman's ingredients are handed over
+    if (cur.handIn) delete main().ingredients;      // the shaman's ingredients are handed over (step `thanks`, back at the hut)
     if (cur.unlock) unlockRescuer(cur.unlock);
     if (cur.id == 'devotion') openChapterTwo();      // Chapter II's scroll: he has just prayed at your shrine
     stats.count('mainquest.steps');

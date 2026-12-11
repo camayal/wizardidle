@@ -36,7 +36,7 @@ import { connectorsBetween, destinations, moves } from './travelGraph.js';
 import { gateDoors, towerStairFloor } from './data/connectors.js';
 import { HOMES } from './homes.js';
 import { walkToCamp, storyScene, isCampStage } from './caravanCamp.js';
-import { elderName, defenceOn, hideProp, showProp, propShown, completeStep, homeKind, atHome, homeName, startHomeBuff, flag, noteMet } from './mainQuest.js';
+import { mainStep, elderName, defenceOn, hideProp, showProp, propShown, completeStep, homeKind, atHome, homeName, startHomeBuff, flag, noteMet } from './mainQuest.js';
 import { beliefMoment, isAtheist, isDoubting, shrineChance } from './belief.js';
 import { faithChange } from './faith.js';
 import { ownPrayer } from './milestones.js';
@@ -300,6 +300,7 @@ function exploreEV() {
     if (quests.meetDue()) {        // Chapter I, Path C: the first time he finds the hut, the shaman steps out to meet him (author, 2026-12-11)
         if (!propShown('hut')) { showProp('hut'); if (!run.simulation) showStage(); }      // the hut already stands there since the step opened (mainQuest.js meetProp); only a stray case draws it now
         if (state.npc !== shamanSprite()) loadNPC(shamanSprite());      // he is already standing at the hut when the wizard walks in (quests.js onStep)
+        if (mainStep().id === 'thanks') { print(`<i>${wizardName()} comes back to the hut with everything the shaman asked for</i>`); return startEvent(shamanThanks, config.quests.stepTime); }
         print(`<i>${wizardName()} finds the hut by its smoke. The shaman stands at its door and looks him over</i>`);
         return startEvent(meetShaman, config.quests.stepTime);
     }
@@ -485,6 +486,34 @@ function meetShaman() {
     clearNPC();
     completeStep();
     nextEvent();
+}
+
+// Path C's end (step `thanks`, author 2026-12-11): back at the hut with the ingredients, the shaman thanks him and offers him rest. He sleeps there (a dream),
+// and at dawn the shaman tells him the hut is his to rest in, safe, any time: the first night at his new home, so a full rest and the hearth buff, as every
+// night at home (wakeUp). Then the step is done: the hut is his home, the shaman a rescuer, the achievement (mainQuest.js completeStep).
+function shamanThanks() {
+    run.multipleEventsCounter += 1;
+    const name = wizardName();
+    if (run.multipleEventsCounter == 1) { print(`<i>${name} hands over the ingredients. The shaman turns them over one by one, the polypoid's heart last, and smiles: "You did well, wizard. Stay the night, you have earned a rest"</i>`); return; }
+    print(`${name} accepts`);
+    stats.count("mainquest.shamanNight");
+    endEvent();
+    const dream = pickDream();
+    spell("spellSleep_24", true);
+    if (dream) print(fx('Dream', `${name} dreams: ${markup(dream.lines.join(" "), { name })}`), false, false, 'dreams');
+    sleepInDark(dream, () => {
+        const rested = Math.max(0, state.player.hpBase - state.player.hp);
+        state.player.hp = state.player.hpBase;
+        stats.add("inn.hpRecovered", Math.round(rested));
+        stats.count("home.rests");
+        startHomeBuff();
+        updateHeading();
+        drawWizard();
+        print(`<i>At dawn the shaman says: "This hut is yours to rest in, safe, any time you need it. Thank you again, ${name}." ${name} wakes rested, the hut's warmth still with him.</i>`);
+        clearNPC();
+        completeStep();
+        nextEvent();
+    }, () => drawWizard());
 }
 
 // He comes upon the caravan or the shaman (rescuers.js rescuerFind already said the line and took the gold): they stand there, his answer shows, they are left behind.

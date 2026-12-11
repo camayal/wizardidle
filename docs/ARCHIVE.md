@@ -4370,3 +4370,6 @@ Author's note: the big old tree house is over other stuff like that little small
 Date: 2026-12-11 09:02
 Author's note: ask artist to create a new map-marker for the shaman hut that is related with the actual shape
 ```
+
+## dev-notes cut 2026-12-11 (Path C ends back at the hut: thanks, night, dawn line, hearth buff)
+- 2026-12-11 09:15: in the shaman quest, when the wizard has all the ingredients, he travels to the hut, talks with the shaman, who thanks him and offers rest; he sleeps; next day the shaman says he can rest at the hut safe any time and thanks again.
