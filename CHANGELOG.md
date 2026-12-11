@@ -1,5 +1,6 @@
 - Chapter I, Path A: the caravan's scene is kept for the story (no random events, errands, walks or enemies in it during the escort and defence, nor at the camp once it is home); the attackers are now raiders (shorties), the step text greets the wizard by name, and no new errand starts while the camp is under attack. The farewell uses the caravan's own rescue sprites.
 # Changelog
+- Chapter I, Path A: the caravaners walk up to thank him more slowly; the night in the camp now counts as a night at home: a full rest and the hearth buff (more XP and harder blows for a while), said in the dawn line.
 - Chapter I, Path A: while he walks the lost caravaner to the camp, events come in the normal mix (fights, loot, the rest) instead of mostly walking on; his walks still head to the camp.
 - Dev tools (not in the game): the map click teleports again, anywhere, but as his next event: the event under way (or one already decided) finishes first, then he jumps. The road travel of the last version is gone. The switches panel shows "next event: teleport to ..." while it waits.
 - Achievements for Chapter I's fork: "A blanket by the fire" (the caravan's camp held), "Ashes in the grass" (the camp lost), "A roof among the trees" (the old shelter found), "What the Swamp keeps" (the shaman's materials brought). No icons yet.

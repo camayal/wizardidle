@@ -1226,6 +1226,7 @@ function escortJoin(npc, done) {
 // they stand a moment, then he walks out to the left (the way the camp's scenes are left) and `changeScene` runs as the screen fades; `done` when he is back in.
 // The wagons stay in the scene the whole time (it is only changed in the fade). Not drawn (simulation, page in the background): the lines, the change, done.
 // night (optional): what happens between the thanks and the walk off (the camp's night: events.js campFarewellEV), called with the step that goes on.
+const FAREWELL_STEP = 6;      // sprite px per 100 ms: the caravaners walk up slower than the wizard's walk (author, 2026-12-10: too hurried)
 function caravanFarewell(sprites, onThanks, changeScene, done, night = (next) => next()) {
     if (run.simulation || !document.hasFocus()) { onThanks(); return night(() => { changeScene(); if (done) done(); }); }
     clearBubble();
@@ -1241,7 +1242,7 @@ function caravanFarewell(sprites, onThanks, changeScene, done, night = (next) =>
         loop.every("npcWalk", () => {
             tick++;
             let moving = false;
-            xs.forEach((x, i) => { if (x > spots[i]) { xs[i] = Math.max(spots[i], x - WALK_STEP * unit); moving = true; } });
+            xs.forEach((x, i) => { if (x > spots[i]) { xs[i] = Math.max(spots[i], x - FAREWELL_STEP * unit); moving = true; } });
             draw();
             if (moving) return;
             loop.stop("npcWalk");

@@ -429,7 +429,13 @@ function campFarewellEV() {
         spell("spellSleep_24", true);
         if (dream) print(fx('Dream', `${name} dreams: ${markup(dream.lines.join(" "), { name })}`), false, false, 'dreams');
         sleepInDark(dream, () => {
-            print(`<i>At dawn, ${elderName()} offers ${name} a place in the caravan, and his humble wagon as a home.</i>`);
+            const rested = Math.max(0, state.player.hpBase - state.player.hp);      // his first night at his new home: a full rest and the hearth buff, as every night at home (wakeUp)
+            state.player.hp = state.player.hpBase;
+            stats.add("inn.hpRecovered", Math.round(rested));
+            stats.count("home.rests");
+            startHomeBuff();
+            updateHeading();
+            print(`<i>At dawn, ${elderName()} offers ${name} a place in the caravan, and his humble wagon as a home. ${name} wakes rested, the fire's warmth still with him.</i>`);
             next();
         }, () => drawWizard());
     });
