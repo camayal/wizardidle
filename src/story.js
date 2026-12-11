@@ -334,10 +334,38 @@ function chapterRead(){
     return true;
 }
 
+// Every chapter scroll he was shown, in the order they came, with its text exactly as it was shown the first time
+// (author, 2026-12-11: a reread has no variations). A scroll shown again after a reload reads the kept copy too.
+function keepChapter(entry) {
+    const book = state.chapterBook || (state.chapterBook = []);
+    const kept = entry.key && book.find((b) => b.key == entry.key);
+    if (kept) return kept;
+    const html = typeof entry.text == 'function' ? entry.text() : entry.text;
+    const page = { key: entry.key, title: (/id="historyTitle">([^<]*)</.exec(html) || [])[1] || 'Chapter', html };
+    if (entry.key) { book.push(page); saveGame(); }
+    return page;
+}
+
+// The Chapters page (the Journal scroll's third ribbon): the title of every chapter he was shown; a tap opens its
+// text under it (ui.chapterShown), a second tap folds it.
+function chaptersPageHtml() {
+    const book = state.chapterBook || [];
+    const rows = book.map((b) => `<span class='subtitles chapterPick' data-chapter='${b.key}' style='display:block;text-align:center;cursor:pointer'>${b.title}</span>` +
+        (b.key == ui.chapterShown ? `<div class='chapterText'>${b.html.replace(/<span class="titles" id="historyTitle">[^<]*<\/span>/, '')}</div><br>` : '')).join('');
+    return `<div id='chapters'><span class='titles' id='titleChapters'>Chapters</span><br>${rows || '<p>No chapter yet</p>'}</div>`;
+}
+
+// A chapter's title on the Chapters page was tapped.
+function pickChapter(key) {
+    if (ui.chapterShown == key) { ui.chapterShown = null; return; }
+    ui.chapterShown = key;
+    stats.count("story.chaptersReread");
+}
+
 // Write the current chapter's text into the scroll once it has opened.
 function updateHistory(){
    el("scrollBackCenter").removeEventListener("transitionend", updateHistory)
-   el('innerTextScroll').innerHTML= typeof shownChapter.text == 'function' ? shownChapter.text() : shownChapter.text;
+   el('innerTextScroll').innerHTML = keepChapter(shownChapter).html;
    el("innerTextScroll").style.display = "block";
    el("historyTitle").style.fontSize = `${ui.em * 2.5}px`;
    el("historyTitle").style.lineHeight = `${ui.em * 2.5}px`;
@@ -363,6 +391,8 @@ export {
     chapter,
     chapterHtml,
     chapterRead,
+    chaptersPageHtml,
+    pickChapter,
     openChapterOne,
     openChapterTwo,
     openHistory,

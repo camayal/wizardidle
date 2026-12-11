@@ -38,7 +38,7 @@ const STORY = /^(tarot_reader|rescuer_|god_|anim_god_|anim_shrine_|healer|curand
 const OBJECTS = /^(chest\d|pot\d|bag$|barrel$|box$|libro\d|runa\d|item_|proof_|ingredient_|prop_|d[1-6]$|ship$|captain$|crew$|sleepingbag$|stuff$|staff_\d+$)/;
 const APP = /^(favicon|apple-touch-icon|mstile|icon\d*$|safari-pinned-tab)/;
 const FILLING_FOLDER = { bosque: 'el_bosque', desierto: 'el_desierto', dunas: 'las_dunas', pantano: 'el_pantano', tundra: 'la_tundra', poblado: 'el_poblado', ciudad: 'la_ciudad', playa: 'la_playa', duenon: 'el_duenon', volcan: 'el_volcan', cueva: 'la_cueva', gruta: 'la_gruta', mina: 'la_mina', heidan: 'el_heidan' };
-const UI = /^(tower_map_[a-z0-9]+|castle_map_[a-z0-9]+|xp|achivement|attack|bocadillo|boss|CloseBtn|console|console_border|continue|crash|emptyLongBtn|frame|gold|heal|home_buff|heart\d*|helpbtn|initBack|learn|mapa|mapaunderground|mapaboveground|mapbtn|matar|muerto|nubes|plegariabtn|scroll\w*|spirit|star|start|statsbtn|archbtn|diebtn|settingsbtn|slider_\w+|toggle_\w+|settings_btn_\w+|map_(?:wizard|quest_x|mark|flash)\w*|xp)$/;
+const UI = /^(tower_map_[a-z0-9]+|castle_map_[a-z0-9]+|xp|achivement|attack|bocadillo|boss|CloseBtn|console|console_border|continue|crash|emptyLongBtn|frame|gold|heal|home_buff|heart\d*|helpbtn|initBack|learn|mapa|mapaunderground|mapaboveground|mapbtn|matar|muerto|nubes|plegariabtn|scroll\w*|spirit|star|start|statsbtn|archbtn|diebtn|settingsbtn|toolbar_wizard_\d+|slider_\w+|toggle_\w+|settings_btn_\w+|map_(?:wizard|quest_x|mark|flash)\w*|xp)$/;
 
 // The folder of an image (without img/), or '' when no rule knows the name.
 export function artFolder(name) {
@@ -76,7 +76,7 @@ export function artFolder(name) {
     if (/^tomb_/.test(name)) return 'ui/cemetery';
     if (/^(anim_)?faith_|^anim_faith_|^icon_candle_|^order_icon_|^order_plate_|^btn_(up|down|x)_/.test(name)) return 'ui/faith';   // the faith scroll's meter, candle, border
     if (/^quest_scroll_/.test(name)) return 'ui/quests';     // the little info scroll of a quest
-    if (/^(ribbon_(rest|selected)|icon_(stats|kill|achievements|map|faith|help)_[a-z]+)$/.test(name)) return 'ui/ribbon';   // the scroll bookmarks
+    if (/^(ribbon_(rest|selected)|icon_(stats|kill|achievements|map|faith|help|wizard|journal)_[a-z]+)$/.test(name)) return 'ui/ribbon';   // the scroll bookmarks
     if (UI.test(name)) return 'ui';
     return '';
 }

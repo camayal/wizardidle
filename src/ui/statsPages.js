@@ -17,7 +17,7 @@ import { config } from '../config.js';
 import { art } from '../media.js';
 import { TOWER_ROOMS, TOWER_STAGE } from '../data/towerFloors.js';
 import { CASTLE_STAGE_PICTURE } from '../data/castleRooms.js';
-import { carried, questsPageHtml, traits } from '../quests.js';
+import { carried, questLogPageHtml, questsPageHtml, traits } from '../quests.js';
 import { secondaryScrollHtml } from './scrollCards.js';
 import { relics } from '../data/relics.js';
 
@@ -363,13 +363,18 @@ function relicsSection() {
         line("Found among a boss's belongings", n(stats.get('relic.from.boss')));
 }
 
+// His path and home in the story (Character page).
+function pathLines() {
+    return ((s => s ? line('Path taken', s) : '')({ A: 'The road (caravan)', B: 'The wilderness (old shelter)', C: 'The shaman' }[state.main && state.main.path])) +
+        ((h => h ? line('His home', h) : '')({ wagon: "The caravan's camp", shelter: 'The old shelter', hut: "The shaman's hut" }[state.main && state.main.home]));
+}
+
 function robesSection() {
-    if (!stats.get('story.robes') && !stats.get('story.midasDead') && !stats.get('mainquest.started') && !stats.get('mainquest.steps')) return '';
+    if (!stats.get('story.robes') && !stats.get('story.midasDead') && !stats.get('mainquest.started') && !stats.get('mainquest.steps') && !stats.get('story.chaptersReread')) return '';
     return section('The story') + (stats.get('story.robes') ? line('Robes kept', n(stats.get('story.robes'))) : '') +
+        line('Chapters reread', n(stats.get('story.chaptersReread'))) +
         (stats.get('story.robeLines') ? line('Robe memories added', n(stats.get('story.robeLines'))) : '') +
         (stats.get('mainquest.steps') ? line('Main quest steps done', n(stats.get('mainquest.steps'))) : '') +
-        ((s => s ? line('Path taken', s) : '')({ A: 'The road (caravan)', B: 'The wilderness (old shelter)', C: 'The shaman' }[state.main && state.main.path])) +
-        ((h => h ? line('His home', h) : '')({ wagon: "The caravan's camp", shelter: 'The old shelter', hut: "The shaman's hut" }[state.main && state.main.home])) +
         (stats.get('mainquest.prologueZones') ? line('Zones seen in the Prologue', n(stats.get('mainquest.prologueZones'))) : '') +
         (stats.get('mainquest.prologueFalls') ? line('Falls in the Prologue', n(stats.get('mainquest.prologueFalls'))) : '') +
         (stats.get('mainquest.prologueSpecials') ? line('Rares and bosses in the Prologue', n(stats.get('mainquest.prologueSpecials'))) : '') +
@@ -450,8 +455,8 @@ export function inventoryPageHtml() {
 
 // ------------------------------------------------------------------ Faith
 
-// The Faith scroll (the prayer button): faith, the belief meter and where faith came from.
-export { questsPageHtml };
+// The Faith page (the Wizard scroll's third ribbon): faith, the belief meter and where faith came from.
+export { questsPageHtml, questLogPageHtml };
 export function faithPageHtml() {
     return "<div id='faith'><span class='titles' id='titleFaith'>Faith</span>" + tidy(faithSection()) +
         `<img src='${art('faith_header_a')}' width='256' height='80' style='display:block;margin:1em auto 0;image-rendering:pixelated'/></div>`;
@@ -459,9 +464,15 @@ export function faithPageHtml() {
 
 // ------------------------------------------------------------------ the page
 
-export function statsPageHtml(secondsInGame) {
+// The Character page (the Wizard scroll's first ribbon): who he is.
+export function characterPageHtml(secondsInGame) {
+    return "<div id='character'><span class='titles' id='titleCharacter'>Character</span>" + tidy(wizardSection(secondsInGame) + pathLines()) + '</div>';
+}
+
+// The Stats page (the Records scroll's first ribbon).
+export function statsPageHtml() {
     return "<div id='stats'><span class='titles' id='titleStats'>Stats</span>" + tidy(
-        wizardSection(secondsInGame) + battlesSection() + revivalsSection() + magicSection() + questsSection() + travelsSection() + restSection() +
+        battlesSection() + revivalsSection() + magicSection() + questsSection() + travelsSection() + restSection() +
         diceSection() + tarotSection() + goldSection() + faithTotalsSection() + relicsSection() + robesSection() + achievementsSection()) +
         '</div>';
 }

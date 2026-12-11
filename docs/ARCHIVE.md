@@ -4388,3 +4388,35 @@ For the author to approve in Art mode (review drop, wizardidle-review/):
 - map_mark_hut_b.png (7x10): hut mark after prop_shaman_hut_out (dome, dark door, striped totem left). Dev: copy over img/ui/map_mark_hut.png.
 - ingredient_slime.png, ingredient_tendril.png, ingredient_herbs.png, ingredient_bone.png, ingredient_hydra_scale.png, ingredient_reeds.png, ingredient_polypoid_heart.png (32x32, proof_* scale). Dev: put in img/objects/ and replace the proof_* stand-ins in src/mainQuest.js INGREDIENTS.
 - logro_pathshaman.png (53x53, picture only): "What the Swamp keeps". Dev: copy to img/ui/achievements/.
+
+
+## dev-notes (done 2026-12-11)
+```
+Date: 2026-12-11
+Author's decision: toolbar reorganisation, proposal A (decided with dev and thinker). Six buttons, ribbons in order:
+1 Wizard (portrait per tier, artist drawing options): Character (new: name, level, age, robe, staff, relics) | Inventory (moved from Stats) | Faith (moved from its own button)
+2 Journal: Quests | Quest log (split from Quests) | Chapters (new: reread chapter scrolls; text is rebuilt each time today, ask thinker whether to save the text as first shown)
+3 Records (stats picture): Stats | Achievements | Other wizards (only when earlier wizards earned some; moved from the Achievements button)
+4 Map: unchanged
+5 Beyond (die/skull picture): Bestiary | Cemetery | Kill (Kill last, the scroll no longer opens on it)
+6 Settings: unchanged
+Only new button picture: the Wizard portrait. Journal reuses an existing picture until decided. New ribbon icons: Character, Quest log, Chapters.
+```
+
+## art-notes (done 2026-12-11, wired by dev)
+## Toolbar: Wizard portrait button (author, 2026-12-11, for artist)
+
+The toolbar is being reorganised; the new first button is **Wizard** (character, inventory, faith pages) and its picture is the wizard's **portrait**, one per tier so the button follows his look. Draw **three different tier 1 portrait options** in the review drop, same size and frame style as img/ui/plegariabtn.png and the other toolbar buttons, so the author picks one; then the other tiers follow the picked style.
+
+**Ribbon icons for the new pages (author, 2026-12-11):** same size and style as img/ui/ribbon/ (9 px wide, e.g. icon_stats_inventory.png). Faith and Kill keep their existing icons.
+- **Character:** a head. Draw a few options so the author picks: (a) a head in profile wearing the pointed wizard hat, (b) just the hat with its brim, (c) a front face with hat and beard.
+- **Quest log:** a quill.
+- **Chapters:** the roman numeral I in the game's gothic font (pixeled_english_fontregular, the scroll titles' font).
+- **Drawn (artist, 2026-12-11):**
+  - Portraits a/b/c (hand-drawn busts) rejected, moved to wizardidle-old-ideas/art-options/toolbar/. Author wants a crop of the real sprite, face not redrawn.
+  - Option D APPROVED (crop of the real sprite; e, f rejected and moved to art-options/toolbar/).
+  - Every tier is done, in the review drop: toolbar_wizard_<tier>.png for tier 0,10,...,200 (21 files). Each is a crop of img/wizard/poses/lvl<tier>.png, box x9-24 y0-15 at 1x, pasted at 8,9 on the plegariabtn.png frame (inside cleared to 17,17,17). Nothing redrawn. Crowned looks are 140 and 200.
+  - For dev: copy them to img/ui/ (or img/ui/wizard/). The first toolbar button (Wizard) shows toolbar_wizard_<tier>.png for the wizard's current tier/look (same tier key as poses/lvl<tier>.png) and updates when the tier changes.
+  - icon_wizard_character_b.png: hat with brim. APPROVED (a, c rejected, moved to art-options/toolbar/)
+  - icon_journal_log_a.png: quill. APPROVED
+  - icon_journal_chapters_a.png: gothic I. APPROVED

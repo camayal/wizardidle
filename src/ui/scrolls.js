@@ -16,7 +16,8 @@ import { el } from './dom.js';
 import { consoleNotice, loadBackground } from './render.js';
 import { SCENE_ROWS } from '../data/sceneRows.js';
 import { stats } from '../stats.js';
-import { faithPageHtml, inventoryPageHtml, questsPageHtml, statsPageHtml } from './statsPages.js';
+import { characterPageHtml, faithPageHtml, inventoryPageHtml, questLogPageHtml, questsPageHtml, statsPageHtml } from './statsPages.js';
+import { chaptersPageHtml, pickChapter } from '../story.js';
 import { objective, objectivePoint, questAreaZone, questCardHtml, questNamesPlace, questPath, godDrop, godMove, godOrder, isSecretAt } from '../quests.js';
 import { pushStep } from '../mainQuest.js';
 import { DEV } from '../config.js';
@@ -60,7 +61,7 @@ function hideScrollContent(){
     el("mapa").style.display = "none"
     el("innerTextScroll").style.display = "none"
     el('innerTextScroll').innerHTML='';
-    ui.faithHtml = '';
+    ui.pageHtml = '';
     delete el("scrollText").dataset.page;
     el("scroll").style.zIndex = 0;
     el("scrollBackCenter").removeEventListener("transitionend", hideScrollContent)
@@ -427,18 +428,34 @@ function localizarBocadillo(){
 
 
 
-// Fill the achievements scroll.
-function updateAchievements(){
-    const others = hasOthers();
-    if (!others) ui.scrollViews.achievements = "run";
-    const all = others && ui.scrollViews.achievements == "all";
-    let txt = "<div id='achievements'><span class='titles' id='titleAchievements'>Achievements</span><br>"
-    txt += all ? othersList() : achievementList();
-    txt += "</div>"
-    el('innerTextScroll').innerHTML=txt;
-    el("titleAchievements").style.fontSize = `${ui.em * 2.5}px`;
-    el("titleAchievements").style.lineHeight = `${ui.em * 2.5}px`;
-    if (ui.scrollCurrentContent == "achievements") placeScrollTabs("achievements");  // ribbons only when others earned some
+// Size a page's text and its title (the title is the page name in the scroll's gothic font).
+function sizePage(id, title) {
+    el(id).style.fontSize = `${ui.em}px`;
+    el(id).style.lineHeight = `${ui.em}px`;
+    el(title).style.fontSize = `${ui.em * 2.5}px`;
+    el(title).style.lineHeight = `${ui.em * 2.5}px`;
+}
+
+// Seconds of play of this wizard so far.
+const secondsInGame = () => ((state.meta.playTimeMs + (loop.now() - run.timeStart)) / 1000).toFixed(0);
+
+// Fill the Records scroll (the trophy button): Stats, this wizard's Achievements, and Other wizards' (only once
+// earlier wizards earned some). The Stats page is redrawn every tick while open (src/ui/menu.js recordsBtn).
+function updateRecords(){
+    if (ui.scrollViews.records == "all" && !hasOthers()) ui.scrollViews.records = "run";
+    const page = ui.scrollViews.records;
+    const keep = el("scrollText").scrollTop;       // redrawn every tick: stay on the line he is reading
+    if (page == "stats") {
+        el('innerTextScroll').innerHTML = statsPageHtml();
+        sizePage("stats", "titleStats");
+    } else {
+        el('innerTextScroll').innerHTML = `<div id='achievements'><span class='titles' id='titleAchievements'>${PAGE_NAMES[page]}</span><br>` +
+            (page == "all" ? othersList() : achievementList()) + "</div>";
+        el("titleAchievements").style.fontSize = `${ui.em * 2.5}px`;
+        el("titleAchievements").style.lineHeight = `${ui.em * 2.5}px`;
+    }
+    if (ui.scrollCurrentContent == "records") placeScrollTabs("records");
+    el("scrollText").scrollTop = keep;
 }
 
 // ------------------------------------------------------------------ tabbed scrolls
@@ -446,12 +463,13 @@ function updateAchievements(){
 // bookmark with an icon hanging from the scroll's top edge; tapping one brings that page to the
 // front and plays the scroll sound. The open page's ribbon hangs lower and is lighter (the
 // author chose look A and the one-colour ribbons on 2026-11-18, replacing the paper strips).
-const TAB_SETS = { kill: ["kill", "cemetery", "bestiary"], stats: ["stats", "inventory"], faith: ["faith", "quests"], map: ["above", "ground", "underground"], help: ["settings", "faq", "feedback"] };
-const PAGE_NAMES = { run: "This wizard", all: "Other wizards", kill: "Kill", cemetery: "Cemetery", bestiary: "Bestiary", stats: "Stats", inventory: "Inventory", faith: "Faith", quests: "Quests", above: "Aboveground", ground: "Ground", underground: "Underground", settings: "Settings", faq: "Information", feedback: "Feedback" };
+const TAB_SETS = { wizard: ["character", "inventory", "faith"], journal: ["quests", "log", "chapters"], records: ["stats", "run", "all"],
+    kill: ["bestiary", "cemetery", "kill"], map: ["above", "ground", "underground"], help: ["settings", "faq", "feedback"] };
+const PAGE_NAMES = { character: "Character", log: "Quest log", chapters: "Chapters", run: "Achievements", all: "Other wizards", kill: "Kill", cemetery: "Cemetery", bestiary: "Bestiary", stats: "Stats", inventory: "Inventory", faith: "Faith", quests: "Quests", above: "Aboveground", ground: "Ground", underground: "Underground", settings: "Settings", faq: "Information", feedback: "Feedback" };
 const RIBBON_ICONS = { kill: "icon_kill_kill", cemetery: "icon_kill_cemetery", bestiary: "icon_kill_bestiary",
     run: "icon_achievements_run", all: "icon_achievements_all", stats: "icon_stats_stats", inventory: "icon_stats_inventory", faith: "icon_faith_faith", quests: "icon_faith_quests",
     above: "icon_map_above", ground: "icon_map_ground", underground: "icon_map_underground", settings: "icon_help_settings", faq: "icon_help_faq",
-    feedback: "icon_faith_quests" };      // feedback: a stand-in until it has its own icon;
+    feedback: "icon_faith_quests", character: "icon_wizard_character", log: "icon_journal_log", chapters: "icon_journal_chapters" };      // feedback: a stand-in until it has its own icon;
 const RIBBON_SIDE = "left";         // "left" or "right" of the top edge; the close button sits at the top right
 const RIBBON_SCALE = 1.5;           // one ribbon pixel = this many pixels of the 320-wide scroll art (2 was too big, 1.5 a bit small)
 const RIBBON_TOP = -5;              // ribbon pixels below the roll's top edge (negative = above it). Test (author): -5, the ribbons start above the roll and hang over it; 3 with the roll over them (ribbon z-index 1) tucks them into it
@@ -465,9 +483,9 @@ const ribbonImages = ["ribbon_rest", "ribbon_selected", ...Object.values(RIBBON_
     return image;
 });
 
-// The pages of a tabbed scroll; achievements have ribbons only when other wizards earned some.
+// The pages of a tabbed scroll; Records shows Other wizards only when earlier wizards earned some.
 function tabPages(set) {
-    if (set == "achievements") return hasOthers() ? ["run", "all"] : null;
+    if (set == "records" && !hasOthers()) return ["stats", "run"];
     return TAB_SETS[set] || null;
 }
 
@@ -547,52 +565,46 @@ document.addEventListener("wizardidle:layout", () => {
     if (ui.scrollCurrentContent == "map" && towerPileClosed()) localizarBocadillo();      // the Tower's tap target and marker follow the map
 });
 
-// Fill the stats scroll (ui/statsPages.js).
-function updateStats(){
-    const secondsInGame = ((state.meta.playTimeMs + (loop.now() - run.timeStart)) / 1000).toFixed(0);
-    const inventory = ui.scrollViews.stats == "inventory";
-    if (!inventory) ui.itemInfo = null;
-    ui.statsPage = inventory ? inventoryPageHtml() : statsPageHtml(secondsInGame);
-    const keep = el("scrollText").scrollTop;       // redrawn every tick: stay on the line he is reading
-    el('innerTextScroll').innerHTML = ui.statsPage;
-    const id = inventory ? "inventory" : "stats", title = inventory ? "titleInventory" : "titleStats";
-    el(id).style.fontSize = `${ui.em}px`;
-    el(id).style.lineHeight = `${ui.em}px`;
-    el(title).style.fontSize = `${ui.em * 2.5}px`;
-    el(title).style.lineHeight = `${ui.em * 2.5}px`;
-    if (ui.scrollCurrentContent == "stats") placeScrollTabs("stats");  // the Stats and Inventory pages
-    el("scrollText").scrollTop = keep;
-}
-
-// Fill the faith scroll (ui/statsPages.js).
-function updateFaith(){
-    const quests = ui.scrollViews.faith == "quests";
-    const html = quests ? questsPageHtml() : faithPageHtml();
-    if (html === ui.faithHtml) return;   // unchanged: keep the candle's animation running
-    ui.faithHtml = html;
+// Draw a page of the Wizard or Journal scroll, unless it is the same as on screen (the faith candle's animation
+// keeps running). Both are redrawn every tick while open (src/ui/menu.js).
+function drawCachedPage(set, html, id, title) {
+    if (html === ui.pageHtml) return;
+    ui.pageHtml = html;
     ui.questConfirm = null;      // the page is redrawn: a pending forget-note is gone
     const keep = el("scrollText").scrollTop;       // redrawn often: stay on the line he is reading
     el('innerTextScroll').innerHTML = html;
-    const id = quests ? "quests" : "faith", title = quests ? "titleQuests" : "titleFaith";
-    el(id).style.fontSize = `${ui.em}px`;
-    el(id).style.lineHeight = `${ui.em}px`;
-    el(title).style.fontSize = `${ui.em * 2.5}px`;
-    el(title).style.lineHeight = `${ui.em * 2.5}px`;
-    if (ui.scrollCurrentContent == "faith") placeScrollTabs("faith");
+    sizePage(id, title);
+    if (ui.scrollCurrentContent == set) placeScrollTabs(set);
     el("scrollText").scrollTop = keep;
+}
+
+// Fill the Wizard scroll (the portrait button): Character, Inventory, Faith (ui/statsPages.js).
+function updateWizard(){
+    const page = ui.scrollViews.wizard;
+    if (page != "inventory") ui.itemInfo = null;
+    const html = page == "faith" ? faithPageHtml() : page == "inventory" ? inventoryPageHtml() : characterPageHtml(secondsInGame());
+    drawCachedPage("wizard", html, page, `title${page.charAt(0).toUpperCase()}${page.slice(1)}`);
+}
+
+// Fill the Journal scroll (the book button): Quests, Quest log (src/quests.js), Chapters (src/story.js).
+function updateJournal(){
+    const page = ui.scrollViews.journal;
+    const html = page == "log" ? questLogPageHtml() : page == "chapters" ? chaptersPageHtml() : questsPageHtml();
+    drawCachedPage("journal", html, page, { quests: "titleQuests", log: "titleLog", chapters: "titleChapters" }[page]);
 }
 
 // The dev bar switch in Help (src/dev/tests.js listens for the event; the game never
 // imports the dev tools).
 el('innerTextScroll').addEventListener('click', (e) => {
     if (e.target.closest('.devToggle')) document.dispatchEvent(new Event('wizardidle:toggleDevBar'));
-    if (e.target.closest('.questLogToggle')) { ui.questLogOpen = !ui.questLogOpen; ui.faithHtml = ''; updateFaith(); }
-    if (e.target.closest('[data-card="close"]') && ui.itemInfo) { ui.itemInfo = null; updateStats(); return; }       // an inventory item's little scroll closes
+    const chapter = e.target.closest('[data-chapter]');       // a chapter's title on the Chapters page opens or folds its text
+    if (chapter) { pickChapter(chapter.dataset.chapter); updateJournal(); return; }
+    if (e.target.closest('[data-card="close"]') && ui.itemInfo) { ui.itemInfo = null; updateWizard(); return; }       // an inventory item's little scroll closes
     const item = e.target.closest('[data-item]');       // an inventory slot opens its little scroll
-    if (item) { ui.itemInfo = item.dataset.item; updateStats(); return; }
-    if (e.target.closest('[data-card="close"]')) { ui.questInfo = null; ui.faithHtml = ''; updateFaith(); return; }
+    if (item) { ui.itemInfo = item.dataset.item; updateWizard(); return; }
+    if (e.target.closest('[data-card="close"]')) { ui.questInfo = null; updateJournal(); return; }
     const info = e.target.closest('[data-info]');       // a quest's name opens its little scroll
-    if (info) { ui.questInfo = info.dataset.info; ui.faithHtml = ''; updateFaith(); return; }
+    if (info) { ui.questInfo = info.dataset.info; updateJournal(); return; }
     const questBtn = e.target.closest('[data-quest]');       // the Faith scroll's quest buttons: the god's orders and "forget it" (src/quests.js)
     if (questBtn) {
         const what = questBtn.dataset.quest;
@@ -604,8 +616,7 @@ el('innerTextScroll').addEventListener('click', (e) => {
         else if (act === 'up') godMove(+arg, -1);
         else if (act === 'down') godMove(+arg, 1);
         else if (act === 'drop') godDrop(+arg);
-        ui.faithHtml = '';
-        updateFaith();
+        updateJournal();
     }
 });
 
@@ -705,7 +716,7 @@ function updateHelp(){
                 ['Why does the wizard know all the names?', 'The console is not what the wizard sees; it is what you see, and you are an all-seeing deity who knows every name.'],
                 ['Why is everyone so hostile?', 'It is a very conflict-ridden world and interspecies hate is widely accepted.'],
                 ['Why does the wizard sometimes ignore what I suggest?', 'He has free will. Orders, nudges and suggestions are followed according to his belief: a devout wizard nearly always listens, a doubter often does not.'],
-                ['Can I lose the wizard for good?', 'Yes, in two ways: you kill him yourself with the Kill button, or you leave him alone for far too long. He then rests in the cemetery of the Kill scroll and the next wizard begins. A fall in battle alone is not the end: the revive touch is free, and if you do not come, he gets up by himself.'],
+                ['Can I lose the wizard for good?', 'Yes, in two ways: you kill him yourself on the Kill page of the Beyond scroll, or you leave him alone for far too long. He then rests in the cemetery of the Beyond scroll and the next wizard begins. A fall in battle alone is not the end: the revive touch is free, and if you do not come, he gets up by himself.'],
                 ['Why was my wizard lying on the ground when I came back?', 'The world does not wait for a deity who looks away, but it does not hurry either. A deity who comes back in time can still lift him.'],
                 ['Does the wizard dream?', 'Sometimes, when he sleeps at an inn or in his sleeping bag. Some dreams strengthen his belief; some nightmares sow doubt.'],
             ],
@@ -783,7 +794,7 @@ function updateHelp(){
         '<p>The screen has three main parts: the <b>control panel</b> shows the wizard\'s name, level, health, gold and faith, and opens the other information scrolls; the <b>console</b> records his actions; the <b>scene</b> shows those events and lets you touch the wizard, other characters or the environment to interact.</p>' +
         '<div class="helpSubheading">On-screen icons</div><div class="divTable">' + icons + '</div>' +
         '<div class="helpSubheading">Other scrolls</div>' +
-        '<p><b>Kill</b> ends the current wizard permanently; the scroll also contains the cemetery and bestiary. <b>Achievements</b> records his accomplishments. <b>Stats</b> and <b>Inventory</b> show journey statistics and what he carries. <b>Faith</b> shows your faith and his belief; <b>Quests</b> lists errands and divine orders. The <b>map</b> shows the continent.' +
+        '<p>The <b>Wizard</b> button (his portrait) holds his <b>Character</b>, his <b>Inventory</b> and <b>Faith</b>: your faith and his belief. The <b>Journal</b> lists <b>Quests</b> (errands and divine orders), the <b>Quest log</b> of past quests and trophies, and the <b>Chapters</b> of his story to read again. <b>Records</b> holds journey <b>Stats</b> and <b>Achievements</b>, his and other wizards\'. The <b>map</b> shows the continent. <b>Beyond</b> holds the bestiary, the cemetery and <b>Kill</b>, which ends the current wizard permanently.' +
         (state.travelFavor ? ' Touching the map can teleport him to the selected area.' : '') + '</p>' +
         '</div>';
     const credits = '<div class="faq">Credits and licences</div><div class="a">' +
@@ -905,7 +916,7 @@ function updateHelp(){
     }
 }
 
-// Fill the kill scroll: one of its three pages (Kill, Cemetery, Bestiary).
+// Fill the Beyond scroll (the die button): one of its three pages (Bestiary, Cemetery, Kill).
 function updateKill(){
     const page = ui.scrollViews.kill;
     const title = `<span class="titles" id="titleKill">${PAGE_NAMES[page]}</span>`;
@@ -915,7 +926,7 @@ function updateKill(){
     } else if (page == "bestiary") {
         body = bestiaryPageHtml();
     } else {
-        const secondsIngameInstats = ((state.meta.playTimeMs + (loop.now() - run.timeStart))/1000).toFixed(0);
+        const secondsIngameInstats = secondsInGame();
         body = '<br><div>' +
         'Do you want to kill <b>' + state.player.name + '</b>?<br><br>' +
         'All progress, achievements and stats of this wizard will be lost forever (<b>this action cannot be undone</b>).<br><br>' +
@@ -978,7 +989,7 @@ function askForgetSecret(btn, what) {
 }
 
 // How each tabbed scroll redraws its front page.
-const PAGE_RENDER = { stats: updateStats, faith: updateFaith, kill: updateKill, achievements: updateAchievements, map: localizarBocadillo, help: updateHelp };
+const PAGE_RENDER = { wizard: updateWizard, journal: updateJournal, records: updateRecords, kill: updateKill, map: localizarBocadillo, help: updateHelp };
 
 export {
     counterText,
@@ -987,9 +998,9 @@ export {
     mapPageFor,
     scrollClose,
     scrollOpen,
-    updateAchievements,
-    updateFaith,
     updateHelp,
+    updateJournal,
     updateKill,
-    updateStats,
+    updateRecords,
+    updateWizard,
 };

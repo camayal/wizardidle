@@ -1168,11 +1168,13 @@ export function scrollHtml() {
         mvBtn('drop', i, 'btn_x', false) + `</div>`).join('');
     const shown = all.find((x) => String(x.id) === String(ui.questInfo));
     if (shown) h += infoCard(shown);
-    if (Q.log.length) {   // the history is folded like the Help sections; the page redraws, so the open state lives in ui
-        const open = ui.questLogOpen;
-        h += `<br><span class='subtitles questLogToggle'>Past quests (${Q.log.length})</span><br>` +
-            `<div class='a questLog' style='max-height:${open ? 'none' : '0'}'>${Q.log.map((x) => `${x.text} <small>(${x.how})</small>`).join('<br>')}</div>`;
-    }
+    return h;
+}
+// The Quest log page (the Journal scroll's second ribbon): past quests, newest last, and the trophies he hung at the guild.
+function logHtml() {
+    const Q = qs();
+    let h = `<br><span class='subtitles'>Past quests (${Q.log.length})</span><br>`;
+    h += Q.log.length ? `<div class='questLog'>${Q.log.map((x) => `${x.text} <small>(${x.how})</small>`).join('<br>')}</div>` : `<p>No quest finished yet</p>`;
     const wall = state.trophies || [];       // a copy of the hunters' trophy wall (src/ui/trophyWall.js), in the order he hung them; a click opens its card
     if (wall.length) h += `<br><span class='subtitles'>Trophies (${wall.length})</span><br><div class='trophyShelf'>` + wall.map((b) =>
         `<span class='trophyItem' data-info='trophy:${b}'><img class='parcel' src='${art(`item_trophy_${b}`)}'/></span>`).join(' ') + `</div>`;
@@ -1182,4 +1184,7 @@ export function scrollHtml() {
 }
 export function questsPageHtml() {
     return `<div id='quests'><span class='titles' id='titleQuests'>Quests</span><br>${scrollHtml()}</div>`;
+}
+export function questLogPageHtml() {
+    return `<div id='log'><span class='titles' id='titleLog'>Quest log</span><br>${logHtml()}</div>`;
 }

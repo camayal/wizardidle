@@ -1,4 +1,4 @@
-// Wizard Idle v2 - The toolbar: achievements, stats, kill, map and help buttons, and closing the scroll.
+// Wizard Idle v2 - The toolbar: Wizard, Journal, Records, Map, Beyond and Settings buttons, and closing the scroll.
 // Code from v1 (hand-written by Carlos Alonso Maya Lastra), split into modules in phase 3.
 
 import { archiveAchievements, deleteSave, state, world } from '../state.js';
@@ -7,7 +7,7 @@ import * as loop from '../loop.js';
 import { pauseToggle } from '../game.js';
 import { chapterRead } from '../story.js';
 import { masterTime } from '../config.js';
-import { isScrollClosing, localizarBocadillo, mapPageFor, scrollClose, scrollOpen, updateAchievements, updateFaith, updateHelp, updateKill, updateStats } from './scrolls.js';
+import { isScrollClosing, localizarBocadillo, mapPageFor, scrollClose, scrollOpen, updateHelp, updateJournal, updateKill, updateRecords, updateWizard } from './scrolls.js';
 import { forgetTowerPile } from './towerMap.js';
 import { resetMapZoom } from './mapZoom.js';
 import { el } from './dom.js';
@@ -28,7 +28,7 @@ import { art } from '../media.js';
 ///////////////////////////////////////////////////////////////////
 //Buttons
 
-// Toolbar: open the kill scroll.
+// Toolbar: open the Beyond scroll (Bestiary, Cemetery, Kill).
 function killBtn(){
     updateKill();
     el("innerTextScroll").style.display = "block";
@@ -102,40 +102,38 @@ function helpBtn(){
 }
 
 
-// Toolbar: open the stats scroll (refreshed while open).
-function statsBtn(){
-    loop.every("stats", updateStats,masterTime);
-    updateStats();
-    el("innerTextScroll").style.display = "block";
-    scrollOpen("stats");
+// Toolbar: open the Wizard scroll (Character, Inventory, Faith), refreshed while open.
+function wizardBtn(){
+    loop.every("stats", updateWizard, masterTime);
+    el("innerTextScroll").style.display = "block";   // before the first fill: the faith meter measures the page width
+    updateWizard();
+    scrollOpen("wizard");
 }
 
-
-
-// Toolbar: open the faith scroll (the prayer button), refreshed while open.
-function faithBtn(){
-    loop.every("stats", updateFaith, masterTime);
-    el("innerTextScroll").style.display = "block";   // before the first fill: the meter measures the page width
-    updateFaith();
-    scrollOpen("faith");
+// Toolbar: open the Journal scroll (Quests, Quest log, Chapters), refreshed while open.
+function journalBtn(){
+    loop.every("stats", updateJournal, masterTime);
+    el("innerTextScroll").style.display = "block";
+    updateJournal();
+    scrollOpen("journal");
 }
 
-// Toolbar: open the achievements scroll.
-function archBtn(){
-    updateAchievements();
+// Toolbar: open the Records scroll (Stats, Achievements, Other wizards); the Stats page is refreshed while open.
+function recordsBtn(){
+    loop.every("stats", () => { if (ui.scrollViews.records == "stats") updateRecords(); }, masterTime);
     el("innerTextScroll").style.display = "block";
-    scrollOpen("achievements");
-
+    updateRecords();
+    scrollOpen("records");
 }
 
 export {
-    archBtn,
     btnCloseEvent,
-    faithBtn,
     helpBtn,
+    journalBtn,
     killBtn,
     mapBtn,
     openToolbarScroll,
     realKill,
-    statsBtn,
+    recordsBtn,
+    wizardBtn,
 };

@@ -267,6 +267,7 @@ function drawEscort(ctx, dir, bob = 0, hidden = false) {
 
 function loadCanvasChar(lvl, squareSide, headLevel) {
     if (run.simulation) return;
+    toolbarPortrait();
     withImage("pj", art(`lvl${Math.floor(lvl / 10) * 10}`), (img) => {
         clearWizardCanvas();        // cleared only when the new image is ready (no blank flash)
         const ctx = pixelContext(pjCanvas);
@@ -280,6 +281,7 @@ function loadCanvasChar(lvl, squareSide, headLevel) {
 // never waits for its image (and never leaves him blank).
 let preloadedTier = -1;
 function preloadWizardArt() {
+    if (!run.simulation) toolbarPortrait();
     const tier = wizardTier();
     if (tier == preloadedTier || run.simulation) return;
     preloadedTier = tier;
@@ -313,6 +315,16 @@ let wizardAnim = "";
 
 function wizardTier() {
     return Math.min(200, Math.floor(state.player.lvl / 10) * 10);
+}
+
+// The Wizard toolbar button shows his portrait for his tier (img/ui/toolbar_wizard_<tier>.png, cut from his sprites):
+// checked whenever his sprite is drawn or his tier's art is loaded, so it follows every level change.
+let portraitTier = -1;
+function toolbarPortrait() {
+    const tier = wizardTier();
+    if (tier == portraitTier) return;
+    portraitTier = tier;
+    el("btn1").src = art(`toolbar_wizard_${tier}`);
 }
 
 function clearWizardCanvas() {

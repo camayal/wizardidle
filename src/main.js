@@ -6,7 +6,7 @@ import { initialName, setName } from './game.js';
 import { closeToolbarDrawer, hasWideScrollColumn, responsiveLayout, toggleToolbarDrawer } from './ui/layout.js';
 import { repaintDiceTable } from './ui/diceTable.js';
 import { repaintTrophyWall } from './ui/trophyWall.js';
-import { archBtn, faithBtn, statsBtn, killBtn, mapBtn, helpBtn, btnCloseEvent, openToolbarScroll } from './ui/menu.js';
+import { wizardBtn, journalBtn, recordsBtn, killBtn, mapBtn, helpBtn, btnCloseEvent, openToolbarScroll } from './ui/menu.js';
 import { pjBtn, centerBtn, npcBtn } from './divine.js';
 import { el } from './ui/dom.js';
 import { watchScrollHud } from './ui/scrollHud.js';
@@ -21,9 +21,9 @@ import { printIn } from './ui/render.js';
 // the toolbar can replace an open scroll without stacking multiple listeners.
 const clickHandlers = {
     startBtn: () => { setName(); openDefaultMap(); },
-    btn1: faithBtn,
-    btn2: archBtn,
-    btn3: statsBtn,
+    btn1: wizardBtn,
+    btn2: journalBtn,
+    btn3: recordsBtn,
     btn4: mapBtn,
     btn5: killBtn,
     btn6: helpBtn,

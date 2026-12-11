@@ -7,7 +7,7 @@ import { ui } from './runtime.js';
 import { playSound } from './audio.js';
 import { fx, printIn } from './ui/render.js';
 const print = printIn('achievements');      // the console category (Settings: Text in the console)
-import { updateAchievements } from './ui/scrolls.js';
+import { updateRecords } from './ui/scrolls.js';
 import { art } from './media.js';
 import { stats } from './stats.js';
 import { tiers, rarityOf } from './data/rarity.js';
@@ -30,9 +30,7 @@ const logro = {
         stats.first(`first.achievement.${nameLogro.name}`);   // when (play time, level): the odds model reads it
         print(fx('Ach', `<img class='imgInConsoleSpecial' height='${ui.em}' src='${art(`achivement`)}'> <b>${nameLogro.title}</b>`));
         
-        if (ui.scrollCurrentContent == "achievements"){
-        updateAchievements();
-        }
+        if (ui.scrollCurrentContent == "records" && ui.scrollViews.records == "run") updateRecords();      // the Achievements page is open
         }
     }
 };

@@ -93,13 +93,14 @@ export const ui = {
     frameCounter: undefined,       // character animation frame
     sceneOnTop: undefined,
     currentBackGround: undefined,
-    scrollCurrentContent: undefined, // which scroll is open: "stats", "achievements", ...
-    statsPage: undefined,
+    scrollCurrentContent: undefined, // which scroll is open: "wizard", "journal", "records", "map", "kill", "help", "history"
+    pageHtml: "",                  // the Wizard or Journal page on screen, not redrawn while unchanged (ui/scrolls.js)
+    chapterShown: null,            // the chapter open on the Chapters page (story.js)
     petrified: false,              // turned to stone by Medusa's gaze (ui/bossAttacks.js)
     wizardOffset: 0,               // how far right of his place the wizard walked (sprite px)
     findSpot: null,                // where a find lies in the scene (sprite px), see events.js
     crisp: true,                   // sprites drawn as sharp pixels (dev bar can switch it off to compare)
-    scrollViews: { kill: "kill", stats: "stats", faith: "faith", achievements: "run", map: "ground", help: "settings" },  // front page of each tabbed scroll (ui/scrolls.js)
+    scrollViews: { kill: "bestiary", wizard: "character", journal: "quests", records: "stats", map: "ground", help: "settings" },  // front page of each tabbed scroll (ui/scrolls.js)
     audio: undefined,              // last sound played
     goldIcon: undefined,           // <img> snippets sized to em, used in console messages
     spiritIcon: undefined,

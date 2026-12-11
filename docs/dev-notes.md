@@ -188,14 +188,10 @@ Date: 2026-12-11 14:41
 Author's note: i think developer telepor tclic is not working at all, i clic  with the option on an di do not see the wizard telepor when he move to another scene, sometimes it teleport after multiple scene (potential fillings)  check that
 ```
 
+
 ```
-Date: 2026-12-11
-Author's decision: toolbar reorganisation, proposal A (decided with dev and thinker). Six buttons, ribbons in order:
-1 Wizard (portrait per tier, artist drawing options): Character (new: name, level, age, robe, staff, relics) | Inventory (moved from Stats) | Faith (moved from its own button)
-2 Journal: Quests | Quest log (split from Quests) | Chapters (new: reread chapter scrolls; text is rebuilt each time today, ask thinker whether to save the text as first shown)
-3 Records (stats picture): Stats | Achievements | Other wizards (only when earlier wizards earned some; moved from the Achievements button)
-4 Map: unchanged
-5 Beyond (die/skull picture): Bestiary | Cemetery | Kill (Kill last, the scroll no longer opens on it)
-6 Settings: unchanged
-Only new button picture: the Wizard portrait. Journal reuses an existing picture until decided. New ribbon icons: Character, Quest log, Chapters.
+Date: 2026-12-11 15:25
+Author's note: ch1 path b the wizard rarely start hunting things. I think we need to extend to non-sentient beings, so animalehos in general in al  regions. around 15 hunts. then we need a final culminations, like a  special animalejo not sure what, but that is given by a hunter found after 14 hunts were done, that guy send the wizard to the forest next to the old cabin where he can fight against a rare animalejor.
+
+whe he is done he say he is tired and then he find the old shelter.
 ```

@@ -62,6 +62,7 @@ New idea: one line here, its text in the matching file. Nothing here is a commit
 
 Newest first; keep the last three, cut older ones to the archive.
 
+- 2026-12-11 (dev): toolbar reorganised (decision with thinker): btn1 Wizard (portrait toolbar_wizard_<tier>, swapped in render.js toolbarPortrait), btn2 Journal (statsbtn book), btn3 Records (archbtn trophy), btn5 Beyond; scrolls.js updateWizard/updateJournal/updateRecords; chapter text kept as first shown in state.chapterBook (story.js keepChapter); stat story.chaptersReread. Untested in browser.
 - 2026-12-11 (dev): Etymos report has no trophy: own exploreLine set, own hunt-done line, guild tell skips the proof line (quests.js). Untested in browser.
 - 2026-12-11 (dev): Path C notes: hut prop shown when the `hut` step opens (mainQuest.js meetProp), shaman NPC loaded on arrival (quests.js onStep); `materials` flagged `first` (mainSteps.js): quests.js mainFirst pauses the carried errand, blocks wish/promote, queues offers, keeps him roaming the Swamp; stat mainquest.errandsPaused. Untested in browser.
 - 2026-12-09 (dev): author changed Path A: help a lost caravaner reunite with his caravan (an escort), recorded in MAIN_QUEST.md, the dev answers log (next-session section rewritten) and Main Quest Structure.txt. Next: the Chapter I chain.

@@ -344,20 +344,3 @@ In the review drop: map_mark_camp_a.png (caravan wagon, Path A), map_mark_hut_a.
 **Shelter look (author, 2026-12-10):** the old shelter (Path B) is a HOBBIT-STYLE house: a round grassy mound with a round wooden door, stone surround and a small chimney. The wired prop is img/objects/prop_shelter_out.png (option B in wizardidle-old-ideas/art-options/mainquest/). The camp and hut map marks (map_mark_camp_a, map_mark_hut_a) are approved; the shelter mark is redrawn as the mound (2026-12-10; the lean-to is in wizardidle-old-ideas/during version 2 dev/map_mark_shelter_a_leanto.png). Map ink has no green, so the dome reads by shape (same 4 colours as map_mark_cabin).
 
 **Wired 2026-12-10:** map_mark_camp, map_mark_hut and map_mark_shelter are in img/ui and used by src/mapMarks.js. Nothing left for the artist here.
-
-## Toolbar: Wizard portrait button (author, 2026-12-11, for artist)
-
-The toolbar is being reorganised; the new first button is **Wizard** (character, inventory, faith pages) and its picture is the wizard's **portrait**, one per tier so the button follows his look. Draw **three different tier 1 portrait options** in the review drop, same size and frame style as img/ui/plegariabtn.png and the other toolbar buttons, so the author picks one; then the other tiers follow the picked style.
-
-**Ribbon icons for the new pages (author, 2026-12-11):** same size and style as img/ui/ribbon/ (9 px wide, e.g. icon_stats_inventory.png). Faith and Kill keep their existing icons.
-- **Character:** a head. Draw a few options so the author picks: (a) a head in profile wearing the pointed wizard hat, (b) just the hat with its brim, (c) a front face with hat and beard.
-- **Quest log:** a quill.
-- **Chapters:** the roman numeral I in the game's gothic font (pixeled_english_fontregular, the scroll titles' font).
-- **Drawn (artist, 2026-12-11):**
-  - Portraits a/b/c (hand-drawn busts) rejected, moved to wizardidle-old-ideas/art-options/toolbar/. Author wants a crop of the real sprite, face not redrawn.
-  - Option D APPROVED (crop of the real sprite; e, f rejected and moved to art-options/toolbar/).
-  - Every tier is done, in the review drop: toolbar_wizard_<tier>.png for tier 0,10,...,200 (21 files). Each is a crop of img/wizard/poses/lvl<tier>.png, box x9-24 y0-15 at 1x, pasted at 8,9 on the plegariabtn.png frame (inside cleared to 17,17,17). Nothing redrawn. Crowned looks are 140 and 200.
-  - For dev: copy them to img/ui/ (or img/ui/wizard/). The first toolbar button (Wizard) shows toolbar_wizard_<tier>.png for the wizard's current tier/look (same tier key as poses/lvl<tier>.png) and updates when the tier changes.
-  - icon_wizard_character_b.png: hat with brim. APPROVED (a, c rejected, moved to art-options/toolbar/)
-  - icon_journal_log_a.png: quill. APPROVED
-  - icon_journal_chapters_a.png: gothic I. APPROVED
