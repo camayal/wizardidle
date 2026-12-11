@@ -353,3 +353,12 @@ The toolbar is being reorganised; the new first button is **Wizard** (character,
 - **Character:** a head. Draw a few options so the author picks: (a) a head in profile wearing the pointed wizard hat, (b) just the hat with its brim, (c) a front face with hat and beard.
 - **Quest log:** a quill.
 - **Chapters:** the roman numeral I in the game's gothic font (pixeled_english_fontregular, the scroll titles' font).
+- **Drawn (artist, 2026-12-11), in review drop, awaiting pick:**
+  - toolbar_wizard_t1_a.png: front bust, tier 1 (lvl0) colours
+  - toolbar_wizard_t1_b.png: bust in grey medallion
+  - toolbar_wizard_t1_c.png: profile facing right, staff
+  - icon_wizard_character_a.png: profile head with pointed hat
+  - icon_wizard_character_b.png: hat with brim
+  - icon_wizard_character_c.png: front face, hat, beard
+  - icon_journal_log_a.png: quill
+  - icon_journal_chapters_a.png: gothic I (font glyph is 8x12, condensed by hand to 9x9)
