@@ -22,6 +22,7 @@ import * as wizardTools from './wizardTools.js';
 import * as chapterTools from './chapterTools.js';
 import * as switches from './switches.js';
 import * as saves from './saves.js';
+import * as ultragod from './ultragod.js';
 import { faithMax } from '../faith.js';
 import { beliefLevel } from '../belief.js';
 
@@ -260,6 +261,7 @@ wizardTools.init(devPrint);
 saves.init(devPrint);
 chapterTools.init({ print: devPrint });
 switches.init(devPrint);
+ultragod.init({ print: devPrint, setSpeed });
 setSpeed(newWizard ? 1 : savedSpeed);
 setNoteSource(gameDetails);
 

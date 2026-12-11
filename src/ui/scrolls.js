@@ -764,7 +764,7 @@ function updateHelp(){
         (canVibrate() ? switchRow('buzzToggle', 'Vibration') : '') +
         (canWake() ? switchRow('wakeToggle', 'Keep the screen awake') : '') +
         '<div class="setRow buttons"><button class="setBtn" id="exportBtn">Export save</button><button class="setBtn" id="importBtn">Import save</button><button class="setBtn" id="resetBtn">Reset settings</button></div>' +
-        (DEV ? switchRow('devToggle', 'Developer panel') : '') +
+        (DEV ? switchRow('devToggle', 'Developer panel') + switchRow('ultragodToggle', 'Ultragod') : '') +
         '<div class="setRow version">Version ' + version + '</div></div>';
 
     const icons = '' +
@@ -832,6 +832,8 @@ function updateHelp(){
         flag("shakeToggle", "shake");
         flag("buzzToggle", "vibrate", () => buzz(60));
         if (el("wakeToggle")) drawToggle(el("wakeToggle"), su, () => prefs.wake, () => setWake(!prefs.wake));
+        if (el("ultragodToggle")) drawToggle(el("ultragodToggle"), su, () => document.body.dataset.ultragod == "on",
+            () => document.dispatchEvent(new Event("wizardidle:toggleUltragod")));      // src/dev/ultragod.js
         if (el("devToggle")) drawToggle(el("devToggle"), su, () => document.body.dataset.devPanel != "off",
             () => document.dispatchEvent(new Event("wizardidle:toggleDevBar")));
         for (const b of el("settings").querySelectorAll(".setBtn")) b.style.setProperty("--bu", `${ui.em * 0.11}px`);      // not snapped: the label grows smoothly with the text size

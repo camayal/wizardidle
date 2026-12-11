@@ -75,6 +75,7 @@ Read this before opening any code. Plain JavaScript modules, no build step; the 
 - tests.js: the dev panel (left): modes buttons, speed, pause, back to the game, command line, notes box. The old scenarios, pickers and main quest tests are gone (git tag devtools-v1 has them).
 - chapterTools.js: read-only chapter tools of the dev panel (status box, chapter map, story log). switches.js: next spell / next enemy attack hit for a number (run.devHit, run.devEnemyHit in combat.js), next fight a boss or rare, filling scenes on/off (run.noFillings), map click teleport.
 - wizardTools.js: level (through addXP), HP, faith (faithChange), belief (belief.js setBeliefDev), gold and personality controls. saves.js: named checkpoints of the whole save (localStorage, dev key) and the quick new wizard.
+- ultragod.js: the ultragod bar floating under the scene (speed 1x/3x/10x/pause, >F >E >S >I >B forced next event, T map teleport, Fl fillings, S/L quick checkpoint) and, with Ultragod on in Settings, wizard touch = next enemy attack 1M, enemy touch = next spell 1M.
 - panel.js: left and right side panels (float over the game on small screens).
 - music.js: music mode: pick, edit and play a song (songs/ or the review drop's .song.txt), restarts on every edit, Save to game writes songs/<name>.txt.
 - sounds.js: sounds mode: pick a scene and a sound, cut/speed/fade/volume, play together.

@@ -43,6 +43,10 @@ export function teleport(stage) {
 }
 
 let teleportOn = false;
+// Shared with the ultragod bar (src/dev/ultragod.js); the panel's ticks follow them.
+export const teleportIsOn = () => teleportOn;
+export function setTeleport(on) { teleportOn = !!on; say(teleportOn ? 'map click teleport: on (open the map and click)' : 'map click teleport: off'); }
+export function setFillings(on) { run.noFillings = !on; say(run.noFillings ? 'filling scenes off' : 'filling scenes on'); }
 function mapClick(e) {
     if (!teleportOn) return;
     const img = document.getElementById('backMapa');
@@ -74,9 +78,11 @@ export function html() {
 }
 export function wire(root) {
     const k = (n) => root.querySelector(`[data-k="${n}"]`);
-    k('fill').onchange = () => { run.noFillings = !k('fill').checked; say(run.noFillings ? 'filling scenes off' : 'filling scenes on'); };
-    k('tp').onchange = () => { teleportOn = k('tp').checked; say(teleportOn ? 'map click teleport: on (open the map and click)' : 'map click teleport: off'); };
+    k('fill').onchange = () => setFillings(k('fill').checked);
+    k('tp').onchange = () => setTeleport(k('tp').checked);
     setInterval(() => {
+        k('fill').checked = !run.noFillings;
+        k('tp').checked = teleportOn;
         k('hitOn').textContent = run.devHit ? `armed: ${run.devHit}` : '';
         k('ehitOn').textContent = run.devEnemyHit !== undefined ? `armed: ${run.devEnemyHit}` : '';
         k('tripOn').textContent = run.devTeleport ? `next event: teleport to ${run.devTeleport.stage}` : '';
