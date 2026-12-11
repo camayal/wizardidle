@@ -121,7 +121,9 @@ Decided (author, 2026-12-11): **a rest moves the clock**, under new rules.
 - **Worn out before late night:** he keeps going, healing after fights, and camps when late night comes.
 - During the rest's dark fade the clock jumps forward, so he wakes to a later sky.
 - Dreams already come on rests (completed SLEEP plan); with camping only at night, dreams stay night things.
-- Open: what an inn rest does when the inn event rolls by day (decision below).
+- **The inn event by day:** he does not sleep. For now he goes to the inn only to look for quests (the inn's job offers); he sleeps there only at dusk or at night.
+
+**To watch in the play-test console:** a night at an inn skips to dawn, so in inn zones (la_Ciudad, el_Poblado, el_Desierto) the player may rarely see a night. Night is the new thing to look at; if nights feel rare there, the author decides what to change.
 - **For later:** wizards get physiological cycles, circadian rhythm included (author). This joins the author's 2026-11-29 20:47 note on eating, fatigue and hobbies.
 
 ## Stats to track
@@ -212,4 +214,6 @@ All five answered 2026-12-11 (Decisions).
 | 2026-12-11 | Backward moon | **The small moon is the fast one that crosses the sky backwards** (author) |
 | 2026-12-11 | Dev Q5, camping today | The inn event is rolled by the event picker; he rests only if HP is below max (or a delivery's inn). Inn zones (la_Ciudad, el_Poblado, el_Desierto) look for the inn, elsewhere he camps. Inn or home heals all missing HP; a camp heals missing HP / random 1-5. With the new rule the camping branch fires only late at night (dev) |
 
-Open: the inn event by day (does he sleep at an inn by day, and until when).
+| 2026-12-11 | Inn event by day | **He does not sleep.** For now he goes to the inn only to look for quests (the inn's job offers); he sleeps there only at dusk or at night (author) |
+
+Nothing open. The plan is ready to build once the author gives dev the OK.
