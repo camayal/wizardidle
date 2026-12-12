@@ -423,7 +423,7 @@ function localizarBocadillo(){
     const mapWidth = el("backMapa").style.width;
     el("pjMapa").style.display ="block";
     el("pjMapa").style.left = `${parseInt(mapWidth) * localidad.x}px`;
-    el("pjMapa").style.top = `${parseInt(mapWidth) * (localidad.y + 0.074)}px`;      // the old bubble's tip: its bottom-left corner, 0.074 of the map below the stored point
+    el("pjMapa").style.top = `${parseInt(mapWidth) * (localidad.y + 0.074 + 0.01)}px`;      // the old bubble's tip: its bottom-left corner, 0.074 of the map below the stored point; + 0.01 (2.5 px of the 250 px map: the author, 2026-12-12, he stood 2-3 px too high)
     el("pjMapa").style.transform = "translate(-50%, -89%)";      // his feet (pixel 5,12 of the 11x14 sprite) on the spot
 }
 

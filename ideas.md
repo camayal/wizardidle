@@ -763,3 +763,4 @@ All scenes are tall now: short art archived in wizardidle-old-ideas/short-scenes
 - 2026-12-12 (dev): hunter's challenge line shortened in the console (author: console short, details in the quest card).
 - 2026-12-12 (dev): Path B bag hunt n 14 -> 9 (author: 9 + the gruaimin).
 - 2026-12-12 (dev): fixed restless loop (getZone crash when every destination of a stage is walled, e.g. la_Pradera4 in Chapter I): restless() needs a way out; getZone stays put when there is none.
+- 2026-12-12 (dev): map wizard marker moved down 0.01 of the map (2.5 map px; author).
