@@ -37,7 +37,7 @@ import { connectorsBetween, destinations, moves } from './travelGraph.js';
 import { gateDoors, towerStairFloor } from './data/connectors.js';
 import { HOMES } from './homes.js';
 import { walkToCamp, storyScene, isCampStage } from './caravanCamp.js';
-import { mainStep, elderName, defenceOn, hideProp, showProp, propShown, completeStep, homeKind, atHome, homeName, startHomeBuff, flag, noteMet, mainEvent, forgottenRoll } from './mainQuest.js';
+import { mainStep, elderName, defenceOn, hideProp, showProp, propShown, completeStep, homeKind, atHome, homeName, startHomeBuff, flag, noteMet, mainEvent, forgottenRoll, ownShrineRoll } from './mainQuest.js';
 import { beliefMoment, isAtheist, isDoubting, shrineChance } from './belief.js';
 import { faithChange } from './faith.js';
 import { ownPrayer } from './milestones.js';
@@ -679,6 +679,7 @@ function prayEV(){
         quests.onShrine();
         stats.count("faith.shrines");
         stats.count(`faith.shrineZone.${state.zone.current}`);
+        if (ownShrineRoll()) return ownShrineEV();      // after Chapter II, in its zone: the shrine he goes into may be his own forgotten one (src/mainQuest.js)
         if (run.previousEvent == "enterAltar"){
             textCapel = pickRandomItem("decides to come back to the shrine, returns to the shrine,wants to spend more time at the temple");
         }else{
@@ -728,7 +729,7 @@ function prayEV(){
 // Chapter II (docs/plans/MAIN_QUEST.md, Chapter I to II): his forgotten shrine, the small weathered ankh, stands in the scene he is in, its candle cold. The hooded
 // healer is beside it (Decision 32): he bandages his arm, smiles as if he knew his name and is gone before a word. He kneels whatever his belief (a story beat, not a
 // belief roll) and, after his prayer, the candle burns (author, 2026-12-12); the step is done: the divine orders reopen and Chapter II's scroll opens (faith x2, the crosier).
-const FORGOTTEN_OFF = 'god_shrine', FORGOTTEN_ON = 'god_shrine';      // stand-ins: the author picked option C (god_shrine_forgotten_off, one frame, and god_shrine_forgotten, four lit frames) once they are in img/story
+const FORGOTTEN_OFF = 'god_shrine_forgotten_off', FORGOTTEN_ON = 'god_shrine_forgotten';      // option C (author, 2026-12-12): the cold candle (one frame), then lit (four frames)
 const FORGOTTEN_KNEEL = 84;                 // his offset there: right in front of the ankh (render.js SHRINE_X)
 function forgottenShrineEV() {
     clearNPC();
@@ -749,6 +750,34 @@ function forgottenShrine() {
         case 4: playSound("pray"); playWizardAnim("pray"); spell("spellAnk_8", true); print(`${name} kneels at your forgotten shrine`); break;
         case 5: showShrine(FORGOTTEN_ON); print(`${name} lights its candle`); completeStep(); break;
         case 6: drawWizard(); endEvent(); walkBackThroughScene(() => { hideShrine(); clearNPC(); newStage(); }, nextEvent);
+    }
+}
+
+// After Chapter II his forgotten shrine is one of the shrines of its zone (author, 2026-12-12): it stands in the scene, candle burning, nobody there (no monk, not
+// even the healer) and no gold is offered: he kneels and prays, and the prayer gives config.forgottenShrine.faithMult times a normal one.
+function ownShrineEV() {
+    clearNPC();
+    stats.count('faith.ownShrine');
+    print(`${wizardName()} comes upon your forgotten shrine`);
+    showShrine(FORGOTTEN_ON);
+    run.previousEvent = "ownShrine";
+    startEvent(ownShrine, config.quests.stepTime);
+}
+function ownShrine() {
+    run.multipleEventsCounter += 1;
+    const name = wizardName();
+    switch (run.multipleEventsCounter) {
+        case 1: walkWizardTo(FORGOTTEN_KNEEL); break;
+        case 2:
+            playSound("pray");
+            playWizardAnim("pray");
+            spell("spellAnk_8", true);
+            run.feGanada = faithChange(calculateFe() * state.player.faithMultiplier * config.forgottenShrine.faithMult, "prayer");
+            stats.add('faith.ownShrineFaith', Math.round(run.feGanada || 0));
+            print(`${name} prays at your forgotten shrine (${ui.spiritIcon}${roundNumbertoLetter(run.feGanada)})`);
+            updateHeading();
+            break;
+        case 3: drawWizard(); endEvent(); walkBackThroughScene(() => { hideShrine(); clearNPC(); newStage(); }, nextEvent);
     }
 }
 

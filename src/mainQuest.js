@@ -273,6 +273,12 @@ export function forgottenRoll() {
     return true;
 }
 
+// After Chapter II (author, 2026-12-12): his forgotten shrine joins the shrines of its zone. A shrine he goes into there is his own at config.forgottenShrine.revisit (placeholder).
+export function ownShrineRoll() {
+    const f = main().shrine;
+    return !!f && (main().done || []).includes('devotion') && state.zone.current === f.zone && Math.random() < config.forgottenShrine.revisit;
+}
+
 // The push button's words change with his belief; the result is the same (author, 2026-12-06).
 const PUSH = { devout: 'Lead him on', believer: 'Nudge him on', doubter: 'Push him on', atheist: 'Drag him on' };
 export const pushText = () => PUSH[beliefLevel()] || PUSH.believer;

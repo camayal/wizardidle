@@ -401,6 +401,8 @@ function robesSection() {
         (stats.get('mainquest.searchShrines') ? line('Shrines met looking for your shrine', n(stats.get('mainquest.searchShrines'))) : '') +
         (stats.get('mainquest.forgottenFound') ? line('Your forgotten shrine found', n(stats.get('mainquest.forgottenFound'))) : '') +
         (stats.get('mainquest.forgottenFound') ? line('Fewest shrines before finding it', n(stats.get('mainquest.forgottenAfter'))) : '') +
+        (stats.get('faith.ownShrine') ? line('Prayers at your forgotten shrine', n(stats.get('faith.ownShrine'))) : '') +
+        (stats.get('faith.ownShrineFaith') ? line('Faith from your forgotten shrine', n(stats.get('faith.ownShrineFaith'))) : '') +
         (stats.get('mainquest.pushed') ? line('Pushed on by you', n(stats.get('mainquest.pushed'))) : '') +
         (stats.get('story.midasDead') ? line('King Midas dethroned', 'yes') : '');
 }
