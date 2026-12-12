@@ -28,6 +28,7 @@ import { artefactFound } from './bossEffects.js';
 import { prismFound } from './spectra.js';
 import { cabinSpot } from './cabin.js';
 import { pickDream } from './dream.js';
+import { GRUAIMIN, adoptPet, hunterSprite, petDue, shelterPet } from './gruaimin.js';
 import { markup } from './ui/text.js';
 import * as quests from './quests.js';
 import * as secretRoutes from './secretRoutes.js';
@@ -297,6 +298,20 @@ function exploreEV() {
         npcWalk(who, "in", () => startEvent(meetCaravaner, config.quests.stepTime));
         return;
     }
+    if (quests.hunterDue()) {       // Chapter I, Path B: the guild hunter who watched him hunt walks up to him (author, 2026-12-11)
+        print(`${wizardName()} hears steps behind him: a hunter of the guild, bow on his back, has been following him`);
+        npcWalk(hunterSprite(), "in", () => startEvent(meetHunter, config.quests.stepTime));
+        return;
+    }
+    if (quests.meetDue() && mainStep().id === 'shelter') return startEvent(shelterNight, config.quests.stepTime);      // Path B: worn out after the gruaimin, he finds the old shelter
+    if (quests.meetDue() && mainStep().id === 'proof') {      // Path B: the hunter waits at the guild for the gruaimin's fur
+        if (state.npc !== hunterSprite()) loadNPC(hunterSprite());
+        return startEvent(handProof, config.quests.stepTime);
+    }
+    if (petDue()) {        // Path B, after Chapter I: the last gruaimin comes to him and does not bite (src/gruaimin.js)
+        npcWalk(GRUAIMIN, "in", () => startEvent(meetPet, config.quests.stepTime));
+        return;
+    }
     if (quests.meetDue()) {        // Chapter I, Path C: the first time he finds the hut, the shaman steps out to meet him (author, 2026-12-11)
         if (!propShown('hut')) { showProp('hut'); if (!run.simulation) showStage(); }      // the hut already stands there since the step opened (mainQuest.js meetProp); only a stray case draws it now
         if (state.npc !== shamanSprite()) loadNPC(shamanSprite());      // he is already standing at the hut when the wizard walks in (quests.js onStep)
@@ -514,6 +529,64 @@ function shamanThanks() {
         completeStep();
         nextEvent();
     }, () => drawWizard());
+}
+
+// Path B (step `hunter`): the guild hunter has watched him hunt and dares him to face the gruaimin, by the old shelter in the Forest; then he walks off.
+function meetHunter() {
+    run.multipleEventsCounter += 1;
+    const name = wizardName();
+    if (run.multipleEventsCounter == 1) { print(`<i>The hunter speaks: "I've watched you hunt, wizard. Not bad, for a man with a staff. If you want to know what hunting is, go to the Forest, near the old shelter. A gruaimin lives there: small, and one of the most dangerous animals of the Forest. Bring me its fur at the guild."</i>`); return; }
+    print(`${name} nods and turns toward the Forest`);
+    stats.count("mainquest.hunterMet");
+    endEvent();
+    npcWalk(hunterSprite(), "out", () => { completeStep(); nextEvent(); });
+}
+
+// Path B (step `shelter`): after the gruaimin he finds the old shelter next door, makes it his and sleeps there: the first night at home, a full rest and the
+// hearth buff, as Path C's first night at the hut (shamanThanks). At dawn he thinks of the hunter: the walk to the guild (step `proof`) follows.
+function shelterNight() {
+    run.multipleEventsCounter += 1;
+    const name = wizardName();
+    if (run.multipleEventsCounter == 1) { completeStep(); return; }       // the shelter is his: its picture, the map mark, the console line (data/mainSteps.js finish)
+    stats.count("mainquest.shelterNight");
+    endEvent();
+    const dream = pickDream();
+    spell("spellSleep_24", true);
+    if (dream) print(fx('Dream', `${name} dreams: ${markup(dream.lines.join(" "), { name })}`), false, false, 'dreams');
+    sleepInDark(dream, () => {
+        const rested = Math.max(0, state.player.hpBase - state.player.hp);
+        state.player.hp = state.player.hpBase;
+        stats.add("inn.hpRecovered", Math.round(rested));
+        stats.count("home.rests");
+        startHomeBuff();
+        updateHeading();
+        drawWizard();
+        print(`<i>${name} wakes under a roof of his own, rested. The tuft of gruaimin fur is still in his pocket: the hunter will want to see it.</i>`);
+        nextEvent();
+    }, () => drawWizard());
+}
+
+// Path B (step `proof`): at the guild the hunter takes the fur and laughs; the fur leaves the inventory (handIn) and Chapter I goes on.
+function handProof() {
+    run.multipleEventsCounter += 1;
+    const name = wizardName();
+    if (run.multipleEventsCounter == 1) { print(`<i>The hunter is waiting at the guild's door. ${name} hands him the tuft of gruaimin fur. The hunter turns it in his fingers and laughs: "One of many, eh? Now you know what hunting is."</i>`); return; }
+    stats.count("mainquest.gruaiminProof");
+    endEvent();
+    clearNPC();
+    completeStep();
+    nextEvent();
+}
+
+// Path B, after Chapter I: the last gruaimin steps out of the ferns, sniffs his boots and follows him home; it lives in the old shelter from now on.
+function meetPet() {
+    run.multipleEventsCounter += 1;
+    const name = wizardName();
+    if (run.multipleEventsCounter == 1) { print(`<i>The last gruaimin steps out of the ferns. It does not bite: it sniffs ${name}'s boots and looks up at him.</i>`); return; }
+    print(`<i>It follows ${name} all the way to the old shelter, and stays.</i>`);
+    adoptPet();
+    endEvent();
+    npcWalk(GRUAIMIN, "out", nextEvent);
 }
 
 // He comes upon the caravan or the shaman (rescuers.js rescuerFind already said the line and took the gold): they stand there, his answer shows, they are left behind.
@@ -984,6 +1057,7 @@ function arriveToRest(placesWithInn) {
             print(`${wizardName()} goes back to ${homeName()} to rest`); stats.count("home.rests");
             const inside = HOMES[homeKind()] && HOMES[homeKind()].inside;      // the hut and the shelter have an inside: he walks to the door and goes in (the camp has none)
             if (inside) { run.homeInside = true; enterPlace(inside); }
+            if (homeKind() === "shelter" && shelterPet()) print(`<i>The gruaimin curls up at his feet</i>`);      // the pet of the old shelter (src/gruaimin.js), drawn in the interior (src/homes.js)
             else if (homeKind() === "wagon") walkToCamp(walkThroughScene);      // the caravan's camp: he walks into its scene and sleeps by the wagon (src/caravanCamp.js), then walks on from there
         }
         else print(`${wizardName()} ${pickRandomItem(textCamping)}`);

@@ -46,7 +46,7 @@ const SPELL_SCHOOL = { spellPush1: "arcane", spellPush2: "arcane", spellPush3: "
 
 // Overlay strips: frame width and height in sprite pixels (school sparks are 16 x 16).
 const FX_SIZE = { fx_slash: [24, 32], fx_bite: [14, 14], fx_dust: [24, 8], fx_arrow: [12, 5], fx_sting: [12, 5],
-    fx_thrust: [28, 10], fx_smash: [24, 40], fx_impact: [16, 16] };
+    fx_thrust: [28, 10], fx_smash: [24, 40], fx_impact: [16, 16], fx_bite_small: [8, 8] };
 const WIZARD_DISTANCE = 160;        // sprite px from the enemy's box to the wizard's (5 squares)
 
 // One entry per 100 ms frame: sprite offset dx/dy and squash/stretch sx/sy (anchored at the
@@ -93,9 +93,25 @@ function frames(kind, school, shot = "fx_arrow") {
         f(-1, 0, 1, 1, [spark, 3, -11, 2]), f(-2, 0, 1, 1, [spark, 4, -13, 3]), f(-1, 0, 1, 1, [spark, 5, -16, 4]), f()];
 }
 
+// The gruaimin's bite burst (src/gruaimin.js, author 2026-12-11): the one he sees pounces, then `n` quick bites flash over the wizard, 60 ms apart
+// (fx_bite_small: jaws open, then shut), each with its damage. The blow lands on the first bite. Offsets: the wizard's box is WIZARD_DISTANCE to the left.
+const BITE_MS = 30;
+function biteFrames(move) {
+    const f = (dx = 0, dy = 0, sx = 1, sy = 1, fx = null) => ({ dx, dy, sx, sy, fx, shake: 0 });
+    const seq = [f(), f(1, 0, 1.06, 0.88), f(-5, -5, 0.96, 1.06), f(-9, -2, 1, 1)];
+    for (let i = 0; i < move.n; i++) {
+        const ox = 8 - WIZARD_DISTANCE + (i * 7) % 18, oy = 6 + (i * 5) % 15, label = [move.label, ox + 1, oy - 1];
+        seq.push({ ...f(-9, 0, 1, 1, ["fx_bite_small", 0, ox, oy]), label, ms: BITE_MS, hit: i == 0 }, { ...f(-9, 0, 1, 1, ["fx_bite_small", 1, ox, oy]), label, ms: BITE_MS });
+    }
+    seq.push(f(-4, 0), f());
+    return seq;
+}
+const seqOf = (move) => move.kind == "bites" ? biteFrames(move) : frames(move.kind, move.school, move.shot);
+
 // Which move the current enemy makes: casters cast (with their spell's spark), the rest by family.
 export function enemyMove() {
     if (fight.polymorphed) return { kind: "pounce" };          // a sheep or a chicken just charges
+    if (fight.enemy == "gruaimin" && fight.bites) return { kind: "bites", n: fight.bites, label: fight.biteLabel || "" };      // the hidden pack bites with it
     const sprite = enemySprites[fight.enemyAndNumber];
     if (sprite && sprite.type == "range") return { kind: "shoot", family: fight.enemy, shot: fight.enemy == "la_naga" ? "fx_sting" : "fx_arrow" };      // a sharpshooter: its shot lands as its spell
     if (sprite && sprite.type != "melee" && SPELL_SCHOOL[fight.spellEnemy]) return { kind: "cast", school: SPELL_SCHOOL[fight.spellEnemy] };
@@ -140,11 +156,19 @@ function drawFrame(npc, frame) {
     if (!fx) return;
     const [fw, fh] = FX_SIZE[strip] || [16, 16];
     drawStripFrame(ctx, fx, index * fw, 0, fw, fh, ex + (frame.dx + ox) * unit, ey + (frame.dy + oy) * unit, fw * unit, fh * unit);
+    if (!frame.label || !frame.label[0]) return;      // a bite's damage (the gruaimin), read the right way round on a mirrored canvas
+    const [text, lx, ly] = frame.label, tx = ex + (frame.dx + lx) * unit, ty = ey + (frame.dy + ly) * unit;
+    ctx.save();
+    ctx.font = `bold ${Math.max(8, Math.round(6 * unit))}px monospace`;
+    ctx.fillStyle = "#e02020";
+    if ((ui.facing || 1) < 0) { ctx.translate(tx, ty); ctx.scale(-1, 1); ctx.fillText(text, -ctx.measureText(text).width, 0); }
+    else ctx.fillText(text, tx, ty);
+    ctx.restore();
 }
 
 // How long a move lasts and when its blow lands, in ms from its first frame (for the sounds).
 export function enemyMoveTiming(move) {
-    const seq = frames(move.kind, move.school, move.shot);
+    const seq = seqOf(move);
     const marked = seq.findIndex((frame) => frame.hit), hitAt = marked >= 0 ? marked : seq.length - 2;
     const ms = (list) => list.reduce((sum, frame) => sum + (frame.ms || 100), 0);
     return { hitMs: ms(seq.slice(0, hitAt)), totalMs: ms(seq) };
@@ -157,7 +181,7 @@ export function playEnemyMove(move, onHit) {
     let hit = false;
     const land = () => { if (!hit) { hit = true; onHit(); } };
     if (run.simulation || !document.hasFocus() || !state.npc) return land();
-    const npc = state.npc, seq = frames(move.kind, move.school, move.shot);
+    const npc = state.npc, seq = seqOf(move);
     const sound = MOVE_SOUND[move.family];
     if (sound && sound[0] == move.kind) playSoundAt(sound[1], sound[2], sound[3]);
     const marked = seq.findIndex((frame) => frame.hit), hitAt = marked >= 0 ? marked : seq.length - 2;

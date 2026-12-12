@@ -62,6 +62,10 @@ export const achievements = {
     // Chapter I's fork (docs/plans/MAIN_QUEST.md): one for the end of each path, and one for the camp lost (author, 2026-12-10). Icons: to ask the artist.
     logro_pathcaravan: {name:"logro_pathcaravan", title:"A blanket by the fire", description:"Hold the caravan's camp against the rogues and make its wagons your home."},
     logro_camplost: {name:"logro_camplost", title:"Ashes in the grass", description:"Lose the caravan's camp to the rogues."},
+    logro_gruaimin_many: {name:"logro_gruaimin_many", title:"Not one, but many", description:"Kill a gruaimin and watch the rest of the pack scatter."},
+    logro_gruaimin_last: {name:"logro_gruaimin_last", title:"Down to the last", description:"Thin the gruaimin pack down to the very last one."},
+    logro_gruaimin_pet: {name:"logro_gruaimin_pet", title:"A small friend", description:"Bring the last gruaimin home to the old shelter."},
+    logro_gruaimin_ouch: {name:"logro_gruaimin_ouch", title:"Ouch", description:"Fall to a gruaimin without landing a single blow."},
     logro_cigotuvis: {name:"logro_cigotuvis", title:"The eyes between the pages", description:"Slay the many-eyed keeper of the Tower's books, and glimpse what the pages were hiding."},
     logro_pathshelter: {name:"logro_pathshelter", title:"A roof among the trees", description:"Find the old shelter in the Forest and call it home."},
     logro_pathshaman: {name:"logro_pathshaman", title:"What the Swamp keeps", description:"Bring the shaman what he asks for and earn a place in his hut."},

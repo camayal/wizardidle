@@ -65,3 +65,19 @@ export function composeHome(kind, scene = HOMES[kind].scene) {
     loading.set(key, job);
     return job;
 }
+
+// The pet gruaimin of Path B (src/gruaimin.js) lies by the bed inside the old shelter (author's pick, 2026-12-11): the interior with it drawn in, made once.
+const PET = { scene: 'curanderobg_shelter', sprite: 'gruaimin_pet', x: 89, y: 75 };
+let petUrl;      // undefined: not made yet; '' when the art is missing
+export const isPetRoom = (scene) => String(scene).toLowerCase() === PET.scene;
+export const petRoomArt = () => petUrl;
+export async function composePetRoom() {
+    if (petUrl !== undefined) return petUrl;
+    const [base, pet] = await Promise.all([loadImage(art(PET.scene)), loadImage(art(PET.sprite))]);
+    if (!base || !pet) return (petUrl = '');
+    const c = document.createElement('canvas'); c.width = base.width; c.height = base.height;
+    const ctx = c.getContext('2d'); ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(base, 0, 0);
+    ctx.drawImage(pet, PET.x, PET.y);
+    return (petUrl = await toUrl(c));
+}

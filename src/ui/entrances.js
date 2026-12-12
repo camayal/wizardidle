@@ -46,7 +46,7 @@ const ENTRANCE = {
     seaJump: ["lamia"],
     sandBurst: ["greater_naga"],
     burrow: ["kkck"],
-    jump: ["el_pillo", "la_pilla", "el_diabillo", "animalejo", "bicho", "el_mediano", "el_elfo", "la_amazona", "cuboq"],
+    jump: ["el_pillo", "la_pilla", "el_diabillo", "animalejo", "bicho", "gruaimin", "el_mediano", "el_elfo", "la_amazona", "cuboq"],
     slam: ["goro", "protromus", "bicaptop", "rojo"],
     slither: ["medusa", "la_salamandra"],
     element: ["el_elemental"],

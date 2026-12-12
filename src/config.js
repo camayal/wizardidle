@@ -90,6 +90,13 @@ export const config = {
         corruptChance: 0.3,        // chance an enemy is a corrupted one of the zone's families
     },
     // The invisible hand (an Atheist's touches, src/hand.js): placeholders, tune with the playtests.
+    // The gruaimin pack (src/gruaimin.js, Chapter I Path B; author 2026-12-11): placeholders.
+    gruaimin: {
+        pack: 12,                  // how many there are: the first one he sees bites 12 times
+        damage: 0.2,               // each bite is this share of a normal hit (author)
+        pRoam: 0.04,               // after Chapter I, Path B: chance a Forest fight is one of the scattered ones (PLACEHOLDER)
+        pPet: 0.05,                // with one left: chance per Forest walk that it comes to him (PLACEHOLDER)
+    },
     // The secret library boss (author, 2026-12-11): the Cigotuvis monster may stand in for a fight in a library scene (combat.js libraryBoss).
     libraryBoss: {
         p: 0.05,                   // PLACEHOLDER: chance per fight in a library scene

@@ -183,24 +183,6 @@ Author's note: i think developer telepor tclic is not working at all, i clic  wi
 
 
 ```
-Date: 2026-12-11 15:25
-Author's note: ch1 path b the wizard rarely start hunting things. I think we need to extend to non-sentient beings, so animalehos in general in al  regions. around 15 hunts. then we need a final culminations, like a  special animalejo not sure what, but that is given by a hunter found after 14 hunts were done, that guy send the wizard to the forest next to the old cabin where he can fight against a rare animalejor.
-
-whe he is done he say he is tired and then he find the old shelter.
-```
-Decisions (author, 2026-12-11, asked by dev), PLAN COMPLETE, ready to build:
-- Hunt: 14 animal kills (families with `animal: true` in data/enemies.js: animalejo, and bicho, the Swamp's animals added 2026-12-11) in any region where they live (Prairie, Cave, Forest, Desert, Swamp); errands set aside like the shaman's gathering (step `first`), he roams the animal regions.
-- Hunter: a guild hunter (cazador_a/b art) walks in on the road in an animalejo region: he has watched him hunt, "not bad for a man with a staff", sends him to the Forest near the old shelter after the gruaimin, "small, and one of the most dangerous animals of the Forest" (dev drafts, author edits).
-- Fight: in a Forest scene NEXT to the shelter (el_Bosque2's neighbour), so the shelter is found in the next scene.
-- The gruaimin (Forest only, Path B only): weak, damage 0.2 of a normal animalejo, but it is a pack: one shows, 11 hide; each hit is repeated 11 times = 12 bites, shown as a rapid bite burst (12 bite marks ~60 ms apart, each its own damage number; console 'bites 12 times (-total)').
-- Killed: the other 11 jump from the trees and run off to the right (the reveal: not one but many). He says he is tired, walks on and finds the old shelter (step `shelter`), rests there.
-- If he loses: it waits in its scene; he tries again each time he walks back in.
-- Proof, no trophy: a gruaimin tuft (inventory); at dawn after the first shelter rest he walks to the hunters' guild (outside the Town walls, open in Chapter I), the hunter is waiting, short talk, proof handed in; then Chapter I's next step.
-- After: scattered gruaimins are a rare Forest encounter (Path B only); each bites as many times as gruaimins are left (11, 10 ... 2); when one is left, the next meeting is no fight: it follows him to the shelter and lives inside it as a pet (drawn in the shelter interior when he rests, a line like 'the gruaimin curls up at his feet').
-- Achievements: Not one, but many (first kill, reveal); Down to the last (pack thinned to one); A small friend (the pet); Ouch (killed by the gruaimin before he could attack it). Stats: hunts, gruaimin fights/kills/falls, pack left, proof handed in.
-- Art: APPROVED and copied 2026-12-11 (author picks: gruaimin a, bite a, proof a, pet a, all four icons): img/enemies/gruaimin/gruaimin1.png (unscaled on 32x32, feet row 26; add enemySprites.gruaimin1 when built), img/effects/fx/fx_bite_small.png (8x8, 2 frames: open, shut), img/objects/proof_gruaimin.png, img/story/gruaimin_pet.png (16x13; in the shelter interior curanderobg_shelter at x89 y75, by the bed, author's pick 'shelter pet b'; top-left in 256x96 scene px), img/ui/achievements/logro_gruaimin_many/_last/_pet/_ouch.png.
-
-```
 Date: 2026-12-11 15:45
 Author's note: for boss trophies i would like to change a little bit, getting for example objects from each one rather than pieces of body
 ```

@@ -17,6 +17,7 @@ import * as loop from './loop.js';
 import { endEvent, event, nextEvent, startEvent } from './events.js';
 import { addGold, addXP, calculateFe } from './wizard.js';
 import { logro } from './achievements.js';
+import { GRUAIMIN, biteCount, gruaiminDown, gruaiminRoams, gruaiminWon } from './gruaimin.js';
 import { getSpell, spell } from './spells.js';
 import { playSound } from './audio.js';
 import { fx, animateNPC, clearNPC, drawWizard, loadNPC, npcCanvas, pjCanvas, playHydraGrow, playWizardAnim, printIn, updateHeading, updateHeartNPC, wizardName } from './ui/render.js';
@@ -197,7 +198,9 @@ function defeatEnemy() {
     rivalFaith();
     if (fight.bossCombat) relicFromBoss();
     onKill(fight.bossCombat ? fight.enemy : fight.enemyAndNumber, fight.bossCombat);     // a wanted quest (src/quests.js); after the reward line so the prints keep their order
+    const pack = fight.enemy === "gruaimin";        // the others scatter before the road goes on (src/gruaimin.js)
     clearFight();
+    if (pack && !run.crossFightDone) return gruaiminDown(nextEvent);
     if (run.crossFightDone) {                  // a fight on a crossing (travel.js): the walk goes on
         const resume = run.crossFightDone;
         stats.count("travel.crossingWon");
@@ -309,6 +312,7 @@ function wizardFalls() {
     if (fight.hydraCombat && fight.enemyHP > 0) {       // the hydra keeps its wounds for next time
         state.hydraHealth[fight.hydra] = Math.min(1, fight.enemyHP / fight.enemyHPbase);
     }
+    if (fight.enemy === "gruaimin") gruaiminWon(!!fight.struck);      // (the Ouch achievement: he never hit it)
     if (fight.enemy || fight.enemyAndNumber) onFall(fight.bossCombat ? fight.enemy : fight.enemyAndNumber, fight.bossCombat);     // a wanted quest is lost (src/quests.js)
     const winner = state.npc;       // empty if it fell in the same round
     clearFight();
@@ -381,6 +385,8 @@ function clearFight() {
     clearMiracles();
     clearPrayer();
     fight.damageTaken = 0;
+    fight.struck = false;
+    fight.bites = 0;
     fight.enemy = "";
     fight.enemyAndNumber = "";
     state.npc = "";
@@ -411,7 +417,7 @@ function enemyEV(){
 
 
 // Creatures that get no personal name ("A slime", not "Zubruwi the slime").
-const NAMELESS = ["baba", "el_esqueleto", "animalejo", "polipoide", "momia", "bicho", "el_caos"];
+const NAMELESS = ["baba", "el_esqueleto", "animalejo", "polipoide", "momia", "bicho", "el_caos", "gruaimin"];
 
 // Pick the opponent for the current zone (sometimes the zone boss), draw it, name it and start the battle.
 function getEnemy(plain = false) {      // plain: a normal enemy only (a fight on a crossing): no boss, spectrum or hydra
@@ -420,6 +426,7 @@ function getEnemy(plain = false) {      // plain: a normal enemy only (a fight o
     const spectrum = plain || run.forceEnemy || run.forceBoss ? "" : pickSpectrum() || pickFragment();     // a secret spectrum of the Tundra (src/spectra.js) or a fragment of Etymos (src/fragments.js)
     if (spectrum) run.forceEnemy = spectrum;
     if (!plain && !spectrum && !run.forceEnemy && !run.forceBoss && libraryBoss()) run.forceBoss = LIBRARY_BOSS;
+    if (!plain && !spectrum && !run.forceEnemy && !run.forceBoss && gruaiminRoams()) run.forceEnemy = GRUAIMIN;      // Path B: one of the scattered gruaimins (src/gruaimin.js)
     if (!plain && !spectrum && !(run.forceEnemy && !run.forceBoss) && (run.forceBoss || (YesOrNot(config.balance.pGetBoss, 0) && bossPool().length))) {
         setUpBoss();
     } else {
@@ -505,6 +512,7 @@ function setUpEnemy() {
     fight.enemyHPbase = Math.round(fight.enemyHP);
     updateHeartNPC();
     fight.enemyName = enemyDisplayName(enemySprites[fight.enemyAndNumber]);
+    if (fight.enemy === "gruaimin") { fight.bites = biteCount(); stats.count("gruaimin.fights"); }      // the hidden pack bites with the one he sees (src/gruaimin.js)
 }
 
 // One of the seven secret spectra: a rare of the colour's school, named by its colour only.
@@ -580,7 +588,7 @@ function getHydra(newEncounter = false){
 
 
 // Enemies that can't be turned into a sheep or a chicken.
-const POLYMORPH_IMMUNE = ["baba", "el_elemental", "el_ent", "el_espectro", "el_esqueleto", "el_golem", "el_ojo", "la_esencia"];
+const POLYMORPH_IMMUNE = ["gruaimin", "baba", "el_elemental", "el_ent", "el_espectro", "el_esqueleto", "el_golem", "el_ojo", "la_esencia"];
 
 // The divine spells hit four times harder.
 function isDivineSpell(spellId) {
@@ -602,6 +610,7 @@ function hopEnemy() {
 function damageEnemy(damage) {
     if (run.devHit) { damage = run.devHit; run.devHit = 0; }      // dev tools (src/dev/switches.js): the next spell hits this hard
     damage *= 1 + homeBuff('dmg');       // the hearth buff (src/mainQuest.js)
+    fight.struck = true;
     stats.max("combat.biggestHit", Math.round(damage));
     stats.add("combat.damageDealt", Math.round(Math.min(damage, Math.max(0, fight.enemyHP))));
     if (fight.enemyHP - damage < 0) {
@@ -682,6 +691,7 @@ function enemyAttack() {
     fixesWatchHp();
     let enemyHit = getRandomInt(state.player.enemyAttackRange * 0.5, state.player.enemyAttackRange * stat("fAttack")) * fight.bossMultiplier * zoneHardness();
     if (fight.enemy == "midas") enemyHit *= 2;
+    if (fight.bites) enemyHit *= config.gruaimin.damage * fight.bites;      // the gruaimin: many small bites (src/gruaimin.js)
     if (isDivineSpell(fight.spellEnemy)) enemyHit *= 4;
     enemyHit = sanctuaryAbsorb(enemyHit);       // a Mercy god's Sanctuary takes the hit whole
     enemyHit = providenceHit(enemyHit);         // a Distant god's Providence at Devout
@@ -695,7 +705,11 @@ function enemyAttack() {
     // only when it lands: the game waits for it, then he falls. Other hits count at once, as before.
     const lethal = Math.round(state.player.hp - enemyHit) <= 0;
     if (!lethal) { takeHit(); despairCheck(); }      // low in a boss fight: he prays (src/prayers.js)
-    print(`${fight.enemyName} attacks (${ui.attackIcon}${roundNumbertoLetter(enemyHit)})`, true);
+    if (fight.bites) {
+        fight.biteLabel = roundNumbertoLetter(enemyHit / fight.bites);      // each bite's damage, drawn over the wizard (ui/enemyMoves.js biteFrames)
+        stats.add("gruaimin.bites", fight.bites);
+        print(`${fight.enemyName} bites ${fight.bites} times (${ui.attackIcon}${roundNumbertoLetter(enemyHit)})`, true);
+    } else print(`${fight.enemyName} attacks (${ui.attackIcon}${roundNumbertoLetter(enemyHit)})`, true);
     let hit = false, waiting = false;   // waiting: the blow lands after this round (else battle() sees the fall)
     const landed = (spellId, silent = false) => () => {
         spell(spellId, true, 0, 0, null, silent);

@@ -22,6 +22,7 @@ import { byName, destinations, moves, route, travelCost, SIZE } from './travelGr
 import { addXP, calculateFe } from './wizard.js';
 import { loadNPC, printIn, updateHeading, wizardName } from './ui/render.js';
 import { shamanSprite } from './rescuers.js';
+import { GRUAIMIN, gruaiminDue, hunterSprite } from './gruaimin.js';
 const print = printIn('quests');      // the console category (Settings: Text in the console)
 import { beliefLevel } from './belief.js';
 import { faithChange } from './faith.js';
@@ -456,7 +457,7 @@ const stepsFrom = (origin) => [...moves(origin), ...destinations(origin)];
 export function onStep() {
     mainTick();
     mainLetterTick();
-    if (meetDue() && !run.simulation) loadNPC(shamanSprite());      // the shaman already stands at his hut when the wizard walks in (author, 2026-12-11: he popped up after the arrival)
+    if (meetDue() && !run.simulation && meetSprite()) loadNPC(meetSprite());      // the shaman already stands at his hut when the wizard walks in (author, 2026-12-11: he popped up after the arrival); the hunter at the guild
     gatherFirst();
     const q = state.quest;
     if (!q || q.phase !== 'travel') return;
@@ -489,6 +490,10 @@ export function startMainEscort(who) {
 const LETTER_FROM = ['A herb gatherer on the road', 'A limping trapper', 'A boy with muddy boots', 'An old woman by the path', 'A ferryman from the reeds'];
 // He stands in a `meet` step's scene (the shaman's hut): the meeting is due (events.js exploreEV starts it, and it finishes the step).
 export function meetDue() { const s = mainStep(); return !!s && !!s.meet && here() === s.at && !chapterOpen(); }
+// Who waits there: the shaman at his hut (Path C), the guild hunter for the gruaimin's fur (Path B, step `proof`); nobody at the empty shelter.
+export function meetSprite() { const id = (mainStep() || {}).id; return id === 'hut' || id === 'thanks' ? shamanSprite() : id === 'proof' ? hunterSprite() : ''; }
+// Path B: the guild hunter comes to him on the road, wherever he is when the hunt is done (events.js exploreEV meetHunter).
+export function hunterDue() { const s = mainStep(); return !!s && !!s.hunter && !chapterOpen(); }
 // The shaman's letter he carries (on or waiting), or null; handLetter gives it over: the errand is done. True when he had one.
 const shamanLetter = () => [state.quest, ...qs().queue].find((x) => x && x.target.main && x.target.to === 'shaman') || null;
 export function handLetter() {
@@ -546,7 +551,7 @@ function gatherFirst() {
     qs().queue.unshift(q);
     state.quest = null;
     stats.count('mainquest.errandsPaused');
-    print(`<i>${wizardName()} puts his errand aside (${lc(q.text)}): the shaman's work comes first.</i>`);
+    print(`<i>${wizardName()} puts his errand aside (${lc(q.text)}): ${s.firstLine || "the shaman's work comes first"}.</i>`);
 }
 function mainTarget() {
     if (byName[here()] === undefined) return null;
@@ -619,6 +624,8 @@ export function eventPick() {
         }
     }
     if (meetDue()) return 2;        // Chapter I, Path C: he stands at the shaman's hut, the shaman steps out (events.js exploreEV meetShaman)
+    if (hunterDue()) return 2;      // Chapter I, Path B: the guild hunter walks up to him (events.js exploreEV meetHunter)
+    if (gruaiminDue(here()) && !chapterOpen()) { run.forceEnemy = GRUAIMIN; return 1; }      // Path B: in the gruaimin's scene every event is its fight, until he wins (src/gruaimin.js)
     if (lastWanted() && YesOrNot(config.shamanLetter.pLast, 0)) { run.forceEnemy = lastWanted(); return 1; }      // Path C's last ingredient: the Divine polypoid turns up more often
     if (defenceFight()) return 1;       // the camp is under attack (Chapter I, Path A): the next fight is the next wave, whatever errand he has (it waits)
     if (state.quest && state.quest.phase === 'search' && startPhase(state.quest) === 'travel') state.quest.phase = 'travel';      // a detour took him out of the quest's zone

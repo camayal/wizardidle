@@ -122,7 +122,7 @@ export function mainProgress() {
 }
 // Chapter I's three paths: one bar for the whole road. Each step counts in units: the escort has three (he meets the stranger, takes him, reaches the camp), every
 // enemy of the defence is one, a hunt counts its kills, finding a place is one.
-const CHAPTER_PATHS = { A: ['reunite', 'defend'], B: ['bag', 'shelter'], C: ['hut', 'materials', 'thanks'] };
+const CHAPTER_PATHS = { A: ['reunite', 'defend'], B: ['bag', 'hunter', 'gruaimin', 'shelter', 'proof'], C: ['hut', 'materials', 'thanks'] };
 function stepUnits(id) {
     const s = MAIN_STEPS[id];
     if (s.escort) return 3;
@@ -158,7 +158,7 @@ function stepProgress(s) {
 }
 // Chapter I's quick self-revive, only during the caravan's escort (A: reunite), the camp's defence waves (A: defend) and the shaman's gathering (C: materials): a fall is quickly lifted (combat.js scheduleSelfRevive waits config.rescuer.quickMs). Travelling to the hut, Path B and the rest keep the usual wait.
 export const quickRevive = () => { const s = mainStep(); return !!s && ['reunite', 'defend', 'materials'].includes(s.id); };
-export const hasGoal = (s) => !!(s.escort || s.defend || s.explore || s.enter || s.at || s.hunt || s.kills || s.shrine);      // a step with a goal has no push button
+export const hasGoal = (s) => !!(s.hunter || s.escort || s.defend || s.explore || s.enter || s.at || s.hunt || s.kills || s.shrine);      // a step with a goal has no push button
 // Called on each scene step (quests.js onStep): a step with a goal finishes itself when the goal is met.
 export function mainTick() {
     ensureCamp();       // a wizard saved before the camp moved gets his camp pitched (src/caravanCamp.js)
@@ -167,7 +167,7 @@ export function mainTick() {
     meetProp(s);        // (a wizard already on the step gets it too)
     if (s.explore) { noteZone(); if (exploreDone()) completeStep(); }
     else if (s.enter && state.zone.current === s.enter) completeStep();
-    else if (s.at && !s.meet && state.zone.current + state.zone.stage === s.at) completeStep();      // a step with `meet` ends with the meeting there (quests.js meetDue)
+    else if (s.at && !s.meet && !s.fight && state.zone.current + state.zone.stage === s.at) completeStep();      // (a `fight` step ends when the fight is won, src/gruaimin.js)      // a step with `meet` ends with the meeting there (quests.js meetDue)
     else if (s.hunt) { if ((main().count || 0) >= s.hunt.n) completeStep(); }
     else if (s.kills) { const p = mainProgress(); if (p.have >= p.need) completeStep(); }
 }
@@ -212,13 +212,14 @@ export function mainKill(special, name) {
     const s = mainStep();
     if (s && s.explore && special) { main().specials = (main().specials || 0) + 1; stats.count('mainquest.prologueSpecials'); mainTick(); }       // a rare or a boss: the Prologue counts it
     if (s && s.defend) defenceKill(s);
+    if (s && s.hunt && s.hunt.animal && !(enemyTypes[(name || '').replace(/\d+$/, '')] || {}).animal) return;      // Path B's hunt: only animals count (author, 2026-12-11)
     if (s && s.hunt && s.hunt.zones.includes(state.zone.current) && (!s.hunt.last || gather(s, name))) { main().count = (main().count || 0) + 1; stats.count('mainquest.hunted'); mainTick(); }
 }
 // Fork 1 is decided by his personality, no player sign (decision 3): greedy takes the road (A, the caravan), curious the wilderness (B, the old shelter),
 // pious the shaman (C). The pairing is a placeholder (the author's call). Read straight from state.quests: no import of quests.js (it imports this file).
 const PERSONA_PATH = { greedy: 'A', curious: 'B', pious: 'C' };
 export const pathFromPersona = () => PERSONA_PATH[state.quests && state.quests.persona] || 'B';
-const FORK_LOGRO = { defend: 'logro_pathcaravan', shelter: 'logro_pathshelter', thanks: 'logro_pathshaman' };
+const FORK_LOGRO = { defend: 'logro_pathcaravan', shelter: 'logro_pathshelter', thanks: 'logro_pathshaman' };      // (Path B's comes with the shelter, before the walk to the guild)
 // A step is done: the next one follows (`pick` names the branch when the step forks), or the chain ends.
 export function completeStep(pick) {
     const cur = mainStep();

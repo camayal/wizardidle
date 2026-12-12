@@ -32,7 +32,9 @@ export function goalText(s) {
     if (s.explore) return `set foot in ${p.zones} zones, fall ${p.falls} times, beat ${p.rares} rares or bosses`;
     if (s.escort) return 'meet the lost stranger on the road (explore), take him, walk him to the camp (Prairie 4)';
     if (s.defend) return `win ${s.defend.waves.length} waves (${s.defend.waves.join(', ')}) in ${s.defend.scene}; a second fall in a wave loses the camp`;
-    if (s.hunt) return `kill ${s.hunt.n} in ${s.hunt.zones.join(', ')}`;
+    if (s.hunt) return `kill ${s.hunt.n}${s.hunt.animal ? ' animals' : ''} in ${s.hunt.zones.join(', ')}`;
+    if (s.hunter) return 'the guild hunter walks up to him (explore)';
+    if (s.fight) return `win the gruaimin fight in ${s.at}`;
     if (s.at) return `stand in ${s.at}`;
     if (s.enter) return `enter ${s.enter}`;
     if (s.shrine) return 'pray at a shrine';
