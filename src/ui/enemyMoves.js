@@ -19,7 +19,7 @@ import { playSoundAt } from '../audio.js';
 // bows shoot, spears thrust, heavy weapons smash, horns charge, beasts pounce, heavy bodies
 // slam. Each family takes its most common attack; families that only cast need no entry.
 const MELEE = {
-    animalejo: "pounce", el_diabillo: "pounce", la_hidra: "pounce",
+    animalejo: "pounce", el_diabillo: "pounce", la_hidra: "pounce", bicho: "pounce", el_cieno: "slam",
     el_ent: "slam", el_umigubi: "slam", el_golem: "slam", momia: "slam", el_roco: "slam",
     el_elfo: "shoot",
     el_guerrero: "thrust", el_dare: "thrust",

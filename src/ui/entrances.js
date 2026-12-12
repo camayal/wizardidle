@@ -40,15 +40,15 @@ import { fusionDone, fusionPending } from '../spectra.js';
 // Families by how they arrive (walk is the default).
 const ENTRANCE = {
     fly: ["el_angelicus", "el_demonio", "el_dragus", "arcangel", "fenix"],
-    float: ["el_espectro", "spectrum", "fragment", "la_esencia", "el_ojo", "infraespectro", "etymos"],
+    float: ["el_espectro", "spectrum", "fragment", "la_esencia", "el_ojo", "infraespectro", "etymos", "el_caos"],
     rise: ["baba", "polipoide", "el_ent", "el_umigubi", "momia", "el_esqueleto", "mother", "hydskon", "icedra",
-        "herbus", "la_naga"],
+        "herbus", "la_naga", "el_cieno"],
     seaJump: ["lamia"],
     sandBurst: ["greater_naga"],
     burrow: ["kkck"],
-    jump: ["el_pillo", "la_pilla", "el_diabillo", "animalejo", "el_mediano", "el_elfo", "la_amazona", "cuboq"],
+    jump: ["el_pillo", "la_pilla", "el_diabillo", "animalejo", "bicho", "el_mediano", "el_elfo", "la_amazona", "cuboq"],
     slam: ["goro", "protromus", "bicaptop", "rojo"],
-    slither: ["medusa"],
+    slither: ["medusa", "la_salamandra"],
     element: ["el_elemental"],
     blink: ["el_hechicero", "la_hechicera", "el_vampiro"],
 };

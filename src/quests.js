@@ -1086,7 +1086,8 @@ const parcelOf = (q) => (q.target.to === 'shaman' ? 'item_relic_letter' : `item_
 export const TROPHIES = 'arcangel,bicaptop,cuboq,doria,fenix,goro,greater_naga,herbus,infraespectro,kkck,lamia,medusa,protromus,rojo,skeleton'.split(',');
 // a hunted rare keeps only a proof in a small container, shared by families that look alike (img/objects/proof_<shape>_<colour>.png); el_capricor, a rare rare with a story, gets a real trophy
 const PROOFS = { el_esqueleto: 'box_grey', el_golem: 'box_grey', el_roco: 'box_grey', animalejo: 'bag_brown', el_ogro: 'bag_brown', el_demonio: 'bottle_red', el_diabillo: 'bottle_violet', el_espectro: 'bottle_white',
-    polipoide: 'jar_pink', la_naga: 'jar_teal', el_pillo: 'pouch_brown', la_amazona: 'pouch_brown', el_hechicero: 'vial_blue', la_hechicera: 'vial_blue', el_dragonian: 'crate_red', el_dragus: 'crate_red', el_ent: 'bundle_green' };
+    polipoide: 'jar_pink', la_naga: 'jar_teal', el_pillo: 'pouch_brown', la_amazona: 'pouch_brown', el_hechicero: 'vial_blue', la_hechicera: 'vial_blue', el_dragonian: 'crate_red', el_dragus: 'crate_red', el_ent: 'bundle_green',
+    bicho: 'bag_brown', la_salamandra: 'crate_red', el_yaktaur: 'bag_brown', el_caos: 'bottle_violet' };
 const trophyOf = (q) => {
     if (!q.target.report) return '';
     if (TROPHIES.includes(q.target.boss)) return `item_trophy_${q.target.boss}`;

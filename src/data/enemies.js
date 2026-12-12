@@ -4,7 +4,12 @@
 // `spareable:true` (none yet): the wizard may let it go at the last blow (combat.js enemySpared, quests.js spareChance).
 // `max` is how many sprite variants exist in img/ (e.g. el_golem1..el_golem20).
 export const enemyTypes = {
-    animalejo: {max:82,name:"creature",hasgold:false},
+    animalejo: {animal:true,max:82,name:"creature",hasgold:false},      // `animal`: a beast with no mind (Path B's hunt counts these families, docs/dev-notes.md gruaimin plan)
+    bicho: {animal:true,max:5,name:"swamp creature",hasgold:false},     // the Swamp's animals (author, 2026-12-11: count as animalejos): mamba, frog, toad, two mushrooms
+    la_salamandra: {max:4,name:"salamander",hasgold:true},               // the Desert (author, 2026-12-11)
+    el_yaktaur: {max:4,name:"yaktaur",hasgold:true},                     // the Tundra (author, 2026-12-11)
+    el_caos: {max:5,name:"chaos spawn",hasgold:false},                   // Duenon (author, 2026-12-11)
+    el_cieno: {max:1,name:"ooze",hasgold:false},                         // Duenon: the death ooze (author, 2026-12-11)
     baba: {translucid:true,max:10,name:"slime",hasgold:false},
     el_angelicus: {max:8,name:"angelicus",hasgold:true},
     el_capricor: {max:1,name:"capricor",hasgold:true},
@@ -770,6 +775,26 @@ export const enemySprites = {
     la_naga8: {type:"naga_caster", rare:false, corrupted:false, altName:"naga ritualist"},
     la_naga9: {type:"melee", rare:true, corrupted:false, altName:"naga champion"},
     la_naga10: {type:"naga_caster", rare:true, corrupted:false, altName:"naga oracle"},
+    // new families (author, 2026-12-11; types and rares are dev's placeholders)
+    bicho1: {type:"nature", rare:false, corrupted:false, altName:"black mamba"},
+    bicho2: {type:"melee", rare:false, corrupted:false, altName:"marsh frog"},
+    bicho3: {type:"nature", rare:false, corrupted:false, altName:"zombie toad"},
+    bicho4: {type:"nature", rare:true, corrupted:false, altName:"deathcap"},
+    bicho5: {type:"nature", rare:false, corrupted:false, altName:"wandering mushroom"},
+    la_salamandra1: {type:"melee", rare:false, corrupted:false, altName:"salamander"},
+    la_salamandra2: {type:"fire", rare:false, corrupted:false, altName:"salamander firebrand"},
+    la_salamandra3: {type:"arcane", rare:false, corrupted:false, altName:"salamander mystic"},
+    la_salamandra4: {type:"thunder", rare:true, corrupted:false, altName:"salamander stormcaller"},
+    el_yaktaur1: {type:"melee", rare:false, corrupted:false, altName:"yaktaur"},
+    el_yaktaur2: {type:"range", rare:false, corrupted:false, altName:"yaktaur archer"},
+    el_yaktaur3: {type:"melee", rare:false, corrupted:false, altName:"yaktaur captain"},
+    el_yaktaur4: {type:"range", rare:true, corrupted:false, altName:"yaktaur captain archer"},
+    el_caos1: {type:"fire", rare:false, corrupted:false, altName:"chaos spawn"},
+    el_caos2: {type:"arcane", rare:true, corrupted:false, altName:"greater chaos spawn"},
+    el_caos3: {type:"arcane", rare:false, corrupted:false, altName:"chaos spawn"},
+    el_caos4: {type:"fire", rare:false, corrupted:false, altName:"chaos spawn"},
+    el_caos5: {type:"nature", rare:false, corrupted:false, altName:"chaos spawn"},
+    el_cieno1: {type:"nature", rare:false, corrupted:false, altName:"death ooze"},
     lamia: {type:"boss", rare:false, corrupted:false, altName:""},
     greater_naga: {type:"boss", rare:false, corrupted:false, altName:""},
     la_pilla1: {type:"melee", rare:false, corrupted:false, altName:""},

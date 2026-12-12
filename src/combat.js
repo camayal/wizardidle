@@ -410,7 +410,7 @@ function enemyEV(){
 
 
 // Creatures that get no personal name ("A slime", not "Zubruwi the slime").
-const NAMELESS = ["baba", "el_esqueleto", "animalejo", "polipoide", "momia"];
+const NAMELESS = ["baba", "el_esqueleto", "animalejo", "polipoide", "momia", "bicho", "el_caos", "el_cieno"];
 
 // Pick the opponent for the current zone (sometimes the zone boss), draw it, name it and start the battle.
 function getEnemy(plain = false) {      // plain: a normal enemy only (a fight on a crossing): no boss, spectrum or hydra

@@ -189,7 +189,7 @@ Author's note: ch1 path b the wizard rarely start hunting things. I think we nee
 whe he is done he say he is tired and then he find the old shelter.
 ```
 Decisions (author, 2026-12-11, asked by dev), PLAN COMPLETE, ready to build:
-- Hunt: 14 animalejo kills in any region where they live (Prairie, Cave, Forest, Desert); errands set aside like the shaman's gathering (step `first`), he roams the animal regions.
+- Hunt: 14 animal kills (families with `animal: true` in data/enemies.js: animalejo, and bicho, the Swamp's animals added 2026-12-11) in any region where they live (Prairie, Cave, Forest, Desert, Swamp); errands set aside like the shaman's gathering (step `first`), he roams the animal regions.
 - Hunter: a guild hunter (cazador_a/b art) walks in on the road in an animalejo region: he has watched him hunt, "not bad for a man with a staff", sends him to the Forest near the old shelter after the gruaimin, "small, and one of the most dangerous animals of the Forest" (dev drafts, author edits).
 - Fight: in a Forest scene NEXT to the shelter (el_Bosque2's neighbour), so the shelter is found in the next scene.
 - The gruaimin (Forest only, Path B only): weak, damage 0.2 of a normal animalejo, but it is a pack: one shows, 11 hide; each hit is repeated 11 times = 12 bites, shown as a rapid bite burst (12 bite marks ~60 ms apart, each its own damage number; console 'bites 12 times (-total)').
