@@ -759,3 +759,4 @@ All scenes are tall now: short art archived in wizardidle-old-ideas/short-scenes
 - 2026-12-11 (dev): Mora spells wired: spellMoraGlyphs_24, spellMoraTendrils_16 (school 'Unknown', new `sound` field in data/spells.js read by spells.js, Arcane as stand-in); spellMoraEye_16 waits for the goat pupil. Later: an 'Unknown' school sound.
 - 2026-12-12 (dev): Path B step bag too slow (author): combat.js trackedAnimal, config.tracks.p 0.5 forces a zone animal family (animalejo/bicho) and prints a tracking line; stat mainquest.tracked shown under 'Animals tracked down'.
 - 2026-12-12 (dev): gruaimin bite damage 0.2 -> 0.15 (author); art note for a hand-inked blue objective X (map_objective_x) to replace the SVG X and the legend glyph.
+- 2026-12-12 (dev): gruaimin retry (author: after a loss he never came back): quests.js mode() returns 'move' while the fight step's zone is the current one; gruaiminWon resets lastHere so the next arrival re-arms.

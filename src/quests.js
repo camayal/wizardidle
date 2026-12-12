@@ -582,6 +582,7 @@ export function mode() {
         const mt = mainTarget(), best = mt && bestOf({ target: mt }, stepsFrom(here()));
         if (best) return places[best].zone === state.zone.current ? 'move' : 'leave';
         const s = mainStep();
+        if (s && s.fight && s.at && state.zone.current === s.at.replace(/\d+$/, '')) return 'move';      // Path B, the gruaimin (author, 2026-12-12: after a loss he left the Forest for good): he stays in the Forest and walks back into its scene for another try
         return s && s.first && s.hunt && s.hunt.zones.includes(state.zone.current) ? 'move' : null;      // the shaman's gathering: he stays and roams the Swamp until it is done
     }
     if (q.phase === 'search') return 'move';

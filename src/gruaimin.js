@@ -82,6 +82,7 @@ export function gruaiminDown(next) {
 // He falls to it (combat.js wizardFalls): `struck` says whether he hit it even once.
 export function gruaiminWon(struck) {
     stats.count('gruaimin.falls');
+    lastHere = '';      // the next time he walks into its scene (even straight back from where he got up) the fight is armed again
     if (!struck) logro.set(logro.logro_gruaimin_ouch);
 }
 
