@@ -93,7 +93,7 @@ export const config = {
     // The gruaimin pack (src/gruaimin.js, Chapter I Path B; author 2026-12-11): placeholders.
     gruaimin: {
         pack: 12,                  // how many there are: the first one he sees bites 12 times
-        damage: 0.15,              // each bite is this share of a normal hit (author; 0.2 -> 0.15 on 2026-12-12, too dangerous)
+        damage: 0.2,               // each bite is this share of a normal hit (author: 0.2 -> 0.15 on 2026-12-12, too dangerous; back to 0.2 the same day, 0.15 too easy)
         pRoam: 0.04,               // after Chapter I, Path B: chance a Forest fight is one of the scattered ones (PLACEHOLDER)
         pPet: 0.05,                // with one left: chance per Forest walk that it comes to him (PLACEHOLDER)
     },

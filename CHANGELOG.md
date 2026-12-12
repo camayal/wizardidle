@@ -5,7 +5,6 @@
 - Chapter I, Path B: he now hunts 9 animals before the guild hunter shows up, instead of 14 (then the gruaimin, as before).
 - The guild hunter's challenge (Path B) is now one short line in the console; the full story stays in the quest card.
 - Chapter I, Path B: after losing to the gruaimin, the wizard stays in the Forest and walks back to its scene for another try, instead of wandering off for good.
-- The gruaimin bites a little softer: each bite now does 15% of a normal hit instead of 20%.
 - Chapter I, Path B: while he hunts to live, animals turn up far more often in the lands where they live, and the console says when he is on their tracks ("picks up the trail of an animal"). Stats: animals tracked down.
 - The achievement "The eyes between the pages" has its picture: an eye opening between the pages of a book.
 - Mora's third spell, The gaze between pages: a great goat-pupilled eye opens over the wizard and stares down at him.
