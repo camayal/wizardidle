@@ -17,7 +17,7 @@ import { logro } from './achievements.js';
 import { spell } from './spells.js';
 import { playSound } from './audio.js';
 import { TROPHY_ROOM, hang, wizardStop } from './ui/trophyWall.js';
-import { clearBubble, cancelWalkOut, unstick, fx, clearFrontProp, clearNPC, drawWizard, enterPlace, leavePlace, loadBackground, loadNPC, looksRandom, npcWalk, escortJoin, caravanFarewell, playWizardAnim, printIn, showBlink, showBubble, showStage, sleepInDark, updateHeading, walkBackThroughScene, walkThroughScene, walkToWall, walkWizardTo, wizardName } from './ui/render.js';
+import { clearBubble, cancelWalkOut, unstick, fx, clearFrontProp, clearNPC, drawWizard, enterPlace, leavePlace, loadBackground, loadNPC, looksRandom, npcWalk, npcIntoDoor, streetDoorX, escortJoin, caravanFarewell, playWizardAnim, printIn, showBlink, showBubble, showStage, sleepInDark, updateHeading, walkBackThroughScene, walkThroughScene, walkToWall, walkWizardTo, wizardName } from './ui/render.js';
 const print = printIn('journey');      // the console category (Settings: Text in the console)
 import { counterText } from './ui/scrolls.js';
 import { playExit } from './ui/entrances.js';
@@ -578,9 +578,7 @@ function handProof() {
     if (run.multipleEventsCounter == 1) { print(`<i>The hunter is waiting at the guild's door. ${name} hands him the tuft of gruaimin fur. The hunter turns it in his fingers and laughs: "One of many, eh? Now you know what hunting is."</i>`); return; }
     stats.count("mainquest.gruaiminProof");
     endEvent();
-    clearNPC();
-    completeStep();
-    nextEvent();
+    npcIntoDoor(hunterSprite(), streetDoorX('el_poblado_cazadores'), () => { completeStep(); nextEvent(); });      // he goes back into the guild's hut and is gone (author, 2026-12-12)
 }
 
 // Path B, after Chapter I: the last gruaimin steps out of the ferns, sniffs his boots and follows him home; it lives in the old shelter from now on.

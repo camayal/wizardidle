@@ -766,3 +766,4 @@ All scenes are tall now: short art archived in wizardidle-old-ideas/short-scenes
 - 2026-12-12 (dev): map wizard marker moved down 0.01 of the map (2.5 map px; author).
 - 2026-12-12 (dev): Path B shelter step: quests.shelterWalk() forces explore (no random events) until el_Bosque2; shelterNight enters HOMES.shelter.inside, sleeps, leaves by the door. Stats page path B label 'The wilderness' (no spoiler).
 - 2026-12-12 (dev): gruaimin bite damage back to 0.2 (author: 0.15 too easy).
+- 2026-12-12 (dev): meet NPCs (hunter, shaman) were loaded in getZone's onStep, before the filling scenes: onStep(true) skips it, changeLocality calls quests.meetArrive() when the zone's scene shows. handProof: render.npcIntoDoor walks the hunter into the guild door (streetDoorX) and fades him out.

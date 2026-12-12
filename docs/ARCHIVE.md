@@ -4535,3 +4535,76 @@ Author's note: follogint the kill of the gruimling, do not roll random events, j
 
 enter in the shalter and sleep in th shelter that is  important
 ```
+
+```
+Game test
+Wizard: level 7, HP 112 / 112, gold 659, faith 476 / 1121
+Belief: -6 (doubter), persona curious
+Chapter: Chapter I: The Exile (the wilderness)
+Step: bag: Sleeping rough
+Path: B   Persona: curious
+Goal: kill 10 in el_Bosque
+Progress: 1 / 11 (bar)
+Home: none   Rescuers: none
+Flags on: shrinesClosed, ordersClosed, rescuersLocked
+Walls closed (City, Town, Castle, Tower): yes
+Story log (newest first):
+Zone: Cave, stage 1
+Background: filling_la_cueva_la_cueva1_mouth_pantano_cueva_under_1
+Filling scene: filling_la_cueva_la_cueva1_mouth_pantano_cueva_under_1
+Region: la_Cueva, off-road leg (la_Cueva1 to mouth_pantano_cueva_under), 50% along it
+Floor: cueva_floor_off_1
+Props (2): cueva_prop_pool at x79, y54; cueva_prop_crystals_green at x35, y24
+Made: yes; wizard seed 1060200621
+On the scene: nothing
+Speed x1
+Loop: {"frozen":0,"frozenFor":0,"simulated":false,"speed":1,"hidden":false,"clocks":[{"name":"watchdog","ms":5000,"dueIn":1213},{"name":"silence","ms":60000,"dueIn":6271},{"name":"stats","ms":1500,"dueIn":385},{"name":"master","ms":1500,"dueIn":17}]}; last event innEVFeelsGood, step 0
+Console (newest first):
+  Kholuxh has the energy to go on
+  Kholuxh has reached the Cave and looks around.
+  Is entering the Cave,
+  Kholuxh has left the Prairie behind
+  Sets out to leave the Prairie, bound for the Cave
+  Crosses the Prairie on the hunt for Astral golem, who dwells in the Cave
+  Kholuxh thinks it over and takes the job
+  Kholuxh reads a wanted poster: Hunt: double-headed eagle
+  Kholuxh looks over the wanted poster
+  Kholuxh sees a wanted post and walks up to it
+Date: 2026-12-11 18:36
+Author's note: in this scene the cirstals were kinda over the wall and over the water, we need to fix it, if that was an actual prop, we need to check it
+```
+
+```
+Game test
+Wizard: level 7, HP 112 / 112, gold 598, faith 935 / 1121
+Belief: 0 (doubter), persona curious
+Chapter: Chapter I: The Exile (the wilderness)
+Step: proof: Proof for the hunter
+Path: B   Persona: curious
+Goal: stand in el_Poblado6
+Progress: 12 / 13 (bar)
+Home: shelter   Rescuers: none
+Flags on: shrinesClosed, ordersClosed, rescuersLocked
+Walls closed (City, Town, Castle, Tower): yes
+Story log (newest first):
+Zone: Town, stage 6
+Background: el_Poblado6
+On the scene: cazador_a
+Speed x1
+Loop: {"frozen":1,"frozenFor":517.2999999970198,"simulated":false,"speed":1,"hidden":false,"clocks":[{"name":"watchdog","ms":5000,"dueIn":124},{"name":"silence","ms":60000,"dueIn":55125},{"name":"event","ms":1500,"dueIn":958},{"name":"walkPJ","ms":100,"dueIn":-17}]}; last event innEV, step 2
+Console (newest first):
+  Kholuxh is entering the Town,
+  Has left the Forest behind
+  Sets out to leave the Forest, bound for the Town
+  Kholuxh is exploring...
+  Kholuxh says a short prayer
+  The warmth of the old shelter stays with him: he feels stronger for a while
+  Kholuxh regains his health ( 6)
+  Kholuxh rests
+  Kholuxh goes back to the old shelter to rest
+  Kholuxh wants to rest
+Date: 2026-12-12 06:10
+Author's note: bug in the moment the wizard decided to go and thank wit the hunter, he hyst appeared in the filling scenes, wizard walked to reach the hunters hut and then complete the quest. hunter only should be on the hut scene.
+
+btw when hunter is leaving, he can walk to the actual hut and vanish, then wizard just select the next event
+```

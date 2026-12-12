@@ -949,6 +949,7 @@ const STREET_DOORS = {
     el_desierto_taberna: ["el_Desierto1", 180],     // the tent of el_desierto1: he stops at its door (the dark opening, x about 180) and goes in
 };
 const DOOR_PAUSE_MS = 400;
+const streetDoorX = (bg) => (STREET_DOORS[bg.toLowerCase()] || [])[1] ?? null;      // the door of a place in its street scene (scene px), or null
 
 function enterPlace(bg, npc, done, fade = false) {
     const street = STREET_DOORS[bg.toLowerCase()];
@@ -1220,6 +1221,34 @@ function npcWalk(npc, way, done) {
             x += (inward ? -1 : 1) * WALK_STEP * unit;
             if (inward ? x <= spot : x >= W) { x = inward ? spot : W; draw(0); return end(); }
             draw((tick % 2) * unit);
+        }, 100);
+    });
+}
+
+// A still character walks from his spot to a door of the scene (scene px, as STREET_DOORS) and fades away into it (author, 2026-12-12: the guild
+// hunter goes back into his hut). Not drawn (simulation, page in the background): he is simply gone.
+function npcIntoDoor(npc, door, done) {
+    if (run.simulation || !document.hasFocus()) { clearNPC(); return done && done(); }
+    loop.freezeGame();
+    withImage("npc", art(npc), (img) => {
+        const unit = ui.charWidth / 32, [spot, y, w, h] = npcBox(npc), W = npcCanvas.width = npcCanvas.offsetWidth;
+        npcCanvas.height = npcCanvas.offsetHeight;
+        const ctx = pixelContext(npcCanvas);
+        const flip = !!ui.mirrored != ((ui.facing || 1) < 0);      // as npcVisit: only one of the scene and the canvas moves the door
+        const atDoor = (flip ? 256 - door : door) * unit - w / 2, dir = atDoor >= spot ? 1 : -1;
+        let x = spot, tick = 0, fading = false;
+        const draw = (bob, alpha = 1) => { ctx.clearRect(0, 0, npcCanvas.width, npcCanvas.height); ctx.globalAlpha = alpha; ctx.drawImage(img, x, y - bob, w, h); ctx.globalAlpha = 1; };
+        const end = () => { loop.stop("npcDoor"); loop.thawGame(); clearNPC(); if (done) done(); };
+        loop.every("npcDoor", () => {
+            if (state.npc != npc) return end();
+            tick++;
+            if (!fading) {
+                x += dir * WALK_STEP * unit;
+                if (dir * (x - atDoor) >= 0) { x = atDoor; fading = true; tick = 0; }
+                return draw(fading ? 0 : (tick % 2) * unit);
+            }
+            draw(0, Math.max(0, 1 - tick / DOOR_FADE));
+            if (tick >= DOOR_FADE) end();
         }, 100);
     });
 }
@@ -1556,6 +1585,8 @@ export {
     clearBubble,
     npcBox,
     npcWalk,
+    npcIntoDoor,
+    streetDoorX,
     escortJoin,
     caravanFarewell,
     walkToWall,

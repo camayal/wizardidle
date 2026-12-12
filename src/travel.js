@@ -17,7 +17,7 @@ import { startCrossingFight } from './combat.js';
 import * as loop from './loop.js';
 import { config } from './config.js';
 import { addXP } from './wizard.js';
-import { steer, onStep } from './quests.js';
+import { steer, onStep, meetArrive } from './quests.js';
 import { hotspots } from './data/hotspots.js';
 import { PORTALS, PORTAL_ROOM, PORTAL_TOP_X } from './data/portals.js';
 import { playTowerPan, towerFirstArrival } from './ui/towerPan.js';
@@ -359,6 +359,7 @@ function changeLocality() {
                 toll(origin, state.zone.current + state.zone.stage);
                 walkVanish(hop.out - 48, 0, () => {
                     showStage();
+                    meetArrive();
                     print(`${wizardName()} is entering the ${zones[state.zone.current].name}, ${pickRandomItem(zones[state.zone.current].legend)}`);
                 }, hop.land - 48, () => { addXP(1); run.previousEvent = "changeLocality"; endEvent(); nextEvent(); }, hop.onTop, hop.rise);
                 break;
@@ -378,6 +379,7 @@ function changeLocality() {
             // the scenes of the crossing come first ("comes to the spring bridge"); he enters the zone when its own scene shows
             walkAcross(steps, () => {
                 showStage();
+                meetArrive();
                 if (run.leavingFar) { print(`${wizardName()} has left the ${zones[run.leavingFar].name} behind`); run.leavingFar = null; }
                 print(`${wizardName()} is entering the ${zones[state.zone.current].name}, ${pickRandomItem(zones[state.zone.current].legend)}`);
             });
@@ -389,6 +391,7 @@ function changeLocality() {
             const show = () => {
                 const gate = state.towerSeen && arrivalScene[state.zone.current + state.zone.stage];      // he arrives at the Tower's gate (also after the first pan)
                 if (gate) loadBackground(gate); else showStage();
+                meetArrive();
                 print(`${wizardName()} is entering the ${zones[state.zone.current].name}, ${pickRandomItem(zones[state.zone.current].legend)}`);
                 ui.wizardOffset = OFF_SCENE_LEFT;    // and into the new zone from the left
             };
@@ -456,7 +459,7 @@ function getZone() {
         stats.count(`explore.zone.${state.zone.current}`);
         if (stats.get(`explore.zone.${state.zone.current}`) == 1) milestone("zone");      // a zone seen for the first time
         stats.count(`explore.scene.${randomLocality}`);
-        onStep();
+        onStep(true);      // (whoever waits there is drawn when the new scene shows: changeLocality meetArrive)
         state.zone.stay = 0;
         } else {
         state.zone.current = "la_Ciudad";//default start

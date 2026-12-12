@@ -1,3 +1,4 @@
+- Fixed: on his way to the hunters' guild the hunter already stood in the scenes the wizard walked through; now he only appears at the guild's hut. When the wizard hands over the fur, the hunter walks back into his hut and is gone.
 - Chapter I, Path B: after killing the gruaimin the wizard walks straight to the old shelter, with nothing else happening on the way, then goes inside and sleeps there.
 - The character's stats no longer give away the old shelter: the paths read only "The road" (A) and "The wilderness" (B).
 - The wizard's marker on the map stands 2 to 3 pixels lower, with his feet on the spot.

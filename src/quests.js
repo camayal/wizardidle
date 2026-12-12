@@ -454,11 +454,11 @@ const stepsFrom = (origin) => [...moves(origin), ...destinations(origin)];
 
 // The lost detector (author): on the road a quest may walk no more scenes than there are stages in the whole graph (the longest
 // path touches each once); past that he is lost: stat quest.lost, the quest is dropped.
-export function onStep() {
+export function onStep(zoneChange = false) {
     mainTick();
     mainLetterTick();
     armOnStep(here());      // Path B: walking into the gruaimin's scene arms its fight (src/gruaimin.js)
-    if (meetDue() && !run.simulation && meetSprite()) loadNPC(meetSprite());      // the shaman already stands at his hut when the wizard walks in (author, 2026-12-11: he popped up after the arrival); the hunter at the guild
+    if (!zoneChange) meetArrive();      // the shaman already stands at his hut when the wizard walks in (author, 2026-12-11: he popped up after the arrival); the hunter at the guild
     gatherFirst();
     const q = state.quest;
     if (!q || q.phase !== 'travel') return;
@@ -491,6 +491,9 @@ export function startMainEscort(who) {
 const LETTER_FROM = ['A herb gatherer on the road', 'A limping trapper', 'A boy with muddy boots', 'An old woman by the path', 'A ferryman from the reeds'];
 // He stands in a `meet` step's scene (the shaman's hut): the meeting is due (events.js exploreEV starts it, and it finishes the step).
 export function meetDue() { const s = mainStep(); return !!s && !!s.meet && here() === s.at && !chapterOpen(); }
+// Whoever waits in a `meet` step's scene stands there as the scene shows. On a zone change onStep runs before the walk (filling scenes, a bridge),
+// so travel.js changeLocality calls this when the new zone's scene shows (author, 2026-12-12: the hunter stood in the filling scenes).
+export function meetArrive() { if (meetDue() && !run.simulation && meetSprite() && state.npc !== meetSprite()) loadNPC(meetSprite()); }
 // Who waits there: the shaman at his hut (Path C), the guild hunter for the gruaimin's fur (Path B, step `proof`); nobody at the empty shelter.
 export function meetSprite() { const id = (mainStep() || {}).id; return id === 'hut' || id === 'thanks' ? shamanSprite() : id === 'proof' ? hunterSprite() : ''; }
 // Path B: the guild hunter comes to him on the road, wherever he is when the hunt is done (events.js exploreEV meetHunter).
