@@ -1105,9 +1105,6 @@ function wizardName() {
 // Where and how big the enemy or object on the right is drawn, by type (bosses, objects, the
 // rest): [x, y, width, height].
 function npcBox(npc, squareSideIn = ui.squareSide, headLevelIn = ui.headLevel, charWidthIn = ui.charWidth, charHeightIn = ui.charHeight) {
-    // Mora (the library boss) at its own pixel size: mora1 32, mora2 64, mora3 96 px, feet on the walk line, kept inside the scene's right edge
-    const mora = /^mora([1-3])$/.exec(npc);
-    if (mora) { const unit = charWidthIn / 32, s = 32 * Number(mora[1]); return [Math.min(squareSideIn * 6, (252 - s) * unit), headLevelIn + charWidthIn - s * unit, s * unit, s * unit]; }
     //medium size bosses (64x64px)
     if (npc === "arcangel" || npc === "doria" || npc === "midas" || npc === "kkck" || npc === "herbus" || npc === "skeleton" || npc === "medusa" || npc === "lamia" || npc === "greater_naga" || npc === "rainbow" || npc === "rojo") {
         return [squareSideIn * 6, headLevelIn - (ui.objectSize * 0.03515625), charWidthIn * 1.25, charHeightIn * 1.25];

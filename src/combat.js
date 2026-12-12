@@ -453,10 +453,9 @@ function getEnemy(plain = false) {      // plain: a normal enemy only (a fight o
 
 // The zone boss: 2.5x HP, 5x gold.
 // The bosses this zone can throw at him now: the Rainbow only after the seven spectra (src/spectra.js).
-// The secret boss of the libraries (author, 2026-12-11): a fight in a library scene (config.libraryBoss.scenes) may be Mora. Each time he comes in one of three
-// sizes (img/bosses/mora/mora1-3: 32, 64 and 96 px, ui/render.js npcBox), through the folds of another dimension (ui/entrances.js `phase`).
+// The secret boss of the libraries (author, 2026-12-11): a fight in a library scene (config.libraryBoss.scenes) may be Mora (img/bosses/mora/mora.png),
+// who comes through the folds of another dimension (ui/entrances.js `phase`).
 export const LIBRARY_BOSS = 'mora';
-const bossSprite = (boss) => boss === LIBRARY_BOSS ? `mora${1 + Math.floor(Math.random() * 3)}` : boss;
 const libraryBoss = () => config.libraryBoss.scenes.includes(state.zone.current + state.zone.stage) && Math.random() < config.libraryBoss.p;
 
 function bossPool() {
@@ -479,7 +478,7 @@ function setUpBoss() {
     fight.enemy = boss;
     stats.count(`combat.boss.${boss}`);
     stats.count(`seen.boss.${boss}`);          // the bestiary shows it from now on
-    loadNPC(bossSprite(boss));
+    loadNPC(boss);
     if (boss === 'etymos' && !etymosBroken()) preloadBreak();
     fight.enemyHP = (getRandomInt(state.player.enemyHpRange * 0.75, state.player.enemyHpRange * 1.25)) * fight.bossMultiplier * zoneHardness();
     fight.enemyHPbase = Math.round(fight.enemyHP);

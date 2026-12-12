@@ -78,7 +78,7 @@ export function bestiaryPageHtml() {
         // the hydras are a secret (they only come after the hydra mystery): stains until met
         (hydraMet || fragMet || cigMet || gruMet || state.fragments?.broken ? "<br><span class='subtitles'>Secrets</span><br>" : '') +
         (gruMet ? cell('gruaimin1', stats.get('seen.sprite.gruaimin1'), stats.get('kill.sprite.gruaimin1'), 1, 'Secret') : '') +
-        (cigMet ? cell('mora1', stats.get('seen.boss.mora'), stats.get('kill.boss.mora'), 1.25, 'Secret') : '') +
+        (cigMet ? cell('mora', stats.get('seen.boss.mora'), stats.get('kill.boss.mora'), 1.25, 'Secret') : '') +
         (hydraMet ? hydras.map((h) => cell(`${h}${hydraHeads(h)}`, stats.get(`seen.hydra.${h}`), stats.get(`kill.hydra.${h}`), 1.25, 'Secret')).join('') : '') +
         // the six fragments of Etymos (src/fragments.js): the Secrets list holds them once the prison has broken and the first is met, under the author's line
         (fragMet || state.fragments?.broken ? `<br><small><i>${FRAGMENT_LINE}</i></small><br>` + FRAGMENTS.map((f) => cell(`fragment_${f}`, stats.get(`seen.sprite.fragment_${f}`), stats.get(`kill.sprite.fragment_${f}`), 1.25, 'Secret')).join('') : '');
