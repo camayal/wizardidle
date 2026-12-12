@@ -99,6 +99,33 @@ Status after the 2026-12-09 answers in brackets.
 11. **A lever on the riot.** [Taken, Decision 15, corrected by the author 2026-12-09: the WIZARD spares a hunter himself (a chance from his nature: pious, generous, cautious spare more; greedy, bold, stubborn less), never the god; fewer dead hunters means a slower riot, which never reverses. The player quickens the revolt by helping kill more mages. Built as the `spareable` flag and `spareChance()`, no hunters flagged yet.]
 12. **Midas's victim:** the bound shade could be the last ruler of the old Kakistocracy, whom Midas turned to gold (the Midas touch), bound in the Castle. Breaking the gold curse frees him, and he tells how Midas escapes: a gold coin, a phylactery or the pentagram. [Not asked yet.]
 
+## Chapter I to II: the reopening and the forgotten shrine (2026-12-12)
+
+From the author's notes of 2026-12-12 (06:13 and 06:16, docs/dev-notes.md): the end of Chapter I and the start of Chapter II pile up on each other, and Chapter II can end on the first shrine he enters (about two seconds). More Chapter II changes are coming from the author. **Every count and chance below is a placeholder until playtests.**
+
+**1. The reopening (end of every path).**
+- When any path's last step is done (the home), the chain waits for **a couple of events** (the author's words; the count is a placeholder, say 2 to start). These are the master tick events of his walk. Shrine events can't count, because shrines are still closed then.
+- Then **one console line**, the same for every path: *The uproar over {name}'s exile has died down, and the gates open to him again.* (draft, one sentence)
+- At that moment the walled places reopen (City, Town, Castle, Tower: `wallsClosed` ends), and **the shrines reopen silently**: no line, no scroll text about them. He just starts meeting them again.
+- Any text that announces the shrines opening today is cut (dev knows where it lives).
+
+**2. Chapter II: the search for the forgotten shrine.**
+- The chapter's one task is to find **his own forgotten shrine** and kneel at it. In player text it is "the forgotten shrine", so it isn't confused with Path B's old shelter.
+- **It is not a normal shrine.** It is the existing story piece: a small ankh on a little two-step base with one flickering candle (ideas/story.md; *Art needs*, II). Normal shrines keep their own look.
+- **The chance.** Every normal shrine he meets rolls a chance that the forgotten shrine is near instead. The chance starts at a minimum and grows with every normal shrine he meets, until it reaches 100%, so the search always ends. The floor, the step and whether the first shrine may roll at all are placeholders (open question 31).
+- **Every shrine he meets counts, whether he kneels or walks past.** An Atheist who skips shrines still moves the count, and the forgotten shrine always draws him in, whatever his belief: it is a story beat, not a belief roll. This keeps Decision 2: an idle Atheist is never stuck.
+- **Where it is.** The forgotten shrine appears in the scene where he is when the roll succeeds. **Save the zone and the scene** (`{shrineZone}` today, plus the scene), so X's walk back finds the same spot, the broken state stays there, and the museum can show it.
+- **Kneeling ends the chapter** and plays the existing Chapter II event (the altar, faith ×2, the Divine crosier). The belief goal stays a bonus (Decision 2).
+
+**3. The stranger in Chapter II is the mysterious healer** (author, 2026-12-12; STORY.md already says so).
+- He uses the existing healer art (the snug hood in his cape's greens, STORY.md *Notes*), not a new hooded figure.
+- His Chapter II beat is STORY.md's sighting at 30: *he bandages his arm, smiles as if he already knew your name.* This is the first time {name} sees him awake. He never sees his face and does not tie him to the cabin. The green cape is the only echo, for the player to notice.
+- He kneels at no shrine here: that is the 120 sighting ("Who does he pray to?"), so it is kept for later.
+- When and where he appears is open question 32. Then the lvl 40 line (*A hooded man watches {name} from the edge of the {zone}*) follows as a later step.
+
+**Question for dev** (the author pastes it):
+19. When a shrine event comes up for an Atheist today, does it still fire and show the shrine as he walks past it, or is it skipped before it appears? Can a story step count shrines met either way? Is the Chapter II ankh shrine art (candle frames) already in img/, and which text announces the shrines reopening today?
+
 ## Future ideas (not planned)
 
 - **If a zone is too hard for the quest:** the wizard trains more (author, Q1). Later, an arena or extra side quests could give him a place to train.
@@ -106,6 +133,15 @@ Status after the 2026-12-09 answers in brackets.
 ## Open questions
 
 Questions 1 to 29 were answered on 2026-12-09 (see *Decisions*). Not asked yet: the other rescuers and the survivor's loose ends (*Gaps*), plus the items under *Follow-ups*.
+
+From *Chapter I to II* (2026-12-12), asked through dev, one at a time:
+
+30. **Does the forgotten shrine open Chapter II or end it?** (The author wrote "activate".) Proposed: the scroll opens after the reopening line, the search fills the chapter, and kneeling ends it.
+31. **Can the first normal shrine already roll the forgotten one?** A small floor from the first shrine, or a minimum number of shrines first (both placeholders).
+32. **The healer's beat in II:** beside the forgotten shrine when he finds it, gone before a word; or on the road while he searches.
+33. **The divine orders (`ordersClosed`):** do they reopen silently with the shrines, or at the forgotten shrine?
+34. **The forgotten shrine's art:** the existing ankh shrine as it is, or a weathered variant. And what did the author mean by "similar to the one he creates in future chapters"? No plan has him building shrines yet.
+35. **The Tower at the reopening:** he was exiled from it, so does its gate open for him too? It could open only the lower floors (upper floors stay sealed until VII), or stay shut until III.
 
 ## Decisions
 
@@ -180,7 +216,8 @@ Tags: **wired** (drawn and in the game), **exists** (drawn, maybe not wired), **
 | I-C | Shaman | exists | rescuer art |
 | I-C, later | Shaman's hut: outside in a Swamp scene, interior | wired | Path C's home, and the random find in the Swamp for non-C wizards (Decision 17); maybe the same as the planned alchemist's hut |
 | I | Home buff icon | wired | the campfire, approved; wired as data (`img/ui/home_buff.png`) |
-| II | Your ankh shrine, candle frames | exists | story art, waiting to be wired |
+| II | Your ankh shrine, candle frames | exists | story art, waiting to be wired; it is **the forgotten shrine** that ends II (*Chapter I to II*), never a normal shrine; a weathered variant only if the author asks (question 34) |
+| II | The healer, awake, bandaging his arm | exists? | the existing healer art; dev to say whether a standing or bandaging pose exists (question 32 first) |
 | III | Reader's cabin, the old woman, cards | reuse | TAROT.md artist list (pending there) |
 | III-A | Tower library room | new or exists | dev question 6 |
 | III-A | The librarian (mage guardian) and attack strips | new | boss-like mage |
@@ -234,7 +271,7 @@ What dev must build (no order yet; the build order comes after the open question
 3. **Fork choice:** Fork 1 from his personality (`state.quests` personality); Fork 2 from a scripted tarot reading; Fork 3 from his belief level (confirmed).
 4. **Chapter I rules** (built 2026-12-09/10): the walk avoids City, Town, Castle and Tower (`wallsClosed`); your revive is always the healer's cabin (REVIVE RULE; story exceptions: the escort fall and the camp defence); the caravan locked until Path A, the shaman until Path C; **no true death until Fork 1 is done, and after it none while he has no rescuer at all** (Path B until a random find or until a ghost rescuer can come, Decisions 25 and 28); a home per path (A the caravan camp, B the old shelter, C the shaman's hut): rest there, the hearth buff (campfire icon), a map mark. **Still open:** the caravan camp as a moving home in bare filling Prairie scenes (Decisions: *Caravan home moves*).
 4b. **Rescuers found at random** (Decision 17): a wizard who did not take Path A can meet the caravan parked in any scene; one who did not take Path C can find the shaman's hut walking the Swamp. Helping them with gold enables them as rescuers. Assumed: only after Fork 1 ends. Gold amount and find chance from playtests. Path B with no rescuer yet: no true death until the first find (Decision 25), or until a ghost rescuer can come for him (Decision 28: the ghost counts).
-5. **Shrine and order gating** before Chapter II; II ends at the shrine visit, the belief goal is a bonus; re-run the belief sims and the true death sims.
+5. **Shrine and order gating** before Chapter II; II ends at the shrine visit, the belief goal is a bonus; re-run the belief sims and the true death sims. **Reworked 2026-12-12 (*Chapter I to II*):** a quiet tail after every path (a couple of events, placeholder), one console line, the walls and shrines reopen (shrines silently); II ends only at the forgotten shrine, whose chance grows with every normal shrine met (entered or passed) up to 100%; save its zone and scene.
 6. **Tarot hooks:** in III the quest leads him to the reader's cabin (no rare search), scripted readings (III picks Fork 2, VIII the false omen, IX/X the reveal), all outside today's flavour build.
 7. **Tower at III:** the library on an open floor, A1 entrance fight, A2 underground link in the travel graph, the librarian; Midas met and fleeing; the upper floors sealed until VII.
 8. **The staff's kill count: the rampage** (Decisions 18 and 26). The staff wakes in Dueñon (a step there); then its hunger sends him to the City, the Town and the Desert. Strangers spawn as enemies in City, Town and Desert scenes and fall to one spell; every humanoid kill on the map counts too, except in Heidan and Dueñon. The count ends in the blackout step; he wakes where the last one fell. No one sees it: nothing changes how the City treats him until VIII (Decision 27). One stranger lives (Decision 29): story text only, no spawn or sprite of its own.
@@ -269,6 +306,7 @@ What dev must build (no order yet; the build order comes after the open question
 16. Can a rescuer (caravan, shaman) start locked and be unlocked by a random map encounter (the caravan parked in any scene, the hut in a Swamp scene) plus a gold payment?
 17. When he falls, true death is off and no rescuer can come (before Fork 1 ends; Path B with no rescuer), what happens today: does he lie there until your click, or get up alone after a while?
 18. Can a robe item's card hold two narration lines, the second added later when a returning colour is left behind (`giveRobe` in `src/robes.js`)?
+19. See *Chapter I to II*: Atheists and shrine events, counting shrines met, the ankh shrine art, the shrine-opening text.
 
 ## Follow-ups (not done in this pass)
 

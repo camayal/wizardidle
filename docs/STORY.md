@@ -130,7 +130,7 @@ A slot whose variant is "—" prints nothing. Faith slots are left out where the
 **Text:** `src/data/chapterTexts.js` (`ch1`).
 
 ### Chapter II: Devotion (lvl 30)
-*Main quest: visiting the shrine ends the chapter; a belief goal is only a bonus. Event (exists): the altar, faith ×2, the Divine crosier. Its console line already changes with the divine touches used. Art needed: your own shrine (the god's, half-forgotten), and a hooded stranger sprite that is clearly different from the ordinary hooded figures.*
+*Main quest: kneeling at **the forgotten shrine** (yours: the small ankh with one candle, not a normal shrine) ends the chapter; a belief goal is only a bonus. He finds it by chance: each normal shrine he meets, entered or passed, raises the chance until it is certain (plans/MAIN_QUEST.md, *Chapter I to II*, 2026-12-12). Its zone and scene are saved for X. Before it, every path ends with a quiet tail and one line: the uproar over the exile dies down and the walled places open again; the shrines reopen silently. Event (exists): the altar, faith ×2, the Divine crosier. Its console line already changes with the divine touches used. The stranger here is the mysterious healer, awake for the first time (the sighting at 30 below), drawn with the existing healer art (see Notes), not a new hooded figure.*
 
 **Text:** `src/data/chapterTexts.js` (`ch2`).
 
