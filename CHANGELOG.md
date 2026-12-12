@@ -1,3 +1,4 @@
+- Chapter I, Path B: he now hunts 9 animals before the guild hunter shows up, instead of 14 (then the gruaimin, as before).
 - The guild hunter's challenge (Path B) is now one short line in the console; the full story stays in the quest card.
 - Chapter I, Path B: after losing to the gruaimin, the wizard stays in the Forest and walks back to its scene for another try, instead of wandering off for good.
 - The gruaimin bites a little softer: each bite now does 15% of a normal hit instead of 20%.
