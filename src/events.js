@@ -268,7 +268,8 @@ function portalEV() {
 
 // He has stayed in this zone for zoneStayMax events (never while zone changes are switched off).
 function restless() {
-    return config.balance.allowChangeZone > 0 && !quests.active() && (state.zone.stay || 0) >= config.balance.zoneStayMax;     // a quest steers his walking instead
+    return config.balance.allowChangeZone > 0 && !quests.active() && (state.zone.stay || 0) >= config.balance.zoneStayMax     // a quest steers his walking instead
+        && destinations(state.zone.current + state.zone.stage).length > 0;      // a stage whose only ways out are shut (Chapter I walls: Prairie 4 leads to the City) cannot be left: he walks on in the zone first (author's bug, 2026-12-12)
 }
 
 // Chance to change zone: his exploration skill, plus a push for every event past zoneStayFree.

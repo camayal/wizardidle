@@ -450,6 +450,7 @@ function getZone() {
         const origin = state.zone.current + state.zone.stage;
         const dest = destinations(origin), pool = randomPool(origin, dest);
         const randomLocality = (run.walkPick && run.walkPick(origin, dest)) || portalForced(origin, dest) || steer(origin, dest) || (pool.length ? pickRandomItem(pool.join(",")) : pickRandomItem(dest.join(",")))
+        if (!dest.length || !/\D/.test(randomLocality || "")) { state.zone.stay = 0; return; }      // no way out of this stage (all shut): he stays where he is instead of crashing (stay reset: no restless loop)
         state.zone.current = randomLocality.match(/\D+/).toString();//extract no digits
         state.zone.stage = Number(randomLocality.match(/\d+/));//extract digits
         stats.count(`explore.zone.${state.zone.current}`);

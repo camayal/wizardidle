@@ -4490,3 +4490,36 @@ Dev already does the entrance in code (he seeps in from another dimension: rows 
 **Wired 2026-12-11:** spellMoraEye_16 (goat pupil) is in img/effects/spells and Mora's spell list. Only logro_mora awaits the author.
 
 **Done 2026-12-11:** logro_mora approved and wired (img/ui/achievements/logro_mora.png). Mora art complete; the drop's leftovers (spell strips, icon) can go to old-ideas.
+
+```
+Game test
+Wizard: level 3, HP 40 / 44, gold 246, faith 289 / 441
+Belief: 1 (believer), persona curious
+Chapter: Chapter I: The Exile (the wilderness)
+Step: bag: Sleeping rough
+Path: B   Persona: curious
+Goal: kill 14 animals in la_Pradera, la_Cueva, el_Bosque, el_Desierto, el_Pantano
+Progress: 5 / 18 (bar)
+Home: none   Rescuers: none
+Flags on: shrinesClosed, ordersClosed, rescuersLocked
+Walls closed (City, Town, Castle, Tower): yes
+Story log (newest first):
+Zone: Prairie, stage 4
+Background: la_Pradera4
+On the scene: nothing
+Speed x1
+Loop: {"frozen":1,"frozenFor":291.5,"simulated":false,"speed":1,"hidden":false,"clocks":[{"name":"watchdog","ms":5000,"dueIn":905},{"name":"silence","ms":60000,"dueIn":52072},{"name":"stats","ms":1500,"dueIn":436},{"name":"event","ms":1500,"dueIn":1193},{"name":"walkPJ","ms":100,"dueIn":10}]}; last event changeLocality, step 2
+Console (newest first):
+  Kholuxh is entering the Prairie,
+  Wants to see other lands
+  Is entering the Prairie,
+  Kholuxh has seen enough of this place
+  Is entering the Prairie,
+  Wants to see other lands
+  Kholuxh is entering the Prairie,
+  Feels the call of the road
+  Is entering the Prairie,
+  Kholuxh feels the call of the road
+Date: 2026-12-12 05:39
+Author's note: for some reason the wizard has entered to the same place multiple times
+```
