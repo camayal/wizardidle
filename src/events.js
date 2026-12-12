@@ -725,16 +725,16 @@ function prayEV(){
 
 
 
-// Chapter II (docs/plans/MAIN_QUEST.md, Chapter I to II): his forgotten shrine, the small ankh with one candle, stands in the scene he is in. The hooded healer is
-// beside it keeping the candle lit (Decision 32): he bandages his arm, smiles as if he knew his name and is gone before a word. He kneels whatever his belief
-// (a story beat, not a belief roll); the step is done: the divine orders reopen and Chapter II's scroll opens (faith x2, the crosier; story.js applyChapter).
-const FORGOTTEN_SHRINE = 'god_shrine';      // the artist's weathered ankh (god_shrine_forgotten, options in the review drop) takes its place once the author picks one
+// Chapter II (docs/plans/MAIN_QUEST.md, Chapter I to II): his forgotten shrine, the small weathered ankh, stands in the scene he is in, its candle cold. The hooded
+// healer is beside it (Decision 32): he bandages his arm, smiles as if he knew his name and is gone before a word. He kneels whatever his belief (a story beat, not a
+// belief roll) and, after his prayer, the candle burns (author, 2026-12-12); the step is done: the divine orders reopen and Chapter II's scroll opens (faith x2, the crosier).
+const FORGOTTEN_OFF = 'god_shrine', FORGOTTEN_ON = 'god_shrine';      // stand-ins: the author picked option C (god_shrine_forgotten_off, one frame, and god_shrine_forgotten, four lit frames) once they are in img/story
 const FORGOTTEN_KNEEL = 84;                 // his offset there: right in front of the ankh (render.js SHRINE_X)
 function forgottenShrineEV() {
     clearNPC();
     stats.count('mainquest.healerSeen');
-    print(`${wizardName()} finds a tiny shrine in the weeds: an ankh on two worn steps, one candle lit`);
-    showShrine(FORGOTTEN_SHRINE);
+    print(`${wizardName()} finds a tiny shrine in the weeds: an ankh on two worn steps, its candle cold`);
+    showShrine(FORGOTTEN_OFF);
     loadNPC('healer_hooded');
     run.previousEvent = "forgottenShrine";
     startEvent(forgottenShrine, config.quests.stepTime);
@@ -743,11 +743,12 @@ function forgottenShrine() {
     run.multipleEventsCounter += 1;
     const name = wizardName();
     switch (run.multipleEventsCounter) {
-        case 1: print(`<i>A hooded stranger stands beside it, keeping the candle lit</i>`); walkWizardTo(FORGOTTEN_KNEEL); break;
+        case 1: print(`<i>A hooded stranger stands beside it</i>`); walkWizardTo(FORGOTTEN_KNEEL); break;
         case 2: playSound("heal"); print(`<i>The stranger bandages ${name}'s arm and smiles, as if he already knew his name</i>`); break;
         case 3: playExit(); print(`<i>Before ${name} can say a word, the stranger is gone</i>`); break;
-        case 4: playSound("pray"); playWizardAnim("pray"); spell("spellAnk_8", true); print(`${name} kneels at your forgotten shrine`); completeStep(); break;
-        case 5: drawWizard(); endEvent(); walkBackThroughScene(() => { hideShrine(); clearNPC(); newStage(); }, nextEvent);
+        case 4: playSound("pray"); playWizardAnim("pray"); spell("spellAnk_8", true); print(`${name} kneels at your forgotten shrine`); break;
+        case 5: showShrine(FORGOTTEN_ON); print(`${name} lights its candle`); completeStep(); break;
+        case 6: drawWizard(); endEvent(); walkBackThroughScene(() => { hideShrine(); clearNPC(); newStage(); }, nextEvent);
     }
 }
 

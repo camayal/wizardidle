@@ -1036,12 +1036,14 @@ function drawFrontProp(npc, squareSideIn, headLevelIn, charWidthIn, charHeightIn
 }
 
 // Chapter II's forgotten shrine (events.js forgottenShrineEV): the ankh stands on the props' layer, left of the NPC spot where the hooded healer stands, its
-// candle flickering through the strip's 32x32 frames until hideShrine. Redrawn every tick, so a clearNPC (the healer leaving) does not wipe it.
+// candle flickering through the strip's 32x32 frames until hideShrine (a one-frame picture, the cold candle, just stands). Redrawn every tick, so a clearNPC
+// (the healer leaving) does not wipe it. Called again with another picture, it replaces the first (the candle lit after his prayer).
 const SHRINE_X = 150;       // scene px of its left edge (the NPC spot is 192)
 function showShrine(sprite) {
     if (run.simulation) return;
     const c = el("backPropCanvas");
     let frame = 0;
+    loop.stop("shrineCandle");
     withImage("shrine", art(sprite), (img) => {
         const unit = ui.charWidth / 32, n = Math.max(1, Math.floor(img.width / 32));
         const draw = () => {
