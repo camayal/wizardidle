@@ -1,3 +1,4 @@
+- The achievement "The eyes between the pages" has its picture: an eye opening between the pages of a book.
 - Mora's third spell, The gaze between pages: a great goat-pupilled eye opens over the wizard and stares down at him.
 - Mora's great eye now has a goat's pupil.
 - Mora casts spells of its own now, in a glowing fluorescent green: Forbidden glyphs, a rain of falling glyphs, and Tendrils of the deep, which reach up from the ground.
