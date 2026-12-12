@@ -4427,3 +4427,15 @@ Author's note: when the wizard is in the zone of his home when caravaner or sham
 
 important thing, if wizard fells in front of the shaman hut, shaman will not walk right to left, he will go out the hut, heal and then go inside again
 ```
+
+## The gruaimin, Chapter I Path B (dev, 2026-12-11, author's order)
+
+A tiny Forest animal that is really a pack of 12: one shows and bites, the other 11 hide in the trees and bite with it; when the first is killed, 11 jump from the trees and run off to the right. The last one left becomes a pet in the old shelter. Source art: C:/Users/camayal/OneDrive/Documentos/GitHub/wizardidle-old-ideas/unorganzed_sprites/Sprites/Tiles Gervais/Silmar/monsters/gremlin.gif. Drop everything in the review drop under gruaimin/, a few options where it makes sense, for the author to pick in the art console.
+
+1. **gruaimin.png** (for img/enemies/animalejo/ or its own folder): the gremlin on a 32x32 png canvas, NOT scaled (author: it is a small adversary, the size must not change), standing where the other enemies stand (feet on the same ground row as animalejo1.png). Matched to the game's palette only if it clashes.
+2. **Bite fx** for the 12-bite burst (12 quick bites flash over the wizard about 60 ms apart): img/effects/fx/fx_bite.png exists; check whether it reads at that speed, else draw a smaller fx_bite_small.
+3. **proof_gruaimin.png** (img/objects/): a tuft of gruaimin fur, the proof he carries to the hunters' guild; same size and style as the proof_* objects.
+4. **gruaimin_pet.png**: the last gruaimin resting (curled up) inside the shelter, to stand on img/places/curandero/curanderobg_shelter.png (by the bed or the fire); give its x/y in the interior.
+5. **Achievement icons** (img/ui/achievements/, same size as the others): logro_gruaimin_many ("Not one, but many": the pack scatters), logro_gruaimin_last ("Down to the last": the pack thinned to one), logro_gruaimin_pet ("A small friend": the pet), logro_gruaimin_ouch ("Ouch": killed by the gruaimin before he could attack it).
+
+**Artist, 2026-12-11: in the review drop (review/gruaimin/, 14 lines in index.txt), waiting for the author's picks.** gruaimin_a (original colours) / _b (moss-olive), 32x32, gremlin unscaled at 6,6, feet row 26 as animalejo1. fx_bite.png does not read at 60 ms (4 frames = 15 ms each), so fx_bite_small_a (8x8, 2 frames open/shut) / _b (8x8, 1 frame shut + drop). proof_gruaimin_a (tied with the red proof cord) / _b (loose), 32x32. gruaimin_pet_a (asleep) / _b (one eye open), 16x13; mockups curanderobg_shelter_pet_a (by the stove, top-left x172 y66) / _b (by the bed, x89 y75). logro_gruaimin_many / _last / _pet / _ouch, 53x53. Dev, after the picks: copy the chosen files without the _a/_b suffix (gruaimin.png, fx_bite_small.png, proof_gruaimin.png, gruaimin_pet.png) into their img/ folders, the four logro_* into img/ui/achievements/, and place the pet at the chosen x/y.

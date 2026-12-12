@@ -34,7 +34,7 @@ const BOSSES = new Set([...Object.keys(bossAttacks), ...Object.values(zones).fla
 const ZONES = new Set(Object.keys(zones).map((z) => z.toLowerCase()));
 const HYDRA = /^(?:anim_)?(mother|icedra|hydskon)(?:\d+|_.+)$/;
 const WIZARD_ANIM = { cast: 'cast', walk: 'walk', pray: 'pray', fall_sit: 'fall', fall_dead: 'fall', petrify: 'petrify', unpetrify: 'unpetrify' };
-const STORY = /^(tarot_reader|rescuer_|god_|anim_god_|anim_shrine_|healer|curandero|mistico|comerciante|jugon|viejo|stranger_|cazador_|bubble_|scroll_)/;
+const STORY = /^(tarot_reader|rescuer_|god_|anim_god_|anim_shrine_|healer|curandero|mistico|comerciante|jugon|viejo|stranger_|cazador_|bubble_|scroll_|gruaimin_pet$)/;
 const OBJECTS = /^(chest\d|pot\d|bag$|barrel$|box$|libro\d|runa\d|item_|proof_|ingredient_|prop_|d[1-6]$|ship$|captain$|crew$|sleepingbag$|stuff$|staff_\d+$)/;
 const APP = /^(favicon|apple-touch-icon|mstile|icon\d*$|safari-pinned-tab)/;
 const FILLING_FOLDER = { bosque: 'el_bosque', desierto: 'el_desierto', dunas: 'las_dunas', pantano: 'el_pantano', tundra: 'la_tundra', poblado: 'el_poblado', ciudad: 'la_ciudad', playa: 'la_playa', duenon: 'el_duenon', volcan: 'el_volcan', cueva: 'la_cueva', gruta: 'la_gruta', mina: 'la_mina', heidan: 'el_heidan' };

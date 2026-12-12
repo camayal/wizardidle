@@ -198,7 +198,7 @@ Decisions (author, 2026-12-11, asked by dev), PLAN COMPLETE, ready to build:
 - Proof, no trophy: a gruaimin tuft (inventory); at dawn after the first shelter rest he walks to the hunters' guild (outside the Town walls, open in Chapter I), the hunter is waiting, short talk, proof handed in; then Chapter I's next step.
 - After: scattered gruaimins are a rare Forest encounter (Path B only); each bites as many times as gruaimins are left (11, 10 ... 2); when one is left, the next meeting is no fight: it follows him to the shelter and lives inside it as a pet (drawn in the shelter interior when he rests, a line like 'the gruaimin curls up at his feet').
 - Achievements: Not one, but many (first kill, reveal); Down to the last (pack thinned to one); A small friend (the pet); Ouch (killed by the gruaimin before he could attack it). Stats: hunts, gruaimin fights/kills/falls, pack left, proof handed in.
-- Art: sent to the artist (docs/art-notes.md, 'The gruaimin'); stand-ins until approved.
+- Art: APPROVED and copied 2026-12-11 (author picks: gruaimin a, bite a, proof a, pet a, all four icons): img/enemies/gruaimin/gruaimin1.png (unscaled on 32x32, feet row 26; add enemySprites.gruaimin1 when built), img/effects/fx/fx_bite_small.png (8x8, 2 frames: open, shut), img/objects/proof_gruaimin.png, img/story/gruaimin_pet.png (16x13; in the shelter interior curanderobg_shelter at x89 y75, by the bed, author's pick 'shelter pet b'; top-left in 256x96 scene px), img/ui/achievements/logro_gruaimin_many/_last/_pet/_ouch.png.
 
 ```
 Date: 2026-12-11 15:45
