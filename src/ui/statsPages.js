@@ -347,6 +347,8 @@ function faithSection() {
         line('Carried away', n(stats.get('death.carried'))) +
         line('Caravans thanked', n(stats.get('revive.caravanThanked'))) +
         line('Shamans paid', n(stats.get('revive.shamanPaid'))) +
+        line('Healed at the shaman\'s door', n(stats.get('revive.shamanAtHut'))) +
+        line('Shorter waits near home', n(stats.get('revive.nearHome'))) +
         section('Your touches') +
         line('Heals', n(stats.get('god.heals'))) +
         line('Revivals', n(stats.get('god.touches'))) +

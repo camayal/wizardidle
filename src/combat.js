@@ -36,7 +36,7 @@ import { milestone } from './milestones.js';
 import { cleanseTaint, isTainted, taintedEnemy, taintWizard } from './taint.js';
 import { relicFromBoss } from './relics.js';
 import { carryAway, pickRescuer, rescueScene, CARAVAN_HEALER } from './rescuers.js';
-import { mainStep, quickRevive, flag, setFlag, zoneHardness, homeBuff, mainFall, defenceFallPlan, useDefenceHealer, failDefence } from './mainQuest.js';
+import { mainStep, quickRevive, flag, setFlag, zoneHardness, homeBuff, mainFall, defenceFallPlan, useDefenceHealer, failDefence, homeRevive } from './mainQuest.js';
 import { clearPrayer, despairCheck, hardened } from './prayers.js';
 
 
@@ -352,7 +352,16 @@ function scheduleSelfRevive() {
         const caravanQuest = ['reunite', 'defend'].includes((mainStep() || {}).id);      // Chapter I, the caravan's quests: no fade and no dream, he just stands up and carries on
         if (rescuer && !caravanQuest) rescueScene(rescuer, rise, finish);     // fade, the dream, and he wakes beside the rescuer
         else { rise(); finish(); }
-    }, quickRevive() ? config.rescuer.quickMs : isAtheist() ? config.rescuer.atheistMs : selfrevivetime);
+    }, reviveWait());
+}
+
+// How long he lies there: quick in Chapter I's caravan and gathering steps, else the Atheist's or the usual wait, halved in the land of his home (caravan or hut).
+function reviveWait() {
+    if (quickRevive()) return config.rescuer.quickMs;
+    const ms = isAtheist() ? config.rescuer.atheistMs : selfrevivetime;
+    if (!homeRevive()) return ms;
+    stats.count("revive.nearHome");
+    return ms * config.rescuer.homeShare;
 }
 
 // Keep the longest streak of fights won in a row.

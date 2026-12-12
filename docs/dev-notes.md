@@ -177,13 +177,6 @@ Author's note: mouth names and borders are too long in the map scroll and we don
 
 
 ```
-Date: 2026-12-11 14:40
-Author's note: when the wizard is in the zone of his home when caravaner or shaman, self-revival time can be half time.
-
-important thing, if wizard fells in front of the shaman hut, shaman will not walk right to left, he will go out the hut, heal and then go inside again
-```
-
-```
 Date: 2026-12-11 14:41
 Author's note: i think developer telepor tclic is not working at all, i clic  with the option on an di do not see the wizard telepor when he move to another scene, sometimes it teleport after multiple scene (potential fillings)  check that
 ```
@@ -194,4 +187,9 @@ Date: 2026-12-11 15:25
 Author's note: ch1 path b the wizard rarely start hunting things. I think we need to extend to non-sentient beings, so animalehos in general in al  regions. around 15 hunts. then we need a final culminations, like a  special animalejo not sure what, but that is given by a hunter found after 14 hunts were done, that guy send the wizard to the forest next to the old cabin where he can fight against a rare animalejor.
 
 whe he is done he say he is tired and then he find the old shelter.
+```
+
+```
+Date: 2026-12-11 15:45
+Author's note: for boss trophies i would like to change a little bit, getting for example objects from each one rather than pieces of body
 ```

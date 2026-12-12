@@ -4420,3 +4420,10 @@ The toolbar is being reorganised; the new first button is **Wizard** (character,
   - icon_wizard_character_b.png: hat with brim. APPROVED (a, c rejected, moved to art-options/toolbar/)
   - icon_journal_log_a.png: quill. APPROVED
   - icon_journal_chapters_a.png: gothic I. APPROVED
+
+```
+Date: 2026-12-11 14:40
+Author's note: when the wizard is in the zone of his home when caravaner or shaman, self-revival time can be half time.
+
+important thing, if wizard fells in front of the shaman hut, shaman will not walk right to left, he will go out the hut, heal and then go inside again
+```

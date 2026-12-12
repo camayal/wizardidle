@@ -1160,7 +1160,9 @@ function loadNPC(npc, squareSideIn=ui.squareSide, headLevelIn=ui.headLevel, char
 // A visitor on foot (the shaman rescuer): walks in from the right edge to the usual NPC spot, stops and casts a healing spell
 // (green motes rising over the wizard), calls `healed` (he stands up), then walks out right again; `done` after he is gone.
 // Stills have no walk strip, so a little bob stands for the steps. Not drawn (simulation, page in the background): the calls are made at once.
-function npcVisit(npc, healed, done) {
+// `door` (scene px, the door's centre): he lives there (the shaman's hut, author 2026-12-11): he steps out of that door (fades in), heals from it and goes back in.
+const DOOR_FADE = 5;        // frames of 100 ms to step out of the door or back in
+function npcVisit(npc, healed, done, door = null) {
     state.npc = npc;
     if (run.simulation || !document.hasFocus()) { healed(); return done(); }
     loop.freezeGame();
@@ -1168,13 +1170,16 @@ function npcVisit(npc, healed, done) {
         const unit = ui.charWidth / 32, [spot, y, w, h] = npcBox(npc), W = npcCanvas.width = npcCanvas.offsetWidth;
         npcCanvas.height = npcCanvas.offsetHeight;
         const ctx = pixelContext(npcCanvas), motes = Array.from({ length: 9 }, (_, i) => ({ dx: (i * 7 % 11) * unit * 1.4, t: i * 2 }));
-        let x = W, phase = "in", tick = 0;
-        const draw = (bob) => { ctx.clearRect(0, 0, npcCanvas.width, npcCanvas.height); ctx.drawImage(img, x, y - bob, w, h); };
+        const flip = !!ui.mirrored != ((ui.facing || 1) < 0);      // the scene is mirrored (CSS) and so may the canvas be: only one of them moves the door
+        const atDoor = door != null ? (flip ? 256 - door : door) * unit - w / 2 : null;
+        let x = atDoor != null ? atDoor : W, phase = atDoor != null ? "door" : "in", tick = 0;
+        const draw = (bob, alpha = 1) => { ctx.clearRect(0, 0, npcCanvas.width, npcCanvas.height); ctx.globalAlpha = alpha; ctx.drawImage(img, x, y - bob, w, h); ctx.globalAlpha = 1; };
         const end = () => { loop.stop("npcVisit"); loop.thawGame(); clearNPC(); done(); };
         loop.every("npcVisit", () => {
             if (state.npc != npc) return end();
             tick++;
-            if (phase == "in") { x -= WALK_STEP * unit; if (x <= spot) { x = spot; phase = "cast"; tick = 0; } draw((tick % 2) * unit); }
+            if (phase == "door") { draw(0, Math.min(1, tick / DOOR_FADE)); if (tick >= DOOR_FADE) { phase = "cast"; tick = 0; } }
+            else if (phase == "in") { x -= WALK_STEP * unit; if (x <= spot) { x = spot; phase = "cast"; tick = 0; } draw((tick % 2) * unit); }
             else if (phase == "cast") {
                 draw(0);
                 const wx = wizardX();
@@ -1184,8 +1189,9 @@ function npcVisit(npc, healed, done) {
                     ctx.fillRect(wx + m.dx, ui.headLevel + ui.charWidth - age * unit * 2.2, unit * 2, unit * 2);
                 });
                 if (tick == 10) healed();
-                if (tick >= 20) { phase = "out"; tick = 0; }
-            } else { x += WALK_STEP * unit; draw((tick % 2) * unit); if (x >= W) end(); }
+                if (tick >= 20) { phase = atDoor != null ? "back" : "out"; tick = 0; }
+            } else if (phase == "back") { draw(0, Math.max(0, 1 - tick / DOOR_FADE)); if (tick >= DOOR_FADE) end(); }
+            else { x += WALK_STEP * unit; draw((tick % 2) * unit); if (x >= W) end(); }
         }, 100);
     });
 }

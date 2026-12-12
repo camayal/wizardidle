@@ -47,6 +47,8 @@ const meetProp = (s) => { if (s && s.meet && s.finish && s.finish.prop) showProp
 // The caravan's camp moves (src/caravanCamp.js): its land is the region it is pitched in now.
 const homeZone = () => homeKind() === 'wagon' ? (main().camp && places[main().camp.stage] ? places[main().camp.stage].zone : '') : HOME_ZONE[homeKind()];
 export const atHome = () => !!homeKind() && state.zone.current === homeZone();
+// A caravaner or a shaman's man is lifted sooner in the land of his home (author, 2026-12-11): combat.js scheduleSelfRevive waits config.rescuer.homeShare of the time.
+export const homeRevive = () => atHome() && ['wagon', 'hut'].includes(homeKind());
 export const homeName = () => ({ wagon: "the caravan's camp", shelter: 'the old shelter', hut: "the shaman's hut" }[homeKind()] || 'home');
 // The hearth buff: after a night at home, for config.home.buffMin minutes of real time, more XP and harder blows (config.home xp and dmg shares).
 export function startHomeBuff() { main().buffUntil = Date.now() + config.home.buffMin * 60000; stats.count('home.buffs'); }

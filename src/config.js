@@ -97,6 +97,7 @@ export const config = {
         pFind: 0.03,               // per explore event, with the rescuers locked (main quest): he meets the caravan or the shaman's hut (placeholder, playtest)
         findShare: 0.1, findMin: 20,    // what helping them costs: this share of his gold, at least findMin (placeholders)
         quickMs: 4000,             // PLACEHOLDER: while the caravan's (A: reunite, defend) or the shaman's gathering (C: materials) Chapter I steps are on, he gets up after this long instead of selfrevivetime (mainQuest.js quickRevive)
+        homeShare: 0.5,            // PLACEHOLDER: in the zone of his home, when it is the caravan's camp or the shaman's hut, his wait is this share (mainQuest.js homeRevive; author 2026-12-11)
         atheistMs: 60000,          // an Atheist is rescued sooner (the others wait selfrevivetime, 2 minutes)
     },
     milestone: {

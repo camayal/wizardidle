@@ -16,6 +16,7 @@ import { run, ui } from './runtime.js';
 import { hideTableau, showTableau } from './ui/camp.js';
 import { markup } from './ui/text.js';
 import { spell } from './spells.js';
+import { homeKindAt, homeDoorX } from './homes.js';
 
 const print = printIn('fight');
 
@@ -159,7 +160,9 @@ function payShaman() {
 export function rescueScene(rescuer, rise, done) {
     run.fallBy = "rescuer";
     if (rescuer.who == "shaman" && !run.simulation) {      // the author, 2026-11-27: no dream; he walks in from the right, casts a natural healing, walks out
-        npcVisit(shamanSprite(), () => { rise(); payShaman(); }, done);
+        const atHut = homeKindAt(ui.currentBackGround) === "hut";      // he fell in front of the hut: the shaman steps out of its door, heals him and goes back in (author, 2026-12-11)
+        if (atHut) stats.count("revive.shamanAtHut");
+        npcVisit(shamanSprite(), () => { rise(); payShaman(); }, done, atHut ? homeDoorX("hut") : null);
         return;
     }
     const kind = rescuer.who, art = RESCUER_ART.has(kind) && !run.simulation;
