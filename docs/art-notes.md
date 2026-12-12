@@ -372,3 +372,5 @@ Dev already does the entrance in code (he seeps in from another dimension: rows 
 **Eye (author, 2026-12-11):** B3, the goat pupil with flared ends, is wired as img/bosses/mora/mora.png. Next for the artist: redraw spellMoraEye_16 so its eye has the same goat pupil (B3); dev wires it when it is in. Move mora1_a, mora_eye_b and mora_eye_b2 to wizardidle-old-ideas/art-options/mora/.
 
 **Eye spell with the goat pupil (2026-12-11):** review/mora/spellMoraEye_16.png redrawn: the eye over the wizard now has B3's pupil (horizontal bar, flared ends); same format, 16 frames, 30 px + 1 px gap. The old slit version is kept as wizardidle-old-ideas/art-options/mora/spellMoraEye_16_slit.png. mora1_a and eyes B, B2, B3 moved there too (B3 is in img). Dev, once the author approves: copy it to img/effects/spells/spellMoraEye_16.png (frames: 16).
+
+**Wired 2026-12-11:** spellMoraEye_16 (goat pupil) is in img/effects/spells and Mora's spell list. Only logro_mora awaits the author.

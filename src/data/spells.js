@@ -33,6 +33,7 @@ export const spells = {
     spellRainBlue_24: {school:"Frost",frames:24,name:"<span style='color:#1E90FF'>Blizzard</span>"},
     // Mora's own spells (the library boss, author 2026-12-11): fluorescent green, school unknown; `sound` stands in until the school has one of its own
     spellMoraGlyphs_24: {school:"Unknown",sound:"Arcane",frames:24,name:"<span style='color:#39FF14'>Forbidden glyphs</span>"},
+    spellMoraEye_16: {school:"Unknown",sound:"Arcane",frames:16,name:"<span style='color:#39FF14'>The gaze between pages</span>"},
     spellMoraTendrils_16: {school:"Unknown",sound:"Arcane",frames:16,name:"<span style='color:#39FF14'>Tendrils of the deep</span>"},
     spellRainGreen_24: {school:"Nature",frames:24,name:"<span style='color:#00AB00'>Toxic rain</span>"},
     spellRainMultiColor_24: {school:"Divine",frames:24,name:"<span style='background: linear-gradient(to right, #1E90FF, #4800FF, #FFD800, #E32300, #BA47E0, #00AB00);-webkit-text-fill-color:transparent;-webkit-background-clip:text;background-clip:text;'>Multielemental tempest</span>"},

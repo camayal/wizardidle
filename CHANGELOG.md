@@ -1,3 +1,4 @@
+- Mora's third spell, The gaze between pages: a great goat-pupilled eye opens over the wizard and stares down at him.
 - Mora's great eye now has a goat's pupil.
 - Mora casts spells of its own now, in a glowing fluorescent green: Forbidden glyphs, a rain of falling glyphs, and Tendrils of the deep, which reach up from the ground.
 - Mora has its new look: a floating mass of ink with one great slit eye and tentacles, always the same size. Its old picture now belongs to a new rare chaos spawn in Dueñon, the chaos watcher (the greater chaos spawn is no longer rare).
