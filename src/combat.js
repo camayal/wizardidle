@@ -418,6 +418,7 @@ function getEnemy(plain = false) {      // plain: a normal enemy only (a fight o
     fight.hydraCombat = false;
     const spectrum = plain || run.forceEnemy || run.forceBoss ? "" : pickSpectrum() || pickFragment();     // a secret spectrum of the Tundra (src/spectra.js) or a fragment of Etymos (src/fragments.js)
     if (spectrum) run.forceEnemy = spectrum;
+    if (!plain && !spectrum && !run.forceEnemy && !run.forceBoss && libraryBoss()) run.forceBoss = LIBRARY_BOSS;
     if (!plain && !spectrum && !(run.forceEnemy && !run.forceBoss) && (run.forceBoss || (YesOrNot(config.balance.pGetBoss, 0) && bossPool().length))) {
         setUpBoss();
     } else {
@@ -444,6 +445,10 @@ function getEnemy(plain = false) {      // plain: a normal enemy only (a fight o
 
 // The zone boss: 2.5x HP, 5x gold.
 // The bosses this zone can throw at him now: the Rainbow only after the seven spectra (src/spectra.js).
+// The secret boss of the libraries (author, 2026-12-11): a fight in a library scene (config.libraryBoss.scenes) may be the Cigotuvis monster.
+export const LIBRARY_BOSS = 'cigotuvis';
+const libraryBoss = () => config.libraryBoss.scenes.includes(state.zone.current + state.zone.stage) && Math.random() < config.libraryBoss.p;
+
 function bossPool() {
     return reachableBosses(bossesOf(zones[state.zone.current])).filter((b) => !(b === 'etymos' && etymosBroken()));      // a broken Etymos never comes back
 }
@@ -459,7 +464,7 @@ function setUpBoss() {
     fight.bossGoldMultiplier = config.balance.bossGold;
     const all = bossesOf(zones[state.zone.current]);       // a zone may have a couple of bosses
     const here = bossPool();
-    const boss = all.includes(run.forceBoss) ? run.forceBoss : pickRandomItem((here.length ? here : all).join(","));
+    const boss = all.includes(run.forceBoss) || run.forceBoss === LIBRARY_BOSS ? run.forceBoss : pickRandomItem((here.length ? here : all).join(","));
     run.forceBoss = undefined;
     fight.enemy = boss;
     stats.count(`combat.boss.${boss}`);

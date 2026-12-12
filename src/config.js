@@ -90,6 +90,11 @@ export const config = {
         corruptChance: 0.3,        // chance an enemy is a corrupted one of the zone's families
     },
     // The invisible hand (an Atheist's touches, src/hand.js): placeholders, tune with the playtests.
+    // The secret library boss (author, 2026-12-11): the Cigotuvis monster may stand in for a fight in a library scene (combat.js libraryBoss).
+    libraryBoss: {
+        p: 0.05,                   // PLACEHOLDER: chance per fight in a library scene
+        scenes: ['la_Torre18', 'la_Torre14'],      // the Tower library (floor 5) and the scriptorium (floor 3); later libraries (City, sunken library) join here
+    },
     rescuer: {
         ghostChance: 0.05,         // a fallen wizard's ghost lifts him up, if the cemetery has any
         shamanShare: 0.03,         // the shaman asks reagents or gold (reagents wait for the professions): this share of his gold (placeholder)

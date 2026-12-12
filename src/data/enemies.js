@@ -85,6 +85,7 @@ export const enemyTypes = {
     icedra: {name: "icedra", hasgold:true},
     lamia: {name: "lamia", hasgold:true},
     greater_naga: {name: "greater naga", hasgold:true},
+    cigotuvis: {name: "cigotuvis", hasgold:true},     // the secret boss of the libraries (combat.js libraryBoss; not in any zone list)
 };
 
 // One entry per sprite variant (v1: enemyinfo.js).
@@ -796,6 +797,7 @@ export const enemySprites = {
     el_caos5: {type:"nature", rare:false, corrupted:false, altName:"chaos spawn"},
     el_cieno1: {type:"nature", rare:false, corrupted:false, altName:"death ooze"},
     lamia: {type:"boss", rare:false, corrupted:false, altName:""},
+    cigotuvis: {type:"boss", rare:false, corrupted:false, altName:""},
     greater_naga: {type:"boss", rare:false, corrupted:false, altName:""},
     la_pilla1: {type:"melee", rare:false, corrupted:false, altName:""},
     la_pilla2: {type:"melee", rare:false, corrupted:false, altName:""},

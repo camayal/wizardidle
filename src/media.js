@@ -30,7 +30,7 @@ import { PORTALS } from './data/portals.js';
 import { state } from './state.js';
 import { bossAttacks } from './data/bossAttacks.js';
 
-const BOSSES = new Set([...Object.keys(bossAttacks), ...Object.values(zones).flatMap(bossesOf)]);
+const BOSSES = new Set([...Object.keys(bossAttacks), ...Object.values(zones).flatMap(bossesOf), 'cigotuvis']);      // cigotuvis: the secret library boss, in no zone list
 const ZONES = new Set(Object.keys(zones).map((z) => z.toLowerCase()));
 const HYDRA = /^(?:anim_)?(mother|icedra|hydskon)(?:\d+|_.+)$/;
 const WIZARD_ANIM = { cast: 'cast', walk: 'walk', pray: 'pray', fall_sit: 'fall', fall_dead: 'fall', petrify: 'petrify', unpetrify: 'unpetrify' };

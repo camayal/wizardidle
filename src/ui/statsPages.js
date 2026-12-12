@@ -88,6 +88,7 @@ function battlesSection() {
         (stats.get('combat.spared') ? line('Enemies he spared', n(stats.get('combat.spared'))) : '') +
         (stats.get('kill.citizens') ? line('Citizens struck down', n(stats.get('kill.citizens'))) : '') +
         (stats.get('kill.humanoids') ? line('Humans and the like defeated', n(stats.get('kill.humanoids'))) : '') +
+        (stats.get('seen.boss.cigotuvis') ? line('The thing in the library', `${n(stats.get('kill.boss.cigotuvis'))} defeated of ${n(stats.get('seen.boss.cigotuvis'))} met`) : '') +
         (stats.get('kill.midasEscaped') ? line('Midas slipped away', n(stats.get('kill.midasEscaped'))) : '') +
         (state.hydraMysteryResolved ? line('Hydras defeated', `${n(stats.get('kill.hydras'))} (${n(stats.get('kill.hydraHeads'))} heads chopped off)`) : '') +
         line('Falls', n(stats.get('death.falls'))) +
