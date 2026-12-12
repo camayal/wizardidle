@@ -293,7 +293,7 @@ function openChapterOne(){
     queueScroll('ch1');
 }
 
-// Chapter II opens when his first prayer at a shrine ends the step 'devotion' (src/mainQuest.js completeStep), not at a level: he is already in the shrine.
+// Chapter II's scroll opens when he kneels at his forgotten shrine and ends the step 'devotion' (src/mainQuest.js completeStep, events.js forgottenShrine), not at a level.
 function openChapterTwo() {
     stats.count("story.chapterTwo");
     queueScroll('ch2');

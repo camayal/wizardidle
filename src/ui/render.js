@@ -1035,6 +1035,26 @@ function drawFrontProp(npc, squareSideIn, headLevelIn, charWidthIn, charHeightIn
     });
 }
 
+// Chapter II's forgotten shrine (events.js forgottenShrineEV): the ankh stands on the props' layer, left of the NPC spot where the hooded healer stands, its
+// candle flickering through the strip's 32x32 frames until hideShrine. Redrawn every tick, so a clearNPC (the healer leaving) does not wipe it.
+const SHRINE_X = 150;       // scene px of its left edge (the NPC spot is 192)
+function showShrine(sprite) {
+    if (run.simulation) return;
+    const c = el("backPropCanvas");
+    let frame = 0;
+    withImage("shrine", art(sprite), (img) => {
+        const unit = ui.charWidth / 32, n = Math.max(1, Math.floor(img.width / 32));
+        const draw = () => {
+            c.width = c.offsetWidth;
+            c.height = c.offsetHeight;
+            drawFrame(pixelContext(c), img, (frame++ % n) * 32, 0, 32, 32, SHRINE_X * unit, ui.headLevel, ui.charWidth, ui.charWidth);
+        };
+        draw();
+        loop.every("shrineCandle", draw, 200);
+    });
+}
+function hideShrine() { loop.stop("shrineCandle"); clearFrontProp(); }
+
 // Quest bubbles point to the giver, or to the wizard for his answer (img/story/bubble_quest, _yes, _no: 26x20).
 // With no one standing there (an innkeeper the scene does not draw) the bubble floats where an NPC would stand.
 function showBubble(kind, target = "npc", scroll = "") {
@@ -1606,6 +1626,8 @@ export {
     showBubble,
     placeDivine,
     clearFrontProp,
+    showShrine,
+    hideShrine,
     drawWizard,
     showStage,
     wizardName,

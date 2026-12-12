@@ -3,6 +3,7 @@
 // Flags are plain names set by story steps; the game reads them where the story changes a rule:
 //   midasDead      Midas died in a fight (combat.js)
 //   shrinesClosed  every shrine turns him away (belief.js shrineChance, quests.js)   ordersClosed  the god's orders are barred (quests.js)
+//                  (both set by the Prologue; shrinesClosed ends at the reopening, step `reopen`; ordersClosed at the forgotten shrine, step `devotion`)
 //   rescuersLocked the caravan and the shaman only revive once unlocked (Path A or C done, or found at random and paid; rescuers.js)
 //   zoneHard       zones with hardMult are tougher, fading with his level (zoneHardness below)
 //   rampage        the staff's rampage (Chapter IV): citizens turn up as enemies, one hit point each, in the City, Town and Desert (combat.js)
@@ -105,6 +106,7 @@ function openStep(id, hush = false) {      // hush: the step opens without its l
     (s.off || []).forEach((f) => setFlag(f, false));
     if (s.kills) main().base = stats.get(s.kills.stat) || 0;
     if (s.explore) { main().seen = []; main().falls = 0; main().specials = 0; }
+    if (s.forgotten) main().shrinesMet = 0;
     main().count = 0;
     main().met = false;
     if (s.defend) startDefence(s.defend);
@@ -158,7 +160,7 @@ function stepProgress(s) {
 }
 // Chapter I's quick self-revive, only during the caravan's escort (A: reunite), the camp's defence waves (A: defend) and the shaman's gathering (C: materials): a fall is quickly lifted (combat.js scheduleSelfRevive waits config.rescuer.quickMs). Travelling to the hut, Path B and the rest keep the usual wait.
 export const quickRevive = () => { const s = mainStep(); return !!s && ['reunite', 'defend', 'materials'].includes(s.id); };
-export const hasGoal = (s) => !!(s.hunter || s.escort || s.defend || s.explore || s.enter || s.at || s.hunt || s.kills || s.shrine);      // a step with a goal has no push button
+export const hasGoal = (s) => !!(s.hunter || s.escort || s.defend || s.explore || s.enter || s.at || s.hunt || s.kills || s.shrine || s.wait || s.forgotten);      // a step with a goal has no push button
 // Called on each scene step (quests.js onStep): a step with a goal finishes itself when the goal is met.
 export function mainTick() {
     ensureCamp();       // a wizard saved before the camp moved gets his camp pitched (src/caravanCamp.js)
@@ -236,7 +238,9 @@ export function completeStep(pick) {
         if (d.home) setHome(d.home);
         if (d.camp) setCamp(d.camp);       // the caravan's camp is pitched beside where it was won, and its map mark follows it from now on
         if (d.say) print(`<i>${d.say.replaceAll('{name}', wizardName())}</i>`);
+        (d.off || []).forEach((f) => setFlag(f, false));      // flags that end with the step (the shrines at the reopening, the orders at the forgotten shrine)
     }
+    if (cur.wait) stats.count('mainquest.reopened');
     if (cur.handIn) delete main().ingredients;      // the shaman's ingredients are handed over (step `thanks`, back at the hut)
     if (cur.unlock) unlockRescuer(cur.unlock);
     if (cur.id == 'devotion') openChapterTwo();      // Chapter II's scroll: he has just prayed at your shrine
@@ -246,6 +250,29 @@ export function completeStep(pick) {
     if (next) openStep(next, !!(d && d.hush)); else main().step = '';
     return true;
 }
+// Chapter I's quiet tail (step `reopen`, MAIN_QUEST.md Chapter I to II): each master tick event (events.js event) counts; after config.reopen.events the step is done.
+export function mainEvent() {
+    const s = mainStep();
+    if (!s || !s.wait) return;
+    main().count = (main().count || 0) + 1;
+    if (main().count >= config.reopen.events) completeStep();
+}
+// Chapter II (step `devotion`): every normal shrine he meets, entered or passed, whatever his belief, rolls whether his forgotten shrine is near instead (events.js prayEV).
+// None before config.forgottenShrine.minShrines shrines met, then the chance grows with each one up to 100%, so the search always ends (Decision 31; placeholders).
+// True: it is the forgotten shrine, and its zone and scene are kept (state.main.shrine; {shrineZone} of the chapter texts) for the later chapters and the museum.
+export function forgottenRoll() {
+    const s = mainStep();
+    if (!s || !s.forgotten) return false;
+    const f = config.forgottenShrine, met = main().shrinesMet || 0;
+    const p = met < f.minShrines ? 0 : Math.min(1, f.chance + f.step * (met - f.minShrines));
+    if (Math.random() >= p) { main().shrinesMet = met + 1; stats.count('mainquest.searchShrines'); return false; }
+    main().shrine = { zone: state.zone.current, stage: state.zone.stage };
+    (state.story || (state.story = {})).shrineZone = state.zone.current;
+    stats.count('mainquest.forgottenFound');
+    stats.min('mainquest.forgottenAfter', met);      // the fewest normal shrines met before it turned up
+    return true;
+}
+
 // The push button's words change with his belief; the result is the same (author, 2026-12-06).
 const PUSH = { devout: 'Lead him on', believer: 'Nudge him on', doubter: 'Push him on', atheist: 'Drag him on' };
 export const pushText = () => PUSH[beliefLevel()] || PUSH.believer;

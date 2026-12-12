@@ -17,7 +17,7 @@ import { logro } from './achievements.js';
 import { spell } from './spells.js';
 import { playSound } from './audio.js';
 import { TROPHY_ROOM, hang, wizardStop } from './ui/trophyWall.js';
-import { clearBubble, cancelWalkOut, unstick, fx, clearFrontProp, clearNPC, drawWizard, enterPlace, leavePlace, loadBackground, loadNPC, looksRandom, npcWalk, npcIntoDoor, streetDoorX, escortJoin, caravanFarewell, playWizardAnim, printIn, showBlink, showBubble, showStage, sleepInDark, updateHeading, walkBackThroughScene, walkThroughScene, walkToWall, walkWizardTo, wizardName } from './ui/render.js';
+import { clearBubble, cancelWalkOut, unstick, fx, clearFrontProp, clearNPC, drawWizard, enterPlace, leavePlace, loadBackground, loadNPC, looksRandom, npcWalk, npcIntoDoor, streetDoorX, escortJoin, caravanFarewell, playWizardAnim, printIn, showBlink, showBubble, showStage, sleepInDark, updateHeading, walkBackThroughScene, walkThroughScene, walkToWall, walkWizardTo, wizardName, showShrine, hideShrine } from './ui/render.js';
 const print = printIn('journey');      // the console category (Settings: Text in the console)
 import { counterText } from './ui/scrolls.js';
 import { playExit } from './ui/entrances.js';
@@ -37,7 +37,7 @@ import { connectorsBetween, destinations, moves } from './travelGraph.js';
 import { gateDoors, towerStairFloor } from './data/connectors.js';
 import { HOMES } from './homes.js';
 import { walkToCamp, storyScene, isCampStage } from './caravanCamp.js';
-import { mainStep, elderName, defenceOn, hideProp, showProp, propShown, completeStep, homeKind, atHome, homeName, startHomeBuff, flag, noteMet } from './mainQuest.js';
+import { mainStep, elderName, defenceOn, hideProp, showProp, propShown, completeStep, homeKind, atHome, homeName, startHomeBuff, flag, noteMet, mainEvent, forgottenRoll } from './mainQuest.js';
 import { beliefMoment, isAtheist, isDoubting, shrineChance } from './belief.js';
 import { faithChange } from './faith.js';
 import { ownPrayer } from './milestones.js';
@@ -217,6 +217,7 @@ function event() {
         }
     }
     state.zone.stay = (state.zone.stay || 0) + 1;
+    mainEvent();        // Chapter I's quiet tail counts the events (src/mainQuest.js; its line comes before this event plays)
     switch (masterOption) {
     case 1:
         //Get an enemy and start a battle
@@ -670,6 +671,7 @@ function prayEV(){
     const dreamed = run.dreamShrine;          // the god's dream of a shrine (src/winback.js): he goes in despite himself
     run.dreamShrine = false;
     if (flag('shrinesClosed')) { nextEvent(); return; }      // before Chapter II no shrine is found: not by chance, a quest, a dream or the god's nudge (and nothing is lost)
+    if (forgottenRoll()) return forgottenShrineEV();      // Chapter II: his own forgotten shrine instead of this one (every shrine met counts, entered or passed; src/mainQuest.js)
     if (dreamed) stats.count("winback.dreamShrine");
     if (questShrine || dreamed || YesOrNot(shrineChance(stat("pFindCapel")),0)){      // by his belief level (an Atheist never enters)
         beliefMoment("prayer");
@@ -722,6 +724,32 @@ function prayEV(){
 }
 
 
+
+// Chapter II (docs/plans/MAIN_QUEST.md, Chapter I to II): his forgotten shrine, the small ankh with one candle, stands in the scene he is in. The hooded healer is
+// beside it keeping the candle lit (Decision 32): he bandages his arm, smiles as if he knew his name and is gone before a word. He kneels whatever his belief
+// (a story beat, not a belief roll); the step is done: the divine orders reopen and Chapter II's scroll opens (faith x2, the crosier; story.js applyChapter).
+const FORGOTTEN_SHRINE = 'god_shrine';      // the artist's weathered ankh (god_shrine_forgotten, options in the review drop) takes its place once the author picks one
+const FORGOTTEN_KNEEL = 84;                 // his offset there: right in front of the ankh (render.js SHRINE_X)
+function forgottenShrineEV() {
+    clearNPC();
+    stats.count('mainquest.healerSeen');
+    print(`${wizardName()} finds a tiny shrine in the weeds: an ankh on two worn steps, one candle lit`);
+    showShrine(FORGOTTEN_SHRINE);
+    loadNPC('healer_hooded');
+    run.previousEvent = "forgottenShrine";
+    startEvent(forgottenShrine, config.quests.stepTime);
+}
+function forgottenShrine() {
+    run.multipleEventsCounter += 1;
+    const name = wizardName();
+    switch (run.multipleEventsCounter) {
+        case 1: print(`<i>A hooded stranger stands beside it, keeping the candle lit</i>`); walkWizardTo(FORGOTTEN_KNEEL); break;
+        case 2: playSound("heal"); print(`<i>The stranger bandages ${name}'s arm and smiles, as if he already knew his name</i>`); break;
+        case 3: playExit(); print(`<i>Before ${name} can say a word, the stranger is gone</i>`); break;
+        case 4: playSound("pray"); playWizardAnim("pray"); spell("spellAnk_8", true); print(`${name} kneels at your forgotten shrine`); completeStep(); break;
+        case 5: drawWizard(); endEvent(); walkBackThroughScene(() => { hideShrine(); clearNPC(); newStage(); }, nextEvent);
+    }
+}
 
 // The hunters' guild in the Town: he goes in, tells the hunter, gets paid and walks out (src/quests.js, hunts report here).
 function guildEV() {

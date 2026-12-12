@@ -398,6 +398,9 @@ function robesSection() {
         (stats.get('revive.defenceHealer') ? line("Revived by you, taken for the caravan's healers", n(stats.get('revive.defenceHealer'))) : '') +
         (stats.get('mainquest.defended') ? line("Caravan's camp defended", n(stats.get('mainquest.defended'))) : '') +
         (stats.get('mainquest.defenceFailed') ? line("Caravan's camp lost", n(stats.get('mainquest.defenceFailed'))) : '') +
+        (stats.get('mainquest.searchShrines') ? line('Shrines met looking for your shrine', n(stats.get('mainquest.searchShrines'))) : '') +
+        (stats.get('mainquest.forgottenFound') ? line('Your forgotten shrine found', n(stats.get('mainquest.forgottenFound'))) : '') +
+        (stats.get('mainquest.forgottenFound') ? line('Fewest shrines before finding it', n(stats.get('mainquest.forgottenAfter'))) : '') +
         (stats.get('mainquest.pushed') ? line('Pushed on by you', n(stats.get('mainquest.pushed'))) : '') +
         (stats.get('story.midasDead') ? line('King Midas dethroned', 'yes') : '');
 }

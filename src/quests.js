@@ -771,7 +771,7 @@ export function guildPay() {
 }
 export function onShrine() {
     const q = state.quest, z = state.zone.current;
-    if (mainStep() && mainStep().shrine) completeStep();      // Chapter II ends at the first prayer at a shrine
+    if (mainStep() && mainStep().shrine) completeStep();      // a step with a shrine goal (none today: Chapter II ends at the forgotten shrine, events.js forgottenShrineEV)
 
     if (!q) return;
     if (q.kind === 'pilgrimage') {

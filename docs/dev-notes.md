@@ -187,18 +187,26 @@ Date: 2026-12-11 15:45
 Author's note: for boss trophies i would like to change a little bit, getting for example objects from each one rather than pieces of body
 ```
 
-```
-Date: 2026-12-12 06:13
-Author's note: for all paths, i think the transtion between ch1 and ch2 are overlapped, i think the text about the shires should not be a text. perhaps just say, after a couple of event after complete any o fhte paths, say that the commotion for the exile is okay, so all the other areas are open again (the walled ones as you called them)
-
-in this moment silently the shirens are opened, wayt for me more changes in ch2
-```
 
 ```
-Date: 2026-12-12 06:16
-Author's note: ch2 last sometimes 2 seconds wich is not good.
-
-the srite that activate the chapter is not the normal anks, it is a old shire similar to the one he create in future chaptes, small anks,. we need to put a minimum chance to find that one each time he found anormal shrine the chances increase and increes, untils it is 100% , that is the sriwe. 
-
-involve thinkger in this, the stranger is the misterious healer
+Game test
+Wizard: level 7, HP 112 / 112, gold 451, faith 1108 / 1121
+Belief: -11 (doubter), persona curious
+Chapter: Chapter III: Knowledge
+Step: knowledge: Seek knowledge
+Path: B   Persona: curious
+Goal: pushed on with the button (no goal)
+Progress: none
+Home: shelter   Rescuers: none
+Flags on: rescuersLocked
+Walls closed (City, Town, Castle, Tower): no
+Story log (newest first):
+Zone: Forest, stage 6
+Background: el_Bosque6
+On the scene: nothing
+Speed x1, paused
+Loop: {"frozen":0,"frozenFor":0,"simulated":false,"speed":1,"hidden":false,"clocks":[{"name":"watchdog","ms":5000,"dueIn":4469},{"name":"silence","ms":60000,"dueIn":49469}]}; last event undefined, step 0
+Console (newest first):
+Date: 2026-12-12 06:32
+Author's note: i noticed that this wizard is moving from in one step from long distances to the shelter in the forest, that is not correct, the shelter is a fisical space and he needs t walt to that spot if he wants to rest, no big jumps, check that in other homes as well
 ```

@@ -200,7 +200,9 @@ const PORTAL_LOOKS = [TOWER_STAGE.la_torre_portales, TOWER_STAGE.la_torre_portal
 // Town's walls: it is a district of its own, so the walls that shut the Town do not shut it). Its zone stays the one of its pictures and events.
 const areaOf = (n) => places[n].district || places[n].zone;
 const sealed = (n) => !!(places[n] && places[n].zone === 'el_Volcan' && state.main && state.main.flags && state.main.flags.volcanoSealed);
-const shut = (n) => sealed(n) || !secretEnds().has(n) && towerLocked(n, state.player.lvl, state.main && state.main.flags) || (PORTAL_LOOKS.includes(n) && n !== portalScene(state.player.lvl));
+// The main quest is running and Chapter VII has not opened the Tower's top: its upper floors stay sealed (Decision 35).
+const upperSealed = () => !!(state.main && (state.main.step || (state.main.done || []).length) && !(state.main.flags || {}).towerUpper);
+const shut = (n) => sealed(n) || !secretEnds().has(n) && towerLocked(n, state.player.lvl, state.main && state.main.flags, upperSealed()) || (PORTAL_LOOKS.includes(n) && n !== portalScene(state.player.lvl));
 
 function linked(stage) {
     const nb = linkMap();

@@ -38,6 +38,8 @@ export function goalText(s) {
     if (s.at) return `stand in ${s.at}`;
     if (s.enter) return `enter ${s.enter}`;
     if (s.shrine) return 'pray at a shrine';
+    if (s.wait) return `${config.reopen.events} events pass (then the walls and the shrines reopen)`;
+    if (s.forgotten) { const f = config.forgottenShrine, m = M().shrinesMet || 0; return `meet shrines until the forgotten one turns up (${m} met; it may come after ${f.minShrines}, ${Math.round(f.chance * 100)}% then +${Math.round(f.step * 100)}% each)`; }
     if (s.kills) return `${config.rampage.count} more ${s.kills.stat} (in ${config.rampage.zones.join(', ')})`;
     if (s.auto) return 'passes by itself';
     return 'pushed on with the button (no goal)';

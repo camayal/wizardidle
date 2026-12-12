@@ -4608,3 +4608,22 @@ Author's note: bug in the moment the wizard decided to go and thank wit the hunt
 
 btw when hunter is leaving, he can walk to the actual hut and vanish, then wizard just select the next event
 ```
+
+<!-- dev-notes, built 2026-12-12: Chapter I to II (MAIN_QUEST.md) -->
+```
+Date: 2026-12-12 06:13
+Author's note: for all paths, i think the transtion between ch1 and ch2 are overlapped, i think the text about the shires should not be a text. perhaps just say, after a couple of event after complete any o fhte paths, say that the commotion for the exile is okay, so all the other areas are open again (the walled ones as you called them)
+
+in this moment silently the shirens are opened, wayt for me more changes in ch2
+```
+
+```
+Date: 2026-12-12 06:16
+Author's note: ch2 last sometimes 2 seconds wich is not good.
+
+the srite that activate the chapter is not the normal anks, it is a old shire similar to the one he create in future chaptes, small anks,. we need to put a minimum chance to find that one each time he found anormal shrine the chances increase and increes, untils it is 100% , that is the sriwe. 
+
+involve thinkger in this, the stranger is the misterious healer
+```
+
+- 2026-12-11 (dev): Path C notes: hut prop shown when the `hut` step opens (mainQuest.js meetProp), shaman NPC loaded on arrival (quests.js onStep); `materials` flagged `first` (mainSteps.js): quests.js mainFirst pauses the carried errand, blocks wish/promote, queues offers, keeps him roaming the Swamp; stat mainquest.errandsPaused. Untested in browser.
