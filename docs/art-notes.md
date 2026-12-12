@@ -368,3 +368,5 @@ Dev already does the entrance in code (he seeps in from another dimension: rows 
 **Eye B picked, goat pupil (2026-12-11):** review/mora/mora_eye_b2.png (wide bar pupil, green iris above and below, highlight) and mora_eye_b3.png (bar pupil with flared ends): 32x32, body of mora1_a untouched, the big eye redrawn a bit larger (11x7) so the bar reads as a pupil, not a mouth; each replaces img/bosses/mora/mora.png. Eyes A and C moved to wizardidle-old-ideas/art-options/mora/. Dev, once the author picks: copy the chosen one over img/bosses/mora/mora.png.
 
 **Spells (author, 2026-12-11):** spellMoraGlyphs_24 and spellMoraTendrils_16 approved and wired (img/effects/spells, data/spells.js, la_Torre bossSpells.mora). spellMoraEye_16 waits until the goat pupil is chosen (it should match Mora's eye); logro_mora still awaits the author.
+
+**Eye (author, 2026-12-11):** B3, the goat pupil with flared ends, is wired as img/bosses/mora/mora.png. Next for the artist: redraw spellMoraEye_16 so its eye has the same goat pupil (B3); dev wires it when it is in. Move mora1_a, mora_eye_b and mora_eye_b2 to wizardidle-old-ideas/art-options/mora/.

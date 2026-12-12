@@ -1,3 +1,4 @@
+- Mora's great eye now has a goat's pupil.
 - Mora casts spells of its own now, in a glowing fluorescent green: Forbidden glyphs, a rain of falling glyphs, and Tendrils of the deep, which reach up from the ground.
 - Mora has its new look: a floating mass of ink with one great slit eye and tentacles, always the same size. Its old picture now belongs to a new rare chaos spawn in Dueñon, the chaos watcher (the greater chaos spawn is no longer rare).
 - The library's secret boss is now called Mora. It seeps into the scene as if from another dimension, its shape rippling until it settles, and each time it comes in one of three sizes, from small to filling the whole scene. It casts glowing green spells (its own spells and look are being drawn). The achievement is now "The eyes between the pages" for the first kill of Mora.
