@@ -81,3 +81,5 @@ Author's note: additionally, i am testing other  midi producers and i noticed we
 ```
 
 - (moved from dev-notes, author 2026-12-08) NOT YET (author, 2026-12-01): Own music (2026-11-18): built as code, no WAVs: Music mode in the dev console (src/dev/music.js, src/synth.js, songs/). Still open for the author: where songs play in the game, stingers only, loops, or both (musician suggests stingers first). The musician can drop songs as <name>.song.txt in the review drop.
+
+- Gruaimin bite burst (dev, 2026-12-11): the author will look for a sound of many quick bites (12 in about 0.6 s) for the gruaimin's burst. It plays the plain `bite` for now (src/ui/enemyMoves.js MOVE_SOUND gruaimin, at 400 ms, the first bite). When found: name it e.g. `bites_burst`, dev swaps it in.
