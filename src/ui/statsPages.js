@@ -372,7 +372,7 @@ function relicsSection() {
 
 // His path and home in the story (Character page).
 function pathLines() {
-    return ((s => s ? line('Path taken', s) : '')({ A: 'The road (caravan)', B: 'The wilderness', C: 'The shaman' }[state.main && state.main.path])) +
+    return ((s => s ? line('Path taken', s) : '')({ A: 'The road', B: 'The wilderness', C: 'The shaman' }[state.main && state.main.path])) +
         ((h => h ? line('His home', h) : '')({ wagon: "The caravan's camp", shelter: 'The old shelter', hut: "The shaman's hut" }[state.main && state.main.home]));
 }
 
