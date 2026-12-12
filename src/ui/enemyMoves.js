@@ -94,14 +94,15 @@ function frames(kind, school, shot = "fx_arrow") {
 }
 
 // The gruaimin's bite burst (src/gruaimin.js, author 2026-12-11): the one he sees pounces, then `n` quick bites flash over the wizard, 60 ms apart
-// (fx_bite_small: jaws open, then shut), each with its damage. The blow lands on the first bite. Offsets: the wizard's box is WIZARD_DISTANCE to the left.
-const BITE_MS = 30;
+// (fx_bite_small: jaws open, then shut, one frame per bite in turn: the loop ticks every 50 ms), each with its damage. The blow lands on the first bite.
+// Offsets: the wizard's box is WIZARD_DISTANCE to the left. playEnemyMove always holds the game for it, so the wizard never casts in the middle.
+const BITE_MS = 50;
 function biteFrames(move) {
     const f = (dx = 0, dy = 0, sx = 1, sy = 1, fx = null) => ({ dx, dy, sx, sy, fx, shake: 0 });
     const seq = [f(), f(1, 0, 1.06, 0.88), f(-5, -5, 0.96, 1.06), f(-9, -2, 1, 1)];
     for (let i = 0; i < move.n; i++) {
         const ox = 8 - WIZARD_DISTANCE + (i * 7) % 18, oy = 6 + (i * 5) % 15, label = [move.label, ox + 1, oy - 1];
-        seq.push({ ...f(-9, 0, 1, 1, ["fx_bite_small", 0, ox, oy]), label, ms: BITE_MS, hit: i == 0 }, { ...f(-9, 0, 1, 1, ["fx_bite_small", 1, ox, oy]), label, ms: BITE_MS });
+        seq.push({ ...f(-9, 0, 1, 1, ["fx_bite_small", i % 2, ox, oy]), label, ms: BITE_MS, hit: i == 0 });
     }
     seq.push(f(-4, 0), f());
     return seq;
@@ -196,7 +197,7 @@ export function playEnemyMove(move, onHit) {
     // (each frame runs up to a loop tick late), so the wizard had already cast at the empty spot.
     let k = 0, froze = false;
     const holdAt = masterTime - HOLD_MARGIN_MS;
-    if (enemyMoveTiming(move).totalMs > holdAt) {
+    if (move.kind == "bites" || enemyMoveTiming(move).totalMs > holdAt) {
         loop.every("enemyMoveHold", () => {
             loop.stop("enemyMoveHold");
             if (k < seq.length && state.npc == npc && loop.isRunning("animNPC")) { froze = true; loop.freezeGame(); }

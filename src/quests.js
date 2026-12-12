@@ -22,7 +22,7 @@ import { byName, destinations, moves, route, travelCost, SIZE } from './travelGr
 import { addXP, calculateFe } from './wizard.js';
 import { loadNPC, printIn, updateHeading, wizardName } from './ui/render.js';
 import { shamanSprite } from './rescuers.js';
-import { GRUAIMIN, gruaiminDue, hunterSprite } from './gruaimin.js';
+import { GRUAIMIN, armOnStep, gruaiminDue, hunterSprite } from './gruaimin.js';
 const print = printIn('quests');      // the console category (Settings: Text in the console)
 import { beliefLevel } from './belief.js';
 import { faithChange } from './faith.js';
@@ -457,6 +457,7 @@ const stepsFrom = (origin) => [...moves(origin), ...destinations(origin)];
 export function onStep() {
     mainTick();
     mainLetterTick();
+    armOnStep(here());      // Path B: walking into the gruaimin's scene arms its fight (src/gruaimin.js)
     if (meetDue() && !run.simulation && meetSprite()) loadNPC(meetSprite());      // the shaman already stands at his hut when the wizard walks in (author, 2026-12-11: he popped up after the arrival); the hunter at the guild
     gatherFirst();
     const q = state.quest;
@@ -625,7 +626,7 @@ export function eventPick() {
     }
     if (meetDue()) return 2;        // Chapter I, Path C: he stands at the shaman's hut, the shaman steps out (events.js exploreEV meetShaman)
     if (hunterDue()) return 2;      // Chapter I, Path B: the guild hunter walks up to him (events.js exploreEV meetHunter)
-    if (gruaiminDue(here()) && !chapterOpen()) { run.forceEnemy = GRUAIMIN; return 1; }      // Path B: in the gruaimin's scene every event is its fight, until he wins (src/gruaimin.js)
+    if (!chapterOpen() && gruaiminDue(here())) { run.forceEnemy = GRUAIMIN; return 1; }      // Path B: in the gruaimin's scene every event is its fight, until he wins (src/gruaimin.js)
     if (lastWanted() && YesOrNot(config.shamanLetter.pLast, 0)) { run.forceEnemy = lastWanted(); return 1; }      // Path C's last ingredient: the Divine polypoid turns up more often
     if (defenceFight()) return 1;       // the camp is under attack (Chapter I, Path A): the next fight is the next wave, whatever errand he has (it waits)
     if (state.quest && state.quest.phase === 'search' && startPhase(state.quest) === 'travel') state.quest.phase = 'travel';      // a detour took him out of the quest's zone

@@ -23,23 +23,31 @@ export const hunterSprite = () => main().hunter || (main().hunter = Math.random(
 // How many bite with the one he sees (setUpEnemy sets fight.bites from it).
 export const biteCount = () => pack().left;
 
-// Chapter I: the step `gruaimin` (data/mainSteps.js), standing in its scene: the next fight is the gruaimin, every time until he wins.
+// Chapter I: the step `gruaimin` (data/mainSteps.js). Each time he walks into its scene the next event is the gruaimin's fight (once per arrival, author:
+// "he tries again each time he walks back in"; after a loss he rests and roams as usual, and the quest steering brings him back). quests.js onStep arms it.
+let lastHere = '', armed = false;
+export function armOnStep(here) {
+    const s = mainStep();
+    if (s && s.fight && here === s.at && here !== lastHere) armed = true;
+    lastHere = here;
+}
 export function gruaiminDue(here) {
     const s = mainStep();
-    return !!s && !!s.fight && here === s.at;
+    if (!armed || !s || !s.fight || here !== s.at) return false;
+    armed = false;
+    return true;
 }
 // After Chapter I (Path B only), in the Forest: now and then the next fight is one of the scattered ones (getEnemy, combat.js).
 export function gruaiminRoams() {
     const g = state.main && state.main.gruaimin;
     if (mainPath() !== 'B' || !g || g.left >= config.gruaimin.pack || g.left <= 1) return false;
-    const s = mainStep();
-    if (s && s.fight) return false;
+    if (!(main().done || []).includes('proof')) return false;      // only once Path B's Chapter I is over
     return state.zone.current === 'el_Bosque' && Math.random() < config.gruaimin.pRoam;
 }
 // The last one left meets him on a walk in the Forest (events.js exploreEV): no fight, it follows him home.
 export function petDue() {
     const g = state.main && state.main.gruaimin;
-    return mainPath() === 'B' && !!g && g.left === 1 && !g.pet && state.zone.current === 'el_Bosque' && Math.random() < config.gruaimin.pPet;
+    return mainPath() === 'B' && !!g && g.left === 1 && !g.pet && (main().done || []).includes('proof') && state.zone.current === 'el_Bosque' && Math.random() < config.gruaimin.pPet;
 }
 export function adoptPet() {
     pack().pet = true;
