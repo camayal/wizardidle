@@ -1,3 +1,4 @@
+- The gruaimin bites a little softer: each bite now does 15% of a normal hit instead of 20%.
 - Chapter I, Path B: while he hunts to live, animals turn up far more often in the lands where they live, and the console says when he is on their tracks ("picks up the trail of an animal"). Stats: animals tracked down.
 - The achievement "The eyes between the pages" has its picture: an eye opening between the pages of a book.
 - Mora's third spell, The gaze between pages: a great goat-pupilled eye opens over the wizard and stares down at him.
