@@ -188,8 +188,53 @@ Author's note: ch1 path b the wizard rarely start hunting things. I think we nee
 
 whe he is done he say he is tired and then he find the old shelter.
 ```
+Decisions (author, 2026-12-11, asked by dev):
+- Counts: animalejos only (Prairie, Cave, Forest, Desert), any zone where they live.
+- 14 animalejo hunts, then a guild hunter (cazador_a/b art) meets him; errands are set aside like the shaman's gathering (step `first`), so he roams the animal regions.
+- The hunter sends him to the Forest near the old shelter after the gruaimin, "one of the most dangerous animals of the Forest".
+- The gruaimin: art from C:/Users/camayal/OneDrive/Documentos/GitHub/wizardidle-old-ideas/unorganzed_sprites/Sprites/Tiles Gervais/Silmar/monsters/gremlin.gif, put by the artist on a 32x32 png canvas WITHOUT scaling (a small adversary). Battle mechanism: the author explains it next.
+- After it: he says he is tired, then finds the old shelter (step `shelter`).
+- Still to ask: the battle mechanism, where exactly (el_Bosque2 or a neighbour), the hunter's lines, reward, stats/achievements.
 
 ```
 Date: 2026-12-11 15:45
 Author's note: for boss trophies i would like to change a little bit, getting for example objects from each one rather than pieces of body
+```
+
+```
+Game test
+Wizard: level 7, HP 112 / 112, gold 659, faith 476 / 1121
+Belief: -6 (doubter), persona curious
+Chapter: Chapter I: The Exile (the wilderness)
+Step: bag: Sleeping rough
+Path: B   Persona: curious
+Goal: kill 10 in el_Bosque
+Progress: 1 / 11 (bar)
+Home: none   Rescuers: none
+Flags on: shrinesClosed, ordersClosed, rescuersLocked
+Walls closed (City, Town, Castle, Tower): yes
+Story log (newest first):
+Zone: Cave, stage 1
+Background: filling_la_cueva_la_cueva1_mouth_pantano_cueva_under_1
+Filling scene: filling_la_cueva_la_cueva1_mouth_pantano_cueva_under_1
+Region: la_Cueva, off-road leg (la_Cueva1 to mouth_pantano_cueva_under), 50% along it
+Floor: cueva_floor_off_1
+Props (2): cueva_prop_pool at x79, y54; cueva_prop_crystals_green at x35, y24
+Made: yes; wizard seed 1060200621
+On the scene: nothing
+Speed x1
+Loop: {"frozen":0,"frozenFor":0,"simulated":false,"speed":1,"hidden":false,"clocks":[{"name":"watchdog","ms":5000,"dueIn":1213},{"name":"silence","ms":60000,"dueIn":6271},{"name":"stats","ms":1500,"dueIn":385},{"name":"master","ms":1500,"dueIn":17}]}; last event innEVFeelsGood, step 0
+Console (newest first):
+  Kholuxh has the energy to go on
+  Kholuxh has reached the Cave and looks around.
+  Is entering the Cave,
+  Kholuxh has left the Prairie behind
+  Sets out to leave the Prairie, bound for the Cave
+  Crosses the Prairie on the hunt for Astral golem, who dwells in the Cave
+  Kholuxh thinks it over and takes the job
+  Kholuxh reads a wanted poster: Hunt: double-headed eagle
+  Kholuxh looks over the wanted poster
+  Kholuxh sees a wanted post and walks up to it
+Date: 2026-12-11 18:36
+Author's note: in this scene the cirstals were kinda over the wall and over the water, we need to fix it, if that was an actual prop, we need to check it
 ```
