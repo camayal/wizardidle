@@ -37,6 +37,7 @@ const MOVE_SOUND = {
     el_tauren: ["charge", "hooves", 370, 0.55], el_capricor: ["charge", "hooves", 370, 0.55],
     el_orco: ["slash", "swing_slash", 300], el_guerrero: ["thrust", "swing_thrust", 200],
     el_ogro: ["smash", "Physical", 400], el_diabillo: ["pounce", "bite", 100],
+    gruaimin: ["bites", "bite", 400],      // the author, 2026-12-11: the animalejo bite, at the first bite of the burst
 };
 
 // The school of an enemy's spell, for its spark.
@@ -112,7 +113,7 @@ const seqOf = (move) => move.kind == "bites" ? biteFrames(move) : frames(move.ki
 // Which move the current enemy makes: casters cast (with their spell's spark), the rest by family.
 export function enemyMove() {
     if (fight.polymorphed) return { kind: "pounce" };          // a sheep or a chicken just charges
-    if (fight.enemy == "gruaimin" && fight.bites) return { kind: "bites", n: fight.bites, label: fight.biteLabel || "" };      // the hidden pack bites with it
+    if (fight.enemy == "gruaimin" && fight.bites) return { kind: "bites", family: "gruaimin", n: fight.bites, label: fight.biteLabel || "" };      // the hidden pack bites with it
     const sprite = enemySprites[fight.enemyAndNumber];
     if (sprite && sprite.type == "range") return { kind: "shoot", family: fight.enemy, shot: fight.enemy == "la_naga" ? "fx_sting" : "fx_arrow" };      // a sharpshooter: its shot lands as its spell
     if (sprite && sprite.type != "melee" && SPELL_SCHOOL[fight.spellEnemy]) return { kind: "cast", school: SPELL_SCHOOL[fight.spellEnemy] };

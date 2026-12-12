@@ -88,9 +88,10 @@ function battlesSection() {
         (stats.get('combat.spared') ? line('Enemies he spared', n(stats.get('combat.spared'))) : '') +
         (stats.get('kill.citizens') ? line('Citizens struck down', n(stats.get('kill.citizens'))) : '') +
         (stats.get('kill.humanoids') ? line('Humans and the like defeated', n(stats.get('kill.humanoids'))) : '') +
-        (stats.get('gruaimin.fights') ? line('Gruaimins defeated', `${n(stats.get('gruaimin.kills'))} (${n(state.main && state.main.gruaimin ? state.main.gruaimin.left : 0)} left in the Forest)`) : '') +
-        (stats.get('gruaimin.bites') ? line('Gruaimin bites taken', n(stats.get('gruaimin.bites'))) : '') +
-        (stats.get('gruaimin.falls') ? line('Falls to the gruaimin', n(stats.get('gruaimin.falls'))) : '') +
+        // the gruaimin is a secret until the pack scatters the first time (the first kill): nothing shows before (author, 2026-12-11)
+        (stats.get('gruaimin.kills') ? line('Gruaimins defeated', `${n(stats.get('gruaimin.kills'))} (${n(state.main && state.main.gruaimin ? state.main.gruaimin.left : 0)} left in the Forest)`) : '') +
+        (stats.get('gruaimin.kills') && stats.get('gruaimin.bites') ? line('Gruaimin bites taken', n(stats.get('gruaimin.bites'))) : '') +
+        (stats.get('gruaimin.kills') && stats.get('gruaimin.falls') ? line('Falls to the gruaimin', n(stats.get('gruaimin.falls'))) : '') +
         (stats.get('seen.boss.mora') ? line('The thing in the library', `${n(stats.get('kill.boss.mora'))} defeated of ${n(stats.get('seen.boss.mora'))} met`) : '') +
         (stats.get('kill.midasEscaped') ? line('Midas slipped away', n(stats.get('kill.midasEscaped'))) : '') +
         (state.hydraMysteryResolved ? line('Hydras defeated', `${n(stats.get('kill.hydras'))} (${n(stats.get('kill.hydraHeads'))} heads chopped off)`) : '') +

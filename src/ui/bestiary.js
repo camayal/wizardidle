@@ -70,7 +70,7 @@ export function bestiaryPageHtml() {
     const fragMet = FRAGMENTS.some((f) => stats.get(`seen.sprite.fragment_${f}`) || stats.get(`kill.sprite.fragment_${f}`));
     const hydraMet = hydras.some((h) => stats.get(`seen.hydra.${h}`) || stats.get(`kill.hydra.${h}`));
     const cigMet = stats.get('seen.boss.mora') || stats.get('kill.boss.mora');
-    const gruMet = seenSprite('gruaimin1');      // Path B's pack (src/gruaimin.js): a secret creature, no family list      // the secret boss of the libraries (combat.js libraryBoss)
+    const gruMet = stats.get('kill.sprite.gruaimin1');      // Path B's pack (src/gruaimin.js): a secret until the first kill scatters the pack, no family list      // the secret boss of the libraries (combat.js libraryBoss)
     return `<div style='text-align:center'>${found} of ${total} creatures seen, ${defeated} defeated</div>` +
         (met.length ? met.map(familySection).join('') : '<br>No creature defeated yet.<br>') +
         (bossMet ? "<br><span class='subtitles'>Bosses</span><br>" +
