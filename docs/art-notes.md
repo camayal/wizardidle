@@ -354,3 +354,9 @@ The Cigotuvis monster is renamed **Mora**: a keeper of forbidden knowledge met i
 3. **Achievement icon logro_mora.png** ("The eyes between the pages", first kill of Mora): an eye opening among book pages, tentacles between the leaves; 53x53 like the others in img/ui/achievements/.
 
 Dev already does the entrance in code (he seeps in from another dimension: rows rippling, blending with the scene, ui/entrances.js `phase`); if the artist has a better idea for it, a short strip is welcome too (optional).
+
+**Artist drop (2026-12-11), review/mora/, waiting for the author's pick:**
+- Look options, each drawn on its own at all three sizes: A ink eye (floating ink mass, one great eye), B hooded keeper (living cowl, three eyes in the void, holds a glowing book), C eye stalks (mound with a glowing spine-maw, eyes on tentacle stalks). Files mora1_a/b/c.png 32x32, mora2_a/b/c.png 64x64, mora3_a/b/c.png 96x96; base on the bottom row. mora_options_sheet.png is a contact sheet (not indexed).
+- Spells, frames 31x31: spellMoraGlyphs_24.png (glyph rain, 24 frames), spellMoraTendrils_16.png (tendrils from the ground, 16 frames), spellMoraEye_16.png (eye opens over the wizard, 16 frames). The number in the name is the frame count; note the old Chispas strips hold 16 frames but are named _8, so check how the loader reads the number.
+- Icon logro_mora.png 53x53.
+- Dev, once the author picks: copy the chosen look as img/bosses/mora/mora1.png, mora2.png, mora3.png; the spells to img/effects/spells/ and point la_Torre bossSpells.mora at them; logro_mora.png to img/ui/achievements/ for the Mora kill achievement. Rejected options go to wizardidle-old-ideas/art-options/mora/.
