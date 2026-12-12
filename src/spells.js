@@ -25,7 +25,7 @@ function spell(img, pj, critic = 0, center = 0, at = null, silent = false){
     let volume;
     if (spells[img].school != "na" && !silent){
         if(critic){volume = 1}
-        playSound(spells[img].school, volume);
+        playSound(spells[img].sound || spells[img].school, volume);      // (a school with no sound of its own names one: Mora's 'Unknown')
 
     }
     const totalFrames = spells[img].frames;
