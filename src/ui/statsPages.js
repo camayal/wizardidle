@@ -386,6 +386,7 @@ function robesSection() {
         (stats.get('mainquest.prologueFalls') ? line('Falls in the Prologue', n(stats.get('mainquest.prologueFalls'))) : '') +
         (stats.get('mainquest.prologueSpecials') ? line('Rares and bosses in the Prologue', n(stats.get('mainquest.prologueSpecials'))) : '') +
         (stats.get('mainquest.hunted') ? line('Hunted for his keep', n(stats.get('mainquest.hunted'))) : '') +
+        (stats.get('mainquest.tracked') ? line('Animals tracked down', n(stats.get('mainquest.tracked'))) : '') +
         (stats.get('mainquest.reunited') ? line('Caravaners walked home', n(stats.get('mainquest.reunited'))) : '') +
         (stats.get('mainquest.shamanLetters') ? line('Letters for the shaman', n(stats.get('mainquest.shamanLetters'))) : '') +
         (stats.get('mainquest.ingredients') ? line('Ingredients gathered for the shaman', n(stats.get('mainquest.ingredients'))) : '') +

@@ -493,12 +493,24 @@ const rampageCitizen = () => flag('rampage') && config.rampage.zones.includes(st
 // ordinary animalejos once the poster dog has bitten the wizard. The secret is not built yet, so for now `state.dogBitten` never turns on.
 const dogLocked = (sprite) => /^animalejo(2[7-9]|3[0-2])$/.test(sprite) && !state.dogBitten;
 
+// Chapter I, Path B (step `bag`, a hunt of animals only): the zone's animal families come up more often, and the console says he is on their tracks (author, 2026-12-12).
+const TRACKS = ["follows fresh tracks through the grass", "picks up the trail of an animal", "sniffs the wind and follows the scent of a beast", "crouches low: something with fur is near"];
+function trackedAnimal() {
+    const s = mainStep();
+    if (!s || !s.hunt || !s.hunt.animal || !s.hunt.zones.includes(state.zone.current)) return '';
+    const animals = zones[state.zone.current].enemies.split(',').filter((f) => (enemyTypes[f.toLowerCase()] || {}).animal);
+    if (!animals.length || Math.random() >= config.tracks.p) return '';
+    print(`<i>${wizardName()} ${pickRandomItem(TRACKS.join(','))}.</i>`);
+    stats.count('mainquest.tracked');
+    return pickRandomItem(animals.join(',')).toLowerCase();
+}
+
 // A normal enemy of the zone: one of its family's sprites, with the spell of its type.
 function setUpEnemy() {
     const forced = run.forceEnemy || rampageCitizen() || taintedEnemy(state.zone.current);    // dev tools can ask for one sprite (src/dev/tests.js); a tainted wizard meets corruption more often (src/taint.js)
     run.forceEnemy = undefined;
     if (isSpectrum(forced) || isFragment(forced)) return setUpSpectrum(forced);
-    fight.enemy = forced ? forced.replace(/\d+$/, "") : pickRandomItem(zones[state.zone.current].enemies).toLowerCase();
+    fight.enemy = forced ? forced.replace(/\d+$/, "") : trackedAnimal() || pickRandomItem(zones[state.zone.current].enemies).toLowerCase();
     stats.count(`combat.enemy.${fight.enemy}`);
     let number = forced ? Number(forced.match(/\d+$/)[0]) : Math.floor((Math.random() * enemyTypes[fight.enemy].max) + 1);
     if (!forced) while (dogLocked(fight.enemy + number)) number = Math.floor((Math.random() * enemyTypes[fight.enemy].max) + 1);
