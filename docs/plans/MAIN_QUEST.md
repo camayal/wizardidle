@@ -136,7 +136,6 @@ Questions 1 to 29 were answered on 2026-12-09 (see *Decisions*). Not asked yet: 
 
 From *Chapter I to II* (2026-12-12), asked through dev, one at a time:
 
-31. **Can the first normal shrine already roll the forgotten one?** A small floor from the first shrine, or a minimum number of shrines first (both placeholders).
 32. **The healer's beat in II:** beside the forgotten shrine when he finds it, gone before a word; or on the road while he searches.
 33. **The divine orders (`ordersClosed`):** do they reopen silently with the shrines, or at the forgotten shrine?
 35. **The Tower at the reopening:** he was exiled from it, so does its gate open for him too? It could open only the lower floors (upper floors stay sealed until VII), or stay shut until III.
@@ -183,6 +182,7 @@ From *Chapter I to II* (2026-12-12), asked through dev, one at a time:
 **Standing rule, 2026-12-10:** REVIVE RULE (author, 2026-12-10, FINAL; do not reopen): a revive is NEVER at a home. The player's touch ALWAYS means the mysterious healer's cabin (the default, every path, every chapter). If the player does not touch him, the neglected-revival rescuers act (src/rescuers.js pickRescuer), chosen by what he has unlocked and where he is. A home (caravan camp, shaman's hut, old shelter) is only for RESTING: full rest + the hearth buff, plus its picture and map mark. Code: cabin.js and events.js reviveEV have no home branch; mainQuest.js has no homeSpot/questHomeSpot (removed). The story exceptions, neither of them a home: the Path A escort fall (the escorted helps him up, no cabin) and the Path A camp defence (the caravan's healers lift him in the camp, once per wave; your touch there is taken for them too, no cabin, no belief change; author, 2026-12-10).
 | 2026-12-12 | 30. Forgotten shrine opens or ends II | **Ends it.** The reopening line opens Chapter II, the search for the forgotten shrine fills it, kneeling there ends it |
 | 2026-12-12 | 34. Forgotten shrine's art | **The existing ankh shrine** (img/story/god_shrine.png), for the artist to check. "Similar to the one in future chapters" meant this same ankh: its destruction animation (img/story/anim_shrine_break.png) is for a later chapter |
+| 2026-12-12 | 31. First roll for the forgotten shrine | **A minimum of normal shrines first**, then the chance grows with each normal shrine he visits, up to 100% (counts are placeholders). Lore: the normal shrines are the only places of worship King Midas allows, for any god, and Midas collects their tithe; the forgotten shrine is outside his rule. (Future idea, author: when he is king, the tithes come to him and his gold grows a lot; in ideas.md) |
 
 ## The robes as inventory items (Decisions 14 and 19)
 
