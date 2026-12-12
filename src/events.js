@@ -535,7 +535,7 @@ function shamanThanks() {
 function meetHunter() {
     run.multipleEventsCounter += 1;
     const name = wizardName();
-    if (run.multipleEventsCounter == 1) { print(`<i>The hunter speaks: "I've watched you hunt, wizard. Not bad, for a man with a staff. If you want to know what hunting is, go to the Forest, near the old shelter. A gruaimin lives there: small, and one of the most dangerous animals of the Forest. Bring me its fur at the guild."</i>`); return; }
+    if (run.multipleEventsCounter == 1) { print(`<i>The hunter speaks: "Not bad, wizard. Now bring me a gruaimin's fur."</i>`); return; }      // short in the console (author, 2026-12-12): the full story is in the quest card (data/mainSteps.js gruaimin)
     print(`${name} nods and turns toward the Forest`);
     stats.count("mainquest.hunterMet");
     endEvent();
