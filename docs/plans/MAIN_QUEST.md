@@ -134,7 +134,7 @@ From the author's notes of 2026-12-12 (06:13 and 06:16, docs/dev-notes.md): the 
 
 Questions 1 to 29 were answered on 2026-12-09 (see *Decisions*). Not asked yet: the other rescuers and the survivor's loose ends (*Gaps*), plus the items under *Follow-ups*.
 
-From *Chapter I to II* (2026-12-12), asked through dev, one at a time:
+Questions 30 to 35 (*Chapter I to II*) were answered on 2026-12-12 (see *Decisions*).
 
 
 ## Decisions
