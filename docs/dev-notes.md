@@ -188,13 +188,17 @@ Author's note: ch1 path b the wizard rarely start hunting things. I think we nee
 
 whe he is done he say he is tired and then he find the old shelter.
 ```
-Decisions (author, 2026-12-11, asked by dev):
-- Counts: animalejos only (Prairie, Cave, Forest, Desert), any zone where they live.
-- 14 animalejo hunts, then a guild hunter (cazador_a/b art) meets him; errands are set aside like the shaman's gathering (step `first`), so he roams the animal regions.
-- The hunter sends him to the Forest near the old shelter after the gruaimin, "one of the most dangerous animals of the Forest".
-- The gruaimin: art from C:/Users/camayal/OneDrive/Documentos/GitHub/wizardidle-old-ideas/unorganzed_sprites/Sprites/Tiles Gervais/Silmar/monsters/gremlin.gif, put by the artist on a 32x32 png canvas WITHOUT scaling (a small adversary). Battle mechanism: the author explains it next.
-- After it: he says he is tired, then finds the old shelter (step `shelter`).
-- Still to ask: the battle mechanism, where exactly (el_Bosque2 or a neighbour), the hunter's lines, reward, stats/achievements.
+Decisions (author, 2026-12-11, asked by dev), PLAN COMPLETE, ready to build:
+- Hunt: 14 animalejo kills in any region where they live (Prairie, Cave, Forest, Desert); errands set aside like the shaman's gathering (step `first`), he roams the animal regions.
+- Hunter: a guild hunter (cazador_a/b art) walks in on the road in an animalejo region: he has watched him hunt, "not bad for a man with a staff", sends him to the Forest near the old shelter after the gruaimin, "small, and one of the most dangerous animals of the Forest" (dev drafts, author edits).
+- Fight: in a Forest scene NEXT to the shelter (el_Bosque2's neighbour), so the shelter is found in the next scene.
+- The gruaimin (Forest only, Path B only): weak, damage 0.2 of a normal animalejo, but it is a pack: one shows, 11 hide; each hit is repeated 11 times = 12 bites, shown as a rapid bite burst (12 bite marks ~60 ms apart, each its own damage number; console 'bites 12 times (-total)').
+- Killed: the other 11 jump from the trees and run off to the right (the reveal: not one but many). He says he is tired, walks on and finds the old shelter (step `shelter`), rests there.
+- If he loses: it waits in its scene; he tries again each time he walks back in.
+- Proof, no trophy: a gruaimin tuft (inventory); at dawn after the first shelter rest he walks to the hunters' guild (outside the Town walls, open in Chapter I), the hunter is waiting, short talk, proof handed in; then Chapter I's next step.
+- After: scattered gruaimins are a rare Forest encounter (Path B only); each bites as many times as gruaimins are left (11, 10 ... 2); when one is left, the next meeting is no fight: it follows him to the shelter and lives inside it as a pet (drawn in the shelter interior when he rests, a line like 'the gruaimin curls up at his feet').
+- Achievements: Not one, but many (first kill, reveal); Down to the last (pack thinned to one); A small friend (the pet); Ouch (killed by the gruaimin before he could attack it). Stats: hunts, gruaimin fights/kills/falls, pack left, proof handed in.
+- Art: sent to the artist (docs/art-notes.md, 'The gruaimin'); stand-ins until approved.
 
 ```
 Date: 2026-12-11 15:45
