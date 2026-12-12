@@ -136,7 +136,6 @@ Questions 1 to 29 were answered on 2026-12-09 (see *Decisions*). Not asked yet: 
 
 From *Chapter I to II* (2026-12-12), asked through dev, one at a time:
 
-33. **The divine orders (`ordersClosed`):** do they reopen silently with the shrines, or at the forgotten shrine?
 35. **The Tower at the reopening:** he was exiled from it, so does its gate open for him too? It could open only the lower floors (upper floors stay sealed until VII), or stay shut until III.
 
 ## Decisions
@@ -183,6 +182,7 @@ From *Chapter I to II* (2026-12-12), asked through dev, one at a time:
 | 2026-12-12 | 34. Forgotten shrine's art | **The existing ankh shrine** (img/story/god_shrine.png), for the artist to check. "Similar to the one in future chapters" meant this same ankh: its destruction animation (img/story/anim_shrine_break.png) is for a later chapter |
 | 2026-12-12 | 31. First roll for the forgotten shrine | **A minimum of normal shrines first**, then the chance grows with each normal shrine he visits, up to 100% (counts are placeholders). Lore: the normal shrines are the only places of worship King Midas allows, for any god, and Midas collects their tithe; the forgotten shrine is outside his rule. (Future idea, author: when he is king, the tithes come to him and his gold grows a lot; in ideas.md) |
 | 2026-12-12 | 32. The healer's beat in II | **At the forgotten shrine:** he is beside it when the wizard finds it, bandages his arm, smiles as if he knew his name, and is gone before a word (he keeps your shrine's candle lit) |
+| 2026-12-12 | 33. When the divine orders reopen | **At the forgotten shrine:** `ordersClosed` ends when he kneels there, as its reward (not at the reopening; the shrines alone reopen then) |
 
 ## The robes as inventory items (Decisions 14 and 19)
 
