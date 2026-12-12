@@ -1,3 +1,5 @@
+- Chapter I, Path B: after killing the gruaimin the wizard walks straight to the old shelter, with nothing else happening on the way, then goes inside and sleeps there.
+- The character's stats no longer give away the old shelter: Path B's path reads only "The wilderness".
 - The wizard's marker on the map stands 2 to 3 pixels lower, with his feet on the spot.
 - Fixed: in Chapter I the wizard could get stuck "entering the Prairie" over and over, when the only ways out of the spot he stood on led to a closed city. He now walks on inside the zone first.
 - Chapter I, Path B: he now hunts 9 animals before the guild hunter shows up, instead of 14 (then the gruaimin, as before).

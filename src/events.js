@@ -305,6 +305,7 @@ function exploreEV() {
         return;
     }
     if (quests.meetDue() && mainStep().id === 'shelter') return startEvent(shelterNight, config.quests.stepTime);      // Path B: worn out after the gruaimin, he finds the old shelter
+    if (quests.shelterWalk()) return exploreOn();      // Path B: on his way there nothing else happens (author, 2026-12-12)
     if (quests.meetDue() && mainStep().id === 'proof') {      // Path B: the hunter waits at the guild for the gruaimin's fur
         if (state.npc !== hunterSprite()) loadNPC(hunterSprite());
         return startEvent(handProof, config.quests.stepTime);
@@ -551,20 +552,23 @@ function shelterNight() {
     if (run.multipleEventsCounter == 1) { completeStep(); return; }       // the shelter is his: its picture, the map mark, the console line (data/mainSteps.js finish)
     stats.count("mainquest.shelterNight");
     endEvent();
-    const dream = pickDream();
-    spell("spellSleep_24", true);
-    if (dream) print(fx('Dream', `${name} dreams: ${markup(dream.lines.join(" "), { name })}`), false, false, 'dreams');
-    sleepInDark(dream, () => {
-        const rested = Math.max(0, state.player.hpBase - state.player.hp);
-        state.player.hp = state.player.hpBase;
-        stats.add("inn.hpRecovered", Math.round(rested));
-        stats.count("home.rests");
-        startHomeBuff();
-        updateHeading();
-        drawWizard();
-        print(`<i>${name} wakes under a roof of his own, rested. The tuft of gruaimin fur is still in his pocket: the hunter will want to see it.</i>`);
-        nextEvent();
-    }, () => drawWizard());
+    print(`${name} goes inside and lies down`);
+    enterPlace(HOMES.shelter.inside, null, () => {      // he walks to its door and sleeps inside (author, 2026-12-12), as on every night at home (arriveToRest)
+        const dream = pickDream();
+        spell("spellSleep_24", true);
+        if (dream) print(fx('Dream', `${name} dreams: ${markup(dream.lines.join(" "), { name })}`), false, false, 'dreams');
+        sleepInDark(dream, () => {
+            const rested = Math.max(0, state.player.hpBase - state.player.hp);
+            state.player.hp = state.player.hpBase;
+            stats.add("inn.hpRecovered", Math.round(rested));
+            stats.count("home.rests");
+            startHomeBuff();
+            updateHeading();
+            drawWizard();
+            print(`<i>${name} wakes under a roof of his own, rested. The tuft of gruaimin fur is still in his pocket: the hunter will want to see it.</i>`);
+            leavePlace(showStage, nextEvent);      // out through the shelter's door
+        }, () => drawWizard());
+    });
 }
 
 // Path B (step `proof`): at the guild the hunter takes the fur and laughs; the fur leaves the inventory (handIn) and Chapter I goes on.

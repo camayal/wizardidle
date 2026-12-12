@@ -224,4 +224,3 @@ Console (newest first):
 Date: 2026-12-11 18:36
 Author's note: in this scene the cirstals were kinda over the wall and over the water, we need to fix it, if that was an actual prop, we need to check it
 ```
-

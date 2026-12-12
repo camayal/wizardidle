@@ -4523,3 +4523,15 @@ Console (newest first):
 Date: 2026-12-12 05:39
 Author's note: for some reason the wizard has entered to the same place multiple times
 ```
+
+```
+Date: 2026-12-12 05:52
+Author's note: in the character stats it says path taken: the wilderness (old shelter) old shelter is an spoiler
+```
+
+```
+Date: 2026-12-12 05:56
+Author's note: follogint the kill of the gruimling, do not roll random events, just go to the shelpter
+
+enter in the shalter and sleep in th shelter that is  important
+```
