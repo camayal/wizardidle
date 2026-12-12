@@ -40,7 +40,8 @@ import { fusionDone, fusionPending } from '../spectra.js';
 // Families by how they arrive (walk is the default).
 const ENTRANCE = {
     fly: ["el_angelicus", "el_demonio", "el_dragus", "arcangel", "fenix"],
-    float: ["el_espectro", "spectrum", "fragment", "la_esencia", "el_ojo", "infraespectro", "etymos", "el_caos", "cigotuvis"],
+    float: ["el_espectro", "spectrum", "fragment", "la_esencia", "el_ojo", "infraespectro", "etymos", "el_caos"],
+    phase: ["mora"],
     rise: ["baba", "polipoide", "el_ent", "el_umigubi", "momia", "el_esqueleto", "mother", "hydskon", "icedra",
         "herbus", "la_naga"],
     seaJump: ["lamia"],
@@ -65,7 +66,7 @@ const KIND = {};
 for (const [kind, families] of Object.entries(ENTRANCE)) for (const f of families) KIND[f] = kind;
 
 const STEP_MS = 50;
-const FRAMES = { walk: 18, fly: 18, float: 18, rise: 11, jump: 14, slam: 26, seaJump: 20, sandBurst: 34, burrow: 30, slither: 20, element: 26, toward: 16, blink: 12, fade: 20, portal: 28, bossPortal: 28, archPortal: 30 };
+const FRAMES = { walk: 18, fly: 18, float: 18, rise: 11, jump: 14, slam: 26, seaJump: 20, sandBurst: 34, burrow: 30, slither: 20, element: 26, toward: 16, blink: 12, fade: 20, phase: 34, portal: 28, bossPortal: 28, archPortal: 30 };
 export const ARRIVALS = Object.keys(FRAMES).filter((kind) => kind != "toward");    // toward: only a way to leave
 // Each portal strip and the stand-in's rings, outer to inner.
 export const PORTALS = {
@@ -234,6 +235,10 @@ function pose(kind, t, k) {
         p.alpha = k % 2 ? 0.25 + 0.75 * t : t;                             // flickers in
         p.sx = Math.max(0.05, easeOut(t));                                 // opens from a line
         p.sy = 1 + 0.25 * (1 - t);
+    } else if (kind == "phase") {                                          // Mora (author, 2026-12-11): seeps in from another dimension, blending with the scene, its rows rippling until they settle
+        p.alpha = Math.pow(t, 1.6);
+        p.phase = 1 - easeOut(t);
+        p.k = k;
     } else if (kind == "fade") {                                           // comes together out of thin air
         p.alpha = t * t;
         p.ghost = 10 * (1 - easeOut(t));                                   // two faint copies close in
@@ -495,7 +500,16 @@ function draw(npc, img, p) {
         ctx.translate(x * 2 + w, 0);
         ctx.scale(-1, 1);
     }
-    ctx.drawImage(img, x, y, w, h);
+    if (p.phase > 0) {                              // in rows of one art pixel, each pushed sideways by a wave that dies out; a lighter copy shimmers over it
+        const rows = img.naturalHeight, rh = h / rows;
+        for (let r = 0; r < rows; r++) {
+            const off = Math.sin(r * 0.55 + p.k * 0.9) * 9 * p.phase * scene;
+            ctx.drawImage(img, 0, r, img.naturalWidth, 1, x + off, y + r * rh, w, rh + 0.5);
+        }
+        ctx.globalCompositeOperation = "lighter";
+        ctx.globalAlpha = p.alpha * 0.4 * p.phase;
+        ctx.drawImage(img, x, y, w, h);
+    } else ctx.drawImage(img, x, y, w, h);
     if (p.ghost) {
         ctx.globalAlpha = p.alpha * 0.35;
         ctx.drawImage(img, x - p.ghost * scene, y, w, h);

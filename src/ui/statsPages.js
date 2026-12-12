@@ -91,7 +91,7 @@ function battlesSection() {
         (stats.get('gruaimin.fights') ? line('Gruaimins defeated', `${n(stats.get('gruaimin.kills'))} (${n(state.main && state.main.gruaimin ? state.main.gruaimin.left : 0)} left in the Forest)`) : '') +
         (stats.get('gruaimin.bites') ? line('Gruaimin bites taken', n(stats.get('gruaimin.bites'))) : '') +
         (stats.get('gruaimin.falls') ? line('Falls to the gruaimin', n(stats.get('gruaimin.falls'))) : '') +
-        (stats.get('seen.boss.cigotuvis') ? line('The thing in the library', `${n(stats.get('kill.boss.cigotuvis'))} defeated of ${n(stats.get('seen.boss.cigotuvis'))} met`) : '') +
+        (stats.get('seen.boss.mora') ? line('The thing in the library', `${n(stats.get('kill.boss.mora'))} defeated of ${n(stats.get('seen.boss.mora'))} met`) : '') +
         (stats.get('kill.midasEscaped') ? line('Midas slipped away', n(stats.get('kill.midasEscaped'))) : '') +
         (state.hydraMysteryResolved ? line('Hydras defeated', `${n(stats.get('kill.hydras'))} (${n(stats.get('kill.hydraHeads'))} heads chopped off)`) : '') +
         line('Falls', n(stats.get('death.falls'))) +

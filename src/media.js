@@ -30,7 +30,7 @@ import { PORTALS } from './data/portals.js';
 import { state } from './state.js';
 import { bossAttacks } from './data/bossAttacks.js';
 
-const BOSSES = new Set([...Object.keys(bossAttacks), ...Object.values(zones).flatMap(bossesOf), 'cigotuvis']);      // cigotuvis: the secret library boss, in no zone list
+const BOSSES = new Set([...Object.keys(bossAttacks), ...Object.values(zones).flatMap(bossesOf), 'mora']);      // mora: the secret library boss, in no zone list
 const ZONES = new Set(Object.keys(zones).map((z) => z.toLowerCase()));
 const HYDRA = /^(?:anim_)?(mother|icedra|hydskon)(?:\d+|_.+)$/;
 const WIZARD_ANIM = { cast: 'cast', walk: 'walk', pray: 'pray', fall_sit: 'fall', fall_dead: 'fall', petrify: 'petrify', unpetrify: 'unpetrify' };
@@ -49,6 +49,7 @@ export function artFolder(name) {
     if ((m = HYDRA.exec(name))) return `bosses/hydras/${m[1]}`;
     if (/^anim_hydra_/.test(name)) return 'bosses/hydras';     // effects shared by every hydra
     if (BOSSES.has(name)) return `bosses/${name}`;
+    if (/^mora[1-3]$/.test(name)) return 'bosses/mora';       // Mora's three sizes (combat.js bossSprite)
     if (name === 'etymos_cracked') return 'bosses/etymos';       // the broken Etymos of the bestiary
     for (const b of BOSSES) if (name.startsWith(`anim_${b}_`)) return `bosses/${b}`;     // b may hold an underscore (greater_naga)
     if (/^fragment_/.test(name)) return 'enemies/fragment';       // the six fragments of Etymos: img/enemies/fragment/fragment_<element>.png

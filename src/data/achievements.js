@@ -66,7 +66,7 @@ export const achievements = {
     logro_gruaimin_last: {name:"logro_gruaimin_last", title:"Down to the last", description:"Thin the gruaimin pack down to the very last one."},
     logro_gruaimin_pet: {name:"logro_gruaimin_pet", title:"A small friend", description:"Bring the last gruaimin home to the old shelter."},
     logro_gruaimin_ouch: {name:"logro_gruaimin_ouch", title:"Ouch", description:"Fall to a gruaimin without landing a single blow."},
-    logro_cigotuvis: {name:"logro_cigotuvis", title:"The eyes between the pages", description:"Slay the many-eyed keeper of the Tower's books, and glimpse what the pages were hiding."},
+    logro_mora: {name:"logro_mora", title:"The eyes between the pages", description:"Slay the many-eyed keeper of the Tower's books, and glimpse what the pages were hiding."},
     logro_pathshelter: {name:"logro_pathshelter", title:"A roof among the trees", description:"Find the old shelter in the Forest and call it home."},
     logro_pathshaman: {name:"logro_pathshaman", title:"What the Swamp keeps", description:"Bring the shaman what he asks for and earn a place in his hut."},
     logro_hydramystery:  {name:"logro_hydramystery", title:"The hydra is awake", description:"Discover the mantra that wakes the ancient hydras."},//ok

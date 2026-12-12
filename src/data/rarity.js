@@ -27,7 +27,7 @@ const rarityOf = {
     logro_pathcaravan: "uncommon", logro_pathshelter: "uncommon", logro_pathshaman: "uncommon",      // placeholders: each wizard takes one path by his personality
     logro_camplost: "rare",
     logro_gruaimin_many: "uncommon", logro_gruaimin_last: "rare", logro_gruaimin_pet: "epic", logro_gruaimin_ouch: "rare",      // placeholders: Path B only (src/gruaimin.js)
-    logro_cigotuvis: "epic",      // placeholder: the secret library boss (config.libraryBoss.p per fight in two late Tower rooms)      // placeholder: a second fall in one wave of the defence
+    logro_mora: "epic",      // placeholder: the secret library boss (config.libraryBoss.p per fight in two late Tower rooms)      // placeholder: a second fall in one wave of the defence
     logro_escort: "uncommon",   // placeholder: strangers on the road ask for escorts fairly often; re-rate with a playtest (the bots do not take quests)
     logro_sevensall: "rare",      // placeholder: about 4% of the Sevens games he plays (the bots never play dice); re-rate with a playtest
     logro_tarotfound: "epic", logro_tarotfirst: "epic",      // placeholders: the bots never visit the cabin (rare find, 1.2% per Forest explore), so the playtest cannot rate them; judge by hand
