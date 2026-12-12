@@ -498,7 +498,8 @@ export function meetArrive() { if (meetDue() && !run.simulation && meetSprite() 
 export function meetSprite() { const id = (mainStep() || {}).id; return id === 'hut' || id === 'thanks' ? shamanSprite() : id === 'proof' ? hunterSprite() : ''; }
 // Path B: the guild hunter comes to him on the road, wherever he is when the hunt is done (events.js exploreEV meetHunter).
 // Path B, step `shelter` (author, 2026-12-12): from the gruaimin's kill he walks straight to the old shelter, no random event on the way (events.js exploreEV).
-export function shelterWalk() { const s = mainStep(); return !!s && s.id === 'shelter' && !chapterOpen(); }
+// Step `proof` the same, from the shelter to the guild (author, 2026-12-12: with no errand nothing made him explore, so he roamed and never got there); at the guild the hunter's meeting takes over.
+export function shelterWalk() { const s = mainStep(); return !!s && !chapterOpen() && (s.id === 'shelter' || (s.id === 'proof' && here() !== s.at)); }
 export function hunterDue() { const s = mainStep(); return !!s && !!s.hunter && !chapterOpen(); }
 // The shaman's letter he carries (on or waiting), or null; handLetter gives it over: the errand is done. True when he had one.
 const shamanLetter = () => [state.quest, ...qs().queue].find((x) => x && x.target.main && x.target.to === 'shaman') || null;
@@ -632,7 +633,7 @@ export function eventPick() {
     }
     if (meetDue()) return 2;        // Chapter I, Path C: he stands at the shaman's hut, the shaman steps out (events.js exploreEV meetShaman)
     if (hunterDue()) return 2;      // Chapter I, Path B: the guild hunter walks up to him (events.js exploreEV meetHunter)
-    if (shelterWalk()) return 2;    // Path B: after the gruaimin he only walks, to the shelter (events.js exploreEV)
+    if (shelterWalk()) return 2;    // Path B: after the gruaimin he only walks, to the shelter, then to the guild (events.js exploreEV)
     if (!chapterOpen() && gruaiminDue(here())) { run.forceEnemy = GRUAIMIN; return 1; }      // Path B: in the gruaimin's scene every event is its fight, until he wins (src/gruaimin.js)
     if (lastWanted() && YesOrNot(config.shamanLetter.pLast, 0)) { run.forceEnemy = lastWanted(); return 1; }      // Path C's last ingredient: the Divine polypoid turns up more often
     if (defenceFight()) return 1;       // the camp is under attack (Chapter I, Path A): the next fight is the next wave, whatever errand he has (it waits)

@@ -4627,3 +4627,5 @@ involve thinkger in this, the stranger is the misterious healer
 ```
 
 - 2026-12-11 (dev): Path C notes: hut prop shown when the `hut` step opens (mainQuest.js meetProp), shaman NPC loaded on arrival (quests.js onStep); `materials` flagged `first` (mainSteps.js): quests.js mainFirst pauses the carried errand, blocks wish/promote, queues offers, keeps him roaming the Swamp; stat mainquest.errandsPaused. Untested in browser.
+
+- 2026-12-09 (dev): escort follow-up: the stranger who asks is the one who walks behind him, code hop (like entrances walk), human weight 3, achievement logro_escort (uncommon, placeholder, icon asked of art). Walk strips no longer needed.
