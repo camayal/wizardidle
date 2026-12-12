@@ -8,8 +8,7 @@ export const enemyTypes = {
     bicho: {animal:true,max:5,name:"swamp creature",hasgold:false},     // the Swamp's animals (author, 2026-12-11: count as animalejos): mamba, frog, toad, two mushrooms
     la_salamandra: {max:4,name:"salamander",hasgold:true},               // the Desert (author, 2026-12-11)
     el_yaktaur: {max:4,name:"yaktaur",hasgold:true},                     // the Tundra (author, 2026-12-11)
-    el_caos: {max:5,name:"chaos spawn",hasgold:false},                   // Duenon (author, 2026-12-11)
-    el_cieno: {max:1,name:"ooze",hasgold:false},                         // Duenon: the death ooze (author, 2026-12-11)
+    el_caos: {max:6,name:"chaos spawn",hasgold:false},                   // Duenon (author, 2026-12-11); el_caos6 is the death ooze (its own family was too frequent)
     baba: {translucid:true,max:10,name:"slime",hasgold:false},
     el_angelicus: {max:8,name:"angelicus",hasgold:true},
     el_capricor: {max:1,name:"capricor",hasgold:true},
@@ -795,7 +794,7 @@ export const enemySprites = {
     el_caos3: {type:"arcane", rare:false, corrupted:false, altName:"chaos spawn"},
     el_caos4: {type:"fire", rare:false, corrupted:false, altName:"chaos spawn"},
     el_caos5: {type:"nature", rare:false, corrupted:false, altName:"chaos spawn"},
-    el_cieno1: {type:"nature", rare:false, corrupted:false, altName:"death ooze"},
+    el_caos6: {type:"nature", rare:false, corrupted:false, altName:"death ooze"},
     lamia: {type:"boss", rare:false, corrupted:false, altName:""},
     cigotuvis: {type:"boss", rare:false, corrupted:false, altName:""},
     greater_naga: {type:"boss", rare:false, corrupted:false, altName:""},

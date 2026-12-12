@@ -25,7 +25,8 @@ const rarityOf = {
     logro_mythicalseven: "legendary",      // placeholder: 3 + 3 of a pair that makes seven on the first throw is 60 in 46656, about 0.13% of Sevens games
     logro_shutbox: "rare",      // placeholder: depends on belief and luck, to be rated by the sim
     logro_pathcaravan: "uncommon", logro_pathshelter: "uncommon", logro_pathshaman: "uncommon",      // placeholders: each wizard takes one path by his personality
-    logro_camplost: "rare",      // placeholder: a second fall in one wave of the defence
+    logro_camplost: "rare",
+    logro_cigotuvis: "epic",      // placeholder: the secret library boss (config.libraryBoss.p per fight in two late Tower rooms)      // placeholder: a second fall in one wave of the defence
     logro_escort: "uncommon",   // placeholder: strangers on the road ask for escorts fairly often; re-rate with a playtest (the bots do not take quests)
     logro_sevensall: "rare",      // placeholder: about 4% of the Sevens games he plays (the bots never play dice); re-rate with a playtest
     logro_tarotfound: "epic", logro_tarotfirst: "epic",      // placeholders: the bots never visit the cabin (rare find, 1.2% per Forest explore), so the playtest cannot rate them; judge by hand

@@ -62,6 +62,7 @@ export const achievements = {
     // Chapter I's fork (docs/plans/MAIN_QUEST.md): one for the end of each path, and one for the camp lost (author, 2026-12-10). Icons: to ask the artist.
     logro_pathcaravan: {name:"logro_pathcaravan", title:"A blanket by the fire", description:"Hold the caravan's camp against the rogues and make its wagons your home."},
     logro_camplost: {name:"logro_camplost", title:"Ashes in the grass", description:"Lose the caravan's camp to the rogues."},
+    logro_cigotuvis: {name:"logro_cigotuvis", title:"The eyes between the pages", description:"Slay the many-eyed keeper of the Tower's books, and glimpse what the pages were hiding."},
     logro_pathshelter: {name:"logro_pathshelter", title:"A roof among the trees", description:"Find the old shelter in the Forest and call it home."},
     logro_pathshaman: {name:"logro_pathshaman", title:"What the Swamp keeps", description:"Bring the shaman what he asks for and earn a place in his hut."},
     logro_hydramystery:  {name:"logro_hydramystery", title:"The hydra is awake", description:"Discover the mantra that wakes the ancient hydras."},//ok

@@ -42,7 +42,7 @@ const ENTRANCE = {
     fly: ["el_angelicus", "el_demonio", "el_dragus", "arcangel", "fenix"],
     float: ["el_espectro", "spectrum", "fragment", "la_esencia", "el_ojo", "infraespectro", "etymos", "el_caos", "cigotuvis"],
     rise: ["baba", "polipoide", "el_ent", "el_umigubi", "momia", "el_esqueleto", "mother", "hydskon", "icedra",
-        "herbus", "la_naga", "el_cieno"],
+        "herbus", "la_naga"],
     seaJump: ["lamia"],
     sandBurst: ["greater_naga"],
     burrow: ["kkck"],

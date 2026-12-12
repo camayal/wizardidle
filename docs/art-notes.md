@@ -344,3 +344,7 @@ In the review drop: map_mark_camp_a.png (caravan wagon, Path A), map_mark_hut_a.
 **Shelter look (author, 2026-12-10):** the old shelter (Path B) is a HOBBIT-STYLE house: a round grassy mound with a round wooden door, stone surround and a small chimney. The wired prop is img/objects/prop_shelter_out.png (option B in wizardidle-old-ideas/art-options/mainquest/). The camp and hut map marks (map_mark_camp_a, map_mark_hut_a) are approved; the shelter mark is redrawn as the mound (2026-12-10; the lean-to is in wizardidle-old-ideas/during version 2 dev/map_mark_shelter_a_leanto.png). Map ink has no green, so the dome reads by shape (same 4 colours as map_mark_cabin).
 
 **Wired 2026-12-10:** map_mark_camp, map_mark_hut and map_mark_shelter are in img/ui and used by src/mapMarks.js. Nothing left for the artist here.
+
+## Achievement icon: logro_cigotuvis (dev, 2026-12-11, author asked for the achievement)
+
+"The eyes between the pages": first kill of the Cigotuvis monster, the secret boss of the Tower library (img/bosses/cigotuvis/cigotuvis.png, a purple many-eyed tentacled thing). Mood: a keeper of forbidden knowledge, an eye opening among book pages, tentacles between the leaves. Our own design, no likeness to any existing game character or symbol. Same size and frame as the other icons in img/ui/achievements/ (53x53). Options in the review drop under achievements/, the author picks in the art console.
